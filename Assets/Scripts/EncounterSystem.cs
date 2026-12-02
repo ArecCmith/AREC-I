@@ -1,0 +1,421 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class EncounterSystem : MonoBehaviour
+{
+    public TravelController travel;
+    public SurvivalStats stats;
+    public Inventory inventory;
+    public PlaceLayer placeLayer;
+    public GroundSystem ground;
+    public bool suppressEncounters;
+    public System.Func<int, bool> SafeAt;   // uyli katakda tasodifiy to'qnashuv bo'lmaydi
+    public GridBattle gridBattle;
+    public bool useGridBattle = true;
+    public LoadoutWindow loadout;   // jang oldidan qurol tanlash oynasi
+
+    // biomlar: 0 cho'l, 1 dasht, 2 o'rmon, 3 tundra, 4 muz
+    [Header("Xavf (kuniga to'qnashuv ehtimoli)")]
+    public float[] dangerPerDay = { 0.15f, 0.2f, 0.3f, 0.2f, 0.1f };
+    public float minDaysBetween = 2f;
+    [Header("Yo'llar")]
+    [Range(0f, 2f)] public float roadDangerMul = 0.8f;   // yo'lda umumiy xavf
+    [Range(0f, 1f)] public float roadHumanChance = 0.7f; // yo'ldagi to'qnashuvning odamlar bo'lish ehtimoli
+                                                         // mintaqa=id1;id2|mintaqa=... ; * = boshqa hamma mintaqalar
+    [Header("Mutantlar")]
+    [Range(0f, 1f)] public float mutantChance = 0.1f;      // oddiy hududda
+    [Range(0f, 1f)] public float radMutantChance = 0.9f;   // radioaktiv hududda
+    public string roadEncounters =
+        "*=bandits;road_robbers|uzbekistan=road_robbers;bandits;sandwolf_patrol;legion_patrol|" +
+        "west_europe=road_robbers;bandits;cult_patrol|sahara=sandwolf_patrol;road_robbers|" +
+        "siberia=legion_patrol;legion_armor;frost_patrol;road_robbers|japan=cult_patrol;road_robbers|" +
+        "north_america=road_robbers;bandits|arctic=frost_patrol";
+
+    [Header("O'yinchi")]
+    public float playerAttack = 10f;
+    public float playerDefense = 3f;
+    [Range(0f, 1f)] public float fleeChance = 0.5f;
+    [Range(0f, 1f)] public float bossFleeFactor = 0.5f;
+    [Range(0f, 1f)] public float defendFactor = 0.4f;
+
+    class Unit
+    {
+        public EnemyDef def;
+        public float hp;
+    }
+
+    bool pending;
+    bool inCombat;
+    EncounterDef cur;
+    readonly List<Unit> units = new List<Unit>();
+    int target;
+    float lastEncounterDay = -999f;
+    string log = "";
+
+    public bool InCombat { get { return inCombat; } }
+    public EncounterDef CurrentEncounter { get { return cur; } }
+    public float PlayerDefense
+    {
+        get { return playerDefense + (inventory != null ? inventory.ArmorDefense : 0f); }
+    }
+    public System.Action<EnemyDef> EnemyKilled;
+    public void ReportKill(EnemyDef d) { if (EnemyKilled != null && d != null) EnemyKilled(d); }
+    System.Action<bool> encounterCallback;
+    bool lastWin;
+
+    // Joylar uchun: aniq to'qnashuvni boshlash (g'alaba/yengilishni xabar qiladi)
+    public bool StartEncounterById(string id, System.Action<bool> onFinish)
+    {
+        if (inCombat || pending || stats.IsDead || travel.IsMoving || travel.locked) return false;
+        EncounterDef e = null;
+        foreach (var x in EncounterDatabase.All)
+            if (x.id == id) { e = x; break; }
+        if (e == null)
+        {
+            Debug.LogWarning("To'qnashuv topilmadi: " + id);
+            return false;
+        }
+        cur = e;
+        encounterCallback = onFinish;
+        lastWin = false;
+        pending = true;
+        return true;
+    }
+
+    void Start()
+    {
+        if (travel == null || stats == null)
+        {
+            Debug.LogError("EncounterSystem: Travel yoki Stats ulanmagan");
+            enabled = false;
+            return;
+        }
+        EncounterDatabase.Load();
+        travel.TimePassed += OnTimePassed;
+    }
+
+    void OnDestroy()
+    {
+        if (travel != null) travel.TimePassed -= OnTimePassed;
+        UiBlocker.Clear("combat_panel");
+        UiBlocker.Clear("combat_buttons");
+    }
+
+    static float Pick(float[] arr, int i)
+    {
+        if (arr == null || arr.Length == 0) return 0f;
+        return arr[Mathf.Clamp(i, 0, arr.Length - 1)];
+    }
+
+    void OnTimePassed(float days, int biome)
+    {
+        if (suppressEncounters || stats.IsDead || inCombat || pending) return;
+        if (SafeAt != null && SafeAt(travel.PlayerCell)) return;
+        if (travel.Days - lastEncounterDay < minDaysBetween) return;
+
+        bool onRoad = RoadSystem.Instance != null && RoadSystem.Instance.IsRoadCell(travel.PlayerCell);
+        float danger = Pick(dangerPerDay, biome) * (onRoad ? roadDangerMul : 1f);
+        float p = 1f - Mathf.Pow(1f - Mathf.Clamp01(danger), days);
+        if (Random.value >= p) return;
+
+        var reg = travel.CurrentRegion;
+        // oilalar uchun: o'yinchi turgan joyning biomi, radiatsiyasi va qori
+        bool inRadZone = RadiationSystem.Instance != null && RadiationSystem.Instance.InZone(travel.PlayerCell);
+        int bid = travel.CurrentBiomeId;
+        float plat = travel.PlayerCell / 360 + 0.5f - 90f;
+        float snowNow = SeasonSystem.SnowAt(plat, bid == 1 ? 2500f : 300f, bid, SeasonSystem.DayOfYear);
+        EncounterDatabase.SetContext(bid, inRadZone, snowNow);
+        EncounterDef e = null;
+        var fac = placeLayer != null ? placeLayer.PatrolFactionNear() : null;
+        if (fac != null && !string.IsNullOrEmpty(fac.patrol) && Random.value < fac.patrolChance)
+        {
+            string[] ids = fac.patrol.Split(';');
+            string pid = ids[Random.Range(0, ids.Length)].Trim();
+            foreach (var x in EncounterDatabase.All)
+                if (x.id == pid) { e = x; break; }
+        }
+        // yo'lda: asosan talonchilar va patrullar (mintaqaga qarab)
+        if (e == null && onRoad && Random.value < roadHumanChance)
+            e = PickRoadEncounter(reg != null ? reg.id : null);
+        if (e == null)
+        {
+            bool inRad = RadiationSystem.Instance != null && RadiationSystem.Instance.InZone(travel.PlayerCell);
+            bool wantMutant = Random.value < (inRad ? radMutantChance : mutantChance);
+            string rid = reg != null ? reg.id : null;
+            e = EncounterDatabase.RandomEncounter(biome, rid, wantMutant ? 1 : 0);
+            if (e == null) e = EncounterDatabase.RandomEncounter(biome, rid, -1);   // mos mutant bo'lmasa
+        }
+
+        cur = e;
+        pending = true;
+        if (travel.IsMoving) travel.interruptRequested = true;
+    }
+    // ov uchun: shu joyda uchrashi mumkin bo'lgan bitta to'da (tasodifiy to'qnashuv qoidalari bilan)
+    public EncounterDef RollHuntEncounter()
+    {
+        var reg = travel.CurrentRegion;
+        bool inRad = RadiationSystem.Instance != null && RadiationSystem.Instance.InZone(travel.PlayerCell);
+        int bid = travel.CurrentBiomeId;
+        float plat = travel.PlayerCell / 360 + 0.5f - 90f;
+        float snowNow = SeasonSystem.SnowAt(plat, bid == 1 ? 2500f : 300f, bid, SeasonSystem.DayOfYear);
+        EncounterDatabase.SetContext(bid, inRad, snowNow);
+        string rid = reg != null ? reg.id : null;
+        bool wantMutant = Random.value < (inRad ? radMutantChance : mutantChance);
+        var e = EncounterDatabase.RandomEncounter(travel.CurrentBiome, rid, wantMutant ? 1 : 0);
+        if (e == null) e = EncounterDatabase.RandomEncounter(travel.CurrentBiome, rid, -1);
+        return e;
+    }
+    Dictionary<string, string[]> roadByRegion;
+
+    EncounterDef PickRoadEncounter(string region)
+    {
+        if (roadByRegion == null)
+        {
+            roadByRegion = new Dictionary<string, string[]>();
+            if (!string.IsNullOrEmpty(roadEncounters))
+                foreach (var part in roadEncounters.Split('|'))
+                {
+                    int eq = part.IndexOf('=');
+                    if (eq <= 0) continue;
+                    roadByRegion[part.Substring(0, eq).Trim()] = part.Substring(eq + 1).Split(';');
+                }
+        }
+        string[] ids;
+        if ((region == null || !roadByRegion.TryGetValue(region, out ids)) && !roadByRegion.TryGetValue("*", out ids)) return null;
+        if (ids == null || ids.Length == 0) return null;
+        string rid = ids[Random.Range(0, ids.Length)].Trim();
+        foreach (var x in EncounterDatabase.All)
+            if (x.id == rid) return x;
+        return null;
+    }
+
+    void Update()
+    {
+        if (pending && !travel.IsMoving)
+        {
+            pending = false;
+            if (stats.IsDead) return;
+            if (useGridBattle && gridBattle != null)
+            {
+                travel.locked = true;
+                lastEncounterDay = travel.Days;
+                travel.SetMessage("Jang!");
+                var reg = travel.CurrentRegion;
+                var enc = cur;
+                int biome = travel.CurrentBiome;
+                string rid = reg != null ? reg.id : null;
+                if (loadout != null) loadout.Open(enc.name, () => gridBattle.Begin(enc, biome, this, rid));
+                else gridBattle.Begin(enc, biome, this, rid);
+            }
+            else
+            {
+                StartCombat();
+            }
+        }
+    }
+
+       public void GridBattleFinished(string message)
+    {
+        if (stats.IsDead)
+        {
+            inCombat = false;
+            travel.locked = true;
+            travel.SetMessage(message);
+            var cb = encounterCallback;
+            encounterCallback = null;
+            lastWin = false;
+            if (cb != null) cb(false);
+            return;
+        }
+        EndCombat(message);
+    }
+
+    void StartCombat()
+    {
+        units.Clear();
+        foreach (var mem in cur.members)
+            for (int i = 0; i < mem.count; i++)
+                units.Add(new Unit { def = mem.enemy, hp = mem.enemy.hp });
+
+        inCombat = true;
+        target = 0;
+        travel.locked = true;
+        lastEncounterDay = travel.Days;
+        log = cur.boss ? "BOSS! " + cur.name + " hujum qildi!" : cur.name + " hujum qildi!";
+        travel.SetMessage("Jang!");
+    }
+
+    int AliveCount()
+    {
+        int n = 0;
+        foreach (var u in units) if (u.hp > 0f) n++;
+        return n;
+    }
+
+    void FixTarget()
+    {
+        if (target >= 0 && target < units.Count && units[target].hp > 0f) return;
+        for (int i = 0; i < units.Count; i++)
+            if (units[i].hp > 0f) { target = i; return; }
+    }
+
+    static float Roll(float x)
+    {
+        return x * Random.Range(0.8f, 1.2f);
+    }
+
+    void Attack()
+    {
+        FixTarget();
+        var u = units[target];
+
+        float baseDmg = playerAttack;
+        string weaponName = "Hujum";
+        if (inventory != null) inventory.GetAttack(out baseDmg, out weaponName);
+
+        float dmg = Mathf.Max(1f, Roll(baseDmg) - u.def.defense);
+        u.hp -= dmg;
+        log = string.Format("{0}: {1} ga {2:0} zarar.", weaponName, u.def.name, dmg);
+        if (u.hp <= 0f) log += "\n" + u.def.name + " o'ldi.";
+
+        if (AliveCount() == 0) { Win(); return; }
+        EnemyTurn(false);
+    }
+
+    void Defend()
+    {
+        log = "Siz himoyalandingiz.";
+        EnemyTurn(true);
+    }
+
+    void Flee()
+    {
+        float chance = fleeChance * (cur.boss ? bossFleeFactor : 1f);
+        if (Random.value < chance)
+        {
+            EndCombat("Qochib qutuldingiz");
+            return;
+        }
+        log = "Qochib bo'lmadi.";
+        EnemyTurn(false);
+    }
+
+    void EnemyTurn(bool defending)
+    {
+        float def = playerDefense + (inventory != null ? inventory.ArmorDefense : 0f);
+        float total = 0f;
+        foreach (var u in units)
+        {
+            if (u.hp <= 0f) continue;
+            float dmg = Mathf.Max(1f, Roll(u.def.attack) - def);
+            if (defending) dmg *= defendFactor;
+            total += dmg;
+        }
+        stats.lastDamageSource = cur.name; stats.Damage(total);
+        log += string.Format("\nDushmanlar sizga jami {0:0} zarar berdi.", total);
+
+        if (stats.IsDead)
+        {
+            inCombat = false;
+            log += "\nSiz yengildingiz.";
+            travel.SetMessage("Siz halok bo'ldingiz");
+        }
+    }
+
+    void Win()
+    {
+        var defs = new List<EnemyDef>();
+        foreach (var u in units) defs.Add(u.def);
+        EndCombat(GrantLoot(defs));
+    }
+
+    public string GrantLoot(List<EnemyDef> defeated)
+    {
+        lastWin = true;
+        float food = 0f, water = 0f;
+        var items = new List<string>();
+        int corpses = 0;
+        foreach (var d in defeated)
+        {
+            food += d.food;
+            water += d.water;
+            if (ground != null && !string.IsNullOrEmpty(d.corpse))
+            {
+                ground.AddToGround(travel.PlayerCell, d.corpse, 1);
+                corpses++;
+            }
+            foreach (var kv in d.loot)
+            {
+                if (Random.value >= kv.Value) continue;
+                var item = ItemDatabase.Get(kv.Key);
+                if (item == null || inventory == null) continue;
+                inventory.Add(kv.Key, 1);
+                items.Add(item.name);
+            }
+        }
+        stats.Loot(food, water);
+
+        string m = string.Format("G'alaba! Ovqat +{0:0}, suv +{1:0}", food, water);
+        if (items.Count > 0) m += "\nO'lja: " + string.Join(", ", items);
+        if (corpses > 0) m += "\nJasadlar: " + corpses + " ta (Qidirish oynasida)";
+        stats.SetNote(m);
+        return m;
+    }
+    void EndCombat(string m)
+    {
+        inCombat = false;
+        travel.locked = false;
+        travel.SetMessage(m);
+        var cb = encounterCallback;
+        encounterCallback = null;
+        bool win = lastWin;
+        lastWin = false;
+        if (cb != null) cb(win);
+    }
+
+    void OnGUI()
+    {
+        if (!inCombat)
+        {
+            UiBlocker.Clear("combat_panel");
+            UiBlocker.Clear("combat_buttons");
+            return;
+        }
+
+        float scale = Mathf.Max(1f, Screen.dpi / 160f);
+        GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+        var label = new GUIStyle(GUI.skin.label) { fontSize = 16, wordWrap = true };
+        var small = new GUIStyle(GUI.skin.button) { fontSize = 14 };
+        var btn = new GUIStyle(GUI.skin.button) { fontSize = 18 };
+
+        Rect panel = new Rect(10, 420, 320, 320);
+        GUI.Box(panel, "");
+        UiBlocker.Set("combat_panel", panel, scale);
+
+        GUILayout.BeginArea(new Rect(panel.x + 8, panel.y + 8, panel.width - 16, panel.height - 16));
+        GUILayout.Label(cur.name + (cur.boss ? "  (BOSS)" : "") +
+                        string.Format("   Maydon: {0}×{1}", cur.gridW, cur.gridH), label);
+        GUILayout.Label("Nishonni tanlang:", label);
+
+        var names = new string[units.Count];
+        for (int i = 0; i < units.Count; i++)
+        {
+            var u = units[i];
+            names[i] = u.hp > 0f
+                ? string.Format("{0} {1:0}/{2:0}", u.def.name, u.hp, u.def.hp)
+                : u.def.name + " (o'ldi)";
+        }
+        target = GUILayout.SelectionGrid(target, names, 2, small);
+        FixTarget();
+
+        GUILayout.Label(log, label);
+        GUILayout.FlexibleSpace();
+
+        GUILayout.BeginHorizontal();
+        if (GUILayout.Button("Hujum", btn, GUILayout.Height(50))) Attack();
+        if (inCombat && GUILayout.Button("Himoya", btn, GUILayout.Height(50))) Defend();
+        if (inCombat && GUILayout.Button("Qochish", btn, GUILayout.Height(50))) Flee();
+        GUILayout.EndHorizontal();
+        GUILayout.EndArea();
+    }
+}

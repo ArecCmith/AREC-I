@@ -1,0 +1,11 @@
+id,days,min,max,loot
+car_sedan,0.1,0,2,water_bottle:20;canned_meat:15;bandage:15;cloth:20;rope:10;electronics:10
+car_pickup,0.1,1,2,rope:30;scrap_metal:30;wood:20;axe:5;oil:20;tire:15
+car_minibus,0.15,1,3,water_bottle:25;canned_meat:20;cloth:30;bandage:15;jacket:10
+car_truck,0.15,1,3,canned_meat:30;water_bottle:25;rope:30;cloth:30;scrap_metal:30
+car_bus,0.2,1,3,water_bottle:30;bread:15;cloth:30;jacket:15;bandage:15;electronics:10
+car_ambulance,0.15,2,4,medkit:50;bandage:70;antirad:40;herbs:20;water_bottle:30
+car_firetruck,0.15,1,3,axe:40;rope:60;water_bottle:40;jacket:30;bandage:20
+car_police,0.15,1,3,rifle_ammo:60;bandage:30;knife:20;jacket:15;rifle:10;electronics:15
+car_army_truck,0.2,2,4,rifle_ammo:60;canned_meat:50;jacket:30;assault_rifle:10;body_armor:8;rifle:15;gunpowder:25
+car_cashvan,0.15,1,3,rifle_ammo:40;electronics:30;body_armor:15;rifle:10;bandage:20

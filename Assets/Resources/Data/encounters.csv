@@ -1,0 +1,84 @@
+id,name,enemies,gridW,gridH,boss,weight_desert,weight_steppe,weight_forest,weight_tundra,weight_ice,regions,mutant,family
+snake_single,Ilon,snake*1,7,7,0,3,1,0.5,0,0,,0
+boar,Yovvoyi to'ng'iz,boar*1,7,7,0,0,1,3,0,0,,0
+brown_bear,Qo'ng'ir ayiq,brown_bear*1,9,9,0,0,0,1.6,0.8,0,siberia,0
+brown_bear_big,Katta qo'ng'ir ayiq,brown_bear_big*1,9,9,0,0,0,0.3,0.15,0,siberia,0
+brown_bear_mutant,Mutant qo'ng'ir ayiq,brown_bear_mutant*1,11,11,0,0,0,1,0.5,0,siberia,1
+grizzly,Grizli,grizzly*1,9,9,0,0,0.3,1.6,0.8,0,north_america,0
+grizzly_big,Katta grizli,grizzly_big*1,9,9,0,0,0.06,0.3,0.15,0,north_america,0
+grizzly_mutant,Mutant grizli,grizzly_mutant*1,11,11,0,0,0.2,1,0.5,0,north_america,1
+polar_bear,Oq ayiq,polar_bear*1,9,9,0,0,0,0,0.8,2.4,arctic,0
+polar_bear_big,Katta oq ayiq,polar_bear_big*1,9,9,0,0,0,0,0.15,0.45,arctic,0
+polar_bear_mutant,Mutant oq ayiq,polar_bear_mutant*1,11,11,0,0,0,0,0.5,1.5,arctic,1
+brown_bear_lair,Ulkan ayiq ini,brown_bear_boss*1;brown_bear_big*1;brown_bear*2,15,15,1,0,0,0,0,0,,0
+grizzly_lair,Grizli ini,grizzly_boss*1;grizzly_big*1;grizzly*2,15,15,1,0,0,0,0,0,,0
+polar_bear_lair,Oq ayiq ini,polar_bear_boss*1;polar_bear_big*1;polar_bear*2,15,15,1,0,0,0,0,0,,0
+bandits,Qaroqchilar,bandit*2,9,9,0,1,1.5,1,0.5,0,,0
+siberia_lynx,Silovsin,lynx*1,7,7,0,0,1,2,1,0,siberia,0
+jp_macaques,Makakalar,macaque*3,7,7,0,0,1,2,1,0,japan,0
+city_bandits,Shahar qaroqchilari,bandit*2,9,9,0,0,0,0,0,0,,0
+landmark_raiders,Talonchilar to'dasi,raider_chief*1;bandit*3,11,11,1,0,0,0,0,0,,0
+prison_black_rock,Qora qoya qamoqxonasi,warden*1;prison_guard*3;inmate*4,15,15,1,0,0,0,0,0,,0
+prison_sand,Qum bo'roni qamoqxonasi,sand_chief*1;prison_guard*2;inmate*4,15,15,1,0,0,0,0,0,,0
+legion_patrol,Legion patruli,legion_soldier*2;legion_sniper*1,11,11,0,0,0,0,0,0,,0
+legion_armor,Legion zirhli patruli,legion_btr*1;legion_soldier*2,11,11,0,0,0,0,0,0,,0
+legion_air,Legion havo patruli,legion_heli*1;legion_soldier*1,11,11,0,0,0,0,0,0,,0
+legion_garrison,Temir legion garnizoni,legion_captain*1;legion_tank*1;legion_btr*1;legion_soldier*3;legion_sniper*1,15,15,1,0,0,0,0,0,,0
+cult_patrol,Kult guruhi,cultist*3,9,9,0,0,0,0,0,0,,0
+cult_garrison,Oxirzamon kulti qo'rg'oni,cult_leader*1;cult_zealot*3;cultist*4,15,15,1,0,0,0,0,0,,0
+sandwolf_patrol,Qum bo'rilari to'dasi,sandwolf_raider*3,11,11,0,0,0,0,0,0,,0
+sandwolf_garrison,Qum bo'rilari qarorgohi,sandwolf_chief*1;sandwolf_raider*5,15,15,1,0,0,0,0,0,,0
+frost_patrol,Sovuq tishlar ovchilari,frost_hunter*2,9,9,0,0,0,0,0,0,,0
+frost_garrison,Sovuq tishlar makoni,frost_chief*1;frost_hunter*4,15,15,1,0,0,0,0,0,,0
+road_robbers,Yo'l talonchilari,bandit*3,9,9,0,0,0,0,0,0,,0
+mut_snake,Mutant ilon,snake_mutant*1,7,7,0,3,1,0.5,0,0,,1
+mut_boar,Mutant to'ng'iz,boar_mutant*1,9,9,0,0,1,3,0,0,,1
+mut_lynx,Mutant silovsin,lynx_mutant*1,7,7,0,0,1,2,1,0,siberia,1
+mut_macaques,Mutant makakalar,macaque_mutant*3,7,7,0,0,1,2,1,0,japan,1
+ghouls,Nurlangan sargardonlar,ghoul*3,9,9,0,1,1,1,1,0.5,,1
+black_ants,Qora chumolilar,black_ant_worker*3,7,7,0,1,1.2,1.2,0.6,0,,0,ants
+black_ant_raid,Qora chumolilar reydi,black_ant_warrior*1;black_ant_soldier*1;black_ant_worker*2,9,9,0,0.4,0.5,0.5,0.2,0,,0,ants
+red_ants,Qizil chumolilar,red_ant_worker*3,7,7,0,0.6,0.8,0.8,0.3,0,,0,ants
+red_ant_raid,Qizil chumolilar reydi,red_ant_warrior*2;red_ant_soldier*1,9,9,0,0.3,0.4,0.4,0.15,0,,1,ants
+termites,Termitlar to'dasi,termite_worker*7,9,9,0,1.5,0.5,0.5,0.3,0,,0,termites
+termite_raid,Termitlar reydi,termite_warrior*2;termite_soldier*2;termite_worker*5,11,11,0,0.8,0.3,0.3,0.2,0,,1,termites
+honeybees,Asal arilar,honeybee_worker*4,7,7,0,0.2,0.8,1,0.2,0,,0,bees
+honeybee_guards,Asal ari qo'riqchilari,honeybee_guard*2;honeybee_worker*3,9,9,0,0.1,0.3,0.4,0.1,0,,0,bees
+yellowjackets,Sariq arilar,yellowjacket_worker*4,7,7,0,0.3,0.8,0.8,0.2,0,,0,bees
+yellowjacket_raid,Sariq ari jangchilari,yellowjacket_warrior*2;yellowjacket_worker*2,9,9,0,0.15,0.4,0.4,0.1,0,,1,bees
+hornet_raid,Mutant shershenlar,hornet_warrior*2;hornet_worker*2,9,9,0,0.05,0.25,0.35,0.05,0,,1,bees
+black_bee,Qora ari,black_bee_female*1,7,7,0,0.1,0.3,0.3,0.1,0,,1,black_bee
+black_bee_male,Qora ari erkagi,black_bee_male*1,9,9,1,0.02,0.06,0.06,0.02,0,,1,black_bee
+black_widow,Qoraqurt,black_widow*1,7,7,0,0.8,0.8,0,0.4,0,,0,widow
+black_widow_mutants,Mutant qoraqurtlar,black_widow_mutant*2,7,7,0,0.4,0.4,0,0.2,0,,1,widow
+black_widow_mother,Qoraqurt onasi,black_widow_boss*1;black_widow_mutant*2;black_widow*3,11,11,1,0.03,0.03,0,0.01,0,,1,widow
+tarantula,Tarantul,tarantula*1,7,7,0,0.8,1,0,0,0,,0,tarantula
+tarantula_mutant,Mutant tarantul,tarantula_mutant*1,7,7,0,0.4,0.5,0,0,0,,1,tarantula
+tarantula_king,Tarantullar qiroli,tarantula_boss*1,13,13,1,0.02,0.02,0,0,0,,1,tarantula
+camel_spiders,Falangalar,camel_spider*2,7,7,0,1,0,0,0,0,,0,camel_spider
+camel_spider_mutants,Mutant falangalar,camel_spider_mutant*2,9,9,0,0.5,0,0,0,0,,1,camel_spider
+desert_terror,Sahro dahshati,camel_spider_boss*1;camel_spider_mutant*2,13,13,1,0.03,0,0,0,0,,1,camel_spider
+yellow_scorpions,Sariq chayonlar,yellow_scorpion*2,7,7,0,1,0.8,0,0,0,,0,scorpion_yellow
+yellow_scorpion_mutants,Mutant sariq chayonlar,yellow_scorpion_mutant*2,7,7,0,0.5,0.4,0,0,0,,1,scorpion_yellow
+scorpion_lord,Chayonlar hukmdori,yellow_scorpion_boss*1;yellow_scorpion_mutant*2,13,13,1,0.03,0.02,0,0,0,,1,scorpion_yellow
+black_scorpions,Qora chayonlar,black_scorpion*2,7,7,0,1,0,0,0,0,,0,scorpion_black
+black_scorpion_mutants,Mutant qora chayonlar,black_scorpion_mutant*2,9,9,0,0.5,0,0,0,0,,1,scorpion_black
+black_death,Qora o'lim,black_scorpion_boss*1,13,13,1,0.02,0,0,0,0,,1,scorpion_black
+blue_scorpion,Moviy chayon,blue_scorpion*1,7,7,0,0,0,0.5,0,0,,0,scorpion_blue
+blue_scorpion_mutants,Mutant moviy chayonlar,blue_scorpion_mutant*2,9,9,0,0,0,0.25,0,0,,1,scorpion_blue
+scorpion_god,Chayonlar xudosi,blue_scorpion_boss*1;blue_scorpion_mutant*2,15,15,1,0,0,0.01,0,0,,1,scorpion_blue
+rats,Kalamushlar,rat*4,7,7,0,0.5,0.6,0.5,0.3,0,,0,rats
+rat_mutants,Mutant kalamushlar,rat_mutant*3;rat*3,9,9,0,0.3,0.3,0.3,0.2,0,,1,rats
+rat_king,Kalamushlar qiroli,rat_boss*1;rat_mutant*3,13,13,1,0.02,0.02,0.02,0.01,0,,1,rats
+black_wolves,Qora bo'rilar,black_wolf*3,7,7,0,0,2,3,2,0,,0,wolf_black
+black_wolf_mutants,Mutant qora bo'rilar,black_wolf_mutant*3,9,9,0,0,2,3,2,0,,1,wolf_black
+black_wolf_leader,Qora bo'rilar yo'lboshchisi,black_wolf_boss*1;black_wolf*5,13,13,1,0,0.2,0.4,0.3,0,,0,wolf_black
+white_wolves,Oq bo'rilar,white_wolf*3,7,7,0,0,1,2,2,2,,0,wolf_white
+white_wolf_mutants,Mutant oq bo'rilar,white_wolf_mutant*3,9,9,0,0,1,2,2,2,,1,wolf_white
+white_wolf_leader,Oq bo'rilar yo'lboshchisi,white_wolf_boss*1;white_wolf*5,13,13,1,0,0.2,0.4,0.3,0.4,,0,wolf_white
+red_foxes,Qizil tulkilar,red_fox*2,7,7,0,1.5,2,1.5,0.5,0,,0,fox_red
+red_fox_mutants,Mutant qizil tulkilar,red_fox_mutant*2,7,7,0,1,1.5,1,0.3,0,,1,fox_red
+red_fox_old,Qari qizil tulki,red_fox_boss*1;red_fox*2,11,11,1,0.03,0.04,0.03,0.01,0,,0,fox_red
+white_foxes,Oq tulkilar,white_fox*2,7,7,0,0,1,1,2,2,,0,fox_white
+white_fox_mutants,Mutant oq tulkilar,white_fox_mutant*2,7,7,0,0,0.7,0.7,1.5,1.5,,1,fox_white
+white_fox_old,Qari oq tulki,white_fox_boss*1;white_fox*2,11,11,1,0,0.02,0.02,0.04,0.04,,0,fox_white

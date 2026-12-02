@@ -1,0 +1,5 @@
+id,name,color,patrol,territoryKm,patrolChance,description
+iron_legion,Temir legion,#8FA06A,legion_patrol;legion_armor;legion_air,350,0.7,Halokatdan keyin qurol omborlarini egallagan harbiylashgan guruh
+doom_cult,Oxirzamon kulti,#A04CA0,cult_patrol,300,0.7,Dunyo oxirini kutuvchi xavfli kult
+sand_wolves,Qum bo'rilari,#D2A860,sandwolf_patrol,300,0.6,Cho'llarda karvonlarni talovchi qaroqchilar uyushmasi
+frost_fangs,Sovuq tishlar,#8CC0E6,frost_patrol,350,0.6,Shimoldagi ovchilar va talonchilar klani

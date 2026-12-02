@@ -1,0 +1,16 @@
+id,biomes,rad,snow,snowMul
+ants,,0,0,0.05
+termites,8,2,0,0.05
+bees,,0,0,0.05
+black_bee,,0,0,0.05
+widow,1;5;6;7,0,0,0.1
+tarantula,5;6;7,0,0,0.1
+camel_spider,6;7;8,0,0,0.1
+scorpion_yellow,5;6;7,0,0,0.1
+scorpion_black,6;7;8,0,0,0.1
+scorpion_blue,2;3,0,0,0.1
+rats,,0,0,0.6
+wolf_black,,0,-1,1
+wolf_white,,0,1,1
+fox_red,,0,-1,1
+fox_white,,0,1,1

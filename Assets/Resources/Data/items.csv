@@ -1,0 +1,172 @@
+id,name,type,food,water,health,dmgMin,dmgMax,range,ap,ammo,defense,weight,find_desert,find_steppe,find_forest,find_tundra,find_ice,find_city,regions,tags,rad,butcher
+canned_meat,Go'sht konservasi,food,25,0,0,0,0,0,0,,0,0.4,1,2,2,1,0.5,3,,
+bread,Non,food,15,0,0,0,0,0,0,,0,0.3,0.5,2,1,0.5,0,2,,spoil=7
+berries,Yovvoyi rezavor,food,8,3,0,0,0,0,0,,0,0.1,0,1,4,1,0,0,,fruit;spoil=4
+fruit,Meva,food,12,4,0,0,0,0,0,,0,0.3,1,2,1.5,0.3,0,1,,fruit;seed=fruit_seeds;spoil=8
+water_bottle,Suv shishasi,drink,0,30,0,0,0,0,0,,0,0.5,0.5,2,2,1,0.5,3,,,-2
+bandage,Bint,med,0,0,20,0,0,0,0,,0,0.1,0.5,1,1,0.5,0.3,2,,
+medkit,Aptechka,med,0,0,50,0,0,0,0,,0,0.5,0.2,0.3,0.3,0.2,0.1,1,,
+knife,Pichoq,weapon,0,0,0,8,12,1,2,,0,0.3,0.3,0.5,0.5,0.3,0.1,1,,
+axe,Bolta,weapon,0,0,0,12,18,1,3,,0,1.5,0.1,0.3,1,0.5,0.1,0.5,,
+bow,Kamon,weapon,0,0,0,8,14,4,3,arrow,0,1.0,0.1,0.2,0.3,0.1,0,0.2,,
+rifle,Ov miltig'i,weapon,0,0,0,18,26,5,4,rifle_ammo,0,3.5,0.05,0.1,0.1,0.1,0.05,0.3,,
+arrow,Kamon o'qi,ammo,0,0,0,0,0,0,0,,0,0.05,0.3,0.5,0.8,0.3,0,0.2,,
+rifle_ammo,Miltiq o'qi,ammo,0,0,0,0,0,0,0,,0,0.03,0.2,0.3,0.3,0.3,0.1,1,,
+jacket,Kurtka,armor,0,0,0,0,0,0,0,,3,1.5,0.1,0.3,0.3,0.5,0.3,1,,slot=suit
+fur_coat,Mo'yna po'stin,armor,0,0,0,0,0,0,0,,6,3.0,0,0,0.1,0.5,0.8,0.2,,slot=suit
+rope,Arqon,misc,0,0,0,0,0,0,0,,0,0.5,0.3,0.5,0.5,0.3,0.1,1,,
+assault_rifle,Avtomat,weapon,0,0,0,14,20,5,3,rifle_ammo,0,3.0,0,0.02,0.02,0.02,0,0.05,,
+rpg,Granatomyot,weapon,0,0,0,60,90,5,6,rocket,0,6.0,0,0,0,0,0,0.04,,antiarmor
+rocket,Raketa,ammo,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0.12,,
+bbody_armor,Bronejilet,armor,0,0,0,0,0,0,0,,9,6.0,0,0,0,0,0,0.05,,slot=armor
+wood,Yog'och,misc,0,0,0,0,0,0,0,,0,1.0,1,1.5,4,1.5,0,1,,wood
+scrap_metal,Temir parchasi,misc,0,0,0,0,0,0,0,,0,0.5,0.5,0.5,0.3,0.3,0.2,4,,metal
+cloth,Mato,misc,0,0,0,0,0,0,0,,0,0.2,0.3,0.3,0.3,0.3,0.2,3,,cloth
+leather,Teri,misc,0,0,0,0,0,0,0,,0,0.5,0.2,0.5,0.8,0.8,0.3,0.5,,leather
+gunpowder,Porox,misc,0,0,0,0,0,0,0,,0,0.2,0,0,0,0,0,0.6,,
+healing_leaf,Dorivor barg,med,0,0,10,0,0,0,0,,0,0.05,0,0,2,0,0,0,,herb;spoil=6
+healing_mushroom,Dorivor qo'ziqorin,med,0,0,5,0,0,0,0,,0,0.1,0,0,1,0,0,0,,herb;spoil=5,-10
+healing_flower,Dorivor gul,med,0,0,8,0,0,0,0,,0,0.05,0,2,0,0,0,0,,herb;spoil=5
+healing_root,Dorivor ildiz,med,0,0,8,0,0,0,0,,0,0.1,2,0,0,0,0,0,,herb
+healing_moss,Dorivor mox,med,0,0,8,0,0,0,0,,0,0.05,0,0,0,2,0.5,0,,herb
+electronics,Elektron qism,misc,0,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0.5,,
+fish,Baliq,food,18,2,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,spoil=3
+brick,G'isht,misc,0,0,0,0,0,0,0,,0,1.5,0.2,0.2,0,0,0,2.5,,brick
+fuel,Yoqilg'i,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0,,fuel
+broken_battery,Buzilgan akkumulyator,misc,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,
+broken_engine,Buzilgan dvigatel,misc,0,0,0,0,0,0,0,,0,40,0,0,0,0,0,0,,
+car_parts,Avto ehtiyot qismlar,misc,0,0,0,0,0,0,0,,0,1.5,0,0,0,0,0,0.2,,
+oil,Moy,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0.2,,
+tire,Shina,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,
+tent,Mato chodir,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,house;tier1
+wooden_house,Yog'och uy,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,house;tier2;radproof
+brick_house,G'ishtli uy,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,house;tier3;radproof
+well,Quduq,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,structure
+greenhouse,Issiqxona,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,structure
+stove,Pech,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,structure
+fire,Olov,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,fire
+car_sedan,Sedan,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=4;empty=car_sedan_empty
+car_sedan_empty,Sedan (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_sedan;searched=car_sedan_wreck
+car_sedan_wreck,Sedan (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_sedan,,scrap_metal:4;broken_battery:1@50;broken_engine:1@30;car_parts:2@60;oil:1@40;tire:2@70;plate:1@80
+car_pickup,Pikap,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=6;empty=car_pickup_empty
+car_pickup_empty,Pikap (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_pickup;searched=car_pickup_wreck
+car_pickup_wreck,Pikap (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_pickup,,scrap_metal:5;broken_battery:1@50;broken_engine:1@30;car_parts:2@60;oil:1@45;tire:2@70;plate:1@80
+car_minibus,Mikroavtobus,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=8;empty=car_minibus_empty
+car_minibus_empty,Mikroavtobus (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_minibus;searched=car_minibus_wreck
+car_minibus_wreck,Mikroavtobus (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_minibus,,scrap_metal:7;broken_battery:1@50;broken_engine:1@30;car_parts:3@60;oil:1@40;tire:3@70;plate:1@80
+car_truck,Yuk mashinasi,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=12;empty=car_truck_empty
+car_truck_empty,Yuk mashinasi (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_truck;searched=car_truck_wreck
+car_truck_wreck,Yuk mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_truck,,scrap_metal:10;broken_battery:1@50;broken_engine:1@35;car_parts:3@60;oil:2@50;tire:4@70;plate:1@80
+car_bus,Avtobus,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=10;empty=car_bus_empty
+car_bus_empty,Avtobus (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_bus;searched=car_bus_wreck
+car_bus_wreck,Avtobus (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_bus,,scrap_metal:12;broken_battery:1@40;broken_engine:1@30;car_parts:4@60;oil:2@40;tire:4@60;plate:1@80
+car_ambulance,Tez yordam mashinasi,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=8;empty=car_ambulance_empty
+car_ambulance_empty,Tez yordam mashinasi (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_ambulance;searched=car_ambulance_wreck
+car_ambulance_wreck,Tez yordam mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_ambulance,,scrap_metal:6;broken_battery:1@60;broken_engine:1@35;car_parts:3@60;oil:1@50;tire:2@70;electronics:1@50;plate:1@80
+car_firetruck,O't o'chirish mashinasi,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=14;empty=car_firetruck_empty
+car_firetruck_empty,O't o'chirish mashinasi (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_firetruck;searched=car_firetruck_wreck
+car_firetruck_wreck,O't o'chirish mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_firetruck,,scrap_metal:14;broken_battery:1@50;broken_engine:1@35;car_parts:4@60;oil:2@50;tire:4@70;rope:2@60;plate:1@80
+car_police,Politsiya mashinasi,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=5;empty=car_police_empty
+car_police_empty,Politsiya mashinasi (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_police;searched=car_police_wreck
+car_police_wreck,Politsiya mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_police,,scrap_metal:5;broken_battery:1@60;broken_engine:1@35;car_parts:2@60;oil:1@45;tire:2@70;electronics:1@60;plate:1@80
+car_army_truck,Harbiy yuk mashinasi,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=16;empty=car_army_truck_empty
+car_army_truck_empty,Harbiy yuk mashinasi (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_army_truck;searched=car_army_truck_wreck
+car_army_truck_wreck,Harbiy yuk mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_army_truck,,scrap_metal:16;broken_battery:1@60;broken_engine:1@40;car_parts:5@70;oil:2@60;tire:4@70;plate:1@60
+car_cashvan,Inkassator furgoni,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=8;empty=car_cashvan_empty
+car_cashvan_empty,Inkassator furgoni (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_cashvan;searched=car_cashvan_wreck
+car_cashvan_wreck,Inkassator furgoni (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_cashvan,,scrap_metal:12;broken_battery:1@60;broken_engine:1@35;car_parts:3@60;oil:1@50;tire:2@70;electronics:1@50;plate:1@80
+plate_uzbekistan,O'zbekiston raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=uzbekistan;icon=plate,,scrap_metal:1
+plate_france,Fransiya raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=france;icon=plate,,scrap_metal:1
+plate_uk,Buyuk Britaniya raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=uk;icon=plate,,scrap_metal:1
+plate_italy,Italiya raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=italy;icon=plate,,scrap_metal:1
+plate_germany,Germaniya raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=germany;icon=plate,,scrap_metal:1
+plate_russia,Rossiya raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=russia;icon=plate,,scrap_metal:1
+plate_turkey,Turkiya raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=turkey;icon=plate,,scrap_metal:1
+plate_egypt,Misr raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=egypt;icon=plate,,scrap_metal:1
+plate_india,Hindiston raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=india;icon=plate,,scrap_metal:1
+plate_china,Xitoy raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=china;icon=plate,,scrap_metal:1
+plate_japan,Yaponiya raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=japan;icon=plate,,scrap_metal:1
+plate_usa,AQSh raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=usa;icon=plate,,scrap_metal:1
+antirad,Antiradin,med,0,0,0,0,0,0,0,,0,0.1,0.1,0.2,0.2,0.1,0.1,0.6,,,-50
+dirty_water,Iflos suv,drink,0,25,0,0,0,0,0,,0,0.5,0.5,0.8,0.8,0.5,0.3,0.5,,,2
+mutant_meat,Mutant go'shti,food,22,0,0,0,0,0,0,,0,0.6,0,0,0,0,0,0,,spoil=3,15
+raw_meat,Xom go'sht,food,10,0,-5,0,0,0,0,,0,0.6,0,0,0,0,0,0,,spoil=3
+cooked_meat,Qovurilgan go'sht,food,30,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,spoil=5
+cooked_mutant_meat,Pishirilgan mutant go'shti,food,28,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,spoil=5,6
+bone,Suyak,misc,0,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,
+fat,Yog',misc,0,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,
+rotten_food,Aynigan ovqat,food,2,0,-10,0,0,0,0,,0,0.3,0,0,0,0,0,0,,
+berry_seeds,Rezavor urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=berries;yield=5
+fruit_seeds,Meva urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=fruit;yield=4
+snake_carcass,Ilon jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:1;leather:1;bone:1
+boar_carcass,To'ng'iz jasadi,misc,0,0,0,0,0,0,0,,0,20,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:5;leather:2;bone:2;fat:2
+lynx_carcass,Silovsin jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:2;leather:2;bone:1
+macaque_carcass,Makaka jasadi,misc,0,0,0,0,0,0,0,,0,6,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:2;leather:1;bone:1
+brown_bear_carcass,Qo'ng'ir ayiq jasadi,misc,0,0,0,0,0,0,0,,0,50,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:8;leather:5;bone:5;fat:3
+brown_bear_big_carcass,Katta qo'ng'ir ayiq jasadi,misc,0,0,0,0,0,0,0,,0,80,0,0,0,0,0,0,,corpse;spoil=3;icon=brown_bear_carcass;rank=1,,raw_meat:12;leather:7;bone:7;fat:5
+brown_bear_mutant_carcass,Mutant qo'ng'ir ayiq jasadi,misc,0,0,0,0,0,0,0,,0,90,0,0,0,0,0,0,,corpse;spoil=3;icon=brown_bear_carcass;rank=2,,mutant_meat:10;leather:6;bone:8;fat:5
+brown_bear_boss_carcass,Ulkan qo'ng'ir ayiq jasadi,misc,0,0,0,0,0,0,0,,0,150,0,0,0,0,0,0,,corpse;spoil=3;icon=brown_bear_carcass;rank=3,,raw_meat:25;leather:15;bone:15;fat:10
+grizzly_carcass,Grizli jasadi,misc,0,0,0,0,0,0,0,,0,55,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:9;leather:5;bone:5;fat:4
+grizzly_big_carcass,Katta grizli jasadi,misc,0,0,0,0,0,0,0,,0,85,0,0,0,0,0,0,,corpse;spoil=3;icon=grizzly_carcass;rank=1,,raw_meat:13;leather:8;bone:8;fat:6
+grizzly_mutant_carcass,Mutant grizli jasadi,misc,0,0,0,0,0,0,0,,0,95,0,0,0,0,0,0,,corpse;spoil=3;icon=grizzly_carcass;rank=2,,mutant_meat:11;leather:7;bone:9;fat:6
+grizzly_boss_carcass,Grizlilar qiroli jasadi,misc,0,0,0,0,0,0,0,,0,160,0,0,0,0,0,0,,corpse;spoil=3;icon=grizzly_carcass;rank=3,,raw_meat:27;leather:16;bone:16;fat:11
+polar_bear_carcass,Oq ayiq jasadi,misc,0,0,0,0,0,0,0,,0,55,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:8;leather:6;bone:5;fat:5
+polar_bear_big_carcass,Katta oq ayiq jasadi,misc,0,0,0,0,0,0,0,,0,85,0,0,0,0,0,0,,corpse;spoil=3;icon=polar_bear_carcass;rank=1,,raw_meat:12;leather:8;bone:7;fat:7
+polar_bear_mutant_carcass,Mutant oq ayiq jasadi,misc,0,0,0,0,0,0,0,,0,95,0,0,0,0,0,0,,corpse;spoil=3;icon=polar_bear_carcass;rank=2,,mutant_meat:10;leather:7;bone:8;fat:7
+polar_bear_boss_carcass,Muz qiroli jasadi,misc,0,0,0,0,0,0,0,,0,155,0,0,0,0,0,0,,corpse;spoil=3;icon=polar_bear_carcass;rank=3,,raw_meat:25;leather:17;bone:15;fat:13
+chitin,Xitin,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,
+acid_gland,Kislota bezi,misc,0,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,
+venom_gland,Zahar bezi,misc,0,0,0,0,0,0,0,,0,0.2,0,0,0,0,0,0,,
+spider_silk,O'rgimchak ipi,misc,0,0,0,0,0,0,0,,0,0.1,0,0,0,0,0,0,,
+royal_jelly,Qirollik suti,med,0,0,100,0,0,0,0,,0,0.3,0,0,0,0,0,0,,
+black_ant_carcass,Qora chumoli jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3,,chitin:2;mutant_meat:1;acid_gland:1@30
+red_ant_carcass,Qizil chumoli jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3,,chitin:2;mutant_meat:1;acid_gland:1@60
+termite_carcass,Termit jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1;mutant_meat:1@50
+black_wolf_carcass,Qora bo'ri jasadi,misc,0,0,0,0,0,0,0,,0,12,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:3;leather:2;bone:2;fat:1
+black_wolf_mutant_carcass,Mutant qora bo'ri jasadi,misc,0,0,0,0,0,0,0,,0,20,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:3;leather:2;bone:3;fat:1
+black_wolf_boss_carcass,Qora bo'rilar yo'lboshchisi jasadi,misc,0,0,0,0,0,0,0,,0,40,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,raw_meat:6;leather:4;bone:4;fat:2
+white_wolf_carcass,Oq bo'ri jasadi,misc,0,0,0,0,0,0,0,,0,14,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:3;leather:3;bone:2;fat:2
+white_wolf_mutant_carcass,Mutant oq bo'ri jasadi,misc,0,0,0,0,0,0,0,,0,22,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:3;leather:3;bone:3;fat:2
+white_wolf_boss_carcass,Oq bo'rilar yo'lboshchisi jasadi,misc,0,0,0,0,0,0,0,,0,42,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,raw_meat:6;leather:5;bone:4;fat:3
+red_fox_carcass,Qizil tulki jasadi,misc,0,0,0,0,0,0,0,,0,6,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:1;leather:2;bone:1
+red_fox_mutant_carcass,Mutant qizil tulki jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:2;leather:2;bone:2
+red_fox_boss_carcass,Qari qizil tulki jasadi,misc,0,0,0,0,0,0,0,,0,25,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,raw_meat:4;leather:5;bone:3;fat:2
+white_fox_carcass,Oq tulki jasadi,misc,0,0,0,0,0,0,0,,0,6,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:1;leather:3;bone:1
+white_fox_mutant_carcass,Mutant oq tulki jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:2;leather:3;bone:2
+white_fox_boss_carcass,Qari oq tulki jasadi,misc,0,0,0,0,0,0,0,,0,25,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,raw_meat:4;leather:6;bone:3;fat:2
+snake_mutant_carcass,Mutant ilon jasadi,misc,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:1;leather:1;bone:1
+boar_mutant_carcass,Mutant to'ng'iz jasadi,misc,0,0,0,0,0,0,0,,0,30,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:4;leather:2;bone:2;fat:2
+lynx_mutant_carcass,Mutant silovsin jasadi,misc,0,0,0,0,0,0,0,,0,15,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:2;leather:2;bone:1
+macaque_mutant_carcass,Mutant makaka jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:2;leather:1;bone:1
+honeybee_worker_carcass,Asal ari jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1@50;venom_gland:1@20
+honeybee_guard_carcass,Asal ari qo'riqchisi jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3;rank=1,,chitin:1;venom_gland:1@40
+honeybee_queen_carcass,Asal arilar qirolichasi jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:2;venom_gland:1;mutant_meat:1
+yellowjacket_worker_carcass,Sariq ari jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1@60;venom_gland:1@30
+yellowjacket_warrior_carcass,Sariq ari jangchisi jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3;rank=1,,chitin:2;venom_gland:1@60
+yellowjacket_queen_carcass,Sariq arilar qirolichasi jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:2;venom_gland:1;mutant_meat:1
+hornet_worker_carcass,Osiyo shersheni jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1;venom_gland:1@40
+hornet_warrior_carcass,Mutant shershen jasadi,misc,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:2;venom_gland:1;mutant_meat:1
+hornet_queen_carcass,Shershenlar qirolichasi jasadi,misc,0,0,0,0,0,0,0,,0,15,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;venom_gland:2;mutant_meat:2
+black_bee_female_carcass,Qora ari jasadi,misc,0,0,0,0,0,0,0,,0,6,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:2;venom_gland:1
+black_bee_male_carcass,Qora ari erkagi jasadi,misc,0,0,0,0,0,0,0,,0,15,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;venom_gland:2;mutant_meat:1
+black_widow_carcass,Qoraqurt jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,venom_gland:1@60;spider_silk:1@60
+black_widow_mutant_carcass,Mutant qoraqurt jasadi,misc,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,venom_gland:1;spider_silk:1;mutant_meat:1@40
+black_widow_boss_carcass,Qoraqurt onasi jasadi,misc,0,0,0,0,0,0,0,,0,20,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,venom_gland:2;spider_silk:3;mutant_meat:2
+tarantula_carcass,Tarantul jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3,,spider_silk:1@50;venom_gland:1@30;raw_meat:1@50
+tarantula_mutant_carcass,Mutant tarantul jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,spider_silk:1;venom_gland:1@50;mutant_meat:1
+tarantula_boss_carcass,Tarantullar qiroli jasadi,misc,0,0,0,0,0,0,0,,0,40,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,spider_silk:3;venom_gland:2;mutant_meat:3
+camel_spider_carcass,Falanga jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1@60;raw_meat:1@40
+camel_spider_mutant_carcass,Mutant falanga jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:1;mutant_meat:1
+camel_spider_boss_carcass,Sahro dahshati jasadi,misc,0,0,0,0,0,0,0,,0,35,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;mutant_meat:3
+yellow_scorpion_carcass,Sariq chayon jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1@60;venom_gland:1@40
+yellow_scorpion_mutant_carcass,Mutant sariq chayon jasadi,misc,0,0,0,0,0,0,0,,0,6,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:1;venom_gland:1@70
+yellow_scorpion_boss_carcass,Chayonlar hukmdori jasadi,misc,0,0,0,0,0,0,0,,0,30,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;venom_gland:2
+black_scorpion_carcass,Qora chayon jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1;venom_gland:1@60
+black_scorpion_mutant_carcass,Mutant qora chayon jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:2;venom_gland:1
+black_scorpion_boss_carcass,Qora o'lim jasadi,misc,0,0,0,0,0,0,0,,0,50,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;venom_gland:3
+blue_scorpion_carcass,Moviy chayon jasadi,misc,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1;venom_gland:1@40
+blue_scorpion_mutant_carcass,Mutant moviy chayon jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:2;venom_gland:1
+blue_scorpion_boss_carcass,Chayonlar xudosi jasadi,misc,0,0,0,0,0,0,0,,0,80,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:4;venom_gland:3
+rat_carcass,Kalamush jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:1@50;bone:1@50
+rat_mutant_carcass,Mutant kalamush jasadi,misc,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:1;bone:1
+rat_boss_carcass,Kalamushlar qiroli jasadi,misc,0,0,0,0,0,0,0,,0,30,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,mutant_meat:3;bone:3;leather:1

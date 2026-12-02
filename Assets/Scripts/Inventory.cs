@@ -1,0 +1,546 @@
+using System.Collections.Generic;
+using System.Globalization;
+using UnityEngine;
+
+public class Inventory : MonoBehaviour
+{
+    public SurvivalStats stats;
+    public TravelController travel;
+
+    [Header("Boshlang'ich narsalar (id:soni)")]
+    public string[] startItems = { "knife:1", "canned_meat:2", "water_bottle:2", "bandage:2" };
+    public string startWeapon = "knife";
+    public float fistDamage = 4f;
+    public float maxWeight = 30f;
+
+    [Header("Qidirish")]
+    [Range(0f, 1f)] public float itemFindChance = 0.6f;
+    public int maxItemsPerSearch = 2;
+
+    readonly Dictionary<string, int> counts = new Dictionary<string, int>();
+    string weaponId;
+    // jihoz uyalari: kostyum, zirh, sumka, niqob, chiroq, transport
+    public static readonly string[] EquipSlots = { "suit", "armor", "bag", "mask", "lamp", "vehicle" };
+    readonly Dictionary<string, string> equip = new Dictionary<string, string>();
+    bool open;
+    int tab;
+    Vector2 scroll;
+    string note = "";
+
+    static readonly string[] TabNames = { "Hammasi", "Ovqat", "Ichimlik", "Dori", "Qurol", "Kiyim", "Boshqa" };
+    static readonly string[][] TabTypes =
+    {
+        null,
+        new[] { "food" },
+        new[] { "drink" },
+        new[] { "med" },
+        new[] { "weapon", "ammo" },
+        new[] { "armor" },
+        new[] { "misc" }
+    };
+
+    // kostyum va zirh himoyasi yig'indisi (jangda "Himoya" ga qo'shiladi)
+    public float ArmorDefense
+    {
+        get
+        {
+            float s = 0f;
+            foreach (var kv in equip)
+            {
+                var d = ItemDatabase.Get(kv.Value);
+                if (d != null) s += d.defense;
+            }
+            return s;
+        }
+    }
+
+    public float MaxWeight { get { return maxWeight + EquipTagFloat("carry"); } }
+    public float RadProtection { get { return Mathf.Clamp01(EquipTagFloat("radprot")); } }
+
+    float EquipTagFloat(string key)
+    {
+        float s = 0f;
+        foreach (var kv in equip)
+        {
+            string v = TagValue(ItemDatabase.Get(kv.Value), key);
+            float f;
+            if (v != null && float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out f)) s += f;
+        }
+        return s;
+    }
+
+    static string TagValue(ItemDef d, string key)
+    {
+        if (d == null || string.IsNullOrEmpty(d.tags)) return null;
+        foreach (var t in d.tags.Split(';'))
+        {
+            string s = t.Trim();
+            if (s.StartsWith(key + "=")) return s.Substring(key.Length + 1);
+        }
+        return null;
+    }
+
+    // narsa qaysi uyaga kiyiladi (tegi bo'lmagan kiyim: kostyum)
+    public static string SlotOf(ItemDef d)
+    {
+        string v = TagValue(d, "slot");
+        if (v != null) return v;
+        return d != null && d.type == "armor" ? "suit" : null;
+    }
+
+    public string Equipped(string slot)
+    {
+        string id;
+        return equip.TryGetValue(slot, out id) ? id : null;
+    }
+
+    public bool IsEquipped(string id)
+    {
+        foreach (var kv in equip) if (kv.Value == id) return true;
+        return false;
+    }
+
+    public void ToggleEquip(ItemDef d)
+    {
+        string s = SlotOf(d);
+        if (s == null) return;
+        if (Equipped(s) == d.id)
+        {
+            equip.Remove(s);
+            note = d.name + " yechildi";
+        }
+        else
+        {
+            equip[s] = d.id;
+            note = d.name + " kiyildi";
+        }
+    }
+
+    public string EquipString()
+    {
+        var parts = new List<string>();
+        foreach (var kv in equip) parts.Add(kv.Key + "=" + kv.Value);
+        return string.Join(";", parts);
+    }
+
+    public void LoadEquip(string s)
+    {
+        equip.Clear();
+        if (string.IsNullOrEmpty(s)) return;
+        foreach (var part in s.Split(';'))
+        {
+            var kv = part.Split('=');
+            if (kv.Length >= 2 && Has(kv[1].Trim())) equip[kv[0].Trim()] = kv[1].Trim();
+        }
+    }
+
+    void Start()
+    {
+        ItemDatabase.Load();
+        foreach (var s in startItems)
+        {
+            if (string.IsNullOrEmpty(s)) continue;
+            string[] p = s.Split(':');
+            int n = 1;
+            if (p.Length > 1) int.TryParse(p[1], out n);
+            Add(p[0].Trim(), n);
+        }
+        if (Has(startWeapon)) weaponId = startWeapon;
+        if (weaponId != null) AddToSlots(weaponId);
+    }
+
+    void OnDestroy()
+    {
+        if (stats != null) stats.Searched -= OnSearched;
+        UiBlocker.Clear("inv_button");
+        UiBlocker.Clear("inv_panel");
+    }
+
+    public int Count(string id)
+    {
+        int n;
+        return id != null && counts.TryGetValue(id, out n) ? n : 0;
+    }
+
+    public bool Has(string id) { return Count(id) > 0; }
+
+    public void Add(string id, int n)
+    {
+        if (n <= 0) return;
+        if (ItemDatabase.Get(id) == null)
+        {
+            Debug.LogWarning("Noma'lum item: " + id);
+            return;
+        }
+        counts[id] = Count(id) + n;
+    }
+
+    public bool Remove(string id, int n)
+    {
+        int have = Count(id);
+        if (have < n) return false;
+        if (have == n) counts.Remove(id);
+        else counts[id] = have - n;
+        for (int i = 0; i < SlotCount; i++) if (slots[i] != null && !Has(slots[i])) slots[i] = null;
+        if (!Has(weaponId)) weaponId = FirstSlotWeapon();
+        foreach (var s in new List<string>(equip.Keys)) if (!Has(equip[s])) equip.Remove(s);
+        return true;
+    }
+
+    public float TotalWeight
+    {
+        get
+        {
+            float w = 0f;
+            foreach (var kv in counts)
+            {
+                var d = ItemDatabase.Get(kv.Key);
+                if (d != null) w += d.weight * kv.Value;
+            }
+            return w;
+        }
+    }
+
+    // Oddiy jang uchun: o'rtacha zarar (o'q bo'lsa sarflanadi)
+    public void GetAttack(out float dmg, out string weaponName)
+    {
+        var w = ItemDatabase.Get(weaponId);
+        if (w == null)
+        {
+            dmg = fistDamage;
+            weaponName = "Musht";
+            return;
+        }
+        if (!string.IsNullOrEmpty(w.ammo) && !Remove(w.ammo, 1))
+        {
+            dmg = fistDamage;
+            weaponName = "Musht (o'q yo'q)";
+            return;
+        }
+        dmg = (w.dmgMin + w.dmgMax) * 0.5f;
+        weaponName = w.name;
+    }
+
+    void OnSearched(int biome)
+    {
+        if (Random.value > itemFindChance) return;
+        int n = Random.Range(1, maxItemsPerSearch + 1);
+        var found = new List<string>();
+        for (int i = 0; i < n; i++)
+        {
+            var reg = travel != null ? travel.CurrentRegion : null;
+            var d = ItemDatabase.RandomForBiome(biome, reg != null ? reg.id : null);
+            if (d == null) continue;
+            Add(d.id, 1);
+            found.Add(d.name);
+        }
+        if (found.Count > 0 && travel != null)
+            travel.SetMessage("Narsa topildi: " + string.Join(", ", found));
+    }
+
+    public void Use(ItemDef d)
+    {
+        if (stats == null || stats.IsDead) return;
+        if (travel != null && travel.locked)
+        {
+            note = "Hozir mumkin emas";
+            return;
+        }
+
+        switch (d.type)
+        {
+            case "food":
+            case "drink":
+            case "med":
+                stats.Loot(d.food, d.water);
+                stats.radiation = Mathf.Max(0f, stats.radiation + d.rad);
+                if (d.health < 0f) { stats.lastDamageSource = d.name; stats.Damage(-d.health); }
+                else stats.health = Mathf.Min(stats.maxHealth, stats.health + d.health);
+                Remove(d.id, 1);
+                note = d.name + " ishlatildi";
+                break;
+            case "weapon":
+                note = "Qurollar jang oldidan tanlanadi";
+                break;
+            case "armor":
+                ToggleEquip(d);
+                break;
+            default:
+                note = d.name + ": hozircha ishlatib bo'lmaydi";
+                break;
+        }
+    }
+
+    bool InTab(ItemDef d)
+    {
+        var types = TabTypes[tab];
+        if (types == null) return true;
+        foreach (var t in types)
+            if (d.type == t) return true;
+        return false;
+    }
+
+    static string ActionLabel(ItemDef d, bool equipped)
+    {
+        switch (d.type)
+        {
+            case "food": return "Yeyish";
+            case "drink": return "Ichish";
+            case "med": return "Davolash";
+            case "weapon":
+            case "armor": return equipped ? "Jihozlangan" : "Jihozlash";
+            default: return "";
+        }
+    }
+
+    public string WeaponId { get { return weaponId; } }
+    public string ArmorId { get { return Equipped("suit"); } }
+
+    // --- jang uchun qurol uyalari ---
+    public const int SlotCount = 4;
+    readonly string[] slots = new string[SlotCount];
+
+    public string SlotId(int i) { return i >= 0 && i < SlotCount ? slots[i] : null; }
+    public ItemDef SlotItem(int i) { return ItemDatabase.Get(SlotId(i)); }
+
+    public bool InSlots(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return false;
+        foreach (var s in slots) if (s == id) return true;
+        return false;
+    }
+
+    public int FirstSlotIndex()
+    {
+        for (int i = 0; i < SlotCount; i++) if (!string.IsNullOrEmpty(slots[i])) return i;
+        return 0;
+    }
+
+    bool AddToSlots(string id)
+    {
+        if (InSlots(id)) return true;
+        for (int i = 0; i < SlotCount; i++)
+            if (string.IsNullOrEmpty(slots[i])) { slots[i] = id; return true; }
+        return false;
+    }
+
+    void RemoveFromSlots(string id)
+    {
+        for (int i = 0; i < SlotCount; i++) if (slots[i] == id) slots[i] = null;
+    }
+    // jang oldidan tanlash oynasi uchun
+    public bool Equip(string id)
+    {
+        if (!Has(id)) return false;
+        bool ok = AddToSlots(id);
+        weaponId = FirstSlotWeapon();
+        return ok;
+    }
+
+    public void Unequip(string id)
+    {
+        RemoveFromSlots(id);
+        weaponId = FirstSlotWeapon();
+    }
+
+    string FirstSlotWeapon()
+    {
+        foreach (var s in slots) if (!string.IsNullOrEmpty(s)) return s;
+        return null;
+    }
+
+    public string SlotsString() { return string.Join(",", slots); }
+
+    public void LoadSlots(string data)
+    {
+        for (int i = 0; i < SlotCount; i++) slots[i] = null;
+        if (!string.IsNullOrEmpty(data))
+        {
+            string[] p = data.Split(',');
+            for (int i = 0; i < SlotCount && i < p.Length; i++)
+            {
+                string id = p[i].Trim();
+                if (id.Length > 0 && Has(id)) slots[i] = id;
+            }
+        }
+        if (FirstSlotWeapon() == null && !string.IsNullOrEmpty(weaponId)) slots[0] = weaponId;
+        weaponId = FirstSlotWeapon();
+    }
+
+    public void GetSlotWeapon(int i, out string name, out float dmgMin, out float dmgMax,
+                              out int range, out int apCost, out string ammoId)
+    {
+        var w = SlotItem(i);
+        if (w == null)
+        {
+            name = "Musht";
+            dmgMin = fistDamage * 0.75f;
+            dmgMax = fistDamage * 1.25f;
+            range = 1;
+            apCost = 2;
+            ammoId = null;
+            return;
+        }
+        name = w.name;
+        dmgMin = w.dmgMin;
+        dmgMax = w.dmgMax;
+        range = Mathf.Max(1, w.range);
+        apCost = Mathf.Max(1, w.ap);
+        ammoId = string.IsNullOrEmpty(w.ammo) ? null : w.ammo;
+    }
+    
+    // Shu uyadagi qurol zirhni teshadimi (o'qi bo'lsa)
+    public bool SlotAntiArmor(int i)
+    {
+        var w = SlotItem(i);
+        if (w == null || !w.antiArmor) return false;
+        return string.IsNullOrEmpty(w.ammo) || Count(w.ammo) > 0;
+    }
+    // --- saqlash va yuklash ---
+    public string SaveString()
+    {
+        var parts = new List<string>();
+        foreach (var kv in counts) parts.Add(kv.Key + ":" + kv.Value);
+        return string.Join(";", parts);
+    }
+
+    public void LoadFromSave(string items, string weapon, string armor)
+    {
+        counts.Clear();
+        if (!string.IsNullOrEmpty(items))
+        {
+            foreach (var part in items.Split(';'))
+            {
+                string[] kv = part.Split(':');
+                if (kv.Length < 2) continue;
+                int n;
+                if (int.TryParse(kv[1], out n)) Add(kv[0].Trim(), n);
+            }
+        }
+        weaponId = Has(weapon) ? weapon : null;
+        equip.Clear();
+        var ad = ItemDatabase.Get(armor);
+        if (ad != null && Has(armor))
+        {
+            string s = SlotOf(ad);
+            if (s != null) equip[s] = armor;
+        }
+    }
+
+    // Katakli jang uchun jihozlangan qurol ma'lumoti
+    public void GetGridWeapon(out string name, out float dmgMin, out float dmgMax,
+                              out int range, out int apCost, out string ammoId)
+    {
+        var w = ItemDatabase.Get(weaponId);
+        if (w == null)
+        {
+            name = "Musht";
+            dmgMin = fistDamage * 0.75f;
+            dmgMax = fistDamage * 1.25f;
+            range = 1;
+            apCost = 2;
+            ammoId = null;
+            return;
+        }
+        name = w.name;
+        dmgMin = w.dmgMin;
+        dmgMax = w.dmgMax;
+        range = Mathf.Max(1, w.range);
+        apCost = Mathf.Max(1, w.ap);
+        ammoId = string.IsNullOrEmpty(w.ammo) ? null : w.ammo;
+    }
+    public void Toggle() { open = !open; }
+    public void Close() { open = false; }
+    public bool IsOpen { get { return open; } }
+    public string Note { get { return note; } }
+    public void SetNote(string n) { note = n; }
+
+    public int CountType(string type)
+    {
+        int n = 0;
+        foreach (var kv in counts)
+        {
+            var d = ItemDatabase.Get(kv.Key);
+            if (d != null && d.type == type) n += kv.Value;
+        }
+        return n;
+    }
+
+    // Tezkor tugma uchun: eng to'yimli ovqat yoki ichimlikni ishlatish
+    public string UseBest(string type)
+    {
+        ItemDef best = null;
+        float bestVal = -1f;
+        foreach (var d in ItemDatabase.All)
+        {
+            if (d.type != type || !Has(d.id)) continue;
+            float v = type == "drink" ? d.water : d.food;
+            if (v > bestVal) { bestVal = v; best = d; }
+        }
+        if (best == null) return type == "drink" ? "Ichimlik yo'q" : "Ovqat yo'q";
+        Use(best);
+        return note;
+    }
+    void OnGUI()
+    {
+        if (!UiBlocker.LegacyGui) { UiBlocker.Clear("inv_panel"); return; }
+        float scale = Mathf.Max(1f, Screen.dpi / 160f);
+        GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+        var btn = new GUIStyle(GUI.skin.button) { fontSize = 18 };
+        var small = new GUIStyle(GUI.skin.button) { fontSize = 14 };
+        var label = new GUIStyle(GUI.skin.label) { fontSize = 16, wordWrap = true };
+
+        if (UiBlocker.LegacyGui)
+        {
+            Rect openBtn = new Rect(190, 360, 140, 50);
+            if (GUI.Button(openBtn, open ? "Yopish" : "Inventar", btn)) open = !open;
+            UiBlocker.Set("inv_button", openBtn, scale);
+        }
+
+        if (!open)
+        {
+            UiBlocker.Clear("inv_panel");
+            return;
+        }
+
+        float sw = Screen.width / scale;
+        float sh = Screen.height / scale;
+        Rect panel = new Rect(10, 10, Mathf.Min(420f, sw - 20f), Mathf.Min(560f, sh * 0.6f));
+        UiBlocker.Set("inv_panel", panel, scale);
+        GUI.Box(panel, "");
+
+        GUILayout.BeginArea(new Rect(panel.x + 8, panel.y + 8, panel.width - 16, panel.height - 16));
+        var wDef = ItemDatabase.Get(weaponId);
+        var aDef = ItemDatabase.Get(ArmorId);
+        GUILayout.Label(string.Format("Og'irlik: {0:0.0} / {1:0} kg", TotalWeight, maxWeight), label);
+        GUILayout.Label("Qurol: " + (wDef != null ? wDef.name : "yo'q") +
+                        "   Kiyim: " + (aDef != null ? aDef.name : "yo'q"), label);
+
+        tab = GUILayout.SelectionGrid(tab, TabNames, 4, small);
+
+        scroll = GUILayout.BeginScrollView(scroll);
+        bool any = false;
+        foreach (var d in ItemDatabase.All)
+        {
+            int n = Count(d.id);
+            if (n <= 0 || !InTab(d)) continue;
+            any = true;
+            GUILayout.BeginHorizontal();
+            GUILayout.Label(d.name + "  x" + n, label);
+            bool equipped = d.id == weaponId || d.id == ArmorId;
+            string act = ActionLabel(d, equipped);
+            if (act.Length > 0)
+            {
+                GUI.enabled = !equipped;
+                if (GUILayout.Button(act, small, GUILayout.Width(120), GUILayout.Height(36))) Use(d);
+                GUI.enabled = true;
+            }
+            GUILayout.EndHorizontal();
+        }
+        if (!any) GUILayout.Label("Bu bo'limda narsa yo'q", label);
+        GUILayout.EndScrollView();
+
+        if (note.Length > 0) GUILayout.Label(note, label);
+        GUILayout.EndArea();
+    }
+}

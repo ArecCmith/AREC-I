@@ -1,0 +1,116 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using UnityEngine;
+
+public class Ingredient
+{
+    public string key;
+    public int amount;
+    public bool isTag;   // true: "@wood" = har qanday yog'och
+}
+
+public class RecipeDef
+{
+    public string id, result, unlock, station;
+    public int count = 1;
+    public int unlockLevel = 1;
+    public float time;
+    public List<Ingredient> ingredients = new List<Ingredient>();
+}
+
+public static class RecipeDatabase
+{
+    static List<RecipeDef> list;
+
+    public static IReadOnlyList<RecipeDef> All
+    {
+        get { Load(); return list; }
+    }
+
+    public static RecipeDef Get(string id)
+    {
+        Load();
+        foreach (var r in list) if (r.id == id) return r;
+        return null;
+    }
+
+    // Shu narsani bittadan yasaydigan retsept (ajratish uchun)
+    public static RecipeDef ForResult(string itemId)
+    {
+        Load();
+        foreach (var r in list) if (r.result == itemId && r.count == 1) return r;
+        return null;
+    }
+
+    public static void Load()
+    {
+        if (list != null) return;
+        list = new List<RecipeDef>();
+
+        var ta = Resources.Load<TextAsset>("Data/recipes");
+        if (ta == null)
+        {
+            Debug.LogError("recipes.csv topilmadi: Assets/Resources/Data/recipes.csv");
+            return;
+        }
+
+        string[] lines = ta.text.Split('\n');
+        if (lines.Length < 2) return;
+        string[] header = lines[0].Trim().TrimStart('\uFEFF').Split(',');
+        var map = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < header.Length; i++) map[header[i].Trim()] = i;
+
+        for (int li = 1; li < lines.Length; li++)
+        {
+            string line = lines[li].Trim();
+            if (line.Length == 0 || line.StartsWith("#")) continue;
+            string[] c = line.Split(',');
+
+            var r = new RecipeDef
+            {
+                id = S(c, map, "id"),
+                result = S(c, map, "result"),
+                unlock = S(c, map, "unlock")
+            };
+            int n;
+            if (int.TryParse(S(c, map, "count"), out n)) r.count = Mathf.Max(1, n);
+            if (int.TryParse(S(c, map, "level"), out n)) r.unlockLevel = Mathf.Max(1, n);
+            float t;
+            if (float.TryParse(S(c, map, "time"), NumberStyles.Float, CultureInfo.InvariantCulture, out t)) r.time = Mathf.Max(0f, t);
+            r.station = S(c, map, "station").ToLowerInvariant();
+
+            if (string.IsNullOrEmpty(r.id) || ItemDatabase.Get(r.result) == null)
+            {
+                Debug.LogWarning("recipes.csv " + (li + 1) + "-qator: id bo'sh yoki natija topilmadi: " + r.result);
+                continue;
+            }
+
+            foreach (var part in S(c, map, "ingredients").Split(';'))
+            {
+                string p = part.Trim();
+                if (p.Length == 0) continue;
+                string[] kv = p.Split(':');
+                var ing = new Ingredient { amount = 1 };
+                ing.isTag = kv[0].StartsWith("@");
+                ing.key = ing.isTag ? kv[0].Substring(1).Trim().ToLowerInvariant() : kv[0].Trim();
+                if (kv.Length > 1) int.TryParse(kv[1].Trim(), out ing.amount);
+                ing.amount = Mathf.Max(1, ing.amount);
+                if (!ing.isTag && ItemDatabase.Get(ing.key) == null)
+                {
+                    Debug.LogWarning("recipes.csv " + (li + 1) + "-qator: noma'lum material " + ing.key);
+                    continue;
+                }
+                r.ingredients.Add(ing);
+            }
+            list.Add(r);
+        }
+        Debug.Log("Retseptlar yuklandi: " + list.Count);
+    }
+
+    static string S(string[] c, Dictionary<string, int> m, string key)
+    {
+        int i;
+        return m.TryGetValue(key, out i) && i < c.Length ? c[i].Trim() : "";
+    }
+}

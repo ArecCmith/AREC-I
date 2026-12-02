@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 9abb88fc7e1f6fd4aaaa203214fd3bed
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures:
+  - _BiomeMap: {fileID: 2800000, guid: c472f3d4f15b4ed4aa641d6d527f6a58, type: 3}
+  - _LandMap: {fileID: 2800000, guid: cd05b4d619850e14ea592d9ecbab9bb1, type: 3}
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

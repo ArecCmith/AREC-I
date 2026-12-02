@@ -1,0 +1,4 @@
+id,name,lat,lon,encounter,boss,family,title
+brown_bear_lair,Ulkan ayiq ini,58.5,95.0,brown_bear_lair,brown_bear_boss,bear,Qo'ng'ir ayiqlar fotihi
+grizzly_lair,Grizli ini,62.0,-136.0,grizzly_lair,grizzly_boss,bear,Grizlilar fotihi
+polar_bear_lair,Oq ayiq ini,71.0,-24.0,polar_bear_lair,polar_bear_boss,bear,Muz qirolining g'olibi

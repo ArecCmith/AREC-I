@@ -1,0 +1,617 @@
+using System.Collections.Generic;
+using System.Net.Sockets;
+using UnityEngine;
+
+public class TravelController : MonoBehaviour
+{
+    [Header("Ulanishlar")]
+    public Camera cam;
+    public Transform mapQuad;        // BiomeGround (Quad)
+    public Texture2D landMap;        // LandMask
+    public Texture2D biomeMap;       // BiomeMap
+    public Texture2D biomeIdMap;     // BiomeIdMap (9 biom)
+    public Material markerMaterial;  // Shader: Sprites/Default
+
+    [Header("Sozlamalar")]
+    public float startLat = 48.8f;
+    public float startLon = 2.3f;
+    public float kmPerDay = 40f;
+    public float[] biomeSpeed = { 0.7f, 1.0f, 0.7f, 0.6f, 0.4f }; // cho'l, dasht, o'rmon, tundra, muz
+    [Range(0.05f, 0.9f)] public float landThreshold = 0.3f;
+    // muz, tog', o'rmon, botqoq, tundra, dasht, quruq yer, cho'l, sahro
+    public float[] biomeIdSpeed = { 0.4f, 0.5f, 0.7f, 0.5f, 0.6f, 1.0f, 0.9f, 0.75f, 0.6f };
+    public static readonly string[] BiomeIdNames =
+        { "Qutb muzlari", "Tog'lar", "O'rmon", "Botqoqlik", "Tundra", "Dasht", "Quruq yer", "Cho'l", "Sahro" };
+    static readonly byte[] IdToGroup = { 4, 3, 2, 2, 3, 1, 0, 0, 0 };   // eski 5 guruh
+    public float animCellsPerSecond = 8f;
+    public float gameMinutesPerSecond = 1f;   // 1 real soniya = 1 o'yin daqiqasi
+    public bool followCamera = true;          // yurganda kamera o'yinchini kuzatadi
+    public float tapMaxMove = 15f;
+    public float tapMaxTime = 0.35f;
+    public float mysteryLat = 84f;   // bundan shimoli (sirli orol) yurish uchun yopiq
+
+    const int Cols = 360;
+    const int Rows = 180;
+
+    bool ready;
+    bool[] land = new bool[Cols * Rows];
+    byte[] biome = new byte[Cols * Rows];
+    byte[] biomeId = new byte[Cols * Rows];
+    float maxSpeed = 1f;
+
+    int playerCell;
+    int pendingGoal = -1;
+    List<int> path;
+    bool moving;
+    int stepIndex;
+    float progress;
+    float days;
+    float totalKm;
+    float tickAcc;
+    string msg = "Boradigan joyni bosing";
+
+    Transform marker;
+    LineRenderer line;
+    Vector2 downPos;
+    float downTime;
+    bool wasMulti;
+    // --- M3.2 uchun ochiq maydonlar ---
+    public System.Action<float, int> TimePassed;   // (kunlar, biom)
+    public System.Func<bool> ShouldInterrupt;      // true bo'lsa, yo'l to'xtaydi
+    public bool locked;                            // true bo'lsa, sayohat qilib bo'lmaydi
+    public bool interruptRequested;  //true bo'lsa, yo'l to'xtaydi (to'qnashuv)
+    public float Days { get { return days; } }
+    public bool IsMoving { get { return moving; } }
+    public int PlayerCell { get { return playerCell; } }
+    public int CurrentBiome { get { return biome[playerCell]; } }
+    public int CurrentBiomeId { get { return biomeId[playerCell]; } }
+    public string CurrentBiomeName { get { return BiomeIdNames[Mathf.Clamp(biomeId[playerCell], 0, BiomeIdNames.Length - 1)]; } }
+
+    public void AddDays(float d)
+    {
+        days += d;
+        if (TimePassed != null) TimePassed(d, biome[playerCell]);
+    }
+
+    public void SetMessage(string m) { msg = m; }
+    public string Message { get { return msg; } }
+    public RegionDef CurrentRegion
+    {
+        get
+        {
+            int cx = playerCell % Cols, cy = playerCell / Cols;
+            return RegionDatabase.At(cy + 0.5f - 90f, cx + 0.5f - 180f);
+        }
+    }
+    // --- o'lim tizimi uchun ---
+    public Vector3 CellWorldPos(int cell) { return CellToWorld(cell); }
+    public bool IsLandCell(int cell) { return cell >= 0 && cell < Cols * Rows && land[cell]; }
+    public bool NearWater(int cell)
+    {
+        int cx = cell % Cols, cy = cell / Cols;
+        for (int dy = -1; dy <= 1; dy++)
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                if (dx == 0 && dy == 0) continue;
+                int nx = cx + dx, ny = cy + dy;
+                if (nx < 0 || nx >= Cols || ny < 0 || ny >= Rows) continue;
+                if (!land[ny * Cols + nx]) return true;
+            }
+        return false;
+    }
+    public System.Func<Vector3, bool> TapHook;   // xaritadagi belgilarga bosish uchun
+    public readonly List<System.Func<Vector3, bool>> TapHooks = new List<System.Func<Vector3, bool>>();
+    Vector3? markerOverride;
+
+    // Shahar ichida o'yinchi belgisini katak markazidan boshqa joyga qo'yish
+    public void SetMarkerOverride(Vector3? p)
+    {
+        markerOverride = p;
+        if (p.HasValue && marker != null && !moving) marker.position = p.Value;
+    }
+
+    public void Teleport(float lat, float lon)
+    {
+        if (!ready) return;
+        playerCell = FindLandCell(lat, lon);
+        moving = false;
+        ClearPreview();
+        marker.position = CellToWorld(playerCell);
+        cam.transform.position = new Vector3(marker.position.x, marker.position.y, cam.transform.position.z);
+    }
+    // --- saqlash va yuklash ---
+    public void GetSaveData(out int cell, out float d, out float km)
+    {
+        cell = playerCell;
+        d = days;
+        km = totalKm;
+    }
+
+    public void LoadSaveData(int cell, float d, float km)
+    {
+        if (!ready) return;
+        if (cell >= 0 && cell < Cols * Rows && land[cell]) playerCell = cell;
+        else Debug.LogWarning("Saqlangan joy noto'g'ri, boshlang'ich joy qoldirildi");
+
+        days = Mathf.Max(0f, d);
+        totalKm = Mathf.Max(0f, km);
+        moving = false;
+        ClearPreview();
+        marker.position = CellToWorld(playerCell);
+        cam.transform.position = new Vector3(marker.position.x, marker.position.y, cam.transform.position.z);
+        msg = "O'yin davom ettirildi";
+    }
+    void Start()
+    {
+        if (cam == null) cam = Camera.main;
+        if (cam == null || mapQuad == null || landMap == null || biomeMap == null)
+        {
+            Debug.LogError("TravelController: maydonlar to'liq to'ldirilmagan");
+            msg = "Sozlash to'liq emas";
+            return;
+        }
+        BuildGrid();
+        playerCell = FindLandCell(startLat, startLon);
+        CreateVisuals();
+        marker.position = CellToWorld(playerCell);
+        ready = true;
+    }
+
+    // ---------- Katakchalar ----------
+
+    void BuildGrid()
+    {
+        maxSpeed = 0.05f;
+        for (int i = 0; i < biomeSpeed.Length; i++) maxSpeed = Mathf.Max(maxSpeed, biomeSpeed[i]);
+
+        for (int cy = 0; cy < Rows; cy++)
+        {
+            for (int cx = 0; cx < Cols; cx++)
+            {
+                float sum = 0f;
+                for (int sy = 0; sy < 3; sy++)
+                    for (int sx = 0; sx < 3; sx++)
+                    {
+                        float u = (cx + (sx + 0.5f) / 3f) / Cols;
+                        float v = (cy + (sy + 0.5f) / 3f) / Rows;
+                        sum += landMap.GetPixelBilinear(u, v).r;
+                    }
+                int idx = cy * Cols + cx;
+                bool isLand = sum / 9f >= landThreshold;
+                if (cy + 0.5f - 90f >= mysteryLat) isLand = false;
+                land[idx] = isLand;
+                if (isLand)
+                {
+                    int id = BiomeIdAt((cx + 0.5f) / Cols, (cy + 0.5f) / Rows);
+                    if (id >= 0)
+                    {
+                        biomeId[idx] = (byte)id;
+                        biome[idx] = IdToGroup[id];
+                    }
+                    else
+                    {
+                        biome[idx] = (byte)BiomeAt((cx + 0.5f) / Cols, (cy + 0.5f) / Rows);
+                        biomeId[idx] = biome[idx] == 0 ? (byte)7 : biome[idx] == 1 ? (byte)5 : biome[idx] == 2 ? (byte)2 : biome[idx] == 3 ? (byte)4 : (byte)0;
+                    }
+                }
+            }
+        }
+    }
+    // BiomeIdMap dan biom raqami (0..8), xaritada bo'lmasa -1
+    int BiomeIdAt(float u, float v)
+    {
+        if (biomeIdMap == null) return -1;
+        int px = Mathf.Clamp((int)(u * biomeIdMap.width), 0, biomeIdMap.width - 1);
+        int py = Mathf.Clamp((int)(v * biomeIdMap.height), 0, biomeIdMap.height - 1);
+        Color32 c = biomeIdMap.GetPixel(px, py);
+        if (c.a < 128) return -1;
+        return Mathf.Clamp(c.r / 16, 0, BiomeIdNames.Length - 1);
+    }
+
+    int BiomeAt(float u, float v)
+    {
+        Color c = biomeMap.GetPixelBilinear(u, v);
+        float ice = Mathf.Clamp01(1f - (c.r + c.g + c.b + c.a));
+        float[] w = { c.r, c.g, c.b, c.a, ice };
+        int best = 0;
+        for (int i = 1; i < 5; i++)
+            if (w[i] > w[best]) best = i;
+        return best;
+    }
+
+    int FindLandCell(float lat, float lon)
+    {
+        int cx = Mathf.Clamp((int)(lon + 180f), 0, Cols - 1);
+        int cy = Mathf.Clamp((int)(lat + 90f), 0, Rows - 1);
+        for (int r = 0; r < 30; r++)
+            for (int dy = -r; dy <= r; dy++)
+                for (int dx = -r; dx <= r; dx++)
+                {
+                    if (Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dy)) != r) continue;
+                    int x = cx + dx, y = cy + dy;
+                    if (x < 0 || x >= Cols || y < 0 || y >= Rows) continue;
+                    if (land[y * Cols + x]) return y * Cols + x;
+                }
+        return cy * Cols + cx;
+    }
+
+    Vector3 CellToWorld(int cell)
+    {
+        int cx = cell % Cols, cy = cell / Cols;
+        float u = (cx + 0.5f) / Cols;
+        float v = (cy + 0.5f) / Rows;
+        Vector3 s = mapQuad.lossyScale;
+        return new Vector3(mapQuad.position.x + (u - 0.5f) * s.x,
+                           mapQuad.position.y + (v - 0.5f) * s.y, -1f);
+    }
+
+    bool WorldToCell(Vector3 w, out int cell)
+    {
+        cell = -1;
+        Vector3 s = mapQuad.lossyScale;
+        float u = (w.x - (mapQuad.position.x - s.x * 0.5f)) / s.x;
+        float v = (w.y - (mapQuad.position.y - s.y * 0.5f)) / s.y;
+        if (u < 0f || u >= 1f || v < 0f || v >= 1f) return false;
+        cell = (int)(v * Rows) * Cols + (int)(u * Cols);
+        return true;
+    }
+
+    // ---------- Yo'l hisobi ----------
+
+    float SpeedOf(int cell)
+    {
+        float s;
+        if (biomeIdMap != null)
+        {
+            int id = Mathf.Clamp(biomeId[cell], 0, biomeIdSpeed.Length - 1);
+            s = biomeIdSpeed[id];
+        }
+        else
+        {
+            int b = biome[cell];
+            if (b >= biomeSpeed.Length) b = biomeSpeed.Length - 1;
+            s = biomeSpeed[b];
+        }
+        if (RoadSystem.Instance != null && RoadSystem.Instance.IsRoadCell(cell)) s *= RoadSystem.Instance.speedMul;
+        return Mathf.Max(0.05f, s);
+    }
+
+    float EdgeKm(int ax, int ay, int bx, int by)
+    {
+        float latMid = ((ay + by) * 0.5f + 0.5f - 90f) * Mathf.Deg2Rad;
+        float dx = (bx - ax) * 111.32f * Mathf.Cos(latMid);
+        float dy = (by - ay) * 110.57f;
+        return Mathf.Sqrt(dx * dx + dy * dy);
+    }
+
+    float EdgeKm(int a, int b)
+    {
+        return EdgeKm(a % Cols, a / Cols, b % Cols, b / Cols);
+    }
+
+    float EdgeDays(int a, int b)
+    {
+        float sp = 0.5f * (SpeedOf(a) + SpeedOf(b));
+        return EdgeKm(a, b) / (kmPerDay * sp);
+    }
+
+    float Heuristic(int a, int b)
+    {
+        return EdgeKm(a, b) / (kmPerDay * maxSpeed);
+    }
+
+    List<int> FindPath(int start, int goal)
+    {
+        int n = Cols * Rows;
+        float[] g = new float[n];
+        int[] prev = new int[n];
+        for (int i = 0; i < n; i++)
+        {
+            g[i] = float.PositiveInfinity;
+            prev[i] = -1;
+        }
+
+        var open = new SortedSet<(float f, int id)>();
+        g[start] = 0f;
+        open.Add((Heuristic(start, goal), start));
+
+        while (open.Count > 0)
+        {
+            var cur = open.Min;
+            open.Remove(cur);
+            int id = cur.id;
+            if (id == goal) break;
+
+            int cx = id % Cols, cy = id / Cols;
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    if (dx == 0 && dy == 0) continue;
+                    int nx = cx + dx, ny = cy + dy;
+                    if (nx < 0 || nx >= Cols || ny < 0 || ny >= Rows) continue;
+                    int nid = ny * Cols + nx;
+                    if (!land[nid]) continue;
+
+                    float ng = g[id] + EdgeDays(id, nid);
+                    if (ng < g[nid])
+                    {
+                        if (!float.IsInfinity(g[nid]))
+                            open.Remove((g[nid] + Heuristic(nid, goal), nid));
+                        g[nid] = ng;
+                        prev[nid] = id;
+                        open.Add((ng + Heuristic(nid, goal), nid));
+                    }
+                }
+            }
+        }
+
+        if (prev[goal] < 0) return null;
+        var result = new List<int>();
+        for (int c = goal; c != -1; c = prev[c]) result.Add(c);
+        result.Reverse();
+        return result;
+    }
+
+    void Measure(List<int> p, out float d, out float km)
+    {
+        d = 0f;
+        km = 0f;
+        for (int i = 0; i < p.Count - 1; i++)
+        {
+            d += EdgeDays(p[i], p[i + 1]);
+            km += EdgeKm(p[i], p[i + 1]);
+        }
+    }
+
+    // ---------- Ko'rinish ----------
+
+    void CreateVisuals()
+    {
+        var mgo = new GameObject("PlayerMarker");
+        var sr = mgo.AddComponent<SpriteRenderer>();
+        sr.sprite = MakeCircleSprite();
+        sr.sortingOrder = 11;
+        if (markerMaterial != null) sr.sharedMaterial = markerMaterial;
+        marker = mgo.transform;
+
+        var lgo = new GameObject("PathLine");
+        line = lgo.AddComponent<LineRenderer>();
+        line.useWorldSpace = true;
+        line.positionCount = 0;
+        line.sortingOrder = 10;
+        line.numCapVertices = 4;
+        line.numCornerVertices = 2;
+        line.startColor = new Color(1f, 0.9f, 0.3f, 0.95f);
+        line.endColor = new Color(1f, 0.9f, 0.3f, 0.95f);
+        if (markerMaterial != null) line.sharedMaterial = markerMaterial;
+    }
+
+    static Sprite MakeCircleSprite()
+    {
+        int s = 64;
+        var tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Bilinear;
+        var px = new Color32[s * s];
+        float c = (s - 1) * 0.5f;
+        for (int y = 0; y < s; y++)
+        {
+            for (int x = 0; x < s; x++)
+            {
+                float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c)) / (s * 0.5f);
+                float a = Mathf.Clamp01((1f - d) * 12f);
+                Color32 col = d > 0.7f ? new Color32(255, 255, 255, 255) : new Color32(230, 60, 50, 255);
+                col.a = (byte)Mathf.RoundToInt(a * 255f);
+                px[y * s + x] = col;
+            }
+        }
+        tex.SetPixels32(px);
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), s);
+    }
+
+    void DrawPath()
+    {
+        line.positionCount = path.Count;
+        for (int i = 0; i < path.Count; i++)
+        {
+            Vector3 p = CellToWorld(path[i]);
+            p.z = -0.9f;
+            line.SetPosition(i, p);
+        }
+    }
+
+    void ClearPreview()
+    {
+        pendingGoal = -1;
+        path = null;
+        line.positionCount = 0;
+    }
+
+    // ---------- Boshqaruv ----------
+
+    void Update()
+    {
+        if (!ready) return;
+
+        float size = cam.orthographicSize;
+        marker.localScale = Vector3.one * size * 0.05f;
+        line.widthMultiplier = size * 0.012f;
+        if (!moving && markerOverride.HasValue) marker.position = markerOverride.Value;
+
+        if (moving)
+        {
+            HandleStopTap();
+            if (moving) UpdateMove();
+            return;
+        }
+
+        if (Input.touchCount >= 2) wasMulti = true;
+        if (Input.GetMouseButtonDown(0))
+        {
+            downPos = Input.mousePosition;
+            downTime = Time.time;
+            wasMulti = Input.touchCount >= 2;
+        }
+        if (Input.GetMouseButtonUp(0))
+        {
+            bool isTap = !wasMulti
+                         && ((Vector2)Input.mousePosition - downPos).magnitude < tapMaxMove
+                         && Time.time - downTime < tapMaxTime;
+            if (isTap && !locked && !UiBlocker.IsOver(Input.mousePosition)) OnTap(Input.mousePosition);
+        }
+    }
+
+    void OnTap(Vector2 screenPos)
+    {
+        Vector3 w = cam.ScreenToWorldPoint(screenPos);
+        if (TapHook != null && TapHook(w)) return;
+        foreach (var h in TapHooks) if (h(w)) return;
+        int cell;
+        if (!WorldToCell(w, out cell)) { msg = "Xarita tashqarisi"; return; }
+        if (!land[cell]) { msg = "Bu yerga borib bo'lmaydi (dengiz)"; return; }
+        if (cell == playerCell) { msg = "Siz shu joydasiz"; return; }
+
+        if (cell == pendingGoal && path != null)
+        {
+            moving = true;
+            stepIndex = 0;
+            progress = 0f;
+            tickAcc = 0f;
+            msg = "Yo'lda...";
+            return;
+        }
+
+        var p = FindPath(playerCell, cell);
+        if (p == null)
+        {
+            ClearPreview();
+            msg = "Quruqlik orqali yo'l topilmadi";
+            return;
+        }
+        pendingGoal = cell;
+        path = p;
+        DrawPath();
+        float d, km;
+        Measure(path, out d, out km);
+        float realMin = d * 1440f / Mathf.Max(0.01f, gameMinutesPerSecond) / 60f;
+        msg = string.Format("Yo'l: {0:0} km, {1:0} soat (taxminan {2:0} real daqiqa).\nYo'lga chiqish uchun shu joyga yana bosing", km, d * 24f, realMin);
+    }
+
+    void FlushTime()
+    {
+        if (tickAcc <= 0f) return;
+        float t = tickAcc;
+        tickAcc = 0f;
+        if (TimePassed != null) TimePassed(t, biome[playerCell]);
+    }
+
+    void Arrive()
+    {
+        FlushTime();
+        marker.position = CellToWorld(playerCell);
+        moving = false;
+        ClearPreview();
+        msg = "Yetib keldingiz";
+    }
+
+    void HandleStopTap()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            downPos = Input.mousePosition;
+            downTime = Time.time;
+        }
+        if (!Input.GetMouseButtonUp(0)) return;
+        bool isTap = ((Vector2)Input.mousePosition - downPos).magnitude < tapMaxMove && Time.time - downTime < tapMaxTime;
+        if (!isTap || UiBlocker.IsOver(Input.mousePosition)) return;
+        Vector3 w = cam.ScreenToWorldPoint(Input.mousePosition);
+        if (((Vector2)(w - marker.position)).magnitude > cam.orthographicSize * 0.08f) return;
+
+        FlushTime();
+        moving = false;
+        ClearPreview();
+        marker.position = CellToWorld(playerCell);
+        msg = "To'xtadingiz";
+    }
+
+    // Real vaqtda yurish: 1 real soniya = gameMinutesPerSecond o'yin daqiqasi
+    void UpdateMove()
+    {
+        if (stepIndex >= path.Count - 1) { Arrive(); return; }
+
+        int a = path[stepIndex], b = path[stepIndex + 1];
+        float ed = Mathf.Max(0.0001f, EdgeDays(a, b));
+        float dDays = Time.deltaTime * gameMinutesPerSecond / 1440f;
+        float frac = dDays / ed;
+        if (progress + frac > 1f)
+        {
+            frac = 1f - progress;
+            dDays = frac * ed;
+        }
+        progress += frac;
+        days += dDays;
+        totalKm += EdgeKm(a, b) * frac;
+        tickAcc += dDays;
+
+        bool stepped = false;
+        if (progress >= 0.99999f)
+        {
+            progress = 0f;
+            playerCell = b;
+            stepIndex++;
+            stepped = true;
+        }
+
+        // har o'yin daqiqasida (yoki yangi katakka o'tganda) vaqtni boshqa tizimlarga xabar qilamiz
+        if (stepped || tickAcc >= 1f / 1440f)
+        {
+            FlushTime();
+            bool encounterStop = interruptRequested;
+            if (encounterStop || (ShouldInterrupt != null && ShouldInterrupt()))
+            {
+                interruptRequested = false;
+                moving = false;
+                ClearPreview();
+                marker.position = CellToWorld(playerCell);
+                msg = encounterStop ? "Yo'lda to'qnashuv!" : "Yo'l to'xtadi: resurs kam";
+                return;
+            }
+        }
+
+        if (stepIndex >= path.Count - 1) { Arrive(); return; }
+
+        marker.position = Vector3.Lerp(CellToWorld(path[stepIndex]), CellToWorld(path[stepIndex + 1]), progress);
+
+        bool touching = Input.touchCount > 0 || Input.GetMouseButton(0);
+        if (followCamera && !touching)
+        {
+            var c = cam.transform.position;
+            var target = new Vector3(marker.position.x, marker.position.y, c.z);
+            cam.transform.position = Vector3.Lerp(c, target, Time.deltaTime * 3f);
+        }
+    }
+
+    void OnGUI()
+    {
+        if (!UiBlocker.LegacyGui) return;
+        float scale = Mathf.Max(1f, Screen.dpi / 160f);
+        GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+        var style = new GUIStyle(GUI.skin.box)
+        {
+            fontSize = 16,
+            alignment = TextAnchor.UpperLeft,
+            wordWrap = true
+        };
+
+        string text = msg;
+        if (ready)
+        {
+            int cx = playerCell % Cols, cy = playerCell / Cols;
+            var reg = CurrentRegion;
+            text = string.Format("Kun: {0:0.0}   Yurilgan: {1:0} km\nJoy: {2:0.0}°, {3:0.0}°  {5}\n{4}",
+                days, totalKm, cy + 0.5f - 90f, cx + 0.5f - 180f, msg, reg != null ? reg.name : "");
+        }
+        GUI.Box(new Rect(10, 110, 320, 130), text, style);
+    }
+}

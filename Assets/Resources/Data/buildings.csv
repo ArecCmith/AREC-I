@@ -1,0 +1,10 @@
+id,name,kind,village,weight,days,min,max,loot,color
+house,Xususiy uy,small,1,4,0.15,1,2,fruit:35;bread:20;water_bottle:25;wood:40;rope:15;axe:5;fur_coat:3,#8C6B4A
+brick_house,G'ishtli uy,small,1,3,0.2,1,3,canned_meat:25;bread:20;water_bottle:30;cloth:30;rope:15;knife:8;jacket:8,#8A5A4A
+shop,Do'kon,small,1,2,0.2,1,3,canned_meat:30;water_bottle:30;rope:25;cloth:20;electronics:15,#5A7A9A
+cafe,Kafe,small,1,1.5,0.15,1,3,canned_meat:30;bread:40;water_bottle:40;fruit:20,#A0704A
+pharmacy,Dorixona,small,1,1,0.15,1,3,bandage:60;medkit:20;antirad:25;herbs:20,#5A9A7A
+garage,Garaj,small,1,1.5,0.2,1,3,scrap_metal:60;electronics:25;rope:20;gunpowder:10;oil:30;tire:20,#6A6A6A
+police_post,Militsiya posti,small,1,0.6,0.2,1,2,rifle_ammo:40;bandage:30;knife:15;jacket:10;gunpowder:10,#4A5A7A
+apartment5,5 qavatli uy,medium,0,3,0.3,2,4,canned_meat:35;bread:25;water_bottle:35;bandage:20;cloth:40;rope:15;knife:10;jacket:8;electronics:10;medkit:5,#9A8F7A
+apartment9,9 qavatli uy,medium,0,2,0.4,2,5,canned_meat:40;bread:25;water_bottle:40;bandage:25;cloth:40;rope:20;knife:10;jacket:10;electronics:15;medkit:8,#8A8A8A

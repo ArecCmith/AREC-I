@@ -1,0 +1,31 @@
+id,name,type,lat,lon,size,landmark,guard,reward,searches,faction,country
+tashkent,Toshkent,city,41.31,69.28,3,,,,,,uzbekistan
+samarkand,Samarqand,city,39.65,66.97,2,,,,,,uzbekistan
+bukhara,Buxoro,city,39.77,64.42,2,,,,,,uzbekistan
+khiva,Xiva,city,41.38,60.36,1,,,,,,uzbekistan
+nukus,Nukus,city,42.46,59.60,1,,,,,,uzbekistan
+fergana,Farg'ona,city,40.39,71.79,2,,,,,,uzbekistan
+termez,Termiz,city,37.22,67.28,1,,,,,,uzbekistan
+paris,Parij,city,48.86,2.35,3,,,,,,france
+london,London,city,51.51,-0.13,3,,,,,,uk
+rome,Rim,city,41.90,12.50,3,,,,,,italy
+berlin,Berlin,city,52.52,13.40,3,,,,,,germany
+moscow,Moskva,city,55.76,37.62,3,,,,,,russia
+novosibirsk,Novosibirsk,city,55.03,82.92,2,,,,,,russia
+istanbul,Istanbul,city,41.01,28.98,3,,,,,,turkey
+cairo,Qohira,city,30.04,31.24,3,,,,,,egypt
+delhi,Dehli,city,28.61,77.21,3,,,,,,india
+beijing,Pekin,city,39.90,116.40,3,,,,,,china
+tokyo,Tokio,city,35.68,139.69,3,,,,,,japan
+kyoto,Kioto,city,35.01,135.77,2,,,,,,japan
+newyork,Nyu-York,city,40.71,-74.01,3,,,,,,usa
+black_rock_prison,Qora qoya qamoqxonasi,prison,62.00,129.00,2,,prison_black_rock,rifle:1;rifle_ammo:25;medkit:3;fur_coat:1,,,
+sand_prison,Qum bo'roni qamoqxonasi,prison,25.00,10.00,2,,prison_sand,rifle:1;rifle_ammo:25;medkit:3;water_bottle:3,,,
+legion_base_west,Temir legion bazasi,base,48.00,68.00,2,,legion_garrison,rifle:1;rifle_ammo:30;medkit:3;canned_meat:5,,iron_legion,
+legion_base_east,Temir legion qal'asi,base,50.00,82.00,2,,legion_garrison,rifle:1;rifle_ammo:30;medkit:3;jacket:2,,iron_legion,
+cult_hq_japan,Oxirzamon qarorgohi,base,36.50,137.50,2,,cult_garrison,medkit:3;canned_meat:5;bow:1;arrow:20,,doom_cult,
+cult_haven_europe,Oxirzamon boshpanasi,base,47.00,6.00,2,,cult_garrison,medkit:3;bread:4;axe:1,,doom_cult,
+sandwolf_camp_kyzylkum,Qum bo'rilari qarorgohi,base,42.00,63.00,2,,sandwolf_garrison,rifle_ammo:20;fruit:4;medkit:2;knife:1,,sand_wolves,
+sandwolf_camp_sahara,Qum bo'rilari lageri,base,22.00,15.00,2,,sandwolf_garrison,rifle_ammo:20;fruit:5;water_bottle:4;medkit:2,,sand_wolves,
+frost_den_siberia,Sovuq tishlar makoni,base,66.00,100.00,2,,frost_garrison,fur_coat:1;leather:3;fruit:5;rifle_ammo:20,,frost_fangs,
+frost_post_east,Sovuq tishlar posti,base,64.00,150.00,2,,frost_garrison,fur_coat:1;canned_meat:5;rifle_ammo:20,,frost_fangs,

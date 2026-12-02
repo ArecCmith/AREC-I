@@ -1,0 +1,1313 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class GridBattle : MonoBehaviour
+{
+    [Header("Ulanishlar")]
+    public Camera cam;
+    public MapCameraController camCtrl;
+    public Material spriteMaterial;   // Marker (Sprites/Default)
+
+    [Header("Maydon")]
+    public Vector2 origin = new Vector2(1000f, 0f);
+    public float cellSize = 1f;
+    public int playerAP = 8;
+    [Range(0f, 1f)] public float armorFactor = 0.2f;   // zirhli nishonga oddiy qurol zararining qancha qismi o'tadi
+    public float stepTime = 0.12f;
+    public float[] obstacleDensity = { 0.08f, 0.10f, 0.18f, 0.10f, 0.08f }; // cho'l, dasht, o'rmon, tundra, muz
+    public float[] decorDensity = { 0.05f, 0.12f, 0.10f, 0.06f, 0.03f };
+    public float tapMaxMove = 15f;
+    public float tapMaxTime = 0.35f;
+
+    class BUnit
+    {
+        public EnemyDef def;
+        public float hp;
+        public int x, y;
+        public bool boss;
+        public Transform tr;
+        public Transform hpBg, hpFill;
+        public SpriteRenderer img;   // dushman rasmi (bo'lmasa null)
+        public bool escaped;   // jang maydonidan qochib ketdi
+    }
+
+    static readonly Color[] GroundColors =
+    {
+        new Color(0.84f, 0.74f, 0.49f),
+        new Color(0.62f, 0.64f, 0.35f),
+        new Color(0.33f, 0.47f, 0.27f),
+        new Color(0.55f, 0.57f, 0.48f),
+        new Color(0.88f, 0.92f, 0.96f)
+    };
+
+    static readonly Color MoveColor = new Color(0.4f, 1f, 0.4f, 0.35f);
+    static readonly Color HitColor = new Color(1f, 0.25f, 0.2f, 0.55f);
+
+    // ---------- holat ----------
+    bool active;
+    EncounterDef enc;
+    EncounterSystem owner;
+    int biome;
+    string regionId;
+    int W, H;
+    bool[] blocked;
+    SceneryDef[] obstacleDef;
+    SceneryDef[] decorDef;
+    int plX, plY, exitX, exitY;
+    int ap;
+    bool playerTurn;
+    bool busy;
+    readonly List<BUnit> units = new List<BUnit>();
+    string msg = "";
+
+    // --- hayvoncha ---
+    public PetSystem pet;
+    bool petIn, petPhase, petMoved, petAttacked;
+    int petX, petY;
+    float petHp;
+    Transform petTr, petHpBg, petHpFill;
+    int[] petReach, petPrev;
+    public bool PetPhase { get { return petPhase; } }
+
+    GameObject root;
+    Transform playerTr;
+    SpriteRenderer playerImg;
+    readonly List<GameObject> highlights = new List<GameObject>();
+    int[] reach;
+    int[] prev;
+
+    Vector3 savedCamPos;
+    float savedSize, savedMinSize, savedMaxSize;
+    Vector2 savedMin, savedMax;
+
+    Sprite squareSprite, circleSprite;
+    Vector2 downPos;
+    float downTime;
+    bool wasMulti;
+    int selectedSlot;
+    public int SelectedSlot
+    {
+        get { return selectedSlot; }
+        set { selectedSlot = Mathf.Clamp(value, 0, Inventory.SlotCount - 1); if (active) RefreshReach(); }
+    }
+
+    // --- jang ekrani uchun ---
+    public int AP { get { return ap; } }
+    public bool PlayerTurn { get { return playerTurn; } }
+    public bool Busy { get { return busy; } }
+    public string Message { get { return msg; } }
+    public EncounterDef Encounter { get { return enc; } }
+    public int EnemyCount { get { return units.Count; } }
+
+    public void GetEnemy(int i, out EnemyDef def, out float hp, out bool boss)
+    {
+        var u = units[i];
+        def = u.def;
+        hp = u.hp;
+        boss = u.boss;
+    }
+    public bool Active { get { return active; } }
+
+    Inventory Inv { get { return owner != null ? owner.inventory : null; } }
+    SurvivalStats Stats { get { return owner != null ? owner.stats : null; } }
+
+    // ---------- boshlash va tugatish ----------
+
+    public void Begin(EncounterDef e, int biomeIndex, EncounterSystem o, string region = null)
+    {
+        if (active || e == null) return;
+        enc = e;
+        owner = o;
+        selectedSlot = Inv != null ? Inv.FirstSlotIndex() : 0;
+        biome = Mathf.Clamp(biomeIndex, 0, 4);
+        regionId = region;
+        W = e.gridW;
+        H = e.gridH;
+        if (cam == null) cam = Camera.main;
+        EnsureSprites();
+
+        float dens = Pick(obstacleDensity, biome, 0.1f);
+        bool ok = false;
+        for (int attempt = 0; attempt < 20 && !ok; attempt++) ok = Generate(dens);
+        if (!ok) Generate(0f);
+
+        PlacePet();
+        BuildVisuals();
+        SaveCamera();
+        FitCamera();
+
+        active = true;
+        StartPlayerTurn();
+        msg = (enc.boss ? "BOSS jangi! " : "") +
+              "Dushmanga bosib hujum qiling, yashil katakka bosib yuring. Sariq katak orqali qochish mumkin.";
+    }
+
+    static float Pick(float[] arr, int i, float def)
+    {
+        if (arr == null || arr.Length == 0) return def;
+        return arr[Mathf.Clamp(i, 0, arr.Length - 1)];
+    }
+
+    void End(string message)
+    {
+        active = false;
+        busy = false;
+        playerTurn = false;
+        StopAllCoroutines();
+        if (root != null) Destroy(root);
+        root = null;
+        playerTr = null;
+        playerImg = null;
+        highlights.Clear();
+        units.Clear();
+        RestoreCamera();
+        UiBlocker.Clear("battle_panel");
+        if (pet != null && petIn) pet.EndBattle(petHp);
+        petIn = false;
+        petPhase = false;
+        if (owner != null) owner.GridBattleFinished(message);
+    }
+
+    void Victory()
+    {
+        var defs = new List<EnemyDef>();
+        foreach (var u in units) if (!u.escaped) defs.Add(u.def);
+        string m = owner != null ? owner.GrantLoot(defs) : "G'alaba!";
+        End(m);
+    }
+
+    // ---------- maydon yaratish ----------
+
+    bool Generate(float dens)
+    {
+        int n = W * H;
+        blocked = new bool[n];
+        obstacleDef = new SceneryDef[n];
+        decorDef = new SceneryDef[n];
+        units.Clear();
+        plX = W / 2;
+        plY = 0;
+        exitX = 0;
+        exitY = H / 2;
+
+        for (int y = 0; y < H; y++)
+        {
+            for (int x = 0; x < W; x++)
+            {
+                if (Mathf.Abs(x - plX) <= 1 && Mathf.Abs(y - plY) <= 1) continue;
+                if (x == exitX && y == exitY) continue;
+                if (Random.value < dens)
+                {
+                    var s = SceneryDatabase.Random(biome, regionId, true);
+                    if (s == null) continue;
+                    blocked[y * W + x] = true;
+                    obstacleDef[y * W + x] = s;
+                }
+            }
+        }
+
+        int[] pv;
+        int[] d = Bfs(plX, plY, false, out pv);
+        if (d[exitY * W + exitX] < 0) return false;
+
+        int topStart = H - Mathf.Max(2, H / 3);
+        var free = new List<int>();
+        for (int y = topStart; y < H; y++)
+            for (int x = 0; x < W; x++)
+            {
+                int c = y * W + x;
+                if (!blocked[c] && d[c] >= 0) free.Add(c);
+            }
+        for (int i = 0; i < free.Count; i++)
+        {
+            int j = Random.Range(i, free.Count);
+            int t = free[i]; free[i] = free[j]; free[j] = t;
+        }
+
+        int needed = 0;
+        foreach (var m in enc.members) needed += m.count;
+        if (free.Count < needed) return false;
+
+        int k = 0;
+        for (int mi = 0; mi < enc.members.Count; mi++)
+        {
+            var mem = enc.members[mi];
+            for (int i = 0; i < mem.count; i++)
+            {
+                int c = free[k++];
+                units.Add(new BUnit
+                {
+                    def = mem.enemy,
+                    hp = mem.enemy.hp,
+                    x = c % W,
+                    y = c / W,
+                    boss = enc.boss && mi == 0
+                });
+            }
+        }
+
+        // bezaklar (o'tish mumkin, o'qni to'smaydi)
+        float decor = Pick(decorDensity, biome, 0.05f);
+        for (int c = 0; c < n; c++)
+        {
+            if (blocked[c]) continue;
+            if (c == exitY * W + exitX) continue;
+            if (Random.value < decor) decorDef[c] = SceneryDatabase.Random(biome, regionId, false);
+        }
+        return true;
+    }
+
+    // ---------- katak yordamchilari ----------
+
+    bool In(int x, int y) { return x >= 0 && x < W && y >= 0 && y < H; }
+
+    static int Cheb(int x0, int y0, int x1, int y1)
+    {
+        return Mathf.Max(Mathf.Abs(x1 - x0), Mathf.Abs(y1 - y0));
+    }
+
+    BUnit UnitAt(int x, int y)
+    {
+        foreach (var u in units)
+            if (u.hp > 0f && u.x == x && u.y == y) return u;
+        return null;
+    }
+
+    int AliveCount()
+    {
+        int n = 0;
+        foreach (var u in units) if (u.hp > 0f) n++;
+        return n;
+    }
+
+    bool Passable(int x, int y, bool unitsBlock)
+    {
+        if (!In(x, y)) return false;
+        if (blocked[y * W + x]) return false;
+        if (unitsBlock && UnitAt(x, y) != null) return false;
+        if (unitsBlock && x == plX && y == plY) return false;
+        if (unitsBlock && petIn && petHp > 0f && x == petX && y == petY) return false;
+        return true;
+    }
+
+    bool DiagonalOk(int cx, int cy, int dx, int dy)
+    {
+        if (dx == 0 || dy == 0) return true;
+        return Passable(cx + dx, cy, false) && Passable(cx, cy + dy, false);
+    }
+
+    // Ikki katak orasida to'siq bormi (o'q o'tadimi)
+    bool LineOfSight(int x0, int y0, int x1, int y1)
+    {
+        int dx = Mathf.Abs(x1 - x0), dy = Mathf.Abs(y1 - y0);
+        int sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+        int err = dx - dy;
+        int x = x0, y = y0;
+        while (true)
+        {
+            if (x == x1 && y == y1) return true;
+            if (!(x == x0 && y == y0) && blocked[y * W + x]) return false;
+            int e2 = 2 * err;
+            if (e2 > -dy) { err -= dy; x += sx; }
+            if (e2 < dx) { err += dx; y += sy; }
+        }
+    }
+
+    int[] Bfs(int sx, int sy, bool unitsBlock, out int[] prevOut)
+    {
+        int n = W * H;
+        var dist = new int[n];
+        prevOut = new int[n];
+        for (int i = 0; i < n; i++) { dist[i] = -1; prevOut[i] = -1; }
+
+        var q = new Queue<int>();
+        int s = sy * W + sx;
+        dist[s] = 0;
+        q.Enqueue(s);
+        while (q.Count > 0)
+        {
+            int c = q.Dequeue();
+            int cx = c % W, cy = c / W;
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    if (dx == 0 && dy == 0) continue;
+                    int nx = cx + dx, ny = cy + dy;
+                    if (!In(nx, ny)) continue;
+                    int nIdx = ny * W + nx;
+                    if (dist[nIdx] >= 0) continue;
+                    if (!Passable(nx, ny, unitsBlock)) continue;
+                    if (!DiagonalOk(cx, cy, dx, dy)) continue;
+                    dist[nIdx] = dist[c] + 1;
+                    prevOut[nIdx] = c;
+                    q.Enqueue(nIdx);
+                }
+            }
+        }
+        return dist;
+    }
+
+    Vector3 CellPos(int x, int y)
+    {
+        return new Vector3(origin.x + (x - (W - 1) * 0.5f) * cellSize,
+                           origin.y + (y - (H - 1) * 0.5f) * cellSize, 0f);
+    }
+
+    // ---------- qurol ----------
+
+    void GetWeapon(out string name, out float mn, out float mx, out int rng, out int cost, out string ammo)
+    {
+        var inv = Inv;
+        if (inv != null)
+        {
+            inv.GetSlotWeapon(selectedSlot, out name, out mn, out mx, out rng, out cost, out ammo);
+            if (ammo == null || inv.Count(ammo) > 0) return;
+            name = "Musht (o'q yo'q)";
+        }
+        else
+        {
+            name = "Musht";
+        }
+        mn = 3f;
+        mx = 5f;
+        rng = 1;
+        cost = 2;
+        ammo = null;
+    }
+
+    bool CanPlayerHit(BUnit u, int rng)
+    {
+        int d = Cheb(plX, plY, u.x, u.y);
+        if (d > rng) return false;
+        if (u.def.flying) return rng > 1;   // uchayotganga faqat uzoq masofali qurol yetadi
+        return d <= 1 || LineOfSight(plX, plY, u.x, u.y);
+    }
+
+    bool EnemyCanHit(BUnit u)
+    {
+        int rng = Mathf.Max(1, u.def.range);
+        int d = Cheb(u.x, u.y, plX, plY);
+        if (d > rng) return false;
+        if (u.def.flying) return true;      // yuqoridan, to'siqlarga qaramay otadi
+        return d <= 1 || LineOfSight(u.x, u.y, plX, plY);
+    }
+    void UpdateHpBar(BUnit u)
+    {
+        if (u.hpFill == null || u.hpBg == null) return;
+        float f = u.def.hp > 0f ? Mathf.Clamp01(u.hp / u.def.hp) : 0f;
+        var s = u.hpFill.localScale;
+        s.x = 0.76f * cellSize * f;
+        u.hpFill.localScale = s;
+        u.hpFill.position = u.hpBg.position + Vector3.left * (0.38f * cellSize * (1f - f));
+    }
+    void TryAttack(BUnit u)
+    {
+        string wName, ammo;
+        float mn, mx;
+        int rng, cost;
+        GetWeapon(out wName, out mn, out mx, out rng, out cost, out ammo);
+
+        int d = Cheb(plX, plY, u.x, u.y);
+        if (d > rng) { msg = string.Format("Juda uzoq: {0} masofasi {1} katak", wName, rng); return; }
+        if (u.def.flying && rng <= 1) { msg = "Uchayotgan nishonga yaqin qurol yetmaydi"; return; }
+        if (d > 1 && !u.def.flying && !LineOfSight(plX, plY, u.x, u.y)) { msg = "To'siq o'qni to'sib turibdi"; return; }
+        if (ap < cost) { msg = string.Format("Ochko yetmaydi: zarba uchun {0} kerak", cost); return; }
+
+        if (ammo != null && (Inv == null || !Inv.Remove(ammo, 1)))
+        {
+            msg = "O'q tugadi";
+            return;
+        }
+
+        ap -= cost;
+        float raw = Random.Range(mn, mx);
+        bool anti = Inv != null && Inv.SlotAntiArmor(selectedSlot);
+        bool weak = u.def.armored && !anti;
+        if (weak) raw *= armorFactor;
+        float dmg = Mathf.Max(1f, raw - u.def.defense);
+        u.hp -= dmg;
+        UpdateHpBar(u);
+        msg = string.Format("{0}: {1} ga {2:0} zarar", wName, u.def.name, dmg);
+        if (weak) msg += " (zirh! zirhteshar qurol kerak)";
+        if (u.hp <= 0f)
+        {
+            u.hp = 0f;
+            if (u.tr != null) u.tr.gameObject.SetActive(false);
+            msg += ". " + u.def.name + " o'ldi";
+            if (owner != null) owner.ReportKill(u.def);
+        }
+
+        if (AliveCount() == 0)
+        {
+            Victory();
+            return;
+        }
+        RefreshReach();
+    }
+
+    // ---------- ko'rinish ----------
+
+    void EnsureSprites()
+    {
+        if (squareSprite == null)
+        {
+            var t = new Texture2D(8, 8, TextureFormat.RGBA32, false);
+            var pix = new Color32[64];
+            for (int i = 0; i < 64; i++) pix[i] = new Color32(255, 255, 255, 255);
+            t.SetPixels32(pix);
+            t.Apply();
+            squareSprite = Sprite.Create(t, new Rect(0, 0, 8, 8), new Vector2(0.5f, 0.5f), 8);
+        }
+        if (circleSprite == null)
+        {
+            int s = 64;
+            var t = new Texture2D(s, s, TextureFormat.RGBA32, false);
+            t.filterMode = FilterMode.Bilinear;
+            var pix = new Color32[s * s];
+            float c = (s - 1) * 0.5f;
+            for (int y = 0; y < s; y++)
+                for (int x = 0; x < s; x++)
+                {
+                    float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c)) / (s * 0.5f);
+                    float a = Mathf.Clamp01((1f - d) * 10f);
+                    pix[y * s + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255f));
+                }
+            t.SetPixels32(pix);
+            t.Apply();
+            circleSprite = Sprite.Create(t, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), s);
+        }
+    }
+
+    GameObject MakeSprite(string n, Sprite sp, Color col, Vector3 pos, float scale, int order, Transform parent)
+    {
+        var go = new GameObject(n);
+        go.transform.SetParent(parent, false);
+        go.transform.position = pos;
+        go.transform.localScale = Vector3.one * scale * cellSize;
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = sp;
+        sr.color = col;
+        sr.sortingOrder = order;
+        if (spriteMaterial != null) sr.sharedMaterial = spriteMaterial;
+        return go;
+    }
+
+    void MakeScenery(SceneryDef s, Vector3 pos, int order)
+    {
+        bool round = s.shape == "round";
+        var go = MakeSprite(s.name, round ? circleSprite : squareSprite, s.color, pos, s.scale, order, root.transform);
+        if (s.shape == "tall")
+            go.transform.localScale = new Vector3(0.45f * s.scale * cellSize,
+                                                  Mathf.Min(0.95f, s.scale * 1.4f) * cellSize, 1f);
+    }
+
+    Transform MakeToken(string n, Vector3 pos, Color ring, Color fill, float size)
+    {
+        var holder = new GameObject(n);
+        holder.transform.SetParent(root.transform, false);
+        holder.transform.position = pos;
+        MakeSprite("ring", circleSprite, ring, pos, 0.85f * size, 24, holder.transform);
+        MakeSprite("fill", circleSprite, fill, pos, 0.62f * size, 25, holder.transform);
+        return holder.transform;
+    }
+
+    void BuildVisuals()
+    {
+        root = new GameObject("Battle");
+        Color g = GroundColors[biome];
+
+        var bg = MakeSprite("bg", squareSprite, new Color(g.r * 0.55f, g.g * 0.55f, g.b * 0.55f, 1f),
+                            new Vector3(origin.x, origin.y, 0f), 1f, 19, root.transform);
+        bg.transform.localScale = new Vector3(W * cellSize + 0.2f, H * cellSize + 0.2f, 1f);
+
+        for (int y = 0; y < H; y++)
+        {
+            for (int x = 0; x < W; x++)
+            {
+                float v = ((x + y) % 2 == 0) ? 1f : 0.94f;
+                MakeSprite("cell", squareSprite, new Color(g.r * v, g.g * v, g.b * v, 1f),
+                           CellPos(x, y), 0.95f, 20, root.transform);
+
+                int c = y * W + x;
+                if (decorDef[c] != null) MakeScenery(decorDef[c], CellPos(x, y), 21);
+                if (obstacleDef[c] != null) MakeScenery(obstacleDef[c], CellPos(x, y), 23);
+            }
+        }
+
+        MakeSprite("exit", squareSprite, new Color(0.95f, 0.78f, 0.2f, 1f),
+                   CellPos(exitX, exitY), 0.95f, 21, root.transform);
+
+        var pSprite = PlayerAvatar.SpriteFor(Inv);
+        if (pSprite != null)
+        {
+            var holder = new GameObject("Player");
+            holder.transform.SetParent(root.transform, false);
+            holder.transform.position = CellPos(plX, plY);
+            var psh = MakeSprite("shadow", circleSprite, new Color(0f, 0f, 0f, 0.35f),
+                                 CellPos(plX, plY) + new Vector3(0f, -0.38f * cellSize, 0f), 1f, 24, holder.transform);
+            psh.transform.localScale = new Vector3(0.6f, 0.22f, 1f) * cellSize;
+            var pimg = new GameObject("img");
+            pimg.transform.SetParent(holder.transform, false);
+            pimg.transform.position = CellPos(plX, plY);
+            playerImg = pimg.AddComponent<SpriteRenderer>();
+            playerImg.sprite = pSprite;
+            playerImg.sortingOrder = 25;
+            var pb = pSprite.bounds.size;
+            pimg.transform.localScale = Vector3.one * (1.05f * cellSize / Mathf.Max(pb.x, pb.y, 1e-4f));
+            playerTr = holder.transform;
+        }
+        else
+        {
+            playerTr = MakeToken("Player", CellPos(plX, plY),
+                                 Color.white, new Color(0.9f, 0.24f, 0.2f), 1f);
+        }
+
+        if (petIn)
+        {
+            petTr = MakeToken("Pet", CellPos(petX, petY), new Color(0.85f, 0.65f, 0.3f), new Color(0.45f, 0.3f, 0.15f), 0.9f);
+            Vector3 bp = CellPos(petX, petY) + new Vector3(0f, 0.46f * cellSize, 0f);
+            var pbg = MakeSprite("hpBg", squareSprite, new Color(0f, 0f, 0f, 0.8f), bp, 1f, 26, petTr);
+            pbg.transform.localScale = new Vector3(0.8f * cellSize, 0.11f * cellSize, 1f);
+            var pf = MakeSprite("hpFill", squareSprite, new Color(0.35f, 0.8f, 0.35f, 1f), bp, 1f, 27, petTr);
+            pf.transform.localScale = new Vector3(0.76f * cellSize, 0.07f * cellSize, 1f);
+            petHpBg = pbg.transform;
+            petHpFill = pf.transform;
+            UpdatePetBar();
+        }
+
+        foreach (var u in units)
+        {
+            Color ring = u.boss ? new Color(0.6f, 0.2f, 0.8f)
+           : u.def.flying ? new Color(0.4f, 0.75f, 1f)
+           : u.def.armored ? new Color(0.6f, 0.62f, 0.66f)
+           : new Color(0.7f, 0.1f, 0.1f);
+            var portrait = IconDatabase.Load("Icons/enemy_" + (string.IsNullOrEmpty(u.def.icon) ? u.def.id : u.def.icon));
+            if (portrait != null)
+            {
+                // rasm: ostida och halqa (rangi turini bildiradi), ustida dushmanning o'zi
+                var holder = new GameObject(u.def.name);
+                holder.transform.SetParent(root.transform, false);
+                holder.transform.position = CellPos(u.x, u.y);
+                float bs = u.boss ? 1.25f : 1f;
+                var shadow = MakeSprite("shadow", circleSprite, new Color(0f, 0f, 0f, 0.35f),
+                                        CellPos(u.x, u.y) + new Vector3(0f, -0.3f * cellSize * bs, 0f), 1f, 24, holder.transform);
+                shadow.transform.localScale = new Vector3(0.85f, 0.3f, 1f) * cellSize * bs;
+                var img = new GameObject("img");
+                img.transform.SetParent(holder.transform, false);
+                img.transform.position = CellPos(u.x, u.y);
+                var sr = img.AddComponent<SpriteRenderer>();
+                sr.sprite = portrait;
+                sr.sortingOrder = 25;
+                float size = (u.boss ? 1.45f : 1.15f) * cellSize;
+                var b = portrait.bounds.size;
+                img.transform.localScale = Vector3.one * (size / Mathf.Max(b.x, b.y, 1e-4f));
+                u.img = sr;
+                u.tr = holder.transform;
+            }
+            else
+            {
+                u.tr = MakeToken(u.def.name, CellPos(u.x, u.y), ring,
+                                 new Color(0.2f, 0.12f, 0.1f), u.boss ? 1.15f : 1f);
+            }
+            Vector3 barPos = CellPos(u.x, u.y) + new Vector3(0f, 0.46f * cellSize, 0f);
+            var barBg = MakeSprite("hpBg", squareSprite, new Color(0f, 0f, 0f, 0.8f), barPos, 1f, 26, u.tr);
+            barBg.transform.localScale = new Vector3(0.8f * cellSize, 0.11f * cellSize, 1f);
+            var fill = MakeSprite("hpFill", squareSprite, new Color(0.9f, 0.2f, 0.2f, 1f), barPos, 1f, 27, u.tr);
+            fill.transform.localScale = new Vector3(0.76f * cellSize, 0.07f * cellSize, 1f);
+            u.hpBg = barBg.transform;
+            u.hpFill = fill.transform;
+        }
+    }
+
+    void PlaceHighlight(int idx, Vector3 pos, Color col)
+    {
+        GameObject h;
+        if (idx < highlights.Count) h = highlights[idx];
+        else
+        {
+            h = MakeSprite("highlight", squareSprite, col, Vector3.zero, 0.95f, 22, root.transform);
+            highlights.Add(h);
+        }
+        h.transform.position = pos;
+        h.GetComponent<SpriteRenderer>().color = col;
+        h.SetActive(true);
+    }
+
+    void ShowReach()
+    {
+        if (petPhase) { ShowPetReach(); return; }
+        int idx = 0;
+        if (playerTurn && !busy)
+        {
+            for (int c = 0; c < W * H; c++)
+            {
+                if (reach[c] <= 0 || reach[c] > ap) continue;
+                PlaceHighlight(idx++, CellPos(c % W, c / W), MoveColor);
+            }
+
+            string wn, am;
+            float mn, mx;
+            int rng, cost;
+            GetWeapon(out wn, out mn, out mx, out rng, out cost, out am);
+            if (ap >= cost)
+            {
+                foreach (var u in units)
+                    if (u.hp > 0f && CanPlayerHit(u, rng))
+                        PlaceHighlight(idx++, CellPos(u.x, u.y), HitColor);
+            }
+        }
+        for (int i = idx; i < highlights.Count; i++) highlights[i].SetActive(false);
+    }
+
+    void HideReach()
+    {
+        foreach (var h in highlights) if (h != null) h.SetActive(false);
+    }
+
+    // ---------- kamera ----------
+
+    [Header("Jang ekrani")]
+    public float sideFrac = 0.24f;   // chap va o'ng panellar ekranning qancha qismini egallaydi
+
+    Rect savedRect;
+    Color savedBg;
+    bool savedCtrlEnabled = true;
+
+    void SaveCamera()
+    {
+        savedCamPos = cam.transform.position;
+        savedSize = cam.orthographicSize;
+        savedRect = cam.rect;
+        savedBg = cam.backgroundColor;
+        if (camCtrl != null)
+        {
+            savedMin = camCtrl.worldMin;
+            savedMax = camCtrl.worldMax;
+            savedMinSize = camCtrl.minSize;
+            savedMaxSize = camCtrl.maxSize;
+            savedCtrlEnabled = camCtrl.enabled;
+        }
+    }
+
+    void FitCamera()
+    {
+        cam.rect = new Rect(sideFrac, 0f, 1f - 2f * sideFrac, 1f);
+        cam.backgroundColor = new Color(0.16f, 0.13f, 0.10f);
+        float aspect = cam.pixelHeight > 0 ? (float)cam.pixelWidth / cam.pixelHeight : 1f;
+        float size = Mathf.Max(H * 0.52f, W * 0.52f / Mathf.Max(0.1f, aspect)) * cellSize;
+        cam.transform.position = new Vector3(origin.x, origin.y, savedCamPos.z);
+        cam.orthographicSize = size;
+        if (camCtrl != null) camCtrl.enabled = false;   // jangda kamera qimirlamaydi
+    }
+
+    void RestoreCamera()
+    {
+        // o'yinchi eng yaqin dushmanga qaraydi
+        if (active && playerImg != null)
+        {
+            BUnit near = null;
+            int best = int.MaxValue;
+            foreach (var u in units)
+            {
+                if (u.hp <= 0f) continue;
+                int d = Cheb(plX, plY, u.x, u.y);
+                if (d < best) { best = d; near = u; }
+            }
+            if (near != null && near.x != plX) playerImg.flipX = near.x < plX;
+        }
+        if (cam == null) return;
+        cam.rect = savedRect;
+        cam.backgroundColor = savedBg;
+        cam.transform.position = savedCamPos;
+        cam.orthographicSize = savedSize;
+        if (camCtrl != null)
+        {
+            camCtrl.worldMin = savedMin;
+            camCtrl.worldMax = savedMax;
+            camCtrl.minSize = savedMinSize;
+            camCtrl.maxSize = savedMaxSize;
+            camCtrl.enabled = savedCtrlEnabled;
+        }
+    }
+
+    // ---------- navbatlar ----------
+
+    void StartPlayerTurn()
+    {
+        ap = playerAP;
+        playerTurn = true;
+        petPhase = false;
+        petMoved = false;
+        petAttacked = false;
+        RefreshReach();
+    }
+
+    void RefreshReach()
+    {
+        reach = Bfs(plX, plY, true, out prev);
+        ShowReach();
+    }
+
+    public void EndTurn()
+    {
+        if (busy || !playerTurn) return;
+        if (!petPhase && petIn && petHp > 0f)
+        {
+            petPhase = true;
+            petMoved = false;
+            petAttacked = false;
+            RefreshPetReach();
+            msg = pet.PetName + " navbati: bir marta yuring va yonidagi dushmanga bir marta hujum qiling";
+            return;
+        }
+        petPhase = false;
+        playerTurn = false;
+        HideReach();
+        StartCoroutine(EnemyTurn());
+    }
+
+    int DistOf(int[] d, BUnit u)
+    {
+        int v = d[u.y * W + u.x];
+        return v < 0 ? int.MaxValue : v;
+    }
+
+    [Header("Raqiblar aqli")]
+    [Range(0f, 1f)] public float fleeHp = 0.35f;   // qochuvchining sog'lig'i shundan kam bo'lsa qochadi
+
+    IEnumerator EnemyTurn()
+    {
+        busy = true;
+        msg = "Dushmanlar navbati...";
+        float totalDamage = 0f;
+        int[] dummy;
+        int[] distP = Bfs(plX, plY, false, out dummy);
+        int[] distPet = petIn && petHp > 0f ? Bfs(petX, petY, false, out dummy) : null;
+        var claimed = new HashSet<int>();   // o'rab oluvchilar egallagan kataklar
+
+        var order = new List<BUnit>();
+        foreach (var u in units) if (u.hp > 0f) order.Add(u);
+        order.Sort((a, b) => DistOf(distP, a).CompareTo(DistOf(distP, b)));
+
+        foreach (var u in order)
+        {
+            if (u.hp <= 0f) continue;
+
+            // qochuvchi (tulki): sog'lig'i kam bo'lsa, chetga yugurib qochadi
+            if (u.def.flee && u.hp <= u.def.hp * fleeHp)
+            {
+                yield return Flee(u);
+                if (u.escaped) continue;
+            }
+
+            // eng yaqin nishon: o'yinchi yoki hayvoncha
+            bool toPet = distPet != null && petHp > 0f && Cheb(u.x, u.y, petX, petY) < Cheb(u.x, u.y, plX, plY);
+            int tx = toPet ? petX : plX, ty = toPet ? petY : plY;
+            int[] dist = toPet ? distPet : distP;
+
+            int steps = Mathf.Max(0, u.def.move);
+            if (u.def.kite && !u.def.flying)
+            {
+                yield return KiteMove(u, tx, ty, steps);
+            }
+            else if (u.def.flank && !u.def.flying)
+            {
+                yield return FlankMove(u, tx, ty, steps, claimed);
+            }
+            else
+            {
+                while (steps > 0 && !CanHitAt(u, tx, ty))
+                {
+                    if (u.def.flying)
+                    {
+                        int bx = u.x, by = u.y, bd = Cheb(u.x, u.y, tx, ty);
+                        for (int fy = -1; fy <= 1; fy++)
+                            for (int fx = -1; fx <= 1; fx++)
+                            {
+                                int ax = u.x + fx, ay = u.y + fy;
+                                if (!In(ax, ay) || (ax == plX && ay == plY) || (petIn && ax == petX && ay == petY) || UnitAt(ax, ay) != null) continue;
+                                int ad = Cheb(ax, ay, tx, ty);
+                                if (ad < bd) { bd = ad; bx = ax; by = ay; }
+                            }
+                        if (bx == u.x && by == u.y) break;
+                        u.x = bx;
+                        u.y = by;
+                        yield return MoveTo(u.tr, CellPos(u.x, u.y));
+                        steps--;
+                        continue;
+                    }
+                    int curD = dist[u.y * W + u.x];
+                    if (curD < 0) break;
+
+                    int bestX = -1, bestY = -1, bestD = curD;
+                    for (int dy = -1; dy <= 1; dy++)
+                        for (int dx = -1; dx <= 1; dx++)
+                        {
+                            if (dx == 0 && dy == 0) continue;
+                            int nx = u.x + dx, ny = u.y + dy;
+                            if (!In(nx, ny)) continue;
+                            if (!Passable(nx, ny, true)) continue;
+                            if (!DiagonalOk(u.x, u.y, dx, dy)) continue;
+                            int nd = dist[ny * W + nx];
+                            if (nd >= 0 && nd < bestD) { bestD = nd; bestX = nx; bestY = ny; }
+                        }
+                    if (bestX < 0) break;
+
+                    u.x = bestX;
+                    u.y = bestY;
+                    yield return MoveTo(u.tr, CellPos(u.x, u.y));
+                    steps--;
+                }
+            }
+
+            if (!CanHitAt(u, tx, ty)) continue;
+
+            if (toPet)
+            {
+                yield return Lunge(u.tr, petTr.position);
+                float pd = Mathf.Max(1f, u.def.attack * Random.Range(0.8f, 1.2f));
+                petHp -= pd;
+                UpdatePetBar();
+                msg = string.Format("{0} {1} ga {2:0} zarar berdi", u.def.name, pet.PetName, pd);
+                if (petHp <= 0f)
+                {
+                    petHp = 0f;
+                    petTr.gameObject.SetActive(false);
+                    msg += ". " + pet.PetName + " yiqildi!";
+                }
+            }
+            else
+            {
+                yield return Lunge(u.tr, playerTr.position);
+                float def = owner != null ? owner.PlayerDefense : 0f;
+                float dmg = Mathf.Max(1f, u.def.attack * Random.Range(0.8f, 1.2f) - def);
+                totalDamage += dmg;
+                var st = Stats;
+                if (st != null) { st.lastDamageSource = u.def.name; st.Damage(dmg); }
+                msg = string.Format("{0} sizga {1:0} zarar berdi", u.def.name, dmg);
+
+                if (st != null && st.IsDead)
+                {
+                    yield return new WaitForSeconds(0.6f);
+                    End("Siz halok bo'ldingiz");
+                    yield break;
+                }
+            }
+        }
+
+        busy = false;
+        if (AliveCount() == 0)   // hammasi o'ldi yoki qochib ketdi
+        {
+            Victory();
+            yield break;
+        }
+        StartPlayerTurn();
+        msg = totalDamage > 0f
+            ? string.Format("Dushmanlar sizga jami {0:0} zarar berdi. Sizning navbatingiz", totalDamage)
+            : "Sizning navbatingiz";
+    }
+
+    // ---------- raqiblar aqli ----------
+
+    // prev bo'yicha goal gacha yo'l, ko'pi bilan maxSteps qadam
+    IEnumerator MoveAlong(BUnit u, int[] prevArr, int goal, int maxSteps)
+    {
+        var path = new List<int>();
+        int start = u.y * W + u.x;
+        for (int k = goal; k != start && k >= 0; k = prevArr[k]) path.Add(k);
+        path.Reverse();
+        int n = Mathf.Min(maxSteps, path.Count);
+        for (int i = 0; i < n; i++)
+        {
+            u.x = path[i] % W;
+            u.y = path[i] / W;
+            yield return MoveTo(u.tr, CellPos(u.x, u.y));
+        }
+    }
+
+    bool OnEdge(int x, int y) { return x == 0 || y == 0 || x == W - 1 || y == H - 1; }
+
+    // yonida to'siq bormi (pana)
+    bool Cover(int x, int y)
+    {
+        for (int dy = -1; dy <= 1; dy++)
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                int nx = x + dx, ny = y + dy;
+                if ((dx != 0 || dy != 0) && In(nx, ny) && blocked[ny * W + nx]) return true;
+            }
+        return false;
+    }
+
+    // qochish: eng yaqin chetga yuguradi, yetib borsa jangdan chiqib ketadi
+    IEnumerator Flee(BUnit u)
+    {
+        int[] pv;
+        int[] d = Bfs(u.x, u.y, true, out pv);
+        int best = -1, bd = int.MaxValue;
+        for (int c = 0; c < W * H; c++)
+        {
+            if (d[c] < 0 || !OnEdge(c % W, c / W)) continue;
+            if (d[c] < bd) { bd = d[c]; best = c; }
+        }
+        if (best < 0) yield break;   // qochishga yo'l yo'q: jang qiladi
+        if (bd > 0) yield return MoveAlong(u, pv, best, Mathf.Max(1, u.def.move));
+        if (OnEdge(u.x, u.y))
+        {
+            u.escaped = true;
+            u.hp = 0f;
+            if (u.tr != null) u.tr.gameObject.SetActive(false);
+            msg = u.def.name + " qochib ketdi";
+        }
+    }
+
+    // masofa saqlash: otish masofasida, iloji bo'lsa pana yonida turadi, yaqinlashsangiz uzoqlashadi
+    IEnumerator KiteMove(BUnit u, int tx, int ty, int steps)
+    {
+        int rng = Mathf.Max(1, u.def.range);
+        int[] pv;
+        int[] d = Bfs(u.x, u.y, true, out pv);
+        int here = u.y * W + u.x;
+        int best = here;
+        float bs = float.MinValue;
+        for (int c = 0; c < W * H; c++)
+        {
+            if (d[c] < 0 || d[c] > steps) continue;
+            int x = c % W, y = c / W;
+            int dist = Cheb(x, y, tx, ty);
+            bool hit = dist <= rng && (dist <= 1 || LineOfSight(x, y, tx, ty));
+            float s = (hit ? 100f : 0f) - Mathf.Abs(dist - rng) * 8f - d[c] * 0.5f + (Cover(x, y) ? 12f : 0f);
+            if (dist <= 1 && rng > 1) s -= 40f;   // otuvchi yaqin kelishni yoqtirmaydi
+            if (s > bs) { bs = s; best = c; }
+        }
+        if (best != here) yield return MoveAlong(u, pv, best, steps);
+    }
+
+    // o'rab olish: nishon atrofidagi boshqalar egallamagan eng yaqin katakka boradi
+    IEnumerator FlankMove(BUnit u, int tx, int ty, int steps, HashSet<int> claimed)
+    {
+        if (Cheb(u.x, u.y, tx, ty) <= 1) { claimed.Add(u.y * W + u.x); yield break; }
+        int[] pv;
+        int[] d = Bfs(u.x, u.y, true, out pv);
+        int best = -1, bd = int.MaxValue;
+        for (int dy = -1; dy <= 1; dy++)
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                if (dx == 0 && dy == 0) continue;
+                int x = tx + dx, y = ty + dy;
+                if (!In(x, y)) continue;
+                int c = y * W + x;
+                if (d[c] <= 0 || claimed.Contains(c)) continue;
+                if (d[c] < bd) { bd = d[c]; best = c; }
+            }
+        if (best < 0)   // atrofi band: hech bo'lmasa yaqinroq boradi
+        {
+            int bc = int.MaxValue;
+            for (int c = 0; c < W * H; c++)
+            {
+                if (d[c] <= 0 || d[c] > steps) continue;
+                int cd = Cheb(c % W, c / W, tx, ty);
+                if (cd < bc) { bc = cd; best = c; }
+            }
+            if (best < 0) yield break;
+        }
+        claimed.Add(best);
+        yield return MoveAlong(u, pv, best, steps);
+    }
+
+    IEnumerator MovePlayer(List<int> path)
+    {
+        busy = true;
+        HideReach();
+        foreach (int c in path)
+        {
+            plX = c % W;
+            plY = c / W;
+            yield return MoveTo(playerTr, CellPos(plX, plY));
+        }
+        busy = false;
+
+        if (plX == exitX && plY == exitY)
+        {
+            End("Qochib qutuldingiz");
+            yield break;
+        }
+        RefreshReach();
+        msg = ap > 0 ? "Yana yurishingiz, hujum qilishingiz yoki navbatni tugatishingiz mumkin"
+                     : "Ochko tugadi. Navbatni tugating";
+    }
+
+    IEnumerator MoveTo(Transform t, Vector3 to)
+    {
+        Vector3 from = t.position;
+        float tm = 0f;
+        while (tm < stepTime)
+        {
+            tm += Time.deltaTime;
+            t.position = Vector3.Lerp(from, to, Mathf.Clamp01(tm / stepTime));
+            yield return null;
+        }
+        t.position = to;
+    }
+
+    IEnumerator Lunge(Transform t, Vector3 toward)
+    {
+        Vector3 a = t.position;
+        Vector3 b = Vector3.Lerp(a, toward, 0.35f);
+        yield return MoveTo(t, b);
+        yield return MoveTo(t, a);
+    }
+    // ---------- hayvoncha ----------
+
+    void PlacePet()
+    {
+        petIn = false;
+        petPhase = false;
+        if (pet == null || !pet.CanFight) return;
+        int[,] offs = { { 1, 0 }, { -1, 0 }, { 1, 1 }, { -1, 1 }, { 0, 1 } };
+        for (int i = 0; i < offs.GetLength(0); i++)
+        {
+            int x = plX + offs[i, 0], y = plY + offs[i, 1];
+            if (!In(x, y) || blocked[y * W + x] || UnitAt(x, y) != null || (x == exitX && y == exitY)) continue;
+            petX = x;
+            petY = y;
+            petIn = true;
+            petHp = pet.Hp;
+            pet.BeginBattle();
+            return;
+        }
+    }
+
+    void UpdatePetBar()
+    {
+        if (petHpFill == null || petHpBg == null || pet == null) return;
+        float f = pet.MaxHp > 0f ? Mathf.Clamp01(petHp / pet.MaxHp) : 0f;
+        var s = petHpFill.localScale;
+        s.x = 0.76f * cellSize * f;
+        petHpFill.localScale = s;
+        petHpFill.position = petHpBg.position + Vector3.left * (0.38f * cellSize * (1f - f));
+    }
+
+    bool CanHitAt(BUnit u, int tx, int ty)
+    {
+        int rng = Mathf.Max(1, u.def.range);
+        int d = Cheb(u.x, u.y, tx, ty);
+        if (d > rng) return false;
+        if (u.def.flying) return true;
+        return d <= 1 || LineOfSight(u.x, u.y, tx, ty);
+    }
+
+    void RefreshPetReach()
+    {
+        petReach = Bfs(petX, petY, true, out petPrev);
+        ShowReach();
+    }
+
+    void ShowPetReach()
+    {
+        int idx = 0;
+        if (!busy)
+        {
+            if (!petMoved)
+                for (int c = 0; c < W * H; c++)
+                    if (petReach[c] > 0 && petReach[c] <= pet.moveRange)
+                        PlaceHighlight(idx++, CellPos(c % W, c / W), MoveColor);
+            if (!petAttacked)
+                foreach (var u in units)
+                    if (u.hp > 0f && !u.def.flying && Cheb(petX, petY, u.x, u.y) <= 1)
+                        PlaceHighlight(idx++, CellPos(u.x, u.y), HitColor);
+        }
+        for (int i = idx; i < highlights.Count; i++) highlights[i].SetActive(false);
+    }
+
+    void OnPetTap(int cx, int cy)
+    {
+        var target = UnitAt(cx, cy);
+        if (target != null)
+        {
+            if (petAttacked) { msg = pet.PetName + " bu navbatda hujum qilib bo'ldi"; return; }
+            if (target.def.flying) { msg = pet.PetName + " uchayotgan nishonga yeta olmaydi"; return; }
+            if (Cheb(petX, petY, cx, cy) > 1) { msg = pet.PetName + " faqat yonidagi dushmanga hujum qila oladi"; return; }
+            PetAttack(target);
+            return;
+        }
+        if (petMoved) { msg = pet.PetName + " bu navbatda yurib bo'ldi"; return; }
+        int c = cy * W + cx;
+        int d = petReach[c];
+        if (d <= 0 || d > pet.moveRange) { msg = pet.PetName + " u yerga yeta olmaydi (" + pet.moveRange + " katakkacha)"; return; }
+
+        var path = new List<int>();
+        int start = petY * W + petX;
+        for (int k = c; k != start && k >= 0; k = petPrev[k]) path.Add(k);
+        path.Reverse();
+        StartCoroutine(MovePet(path));
+    }
+
+    IEnumerator MovePet(List<int> path)
+    {
+        busy = true;
+        HideReach();
+        foreach (int c in path)
+        {
+            petX = c % W;
+            petY = c / W;
+            yield return MoveTo(petTr, CellPos(petX, petY));
+        }
+        busy = false;
+        petMoved = true;
+        if (petAttacked) { EndTurn(); yield break; }
+        RefreshPetReach();
+        msg = pet.PetName + " yurdi. Yonidagi dushmanga hujum qiling yoki navbatni tugating";
+    }
+
+    void PetAttack(BUnit u)
+    {
+        float raw = Random.Range(pet.DmgMin, pet.DmgMax);
+        bool weak = u.def.armored;
+        if (weak) raw *= armorFactor;
+        float dmg = Mathf.Max(1f, raw - u.def.defense);
+        u.hp -= dmg;
+        UpdateHpBar(u);
+        petAttacked = true;
+        msg = string.Format("{0}: {1} ga {2:0} zarar", pet.PetName, u.def.name, dmg) + (weak ? " (zirh!)" : "");
+        if (u.hp <= 0f)
+        {
+            u.hp = 0f;
+            if (u.tr != null) u.tr.gameObject.SetActive(false);
+            msg += ". " + u.def.name + " o'ldi";
+            if (owner != null) owner.ReportKill(u.def);
+        }
+        if (AliveCount() == 0) { Victory(); return; }
+        if (petMoved) { EndTurn(); return; }
+        RefreshPetReach();
+    }
+
+    // ---------- boshqaruv ----------
+
+    void Update()
+    {
+        // dushman rasmlari doim o'yinchi tomonga qaraydi (rasmlar o'ngga qaragan)
+        if (active)
+            foreach (var u in units)
+                if (u.img != null && u.x != plX) u.img.flipX = plX < u.x;
+
+        if (Input.touchCount >= 2) wasMulti = true;
+        if (Input.GetMouseButtonDown(0))
+        {
+            downPos = Input.mousePosition;
+            downTime = Time.time;
+            wasMulti = Input.touchCount >= 2;
+        }
+        if (Input.GetMouseButtonUp(0))
+        {
+            bool isTap = !wasMulti
+                         && ((Vector2)Input.mousePosition - downPos).magnitude < tapMaxMove
+                         && Time.time - downTime < tapMaxTime;
+            if (isTap && !UiBlocker.IsOver(Input.mousePosition)) OnTap(Input.mousePosition);
+        }
+    }
+
+    void OnTap(Vector2 screenPos)
+    {
+        Vector3 w = cam.ScreenToWorldPoint(screenPos);
+        int cx = Mathf.RoundToInt((w.x - origin.x) / cellSize + (W - 1) * 0.5f);
+        int cy = Mathf.RoundToInt((w.y - origin.y) / cellSize + (H - 1) * 0.5f);
+        if (!In(cx, cy)) return;
+        if (petPhase) { OnPetTap(cx, cy); return; }
+        if (cx == plX && cy == plY) { msg = "Siz shu yerdasiz"; return; }
+
+        var target = UnitAt(cx, cy);
+        if (target != null)
+        {
+            TryAttack(target);
+            return;
+        }
+
+        int c = cy * W + cx;
+        if (blocked[c])
+        {
+            msg = "Bu yerda to'siq bor: " + (obstacleDef[c] != null ? obstacleDef[c].name : "");
+            return;
+        }
+        int d = reach[c];
+        if (d <= 0) { msg = "U yerga yo'l yo'q"; return; }
+        if (d > ap) { msg = string.Format("Ochko yetmaydi: {0} kerak, {1} bor", d, ap); return; }
+
+        var path = new List<int>();
+        int start = plY * W + plX;
+        for (int k = c; k != start && k >= 0; k = prev[k]) path.Add(k);
+        path.Reverse();
+
+        ap -= d;
+        StartCoroutine(MovePlayer(path));
+    }
+
+    void OnGUI()
+    {
+        if (!UiBlocker.LegacyGui) return;
+        if (!active)
+        {
+            UiBlocker.Clear("battle_panel");
+            return;
+        }
+
+        float scale = Mathf.Max(1f, Screen.dpi / 160f);
+        GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+
+        var tag = new GUIStyle(GUI.skin.label) { fontSize = 12, alignment = TextAnchor.MiddleCenter };
+        var shadow = new GUIStyle(tag);
+        tag.normal.textColor = Color.white;
+        shadow.normal.textColor = Color.black;
+        foreach (var u in units)
+        {
+            if (u.hp <= 0f || u.tr == null) continue;
+            Vector3 sp = cam.WorldToScreenPoint(u.tr.position + Vector3.up * 0.55f * cellSize);
+            float gx = sp.x / scale, gy = (Screen.height - sp.y) / scale;
+            string t = string.Format("{0} {1:0}", u.def.name, u.hp);
+            GUI.Label(new Rect(gx - 59, gy - 9, 120, 20), t, shadow);
+            GUI.Label(new Rect(gx - 60, gy - 10, 120, 20), t, tag);
+        }
+
+        string wn, am;
+        float mn, mx;
+        int rng, cost;
+        GetWeapon(out wn, out mn, out mx, out rng, out cost, out am);
+        string ammoInfo = (am != null && Inv != null) ? ", o'q: " + Inv.Count(am) : "";
+        var st = Stats;
+
+        var label = new GUIStyle(GUI.skin.label) { fontSize = 15, wordWrap = true };
+        var btn = new GUIStyle(GUI.skin.button) { fontSize = 18 };
+        float sw = Screen.width / scale, sh = Screen.height / scale;
+        Rect panel = new Rect(10, sh - 240, Mathf.Min(420f, sw - 20f), 230);
+        GUI.Box(panel, "");
+        UiBlocker.Set("battle_panel", panel, scale);
+
+        GUILayout.BeginArea(new Rect(panel.x + 8, panel.y + 8, panel.width - 16, panel.height - 16));
+        GUILayout.Label(string.Format("{0}{1}   Ochko: {2}/{3}   Sog'liq: {4:0}",
+            enc.name, enc.boss ? " (BOSS)" : "", ap, playerAP, st != null ? st.health : 0f), label);
+        GUILayout.Label(string.Format("Qurol: {0} ({1:0}-{2:0}, masofa {3}, {4} ochko{5})",
+            wn, mn, mx, rng, cost, ammoInfo), label);
+        GUILayout.Label(msg, label);
+        GUILayout.FlexibleSpace();
+        if (Inv != null)
+        {
+            var small = new GUIStyle(GUI.skin.button) { fontSize = 13 };
+            GUILayout.BeginHorizontal();
+            for (int i = 0; i < Inventory.SlotCount; i++)
+            {
+                var wd = Inv.SlotItem(i);
+                GUI.color = i == selectedSlot ? Color.yellow : Color.white;
+                if (GUILayout.Button(wd != null ? wd.name : "Musht", small, GUILayout.Height(36)))
+                    SelectedSlot = i;
+            }
+            GUI.color = Color.white;
+            GUILayout.EndHorizontal();
+        }
+        GUI.enabled = playerTurn && !busy;
+        if (GUILayout.Button("Navbatni tugatish", btn, GUILayout.Height(46))) EndTurn();
+        GUI.enabled = true;
+        GUILayout.EndArea();
+    }
+}

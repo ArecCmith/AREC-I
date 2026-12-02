@@ -1,0 +1,4 @@
+RASMI YO'Q NARSALAR: 1
+  item_berry_seeds  (Rezavor urug'i, misc)
+
+RASMI YO'Q DUSHMANLAR: 0

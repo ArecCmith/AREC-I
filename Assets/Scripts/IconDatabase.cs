@@ -1,0 +1,133 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+// Ikonkalar: Assets/Resources/Icons/<nom>.png
+// tags ichida icon=boshqa_id bo'lsa, o'sha ikonka ishlatiladi; rank=1..3 daraja belgisi
+public static class IconDatabase
+{
+    static readonly Dictionary<string, Sprite> cache = new Dictionary<string, Sprite>();
+    static readonly Color Gold = new Color(1f, 0.82f, 0.3f);
+
+    public static string TagValue(ItemDef d, string key)
+    {
+        if (d == null || string.IsNullOrEmpty(d.tags)) return null;
+        foreach (var t in d.tags.Split(';'))
+        {
+            string s = t.Trim();
+            if (s.StartsWith(key + "=")) return s.Substring(key.Length + 1);
+        }
+        return null;
+    }
+
+    public static Sprite Item(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+        var d = ItemDatabase.Get(id);
+        // jasad: o'ldirilgan dushmanning o'z rasmi (brown_bear_big_carcass → enemy_brown_bear_big)
+        const string suffix = "_carcass";
+        if (d != null && id.EndsWith(suffix) && !string.IsNullOrEmpty(d.tags) && d.tags.Contains("corpse"))
+        {
+            var e = Load("Icons/enemy_" + id.Substring(0, id.Length - suffix.Length));
+            if (e != null) return e;
+        }
+        string key = TagValue(d, "icon") ?? id;
+        return Load("Icons/item_" + key);
+    }
+
+    public static Sprite Load(string path)
+    {
+        Sprite s;
+        if (cache.TryGetValue(path, out s)) return s;
+        var tex = Resources.Load<Texture2D>(path);
+        s = tex != null ? Trimmed(tex) : Resources.Load<Sprite>(path);
+        cache[path] = s;
+        return s;
+    }
+
+    // Rasm atrofidagi shaffof bo'sh joyni kesib tashlaydi
+    static Sprite Trimmed(Texture2D tex)
+    {
+        var full = new Rect(0, 0, tex.width, tex.height);
+        if (!tex.isReadable)
+        {
+            Debug.LogWarning("Ikonka chetlari kesilmadi (Read/Write yoqilmagan): " + tex.name);
+            return Sprite.Create(tex, full, new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        Color32[] px = tex.GetPixels32();
+        int w = tex.width, h = tex.height;
+        int minX = w, minY = h, maxX = -1, maxY = -1;
+        for (int y = 0; y < h; y++)
+        {
+            int row = y * w;
+            for (int x = 0; x < w; x++)
+            {
+                if (px[row + x].a < 20) continue;
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+            }
+        }
+        if (maxX < 0) return Sprite.Create(tex, full, new Vector2(0.5f, 0.5f), 100f);
+
+        int pad = 2;
+        minX = Mathf.Max(0, minX - pad);
+        minY = Mathf.Max(0, minY - pad);
+        maxX = Mathf.Min(w - 1, maxX + pad);
+        maxY = Mathf.Min(h - 1, maxY + pad);
+        var rect = new Rect(minX, minY, maxX - minX + 1, maxY - minY + 1);
+        return Sprite.Create(tex, rect, new Vector2(0.5f, 0.5f), 100f);
+    }
+
+    // 0 oddiy, 1 katta (1 chiziq), 2 mutant (2 chiziq), 3 boss (yulduz)
+    public static int Rank(ItemDef d)
+    {
+        int r;
+        return int.TryParse(TagValue(d, "rank"), out r) ? Mathf.Clamp(r, 0, 3) : 0;
+    }
+
+    public static void AddRankBadge(Transform parent, int rank)
+    {
+        if (rank <= 0) return;
+        if (rank >= 3)
+        {
+            for (int k = 0; k < 2; k++)
+            {
+                var st = UiKit.NewImage("Rank" + k, parent, Gold, null);
+                st.raycastTarget = false;
+                UiKit.PlaceFixed(st.rectTransform, new Vector2(0f, 1f), new Vector2(36f, -32f), new Vector2(24f, 24f));
+                st.rectTransform.localRotation = Quaternion.Euler(0f, 0f, k * 45f);
+                st.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.8f);
+            }
+            return;
+        }
+        for (int i = 0; i < rank; i++)
+        {
+            var s = UiKit.NewImage("Rank" + i, parent, Gold, null);
+            s.raycastTarget = false;
+            UiKit.PlaceFixed(s.rectTransform, new Vector2(0f, 1f), new Vector2(38f, -22f - i * 13f), new Vector2(36f, 8f));
+            s.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.8f);
+        }
+    }
+
+    // Narsa darajasi: tags ichida quality=2 kabi (bo'lmasa 1)
+    public static int Quality(ItemDef d)
+    {
+        int q;
+        return int.TryParse(TagValue(d, "quality"), out q) ? Mathf.Clamp(q, 1, 4) : 1;
+    }
+
+    // 1 oddiy, 2 ov, 3 harbiy, 4 noyob
+    public static Color QualityColor(int q)
+    {
+        switch (q)
+        {
+            case 2: return new Color(0.24f, 0.30f, 0.20f, 1f);
+            case 3: return new Color(0.20f, 0.26f, 0.33f, 1f);
+            case 4: return new Color(0.32f, 0.20f, 0.34f, 1f);
+            default: return new Color(0.22f, 0.22f, 0.22f, 1f);
+        }
+    }
+}
