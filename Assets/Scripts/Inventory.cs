@@ -297,8 +297,9 @@ public class Inventory : MonoBehaviour
     public string ArmorId { get { return Equipped("suit"); } }
 
     // --- jang uchun qurol uyalari ---
-    public const int SlotCount = 4;
-    readonly string[] slots = new string[SlotCount];
+    public const int MaxSlots = 4;          // eng ko'p uyalar soni
+    public static int SlotCount = 3;        // hozir ochiq uyalar (qobiliyat bilan 4 ga oshadi)
+    readonly string[] slots = new string[MaxSlots];
 
     public string SlotId(int i) { return i >= 0 && i < SlotCount ? slots[i] : null; }
     public ItemDef SlotItem(int i) { return ItemDatabase.Get(SlotId(i)); }

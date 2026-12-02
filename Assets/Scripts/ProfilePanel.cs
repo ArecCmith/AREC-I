@@ -462,7 +462,7 @@ public class ProfilePanel : MonoBehaviour
         if (e == null || petMode)
         {
             infoBox.SetActive(false);
-            portrait.sprite = PlayerAvatar.SpriteFor(inventory);
+            portrait.sprite = PlayerPortrait.For(inventory);
             portrait.gameObject.SetActive(!petMode && portrait.sprite != null);
             return;
         }

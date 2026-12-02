@@ -211,6 +211,7 @@ GameObject:
   - component: {fileID: 1142506525}
   - component: {fileID: 1142506526}
   - component: {fileID: 1142506527}
+  - component: {fileID: 1142506528}
   m_Layer: 0
   m_Name: Travel
   m_TagString: Untagged
@@ -516,6 +517,7 @@ MonoBehaviour:
   lairs: {fileID: 1142506516}
   radiation: {fileID: 1142506512}
   quick: {fileID: 1142506520}
+  petWindow: {fileID: 1142506528}
   panelColor: {r: 0.12, g: 0.11, b: 0.09, a: 0.88}
   buttonColor: {r: 0.34, g: 0.28, b: 0.2, a: 1}
   textColor: {r: 0.95, g: 0.92, b: 0.85, a: 1}
@@ -1260,6 +1262,64 @@ MonoBehaviour:
     y: 0.115
     width: 0.33
     height: 0.106
+--- !u!114 &1142506528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142506492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 802eb24e586a21042bd9561b488c4533, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PetWindow
+  pet: {fileID: 1142506518}
+  travel: {fileID: 1142506493}
+  paperTint: {r: 0.88, g: 0.78, b: 0.6, a: 1}
+  abilitySlots: 10
+  titleArea:
+    serializedVersion: 2
+    x: 0.068
+    y: 0.832
+    width: 0.732
+    height: 0.103
+  closeArea:
+    serializedVersion: 2
+    x: 0.845
+    y: 0.828
+    width: 0.072
+    height: 0.111
+  listArea:
+    serializedVersion: 2
+    x: 0.089
+    y: 0.329
+    width: 0.115
+    height: 0.387
+  infoArea:
+    serializedVersion: 2
+    x: 0.289
+    y: 0.333
+    width: 0.617
+    height: 0.379
+  btn1Area:
+    serializedVersion: 2
+    x: 0.089
+    y: 0.11
+    width: 0.232
+    height: 0.129
+  btn2Area:
+    serializedVersion: 2
+    x: 0.385
+    y: 0.11
+    width: 0.23
+    height: 0.129
+  btn3Area:
+    serializedVersion: 2
+    x: 0.679
+    y: 0.11
+    width: 0.232
+    height: 0.129
 --- !u!1 &1519820418
 GameObject:
   m_ObjectHideFlags: 0

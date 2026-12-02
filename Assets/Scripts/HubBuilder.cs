@@ -20,6 +20,7 @@ public class HudBuilder : MonoBehaviour
     public LairSystem lairs;
     public RadiationSystem radiation;
     public QuickSlots quick;
+    public PetWindow petWindow;
 
     [Header("Ranglar")]
     public Color panelColor = new Color(0.12f, 0.11f, 0.09f, 0.88f);
@@ -503,6 +504,7 @@ public class HudBuilder : MonoBehaviour
         RectTransform crt;
         MakeButton(p.transform, "Yopish", null, () => radPanel.SetActive(false), 34, out crt);
         Place(crt, new Vector2(0.3f, 0f), new Vector2(0.7f, 0f), new Vector2(0f, 20f), new Vector2(0f, 100f));
+        if (petWindow != null) petWindow.Close();
         radPanel.SetActive(false);
     }
 
@@ -577,7 +579,7 @@ public class HudBuilder : MonoBehaviour
         UpdateQuick();
 
         SetLook(shopBtn, false, false);
-        SetLook(petBtn, profile != null && profile.IsPetOpen, pet == null || !pet.HasPet);
+        SetLook(petBtn, (petWindow != null && petWindow.IsOpen) || (profile != null && profile.IsPetOpen), pet == null || !pet.HasPet);
         SetLook(profileBtn, profile != null && profile.IsProfileOpen, false);
         SetLook(invBtn, inventory != null && inventory.IsOpen, false);
         SetLook(searchBtn, ground != null && ground.IsOpen, false);
@@ -666,14 +668,16 @@ public class HudBuilder : MonoBehaviour
 
     void OnPet()
     {
-        if (pet == null || !pet.HasPet || profile == null)
+        if (pet == null || !pet.HasPet)
         {
-            if (travel != null) travel.SetMessage("Hayvoncha hali yo'q: barcha ayiq titullarini to'plang");
+            if (travel != null) travel.SetMessage("Hamroh hali yo'q: barcha ayiq titullarini to'plang");
             return;
         }
-        bool was = profile.IsPetOpen;
+        bool was = petWindow != null ? petWindow.IsOpen : (profile != null && profile.IsPetOpen);
         CloseAll();
-        if (!was) profile.OpenPet();
+        if (was) return;
+        if (petWindow != null) petWindow.Open();
+        else if (profile != null) profile.OpenPet();
     }
 
     void OnProfile()

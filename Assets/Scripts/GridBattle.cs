@@ -13,6 +13,7 @@ public class GridBattle : MonoBehaviour
     public Vector2 origin = new Vector2(1000f, 0f);
     public float cellSize = 1f;
     public int playerAP = 8;
+    public int moveRange = 3;      // bir yurishda ko'pi bilan necha katak (qobiliyatlar oshiradi)
     [Range(0f, 1f)] public float armorFactor = 0.2f;   // zirhli nishonga oddiy qurol zararining qancha qismi o'tadi
     public float stepTime = 0.12f;
     public float[] obstacleDensity = { 0.08f, 0.10f, 0.18f, 0.10f, 0.08f }; // cho'l, dasht, o'rmon, tundra, muz
@@ -42,6 +43,7 @@ public class GridBattle : MonoBehaviour
     };
 
     static readonly Color MoveColor = new Color(0.4f, 1f, 0.4f, 0.35f);
+    static readonly Color PaidMoveColor = new Color(0.4f, 1f, 0.4f, 0.15f);   // yurish ochko talab qiladi
     static readonly Color HitColor = new Color(1f, 0.25f, 0.2f, 0.55f);
 
     // ---------- holat ----------
@@ -56,6 +58,9 @@ public class GridBattle : MonoBehaviour
     SceneryDef[] decorDef;
     int plX, plY, exitX, exitY;
     int ap;
+    bool freeMoveUsed;   // shu raunddagi bepul yurish ishlatildimi
+    public bool FreeMoveLeft { get { return !freeMoveUsed; } }
+    int MoveCost() { return freeMoveUsed ? 1 : 0; }
     bool playerTurn;
     bool busy;
     readonly List<BUnit> units = new List<BUnit>();
@@ -643,8 +648,8 @@ public class GridBattle : MonoBehaviour
         {
             for (int c = 0; c < W * H; c++)
             {
-                if (reach[c] <= 0 || reach[c] > ap) continue;
-                PlaceHighlight(idx++, CellPos(c % W, c / W), MoveColor);
+                if (reach[c] <= 0 || reach[c] > moveRange || ap < MoveCost()) continue;
+                PlaceHighlight(idx++, CellPos(c % W, c / W), freeMoveUsed ? PaidMoveColor : MoveColor);
             }
 
             string wn, am;
@@ -737,6 +742,7 @@ public class GridBattle : MonoBehaviour
     void StartPlayerTurn()
     {
         ap = playerAP;
+        freeMoveUsed = false;
         playerTurn = true;
         petPhase = false;
         petMoved = false;
@@ -1035,8 +1041,8 @@ public class GridBattle : MonoBehaviour
             yield break;
         }
         RefreshReach();
-        msg = ap > 0 ? "Yana yurishingiz, hujum qilishingiz yoki navbatni tugatishingiz mumkin"
-                     : "Ochko tugadi. Navbatni tugating";
+        msg = ap > 0 ? "Keyingi yurish 1 ochko. Hujum qilishingiz yoki navbatni tugatishingiz mumkin"
+             : "Ochko tugadi. Navbatni tugating";
     }
 
     IEnumerator MoveTo(Transform t, Vector3 to)
@@ -1233,14 +1239,17 @@ public class GridBattle : MonoBehaviour
         }
         int d = reach[c];
         if (d <= 0) { msg = "U yerga yo'l yo'q"; return; }
-        if (d > ap) { msg = string.Format("Ochko yetmaydi: {0} kerak, {1} bor", d, ap); return; }
+        if (d > moveRange) { msg = "Bir yurishda ko'pi bilan " + moveRange + " katak yurish mumkin"; return; }
+        int cost = MoveCost();
+        if (ap < cost) { msg = "Ochko yetmaydi: yurish uchun 1 ochko kerak"; return; }
 
         var path = new List<int>();
         int start = plY * W + plX;
         for (int k = c; k != start && k >= 0; k = prev[k]) path.Add(k);
         path.Reverse();
 
-        ap -= d;
+        ap -= cost;
+        freeMoveUsed = true;
         StartCoroutine(MovePlayer(path));
     }
 

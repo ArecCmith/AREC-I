@@ -375,7 +375,7 @@ public class InventoryPanel : MonoBehaviour
 
     void UpdateEquip()
     {
-        avatarImg.sprite = PlayerAvatar.SpriteFor(inventory);
+        avatarImg.sprite = PlayerPortrait.For(inventory);
         avatarImg.enabled = avatarImg.sprite != null;
         for (int i = 0; i < eqIcons.Length; i++)
         {
@@ -643,6 +643,6 @@ public class InventoryPanel : MonoBehaviour
         float w = inventory.TotalWeight;
         weightText.text = string.Format("Yuk: {0:0.0} / {1:0} kg", w, inventory.MaxWeight);
         weightText.color = w > inventory.MaxWeight ? new Color(0.69f, 0.18f, 0.12f) : (parchSp != null ? Ink : UiKit.TextColor);
-        noteText.text = inventory.Note;
+        noteText.text = "";   // amallar haqida yozuvlar hozircha ko'rsatilmaydi
     }
 }
