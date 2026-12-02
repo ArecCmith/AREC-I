@@ -206,7 +206,7 @@ public class BattleHud : MonoBehaviour
         pPortrait.raycastTarget = false;
         Rel(pPortrait.rectTransform, 0.08f, 0.04f, 0.92f, 0.96f);
         pHp = StatRow(body, 0.36f, 0.64f, 1f, 1f, "ui_icon_health", HpColor, 32);
-        pDef = StatRow(body, 0.36f, 0.34f, 1f, 0.64f, "ui_icon_armor", DefColor, 32);
+        pDef = StatRow(body, 0.36f, 0.34f, 1f, 0.64f, "ui_icon_shield", DefColor, 32);
         int maxAp = Mathf.Max(1, battle.playerAP);
         var apRow = UiKit.NewRect("AP", body);
         Rel(apRow, 0.36f, 0.02f, 1f, 0.3f);
@@ -323,8 +323,8 @@ public class BattleHud : MonoBehaviour
             string key = string.IsNullOrEmpty(def.icon) ? def.id : def.icon;
             SideSquare(body, IconDatabase.Load("Icons/enemy_" + key), Color.white);
             ui.hp = StatRow(body, 0.36f, 0.66f, 1f, 1f, "ui_icon_health", HpColor, 28);
-            ui.def = StatRow(body, 0.36f, 0.34f, 1f, 0.66f, "ui_icon_armor", DefColor, 28);
-            ui.dmg = StatRow(body, 0.36f, 0.02f, 1f, 0.34f, "ui_icon_workshop", Cream, 24);
+            ui.def = StatRow(body, 0.36f, 0.34f, 1f, 0.66f, "ui_icon_shield", DefColor, 28);
+            ui.dmg = StatRow(body, 0.36f, 0.02f, 1f, 0.34f, "ui_icon_swords", Cream, 24);
             string traits = (def.armored ? "  zirhli" : "") + (def.flying ? "  uchadi" : "");
             ui.def.text = Mathf.RoundToInt(def.defense).ToString();
             ui.dmg.text = Mathf.RoundToInt(def.attack) + "   masofa " + Mathf.Max(1, def.range) + traits;
@@ -355,9 +355,8 @@ public class BattleHud : MonoBehaviour
             pPortrait.sprite = PlayerPortrait.For(inventory);
             pPortrait.enabled = pPortrait.sprite != null;
         }
-        if (stats != null) pHp.text = Mathf.CeilToInt(stats.health) + " / " + Mathf.RoundToInt(stats.maxHealth);
-        float defense = encounters != null ? encounters.PlayerDefense : 0f;
-        pDef.text = Mathf.RoundToInt(defense).ToString();
+        if (stats != null) pHp.text = Mathf.CeilToInt(stats.health).ToString();
+        pDef.text = Mathf.CeilToInt(battle.Shield).ToString();
         for (int i = 0; i < apDots.Count; i++) apDots[i].color = i < battle.AP ? ApOn : ApOff;
 
         // qurollar: kartochka o'z nisbatini saqlaydi
@@ -395,7 +394,7 @@ public class BattleHud : MonoBehaviour
             bool boss;
             battle.GetEnemy(i, out d, out hp, out boss);
             var ui = enemyUis[i];
-            ui.hp.text = hp > 0f ? Mathf.CeilToInt(hp) + " / " + Mathf.RoundToInt(d.hp) : "o'ldi";
+            ui.hp.text = hp > 0f ? Mathf.CeilToInt(hp).ToString() : "o'ldi";
             ui.group.alpha = hp > 0f ? 1f : 0.35f;
         }
 

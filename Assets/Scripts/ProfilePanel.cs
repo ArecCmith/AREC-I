@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -32,7 +33,7 @@ public class ProfilePanel : MonoBehaviour
         "warden", "raider_chief", "sand_chief", "legion_captain", "cult_leader", "sandwolf_chief", "frost_chief"
     };
 
-    static readonly string[] TabNames = { "Kolleksiya", "Raqamlar" };
+    static readonly string[] TabNames = { "Kolleksiya", "Raqamlar", "Qobiliyatlar" };
     static readonly string[] BiomeNames = { "cho'l", "dasht", "o'rmon", "tundra", "muzlik" };
     static readonly Color Ink = new Color(0.22f, 0.16f, 0.10f, 1f);
     static readonly Color Cream = new Color(0.95f, 0.9f, 0.8f, 1f);
@@ -53,6 +54,7 @@ public class ProfilePanel : MonoBehaviour
     Text titleText, countText, infoName, infoText;
     Image portrait, infoIcon;
     GameObject infoBox;
+    GameObject rightPanel;
     readonly List<Image> tabBgs = new List<Image>();
     readonly List<Image> papers = new List<Image>();
     Sprite parchSp, plaqueSp, btnGreenSp, btnLightSp, btnFrameSp, cardSp;
@@ -84,6 +86,95 @@ public class ProfilePanel : MonoBehaviour
 
     // ---------- kolleksiya mantig'i ----------
 
+    // ---------- qobiliyatlar (abilities.csv) ----------
+    class AbilityDef { public string id, name, tier, boss, effect, desc; public float value; }
+    static List<AbilityDef> abilities;
+
+    static void LoadAbilities()
+    {
+        if (abilities != null) return;
+        abilities = new List<AbilityDef>();
+        var ta = Resources.Load<TextAsset>("Data/abilities");
+        if (ta == null) { Debug.LogWarning("abilities.csv topilmadi"); return; }
+        var lines = ta.text.Split('\n');
+        for (int i = 1; i < lines.Length; i++)
+        {
+            var c = lines[i].Trim().Split(',');
+            if (c.Length < 7 || c[0].Trim().Length == 0) continue;
+            var a = new AbilityDef
+            {
+                id = c[0].Trim(),
+                name = c[1].Trim(),
+                tier = c[2].Trim(),
+                boss = c[3].Trim(),
+                effect = c[4].Trim(),
+                desc = string.Join(",", c, 6, c.Length - 6).Trim()
+            };
+            float.TryParse(c[5].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out a.value);
+            abilities.Add(a);
+        }
+    }
+
+    bool AbilityOn(AbilityDef a) { return Kills(a.boss) > 0; }
+
+    void ApplyAbilities()
+    {
+        LoadAbilities();
+        float carry = 0f;
+        foreach (var a in abilities) if (AbilityOn(a) && a.effect == "carry") carry += a.value;
+        if (inventory != null) inventory.bonusCarry = carry;
+    }
+
+    static string TierName(string t)
+    {
+        switch (t) { case "bronze": return "bronza"; case "silver": return "kumush"; case "gold": return "oltin"; default: return t; }
+    }
+
+    void BuildAbilities()
+    {
+        LoadAbilities();
+        var cardSp = IconDatabase.Load("Icons/ui_medal_card");
+        var cream = new Color(0.95f, 0.9f, 0.8f, 1f);
+        int on = 0;
+        foreach (var a in abilities)
+        {
+            bool unlocked = AbilityOn(a);
+            if (unlocked) on++;
+            var bg = UiKit.NewImage(a.id, gridContent, cardSp != null ? Color.white : new Color(0.45f, 0.12f, 0.1f, 1f), cardSp);
+            if (!unlocked) bg.color = new Color(bg.color.r * 0.55f, bg.color.g * 0.55f, bg.color.b * 0.55f, 1f);
+            bg.gameObject.AddComponent<LayoutElement>().preferredHeight = 200f;
+            var medalSp = IconDatabase.Load("Icons/medal_" + a.id) ?? IconDatabase.Load("Icons/medal_" + a.tier);
+            var m = UiKit.NewImage("Medal", bg.transform, unlocked ? Color.white : new Color(0.3f, 0.3f, 0.3f, 0.9f), medalSp != null ? medalSp : UiKit.Circle);
+            m.preserveAspect = true;
+            m.raycastTarget = false;
+            var mrt = m.rectTransform;
+            mrt.anchorMin = new Vector2(0.03f, 0.08f);
+            mrt.anchorMax = new Vector2(0.03f, 0.92f);
+            mrt.pivot = new Vector2(0f, 0.5f);
+            mrt.sizeDelta = Vector2.zero;
+            mrt.anchoredPosition = Vector2.zero;
+            var mf = m.gameObject.AddComponent<AspectRatioFitter>();
+            mf.aspectMode = AspectRatioFitter.AspectMode.HeightControlsWidth;
+            mf.aspectRatio = 1f;
+
+            var title = UiKit.NewText("Title", bg.transform, 32, TextAnchor.MiddleLeft);
+            title.fontStyle = FontStyle.Bold;
+            title.color = unlocked ? cream : new Color(0.7f, 0.65f, 0.58f);
+            UiKit.Place(title.rectTransform, new Vector2(0.27f, 0.62f), new Vector2(0.97f, 0.92f), Vector2.zero, Vector2.zero);
+            title.text = a.name + "  (" + TierName(a.tier) + ")";
+            var line = UiKit.NewImage("Line", bg.transform, new Color(0.9f, 0.75f, 0.5f, 0.5f), null);
+            line.raycastTarget = false;
+            UiKit.Place(line.rectTransform, new Vector2(0.27f, 0.6f), new Vector2(0.8f, 0.6f), new Vector2(0f, -1f), new Vector2(0f, 1f));
+
+            var desc = UiKit.NewText("Desc", bg.transform, 26, TextAnchor.UpperLeft);
+            desc.color = unlocked ? cream : new Color(0.7f, 0.65f, 0.58f);
+            UiKit.Place(desc.rectTransform, new Vector2(0.27f, 0.08f), new Vector2(0.97f, 0.56f), Vector2.zero, Vector2.zero);
+            var boss = EncounterDatabase.GetEnemy(a.boss);
+            desc.text = string.Format(a.desc, a.value) +
+                        (unlocked ? "" : "\nOchiladi: " + (boss != null ? boss.name : a.boss) + " yengilganda");
+        }
+        countText.text = "Qobiliyatlar: " + on + " / " + abilities.Count;
+    }
     public int Kills(string id)
     {
         int n;
@@ -102,7 +193,13 @@ public class ProfilePanel : MonoBehaviour
         if (e == null || System.Array.IndexOf(Bosses, e.id) < 0) return;
         int n = Kills(e.id) + 1;
         kills[e.id] = n;
-        if (n == 1) pendingMsg = "Kolleksiyaga yangi kubok qo'shildi: " + e.name;
+        if (n == 1)
+        {
+            pendingMsg = "Kolleksiyaga yangi kubok qo'shildi: " + e.name;
+            LoadAbilities();
+            foreach (var a in abilities)
+                if (a.boss == e.id) pendingMsg += "\nYangi qobiliyat: " + a.name;
+        }
         lastSig = null;
     }
 
@@ -277,7 +374,7 @@ public class ProfilePanel : MonoBehaviour
 
         // chap qog'oz: bo'limlar va kuboklar devori
         var left = Paper("Left", panel.transform);
-        UiKit.Place(left.rectTransform, Vector2.zero, new Vector2(0.66f, 1f), new Vector2(24f, 24f), new Vector2(-8f, -24f));
+        UiKit.Place(left.rectTransform, Vector2.zero, Vector2.one, new Vector2(24f, 24f), new Vector2(-24f, -24f));
         for (int i = 0; i < TabNames.Length; i++)
         {
             int idx = i;
@@ -287,7 +384,7 @@ public class ProfilePanel : MonoBehaviour
         }
         countText = InkText("Count", left.transform, 28, TextAnchor.MiddleRight);
         countText.fontStyle = FontStyle.Bold;
-        UiKit.Place(countText.rectTransform, new Vector2(0.5f, 1f), Vector2.one, new Vector2(0f, -110f), new Vector2(-Pad, -30f));
+        UiKit.Place(countText.rectTransform, new Vector2(0.5f, 1f), Vector2.one, new Vector2(0f, -110f), new Vector2(-150f, -30f));
         var sep = UiKit.NewImage("Sep", left.transform, gridLine, null);
         sep.raycastTarget = false;
         UiKit.Place(sep.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(Pad, -124f), new Vector2(-Pad, -122f));
@@ -307,12 +404,16 @@ public class ProfilePanel : MonoBehaviour
 
         // o'ng qog'oz: qahramon yoki boss ma'lumoti
         var right = Paper("Right", panel.transform);
-        UiKit.Place(right.rectTransform, new Vector2(0.66f, 0f), Vector2.one, new Vector2(8f, 24f), new Vector2(-24f, -24f));
+        UiKit.Place(right.rectTransform, new Vector2(0.3f, 0.08f), new Vector2(0.7f, 0.92f), Vector2.zero, Vector2.zero);
+        rightPanel = right.gameObject;
+        var rb = right.gameObject.AddComponent<Button>();
+        rb.targetGraphic = right;
+        rb.onClick.AddListener(() => { selected = null; lastSig = null; });
         titleText = InkText("Title", right.transform, 36, TextAnchor.MiddleLeft);
         titleText.fontStyle = FontStyle.Bold;
         UiKit.Place(titleText.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(Pad, -110f), new Vector2(-140f, -30f));
 
-        var close = UiKit.NewImage("Close", right.transform, btnFrameSp != null ? Color.white : UiKit.ButtonColor, btnFrameSp);
+        var close = UiKit.NewImage("Close", left.transform, btnFrameSp != null ? Color.white : UiKit.ButtonColor, btnFrameSp);
         if (btnFrameSp != null && btnFrameSp.border != Vector4.zero) close.type = Image.Type.Sliced;
         UiKit.PlaceFixed(close.rectTransform, Vector2.one, new Vector2(-78f, -70f), new Vector2(92f, 92f));
         var closeB = close.gameObject.AddComponent<Button>();
@@ -362,12 +463,26 @@ public class ProfilePanel : MonoBehaviour
 
     void FitGrid()
     {
-        if (grid == null || viewport == null || columns <= 0) return;
-        float w = Mathf.Floor(viewport.rect.width / columns);
+        if (grid == null || viewport == null) return;
+        float vw = viewport.rect.width;
+        if (!petMode && tab == 2)   // qobiliyatlar: bir qatorda ikkita kartochka
+        {
+            var cs = new Vector2(Mathf.Floor((vw - 12f) / 2f), 200f);
+            if (grid.cellSize != cs || grid.constraintCount != 2)
+            {
+                grid.cellSize = cs;
+                grid.constraintCount = 2;
+                grid.spacing = new Vector2(12f, 12f);
+            }
+            return;
+        }
+        if (columns <= 0) return;
+        float w = Mathf.Floor(vw / columns);
         if (w > 20f && (Mathf.Abs(grid.cellSize.x - w) > 0.5f || grid.constraintCount != columns))
         {
             grid.cellSize = new Vector2(w, Mathf.Round(w * 1.25f));
             grid.constraintCount = columns;
+            grid.spacing = new Vector2(0f, 10f);
         }
     }
 
@@ -441,9 +556,10 @@ public class ProfilePanel : MonoBehaviour
         }
 
         bool collection = !petMode && tab == 0;
-        gridContent.gameObject.SetActive(collection);
-        listContent.gameObject.SetActive(!collection);
-        scroll.content = collection ? gridContent : listContent;
+        bool useGrid = !petMode && (tab == 0 || tab == 2);
+        gridContent.gameObject.SetActive(useGrid);
+        listContent.gameObject.SetActive(!useGrid);
+        scroll.content = useGrid ? gridContent : listContent;
         if (!collection) selected = null;
 
         titleText.text = petMode ? "Hayvoncha" : "Profil";
@@ -451,7 +567,8 @@ public class ProfilePanel : MonoBehaviour
 
         if (petMode) BuildPet();
         else if (tab == 0) foreach (var id in Bosses) MakePlaque(id);
-        else BuildPlates();
+        else if (tab == 1) BuildPlates();
+        else BuildAbilities();
 
         UpdateRight();
     }
@@ -461,11 +578,10 @@ public class ProfilePanel : MonoBehaviour
         var e = selected != null ? EncounterDatabase.GetEnemy(selected) : null;
         if (e == null || petMode)
         {
-            infoBox.SetActive(false);
-            portrait.sprite = PlayerPortrait.For(inventory);
-            portrait.gameObject.SetActive(!petMode && portrait.sprite != null);
+            rightPanel.SetActive(false);
             return;
         }
+        rightPanel.SetActive(true);
         portrait.gameObject.SetActive(false);
         infoBox.SetActive(true);
 
@@ -530,6 +646,7 @@ public class ProfilePanel : MonoBehaviour
     void Update()
     {
         if (travel == null || root == null) return;
+        ApplyAbilities();
 
         if (pendingMsg.Length > 0 && !travel.locked)
         {

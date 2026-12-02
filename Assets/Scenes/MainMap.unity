@@ -413,6 +413,10 @@ MonoBehaviour:
   maxWeight: 30
   itemFindChance: 1
   maxItemsPerSearch: 4
+  bonusCarry: 0
+  suitDamagedWear: 0.05
+  suitBrokenWear: 0.1
+  repairCostFactor: 0.4
 --- !u!114 &1142506498
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -431,6 +435,8 @@ MonoBehaviour:
   origin: {x: 1000, y: 0}
   cellSize: 1
   playerAP: 8
+  moveRange: 3
+  groundTint: {r: 0.93, g: 0.84, b: 0.68, a: 1}
   armorFactor: 0.2
   stepTime: 0.12
   obstacleDensity:
@@ -449,6 +455,12 @@ MonoBehaviour:
   tapMaxTime: 0.35
   pet: {fileID: 1142506518}
   sideFrac: 0.24
+  viewRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
   fleeHp: 0.35
 --- !u!114 &1142506499
 MonoBehaviour:
@@ -657,6 +669,12 @@ MonoBehaviour:
   inventory: {fileID: 1142506497}
   stats: {fileID: 1142506495}
   encounters: {fileID: 1142506496}
+  playerName: Omon qoluvchi
+  cardBorderScale: 2
+  unitCardHeight: 190
+  columnPad: 14
+  paperTint: {r: 0.88, g: 0.78, b: 0.6, a: 1}
+  unitBorder: {x: 0.016, y: 0.085, z: 0.016, w: 0.16}
 --- !u!114 &1142506507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1053,7 +1071,7 @@ MonoBehaviour:
   encounters: {fileID: 1142506496}
   topOffset: 110
   bottomOffset: 140
-  columns: 6
+  columns: 9
   paperTint: {r: 0.88, g: 0.78, b: 0.6, a: 1}
   gridLine: {r: 0.35, g: 0.25, b: 0.15, a: 0.45}
 --- !u!114 &1142506520

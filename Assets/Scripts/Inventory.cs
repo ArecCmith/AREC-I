@@ -54,7 +54,8 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    public float MaxWeight { get { return maxWeight + EquipTagFloat("carry"); } }
+    [HideInInspector] public float bonusCarry;   // qobiliyatlardan
+    public float MaxWeight { get { return maxWeight + EquipTagFloat("carry") + bonusCarry; } }
     public float RadProtection { get { return Mathf.Clamp01(EquipTagFloat("radprot")); } }
 
     float EquipTagFloat(string key)
@@ -350,6 +351,165 @@ public class Inventory : MonoBehaviour
         return null;
     }
 
+    // ---------- qalqon: kostyum va zirh holati ----------
+    readonly Dictionary<string, float> armorLeft = new Dictionary<string, float>();   // zirh: qolgan qalqon
+    readonly Dictionary<string, float> suitMax = new Dictionary<string, float>();     // kostyum: eskirgan eng ko'p qalqon
+    [Header("Qalqon va ta'mir")]
+    public float suitDamagedWear = 0.05f;   // jangda zarar olgan kostyum
+    public float suitBrokenWear = 0.10f;    // jangda 0 ga tushgan kostyum
+    public float repairCostFactor = 0.4f;   // to'liq ta'mir = retsept materiallarining 40% i
+
+    public static float ShieldOf(ItemDef d)
+    {
+        float f;
+        string v = TagValue(d, "shield");
+        return v != null && float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out f) ? f : 0f;
+    }
+
+    public float ArmorLeft(string id)
+    {
+        float v;
+        return armorLeft.TryGetValue(id, out v) ? v : ShieldOf(ItemDatabase.Get(id));
+    }
+
+    public float SuitMax(string id)
+    {
+        float v;
+        return suitMax.TryGetValue(id, out v) ? v : ShieldOf(ItemDatabase.Get(id));
+    }
+
+    // jang boshida: zirh va kostyum qalqonlari
+    public void BattleShield(out float armor, out float suit)
+    {
+        string a = Equipped("armor"), s = Equipped("suit");
+        armor = a != null ? ArmorLeft(a) : 0f;
+        suit = s != null ? SuitMax(s) : 0f;
+    }
+
+    // jang oxirida: zirh qolganini saqlaydi yoki buziladi, kostyum eskiradi
+    public string ApplyBattleResult(float armorNow, float suitNow, bool suitHit)
+    {
+        var msgs = new List<string>();
+        string a = Equipped("armor");
+        if (a != null)
+        {
+            var d = ItemDatabase.Get(a);
+            if (armorNow <= 0.5f) { armorLeft.Remove(a); Remove(a, 1); msgs.Add(d.name + " buzildi"); }
+            else armorLeft[a] = armorNow;
+        }
+        string s = Equipped("suit");
+        if (s != null && suitHit)
+        {
+            var d = ItemDatabase.Get(s);
+            float baseS = ShieldOf(d);
+            float m = SuitMax(s) - (suitNow <= 0.5f ? suitBrokenWear : suitDamagedWear) * baseS;
+            if (m <= 0.5f) { suitMax.Remove(s); Remove(s, 1); msgs.Add(d.name + " yaroqsiz bo'ldi"); }
+            else suitMax[s] = m;
+        }
+        return string.Join(", ", msgs);
+    }
+
+    static bool ItemHasTag(ItemDef d, string tag)
+    {
+        if (d == null || string.IsNullOrEmpty(d.tags)) return false;
+        foreach (var t in d.tags.Split(';')) if (t.Trim() == tag) return true;
+        return false;
+    }
+
+    int HaveIng(Ingredient ing)
+    {
+        if (!ing.isTag) return Count(ing.key);
+        int s = 0;
+        foreach (var kv in counts) if (ItemHasTag(ItemDatabase.Get(kv.Key), ing.key)) s += kv.Value;
+        return s;
+    }
+
+    void TakeIng(Ingredient ing, int n)
+    {
+        if (!ing.isTag) { Remove(ing.key, Mathf.Min(n, Count(ing.key))); return; }
+        foreach (var k in new List<string>(counts.Keys))
+        {
+            if (n <= 0) break;
+            if (!ItemHasTag(ItemDatabase.Get(k), ing.key)) continue;
+            int t = Mathf.Min(n, Count(k));
+            Remove(k, t);
+            n -= t;
+        }
+    }
+
+    static string IngName(Ingredient ing)
+    {
+        if (ing.isTag) return ing.key == "wood" ? "Yog'och" : ing.key == "metal" ? "Temir" : ing.key;
+        var d = ItemDatabase.Get(ing.key);
+        return d != null ? d.name : ing.key;
+    }
+
+    public bool CanRepair(ItemDef d) { return d != null && SlotOf(d) == "suit" && ShieldOf(d) > 0f; }
+
+    public float WearFraction(ItemDef d)
+    {
+        float b = ShieldOf(d);
+        return b > 0f ? Mathf.Clamp01(1f - SuitMax(d.id) / b) : 0f;
+    }
+
+    public string RepairPreview(ItemDef d)
+    {
+        var r = RecipeDatabase.ForResult(d.id);
+        if (r == null) return "ta'mir retsepti hali yo'q";
+        float miss = WearFraction(d);
+        if (miss <= 0.001f) return "ta'mir kerak emas";
+        var parts = new List<string>();
+        foreach (var ing in r.ingredients)
+        {
+            int need = Mathf.Max(1, Mathf.CeilToInt(ing.amount * repairCostFactor * miss));
+            parts.Add(IngName(ing) + " " + HaveIng(ing) + "/" + need);
+        }
+        return string.Join(", ", parts);
+    }
+
+    public string Repair(ItemDef d)
+    {
+        var r = RecipeDatabase.ForResult(d.id);
+        if (r == null) return "Bu kostyum uchun ta'mir retsepti hali yo'q";
+        float baseS = ShieldOf(d);
+        float miss = WearFraction(d);
+        if (miss <= 0.001f) return d.name + " butun";
+        // material yetganicha tiklanadi
+        float frac = miss;
+        foreach (var ing in r.ingredients)
+        {
+            float need = ing.amount * repairCostFactor * miss;
+            if (need > 0f) frac = Mathf.Min(frac, miss * HaveIng(ing) / need);
+        }
+        if (frac <= 0.001f) return "Ta'mir uchun material yetarli emas";
+        foreach (var ing in r.ingredients) TakeIng(ing, Mathf.CeilToInt(ing.amount * repairCostFactor * frac));
+        suitMax[d.id] = Mathf.Min(baseS, SuitMax(d.id) + frac * baseS);
+        return d.name + " ta'mirlandi: " + Mathf.RoundToInt(SuitMax(d.id)) + " / " + Mathf.RoundToInt(baseS);
+    }
+
+    public string WearString()
+    {
+        var parts = new List<string>();
+        foreach (var kv in armorLeft) parts.Add("a:" + kv.Key + "=" + kv.Value.ToString(CultureInfo.InvariantCulture));
+        foreach (var kv in suitMax) parts.Add("s:" + kv.Key + "=" + kv.Value.ToString(CultureInfo.InvariantCulture));
+        return string.Join(";", parts);
+    }
+
+    public void LoadWear(string s)
+    {
+        armorLeft.Clear();
+        suitMax.Clear();
+        if (string.IsNullOrEmpty(s)) return;
+        foreach (var part in s.Split(';'))
+        {
+            int eq = part.IndexOf('=');
+            float v;
+            if (part.Length < 3 || eq < 3 || !float.TryParse(part.Substring(eq + 1), NumberStyles.Float, CultureInfo.InvariantCulture, out v)) continue;
+            string id = part.Substring(2, eq - 2);
+            if (part.StartsWith("a:")) armorLeft[id] = v;
+            else if (part.StartsWith("s:")) suitMax[id] = v;
+        }
+    }
     public string SlotsString() { return string.Join(",", slots); }
 
     public void LoadSlots(string data)

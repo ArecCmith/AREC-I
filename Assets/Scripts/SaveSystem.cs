@@ -43,6 +43,7 @@ public class SaveData
     public string recipes = "";
     public string trophies = "";
     public string equip = "";
+    public string wear = "";
 }
 
 public class SaveSystem : MonoBehaviour
@@ -131,6 +132,7 @@ public class SaveSystem : MonoBehaviour
         d.places = placeLayer != null ? placeLayer.SaveString() : "";
         d.slots = inventory.SlotsString();
         d.equip = inventory.EquipString();
+        d.wear = inventory.WearString();
         if (death != null) death.GetSave(out d.bagCell, out d.bagItems, out d.bagDay, out d.tokens, out d.deathDone);
         if (progression != null) { d.level = progression.Level; d.xp = progression.Xp; }
         if (crafting != null) d.recipes = crafting.SaveString();
@@ -201,6 +203,7 @@ public class SaveSystem : MonoBehaviour
         inventory.LoadFromSave(d.items, d.weapon, d.armor);
         inventory.LoadSlots(d.slots);
         if (!string.IsNullOrEmpty(d.equip)) inventory.LoadEquip(d.equip);
+        inventory.LoadWear(d.wear);
         if (death != null) death.LoadSave(d.bagCell, d.bagItems, d.bagDay, d.tokens, d.deathDone);
         if (crafting != null) crafting.LoadSave(d.recipes);
         if (groundSystem != null) groundSystem.LoadSave(d.ground);

@@ -49,6 +49,9 @@ public class InventoryPanel : MonoBehaviour
     string selectedId;
     string lastSig;
     GameObject equipBox;
+    RectTransform infoBox;
+    Image repairBg;
+    Button repairButton;
     Image avatarImg;
     static readonly string[] EquipNames = { "Kostyum", "Zirh", "Sumka", "Niqob", "Chiroq", "Transport" };
     readonly Image[] eqIcons = new Image[Inventory.EquipSlots.Length];
@@ -136,7 +139,10 @@ public class InventoryPanel : MonoBehaviour
                 {
                     int si = System.Array.IndexOf(Inventory.EquipSlots, Inventory.SlotOf(d));
                     if (si >= 0) sb.Append("Uya: " + EquipNames[si] + "\n");
-                    if (d.defense > 0f) sb.Append("Himoya +" + Num(d.defense) + "\n");
+                    float sh = Inventory.ShieldOf(d);
+                    string sl = Inventory.SlotOf(d);
+                    if (sh > 0f && sl == "armor") sb.Append("Qalqon: " + Mathf.CeilToInt(inventory.ArmorLeft(d.id)) + " / " + Mathf.RoundToInt(sh) + "\n");
+                    else if (sh > 0f && sl == "suit") sb.Append("Qalqon: " + Mathf.CeilToInt(inventory.SuitMax(d.id)) + " / " + Mathf.RoundToInt(sh) + "\n");
                     string carry = TagOf(d, "carry"), rp = TagOf(d, "radprot");
                     if (carry != null) sb.Append("Yuk +" + carry + " kg\n");
                     if (rp != null) sb.Append("Radiatsiyadan himoya " + Mathf.RoundToInt(float.Parse(rp, System.Globalization.CultureInfo.InvariantCulture) * 100f) + "%\n");
@@ -321,9 +327,27 @@ public class InventoryPanel : MonoBehaviour
         detailIcon.preserveAspect = true;
         UiKit.Place(detailIcon.rectTransform, Vector2.zero, Vector2.one, new Vector2(12f, 12f), new Vector2(-12f, -12f));
 
-        detailInfo = InkText("Info", detail.transform, 28, TextAnchor.UpperLeft);
+        infoBox = UiKit.NewRect("InfoScroll", detail.transform);
+        UiKit.Place(infoBox, Vector2.zero, Vector2.one, new Vector2(Pad + 190f, 290f), new Vector2(-Pad, -200f));
+        var isr = infoBox.gameObject.AddComponent<ScrollRect>();
+        var ivp = UiKit.NewImage("Viewport", infoBox, new Color(0f, 0f, 0f, 0.001f), null);
+        UiKit.Place(ivp.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        ivp.gameObject.AddComponent<RectMask2D>();
+        detailInfo = InkText("Info", ivp.transform, 28, TextAnchor.UpperLeft);
         detailInfo.lineSpacing = 1.1f;
-        UiKit.Place(detailInfo.rectTransform, Vector2.zero, Vector2.one, new Vector2(Pad + 190f, 290f), new Vector2(-Pad, -200f));
+        detailInfo.verticalOverflow = VerticalWrapMode.Overflow;
+        var irt = detailInfo.rectTransform;
+        irt.anchorMin = new Vector2(0f, 1f);
+        irt.anchorMax = new Vector2(1f, 1f);
+        irt.pivot = new Vector2(0.5f, 1f);
+        irt.offsetMin = Vector2.zero;
+        irt.offsetMax = Vector2.zero;
+        detailInfo.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        isr.viewport = ivp.rectTransform;
+        isr.content = irt;
+        isr.horizontal = false;
+        isr.movementType = ScrollRect.MovementType.Clamped;
+        isr.scrollSensitivity = 30f;
 
         noteText = InkText("Note", detail.transform, 26, TextAnchor.MiddleCenter);
         noteText.fontStyle = FontStyle.Bold;
@@ -338,6 +362,11 @@ public class InventoryPanel : MonoBehaviour
         salvageText = Btn(detail.transform, "Ajratish", OnSalvage, 32, btnLightSp, out salvageBg);
         UiKit.Place(salvageBg.rectTransform, new Vector2(0.5f, 0f), new Vector2(1f, 0f), new Vector2(6f, 30f), new Vector2(-Pad, 118f));
         actionButton = actionBg.GetComponent<Button>();
+        Text rt;
+        rt = Btn(detail.transform, "Ta'mirlash", OnRepair, 30, btnGreenSp, out repairBg);
+        UiKit.Place(repairBg.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(Pad, 222f), new Vector2(-Pad, 300f));
+        repairButton = repairBg.GetComponent<Button>();
+        repairBg.gameObject.SetActive(false);
         // narsa tanlanmaganda: qahramon va uning jihozlari (faqat ko'rish uchun)
         var eq = UiKit.NewRect("Equipment", detail.transform);
         equipBox = eq.gameObject;
@@ -514,6 +543,7 @@ public class InventoryPanel : MonoBehaviour
             actionBg.gameObject.SetActive(false);
             salvageBg.gameObject.SetActive(false);
             dropBg.gameObject.SetActive(false);
+            repairBg.gameObject.SetActive(false);
             equipBox.SetActive(true);
             UpdateEquip();
             return;
@@ -529,7 +559,10 @@ public class InventoryPanel : MonoBehaviour
         var sprite = IconDatabase.Item(d.id);
         detailIcon.sprite = sprite;
         detailIconBg.gameObject.SetActive(sprite != null);
-        detailInfo.rectTransform.offsetMin = new Vector2(sprite != null ? Pad + 190f : Pad, 290f);
+        bool canRepair = inventory.CanRepair(d);
+        infoBox.offsetMin = new Vector2(sprite != null ? Pad + 190f : Pad, canRepair ? 310f : 290f);
+        repairBg.gameObject.SetActive(canRepair);
+        if (canRepair) repairButton.interactable = inventory.WearFraction(d) > 0.001f;
 
         detailName.text = d.name;
         string info = Info(d);
@@ -541,6 +574,7 @@ public class InventoryPanel : MonoBehaviour
                     (city != null && city.HasPlate(d.id) ? "\nBu davlat raqami albomda bor" : "\nAlbomga qo'ysangiz: maks. sog'liq +" + (city != null ? city.healthPerPlate : 2f));
         else if (canSeed) info += "\n\nUrug' olinsa: " + ground.SeedPreview(d);
         else if (canSalvage) info += "\n\nAjratilsa: " + crafting.SalvagePreview(d);
+        if (canRepair) info += "\n\nTa'mir: " + inventory.RepairPreview(d);
         detailInfo.text = info;
 
         actionBg.gameObject.SetActive(act.Length > 0);
@@ -558,6 +592,12 @@ public class InventoryPanel : MonoBehaviour
         dropBg.gameObject.SetActive(ground != null);
     }
 
+    void OnRepair()
+    {
+        var d = ItemDatabase.Get(selectedId);
+        if (d != null) inventory.SetNote(inventory.Repair(d));
+        lastSig = null;
+    }
     void OnDrop()
     {
         var d = ItemDatabase.Get(selectedId);
@@ -633,7 +673,7 @@ public class InventoryPanel : MonoBehaviour
                 float l = spoilage.InventoryLeft(d.id);
                 if (l >= 0f) spoilSig += l.ToString("0.#");
             }
-        string sig = inventory.SaveString() + "|" + inventory.SlotsString() + "|" + inventory.EquipString() + "|" + tab + "|" + selectedId + "|" + spoilSig + "|" + (quick != null ? quick.SaveString() : "");
+        string sig = inventory.SaveString() + "|" + inventory.SlotsString() + "|" + inventory.EquipString() + "|" + tab + "|" + selectedId + "|" + spoilSig + "|" + (quick != null ? quick.SaveString() : "") + "|" + inventory.WearString();
         if (sig != lastSig)
         {
             lastSig = sig;

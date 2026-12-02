@@ -268,7 +268,7 @@ public class PetWindow : MonoBehaviour
         Rel(xpText.rectTransform, 0f, 0f, 1f, 1f);
 
         hpText = IconRow(p, "ui_icon_health", new Color(0.45f, 0.8f, 0.35f), 0.03f, 0.24f, 0.25f, 0.38f, 30);
-        dmgText = IconRow(p, "ui_icon_workshop", Ink, 0.26f, 0.24f, 0.49f, 0.38f, 30);
+        dmgText = IconRow(p, "ui_icon_swords", Ink, 0.26f, 0.24f, 0.49f, 0.38f, 30);
         noteText = InkText("Note", p, 22, TextAnchor.MiddleLeft, true);
         noteText.horizontalOverflow = HorizontalWrapMode.Wrap;
         Rel(noteText.rectTransform, 0.03f, 0.04f, 0.49f, 0.22f);

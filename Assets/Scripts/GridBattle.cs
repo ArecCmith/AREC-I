@@ -60,6 +60,26 @@ public class GridBattle : MonoBehaviour
     SceneryDef[] decorDef;
     int plX, plY, exitX, exitY;
     int ap;
+    float armorShield, suitShield, shieldMax;
+    bool suitHit;
+    public float Shield { get { return armorShield + suitShield; } }
+    public float ShieldMax { get { return shieldMax; } }
+
+    // zarba avval zirhga, keyin kostyumga, qolgani sog'liqqa
+    float AbsorbShield(float dmg)
+    {
+        float a = Mathf.Min(armorShield, dmg);
+        armorShield -= a;
+        dmg -= a;
+        if (dmg > 0f && suitShield > 0f)
+        {
+            float s = Mathf.Min(suitShield, dmg);
+            suitShield -= s;
+            dmg -= s;
+            suitHit = true;
+        }
+        return dmg;
+    }
     bool freeMoveUsed;   // shu raunddagi bepul yurish ishlatildimi
     public bool FreeMoveLeft { get { return !freeMoveUsed; } }
     int MoveCost() { return freeMoveUsed ? 1 : 0; }
@@ -128,6 +148,10 @@ public class GridBattle : MonoBehaviour
         enc = e;
         owner = o;
         selectedSlot = Inv != null ? Inv.FirstSlotIndex() : 0;
+        armorShield = suitShield = 0f;
+        if (Inv != null) Inv.BattleShield(out armorShield, out suitShield);
+        shieldMax = armorShield + suitShield;
+        suitHit = false;
         biome = Mathf.Clamp(biomeIndex, 0, 4);
         regionId = region;
         W = e.gridW;
@@ -174,6 +198,11 @@ public class GridBattle : MonoBehaviour
         if (pet != null && petIn) pet.EndBattle(petHp);
         petIn = false;
         petPhase = false;
+        if (Inv != null)
+        {
+            string wear = Inv.ApplyBattleResult(armorShield, suitShield, suitHit);
+            if (wear.Length > 0) message += "\n" + wear;
+        }
         if (owner != null) owner.GridBattleFinished(message);
     }
 
@@ -962,12 +991,11 @@ public class GridBattle : MonoBehaviour
             }
             else
             {
-                yield return Lunge(u.tr, playerTr.position);
-                float def = owner != null ? owner.PlayerDefense : 0f;
-                float dmg = Mathf.Max(1f, u.def.attack * Random.Range(0.8f, 1.2f) - def);
+                float dmg = Mathf.Max(1f, u.def.attack * Random.Range(0.8f, 1.2f));
                 totalDamage += dmg;
+                float toHp = AbsorbShield(dmg);
                 var st = Stats;
-                if (st != null) { st.lastDamageSource = u.def.name; st.Damage(dmg); }
+                if (st != null && toHp > 0f) { st.lastDamageSource = u.def.name; st.Damage(toHp); }
                 msg = string.Format("{0} sizga {1:0} zarar berdi", u.def.name, dmg);
 
                 if (st != null && st.IsDead)
