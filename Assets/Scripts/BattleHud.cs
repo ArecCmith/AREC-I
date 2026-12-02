@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
+// Jang ekrani: chapda o'yinchi va qurollar, o'ngda raqiblar, o'rtada jang maydoni
 public class BattleHud : MonoBehaviour
 {
     public GridBattle battle;
@@ -9,24 +10,40 @@ public class BattleHud : MonoBehaviour
     public SurvivalStats stats;
     public EncounterSystem encounters;
 
-    static readonly Color HpColor = new Color(0.35f, 0.8f, 0.35f);
-    static readonly Color DefColor = new Color(0.3f, 0.6f, 0.95f);
-    static readonly Color ApOn = new Color(1f, 0.75f, 0.2f);
-    static readonly Color ApOff = new Color(0.3f, 0.27f, 0.22f);
-    static readonly Color EnemyHp = new Color(0.9f, 0.25f, 0.2f);
-    static readonly Color BossColor = new Color(0.32f, 0.18f, 0.38f);
+    [Header("Ko'rinish")]
+    public string playerName = "Omon qoluvchi";
+    public float cardBorderScale = 2f;    // kartochka chetlari qalinligi (katta qiymat: ingichkaroq)
+    public float unitCardHeight = 190f;   // o'yinchi va raqib kartochkasining balandligi
+    public float columnPad = 14f;
+    public Color paperTint = new Color(0.88f, 0.78f, 0.6f, 1f);   // ustunlar qog'ozi rangi
+    public Vector4 unitBorder = new Vector4(0.016f, 0.085f, 0.016f, 0.16f);   // kartochka chetlari: chap, past, o'ng, tepa (o'lchamiga nisbatan)
 
-    class SlotUi { public Image bg; public Text name, dmg, info; }
-    class EnemyUi { public Image bg; public RectTransform fill; public Text hp; }
+    static readonly Color Cream = new Color(0.92f, 0.88f, 0.78f, 1f);
+    static readonly Color HpColor = new Color(0.55f, 0.9f, 0.35f);
+    static readonly Color DefColor = new Color(0.45f, 0.65f, 1f);
+    static readonly Color ApOn = new Color(0.95f, 0.65f, 0.1f);
+    static readonly Color ApOff = new Color(0.45f, 0.38f, 0.3f, 0.5f);
+
+    class SlotUi
+    {
+        public Image bg, icon, strip;
+        public Text name, dmg, ammo;
+        public LayoutElement le;
+        public RectTransform costRow;
+        public int costShown = -1;
+    }
+    class EnemyUi { public Image bg; public CanvasGroup group; public Text hp, def, dmg; }
 
     GameObject root;
-    Text hpText, defText, titleText, msgText;
+    RectTransform weaponContent, enemyContent;
+    Text pHp, pDef;
+    Image pPortrait;
     readonly List<Image> apDots = new List<Image>();
-    readonly SlotUi[] slotUis = new SlotUi[Inventory.SlotCount];
-    RectTransform enemyContent;
+    readonly List<SlotUi> slotUis = new List<SlotUi>();
     readonly List<EnemyUi> enemyUis = new List<EnemyUi>();
     Button endTurnBtn;
-    int builtEnemyCount = -1;
+    int builtEnemyCount = -1, builtSlotCount = -1;
+    Sprite unitSp, weaponSp, btnGreenSp, bgSp;
 
     void Start()
     {
@@ -40,112 +57,249 @@ public class BattleHud : MonoBehaviour
         root.SetActive(false);
     }
 
-    Text StatLine(Transform parent, Color col, float top)
+    // ---------- yordamchilar ----------
+    // qirqilgan rasmga chetlarni (Border) nisbat bo'yicha beradi
+    static Sprite WithBorder(Sprite s, Vector4 f)
     {
-        var icon = UiKit.NewImage("Icon", parent, col, UiKit.Circle);
-        icon.raycastTarget = false;
-        UiKit.PlaceFixed(icon.rectTransform, new Vector2(0f, 1f), new Vector2(42f, top - 26f), new Vector2(40f, 40f));
-        var t = UiKit.NewText("Value", parent, 38, TextAnchor.MiddleLeft);
-        UiKit.Place(t.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(80f, top - 52f), new Vector2(-12f, top));
+        if (s == null) return null;
+        var r = s.rect;
+        var b = new Vector4(f.x * r.width, f.y * r.height, f.z * r.width, f.w * r.height);
+        return Sprite.Create(s.texture, r, new Vector2(0.5f, 0.5f), s.pixelsPerUnit, 0, SpriteMeshType.FullRect, b);
+    }
+
+    static void Rel(RectTransform rt, float x0, float y0, float x1, float y1)
+    {
+        UiKit.Place(rt, new Vector2(x0, y0), new Vector2(x1, y1), Vector2.zero, Vector2.zero);
+    }
+
+    Text CreamText(string n, Transform parent, int size, TextAnchor a, bool bold = true)
+    {
+        var t = UiKit.NewText(n, parent, size, a);
+        t.color = Cream;
+        if (bold) t.fontStyle = FontStyle.Bold;
+        t.horizontalOverflow = HorizontalWrapMode.Overflow;
+        t.verticalOverflow = VerticalWrapMode.Overflow;   // tasmaga to'liq sig'masa ham yashirilmaydi
+        var sh = t.gameObject.AddComponent<Shadow>();
+        sh.effectColor = new Color(0f, 0f, 0f, 0.8f);
+        sh.effectDistance = new Vector2(2f, -2f);
         return t;
     }
 
+    // chap chetdagi kvadrat (balandlik bo'yicha)
+    Image SideSquare(Transform parent, Sprite sp, Color col)
+    {
+        var img = UiKit.NewImage("Square", parent, col, sp);
+        img.preserveAspect = true;
+        img.raycastTarget = false;
+        var rt = img.rectTransform;
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = new Vector2(0f, 1f);
+        rt.pivot = new Vector2(0f, 0.5f);
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+        var f = img.gameObject.AddComponent<AspectRatioFitter>();
+        f.aspectMode = AspectRatioFitter.AspectMode.HeightControlsWidth;
+        f.aspectRatio = 1f;
+        return img;
+    }
+
+    // belgi + qiymat qatori
+    Text StatRow(Transform parent, float x0, float y0, float x1, float y1, string icon, Color col, int size)
+    {
+        var row = UiKit.NewRect("Row", parent);
+        Rel(row, x0, y0, x1, y1);
+        var sp = IconDatabase.Load("Icons/" + icon);
+        var ic = SideSquare(row, sp != null ? sp : UiKit.Circle, col);
+        ic.rectTransform.offsetMin = new Vector2(0f, 4f);
+        ic.rectTransform.offsetMax = new Vector2(0f, -4f);
+        var t = CreamText("Value", row, size, TextAnchor.MiddleLeft);
+        t.color = col;
+        UiKit.Place(t.rectTransform, Vector2.zero, Vector2.one, new Vector2(48f, 0f), Vector2.zero);
+        return t;
+    }
+
+    // o'yinchi va raqib kartochkasi: tepada nom tasmasi, ostida tana
+    Image UnitCard(Transform parent, string title, out RectTransform body)
+    {
+        var bg = UiKit.NewImage("Card", parent, unitSp != null ? Color.white : new Color(0.15f, 0.15f, 0.12f, 0.95f), unitSp);
+        float side = 10f, bottom = 10f, top = 40f;
+        if (unitSp != null && unitSp.border != Vector4.zero)
+        {
+            bg.type = Image.Type.Sliced;
+            bg.pixelsPerUnitMultiplier = cardBorderScale;
+            float k = 100f / unitSp.pixelsPerUnit / cardBorderScale;
+            var b = unitSp.border;   // x chap, y past, z o'ng, w tepa
+            side = b.x * k;
+            bottom = b.y * k;
+            top = b.w * k;
+        }
+        var nm = CreamText("Name", bg.transform, 26, TextAnchor.MiddleLeft);
+        UiKit.Place(nm.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(side + 12f, -top), new Vector2(-side - 12f, -4f));
+        nm.text = title;
+        body = UiKit.NewRect("Body", bg.transform);
+        UiKit.Place(body, Vector2.zero, Vector2.one, new Vector2(side + 10f, bottom + 8f), new Vector2(-side - 10f, -top - 6f));
+        return bg;
+    }
+
+    // siljitiladigan ro'yxat
+    RectTransform ScrollList(Transform parent, Vector2 aMin, Vector2 aMax, Vector2 offMin, Vector2 offMax)
+    {
+        var box = UiKit.NewRect("Scroll", parent);
+        UiKit.Place(box, aMin, aMax, offMin, offMax);
+        var sr = box.gameObject.AddComponent<ScrollRect>();
+        var vp = UiKit.NewImage("Viewport", box, new Color(0f, 0f, 0f, 0.001f), null);
+        UiKit.Place(vp.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        vp.gameObject.AddComponent<RectMask2D>();
+        var content = UiKit.NewRect("Content", vp.transform);
+        content.anchorMin = new Vector2(0f, 1f);
+        content.anchorMax = new Vector2(1f, 1f);
+        content.pivot = new Vector2(0.5f, 1f);
+        content.offsetMin = Vector2.zero;
+        content.offsetMax = Vector2.zero;
+        var vl = content.gameObject.AddComponent<VerticalLayoutGroup>();
+        vl.spacing = 10f;
+        vl.childControlHeight = true;
+        vl.childControlWidth = true;
+        vl.childForceExpandHeight = false;
+        vl.childForceExpandWidth = true;
+        content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        sr.viewport = vp.rectTransform;
+        sr.content = content;
+        sr.horizontal = false;
+        sr.vertical = true;
+        sr.movementType = ScrollRect.MovementType.Elastic;
+        sr.scrollSensitivity = 30f;
+        return content;
+    }
+
+    // ---------- qurish ----------
+
     void Build()
     {
+        unitSp = WithBorder(IconDatabase.Load("Icons/ui_card_unit"), unitBorder);
+        weaponSp = IconDatabase.Load("Icons/ui_card_weapon");
+        btnGreenSp = Resources.Load<Sprite>("Icons/ui_btn_green") ?? IconDatabase.Load("Icons/ui_btn_green");
+        bgSp = IconDatabase.Load("Icons/ui_paper_panel") ?? IconDatabase.Load("Icons/ui_parchment");
+
         var canvas = UiKit.MakeCanvas("BattleUI", 18);
         var rootRt = UiKit.NewRect("BattleHUD", canvas.transform);
         root = rootRt.gameObject;
         UiKit.Place(rootRt, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         float side = battle.sideFrac;
+        float pad = columnPad;
 
-        // ===== chap panel: siz =====
-        var left = UiKit.NewImage("Left", rootRt, UiKit.PanelColor, null);
+        // ustunlar foni
+        var left = UiKit.NewImage("Left", rootRt, bgSp != null ? paperTint : UiKit.PanelColor, bgSp);
+        if (bgSp != null && bgSp.border != Vector4.zero) left.type = Image.Type.Sliced;
         UiKit.Place(left.rectTransform, Vector2.zero, new Vector2(side, 1f), Vector2.zero, Vector2.zero);
+        var right = UiKit.NewImage("Right", rootRt, bgSp != null ? paperTint : UiKit.PanelColor, bgSp);
+        if (bgSp != null && bgSp.border != Vector4.zero) right.type = Image.Type.Sliced;
+        UiKit.Place(right.rectTransform, new Vector2(1f - side, 0f), Vector2.one, Vector2.zero, Vector2.zero);
 
-        var card = UiKit.NewImage("Player", left.transform, UiKit.CardColor, null);
-        UiKit.Place(card.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(12f, -240f), new Vector2(-12f, -12f));
-        var who = UiKit.NewText("Who", card.transform, 32, TextAnchor.MiddleLeft);
-        UiKit.Place(who.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(20f, -56f), new Vector2(-20f, -6f));
-        who.text = "Siz";
-        hpText = StatLine(card.transform, HpColor, -60f);
-        defText = StatLine(card.transform, DefColor, -115f);
-
+        // chap tepa: o'yinchi kartochkasi
+        RectTransform body;
+        var pc = UnitCard(left.transform, playerName, out body);
+        UiKit.Place(pc.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(pad, -pad - unitCardHeight), new Vector2(-pad, -pad));
+        var ring = SideSquare(body, UiKit.Circle, new Color(0.1f, 0.1f, 0.08f, 1f));
+        pPortrait = UiKit.NewImage("Portrait", ring.transform, Color.white, null);
+        pPortrait.preserveAspect = true;
+        pPortrait.raycastTarget = false;
+        Rel(pPortrait.rectTransform, 0.08f, 0.04f, 0.92f, 0.96f);
+        pHp = StatRow(body, 0.36f, 0.64f, 1f, 1f, "ui_icon_health", HpColor, 32);
+        pDef = StatRow(body, 0.36f, 0.34f, 1f, 0.64f, "ui_icon_armor", DefColor, 32);
         int maxAp = Mathf.Max(1, battle.playerAP);
-        var apRow = UiKit.NewRect("AP", card.transform);
-        UiKit.Place(apRow, Vector2.zero, new Vector2(1f, 0f), new Vector2(16f, 14f), new Vector2(-16f, 64f));
+        var apRow = UiKit.NewRect("AP", body);
+        Rel(apRow, 0.36f, 0.02f, 1f, 0.3f);
         for (int i = 0; i < maxAp; i++)
         {
             var dot = UiKit.NewImage("ap" + i, apRow, ApOn, UiKit.Circle);
             dot.preserveAspect = true;
             dot.raycastTarget = false;
-            UiKit.Place(dot.rectTransform, new Vector2((float)i / maxAp, 0f), new Vector2((float)(i + 1) / maxAp, 1f),
-                        new Vector2(3f, 0f), new Vector2(-3f, 0f));
+            Rel(dot.rectTransform, (float)i / maxAp, 0f, (float)(i + 1) / maxAp, 1f);
             apDots.Add(dot);
         }
 
+        // chap past: qurollar
+        weaponContent = ScrollList(left.transform, Vector2.zero, Vector2.one,
+                                   new Vector2(pad, pad), new Vector2(-pad, -pad * 2f - unitCardHeight));
+
+        // o'ng: raqiblar va navbatni tugatish
+        enemyContent = ScrollList(right.transform, Vector2.zero, Vector2.one,
+                                  new Vector2(pad, pad + 112f), new Vector2(-pad, -pad));
+        Image eb;
+        var et = UiKit.MakeButton(right.transform, "Navbatni tugatish", () => battle.EndTurn(), 34, out eb);
+        if (btnGreenSp != null)
+        {
+            eb.sprite = btnGreenSp;
+            eb.color = Color.white;
+            if (btnGreenSp.border != Vector4.zero) eb.type = Image.Type.Sliced;
+            et.color = new Color(0.22f, 0.16f, 0.10f, 1f);
+        }
+        et.fontStyle = FontStyle.Bold;
+        UiKit.Place(eb.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(pad, pad), new Vector2(-pad, pad + 100f));
+        endTurnBtn = eb.GetComponent<Button>();
+        var cb = endTurnBtn.colors;
+        cb.disabledColor = new Color(0.55f, 0.55f, 0.55f, 1f);
+        endTurnBtn.colors = cb;
+    }
+    // ---------- ro'yxatlar ----------
+
+    void RebuildSlots()
+    {
+        for (int i = weaponContent.childCount - 1; i >= 0; i--) Destroy(weaponContent.GetChild(i).gameObject);
+        slotUis.Clear();
         for (int i = 0; i < Inventory.SlotCount; i++)
         {
-            float top = -252f - i * 170f;
-            var bg = UiKit.NewImage("Slot" + i, left.transform, UiKit.CardColor, null);
-            UiKit.Place(bg.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(12f, top - 158f), new Vector2(-12f, top));
+            var bg = UiKit.NewImage("Weapon" + i, weaponContent, weaponSp != null ? Color.white : new Color(0.15f, 0.15f, 0.12f, 0.95f), weaponSp);
             var b = bg.gameObject.AddComponent<Button>();
             b.targetGraphic = bg;
             int idx = i;
             b.onClick.AddListener(() => battle.SelectedSlot = idx);
 
-            var ui = new SlotUi { bg = bg };
-            ui.name = UiKit.NewText("Name", bg.transform, 30, TextAnchor.MiddleLeft);
-            UiKit.Place(ui.name.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(18f, -56f), new Vector2(-12f, -6f));
-            ui.dmg = UiKit.NewText("Dmg", bg.transform, 26, TextAnchor.MiddleLeft);
-            UiKit.Place(ui.dmg.rectTransform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(18f, -28f), new Vector2(-12f, 22f));
-            ui.info = UiKit.NewText("Info", bg.transform, 24, TextAnchor.MiddleLeft);
-            UiKit.Place(ui.info.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(18f, 8f), new Vector2(-12f, 52f));
-            slotUis[i] = ui;
+            var ui = new SlotUi { bg = bg, le = bg.gameObject.AddComponent<LayoutElement>() };
+            // tanlangan qurol: chap chetda yashil chiziq
+            ui.strip = UiKit.NewImage("Strip", bg.transform, new Color(0.45f, 0.95f, 0.3f), null);
+            ui.strip.raycastTarget = false;
+            Rel(ui.strip.rectTransform, 0.012f, 0.12f, 0.024f, 0.78f);
+            // qurol rasmi kvadrat uyada
+            ui.icon = UiKit.NewImage("Icon", bg.transform, Color.white, null);
+            ui.icon.preserveAspect = true;
+            ui.icon.raycastTarget = false;
+            Rel(ui.icon.rectTransform, 0.05f, 0.13f, 0.262f, 0.76f);
+            ui.name = CreamText("Name", bg.transform, 22, TextAnchor.MiddleLeft);
+            Rel(ui.name.rectTransform, 0.05f, 0.845f, 0.95f, 0.975f);
+            ui.costRow = UiKit.NewRect("Cost", bg.transform);
+            Rel(ui.costRow, 0.31f, 0.58f, 0.97f, 0.78f);
+            ui.dmg = CreamText("Dmg", bg.transform, 24, TextAnchor.MiddleLeft);
+            Rel(ui.dmg.rectTransform, 0.31f, 0.34f, 0.97f, 0.56f);
+            ui.ammo = CreamText("Ammo", bg.transform, 22, TextAnchor.MiddleLeft);
+            Rel(ui.ammo.rectTransform, 0.31f, 0.11f, 0.97f, 0.32f);
+            slotUis.Add(ui);
         }
-        // ===== o'ng panel: dushmanlar =====
-        var right = UiKit.NewImage("Right", rootRt, UiKit.PanelColor, null);
-        UiKit.Place(right.rectTransform, new Vector2(1f - side, 0f), Vector2.one, Vector2.zero, Vector2.zero);
+        builtSlotCount = Inventory.SlotCount;
+    }
 
-        titleText = UiKit.NewText("Title", right.transform, 30, TextAnchor.MiddleCenter);
-        UiKit.Place(titleText.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(12f, -70f), new Vector2(-12f, -8f));
-
-        var scrollBg = UiKit.NewImage("Scroll", right.transform, new Color(0f, 0f, 0f, 0.2f), null);
-        UiKit.Place(scrollBg.rectTransform, Vector2.zero, Vector2.one, new Vector2(12f, 250f), new Vector2(-12f, -78f));
-        var sr = scrollBg.gameObject.AddComponent<ScrollRect>();
-        var vp = UiKit.NewRect("Viewport", scrollBg.transform);
-        UiKit.Place(vp, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        vp.gameObject.AddComponent<RectMask2D>();
-
-        enemyContent = UiKit.NewRect("Content", vp);
-        enemyContent.anchorMin = new Vector2(0f, 1f);
-        enemyContent.anchorMax = new Vector2(1f, 1f);
-        enemyContent.pivot = new Vector2(0.5f, 1f);
-        enemyContent.offsetMin = Vector2.zero;
-        enemyContent.offsetMax = Vector2.zero;
-        var vl = enemyContent.gameObject.AddComponent<VerticalLayoutGroup>();
-        vl.spacing = 10f;
-        vl.padding = new RectOffset(8, 8, 8, 8);
-        vl.childControlHeight = true;
-        vl.childControlWidth = true;
-        vl.childForceExpandHeight = false;
-        vl.childForceExpandWidth = true;
-        var fit = enemyContent.gameObject.AddComponent<ContentSizeFitter>();
-        fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-        sr.viewport = vp;
-        sr.content = enemyContent;
-        sr.horizontal = false;
-        sr.vertical = true;
-        sr.movementType = ScrollRect.MovementType.Clamped;
-        sr.scrollSensitivity = 30f;
-
-        msgText = UiKit.NewText("Message", right.transform, 24, TextAnchor.MiddleCenter);
-        UiKit.Place(msgText.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(16f, 136f), new Vector2(-16f, 244f));
-
-        Image eb;
-        UiKit.MakeButton(right.transform, "Navbatni tugatish", () => battle.EndTurn(), 36, out eb);
-        UiKit.Place(eb.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(16f, 16f), new Vector2(-16f, 126f));
-        endTurnBtn = eb.GetComponent<Button>();
+    void SetCost(SlotUi ui, int cost)
+    {
+        if (ui.costShown == cost) return;
+        ui.costShown = cost;
+        for (int i = ui.costRow.childCount - 1; i >= 0; i--) Destroy(ui.costRow.GetChild(i).gameObject);
+        for (int i = 0; i < cost; i++)
+        {
+            var d = UiKit.NewImage("c" + i, ui.costRow, ApOn, UiKit.Circle);
+            d.raycastTarget = false;
+            d.preserveAspect = true;
+            var rt = d.rectTransform;
+            rt.anchorMin = new Vector2(0f, 0f);
+            rt.anchorMax = new Vector2(0f, 1f);
+            rt.pivot = new Vector2(0f, 0.5f);
+            rt.sizeDelta = Vector2.zero;
+            rt.anchoredPosition = Vector2.zero;
+            var f = d.gameObject.AddComponent<AspectRatioFitter>();
+            f.aspectMode = AspectRatioFitter.AspectMode.HeightControlsWidth;
+            f.aspectRatio = 1f;
+            rt.anchoredPosition = new Vector2(i * 34f, 0f);
+        }
     }
 
     void RebuildEnemies()
@@ -160,37 +314,26 @@ public class BattleHud : MonoBehaviour
             bool boss;
             battle.GetEnemy(i, out def, out hp, out boss);
 
-            var bg = UiKit.NewImage("Enemy" + i, enemyContent, boss ? BossColor : UiKit.CardColor, null);
-            var le = bg.gameObject.AddComponent<LayoutElement>();
-            le.preferredHeight = 132f;
-            var ui = new EnemyUi { bg = bg };
+            RectTransform body;
+            var bg = UnitCard(enemyContent, def.name + (boss ? "  (BOSS)" : ""), out body);
+            if (boss) bg.color = new Color(0.85f, 0.75f, 1f);
+            bg.gameObject.AddComponent<LayoutElement>().preferredHeight = unitCardHeight;
+            var ui = new EnemyUi { bg = bg, group = bg.gameObject.AddComponent<CanvasGroup>() };
 
-            var name = UiKit.NewText("Name", bg.transform, 28, TextAnchor.MiddleLeft);
-            UiKit.Place(name.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(14f, -44f), new Vector2(-12f, -6f));
-            name.text = def.name + (boss ? "  (BOSS)" : "");
-
-            var barBg = UiKit.NewImage("Bar", bg.transform, new Color(0f, 0f, 0f, 0.6f), null);
-            barBg.raycastTarget = false;
-            UiKit.Place(barBg.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(14f, -74f), new Vector2(-130f, -52f));
-            var fill = UiKit.NewImage("Fill", barBg.transform, EnemyHp, null);
-            fill.raycastTarget = false;
-            UiKit.Place(fill.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            ui.fill = fill.rectTransform;
-
-            ui.hp = UiKit.NewText("Hp", bg.transform, 24, TextAnchor.MiddleRight);
-            UiKit.Place(ui.hp.rectTransform, Vector2.one, Vector2.one, new Vector2(-124f, -78f), new Vector2(-12f, -48f));
-
-            var info = UiKit.NewText("Info", bg.transform, 22, TextAnchor.MiddleLeft);
-            UiKit.Place(info.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(14f, 6f), new Vector2(-12f, 54f));
-            string w = string.IsNullOrEmpty(def.weapon) ? "Hujum" : def.weapon;
-            string traits = (def.armored ? "  |  ZIRHLI" : "") + (def.flying ? "  |  UCHADI" : "");
-            info.text = string.Format("{0}: {1}  |  masofa {2}  |  himoya {3}{4}",
-                w, Mathf.RoundToInt(def.attack), Mathf.Max(1, def.range), Mathf.RoundToInt(def.defense), traits);
-
+            string key = string.IsNullOrEmpty(def.icon) ? def.id : def.icon;
+            SideSquare(body, IconDatabase.Load("Icons/enemy_" + key), Color.white);
+            ui.hp = StatRow(body, 0.36f, 0.66f, 1f, 1f, "ui_icon_health", HpColor, 28);
+            ui.def = StatRow(body, 0.36f, 0.34f, 1f, 0.66f, "ui_icon_armor", DefColor, 28);
+            ui.dmg = StatRow(body, 0.36f, 0.02f, 1f, 0.34f, "ui_icon_workshop", Cream, 24);
+            string traits = (def.armored ? "  zirhli" : "") + (def.flying ? "  uchadi" : "");
+            ui.def.text = Mathf.RoundToInt(def.defense).ToString();
+            ui.dmg.text = Mathf.RoundToInt(def.attack) + "   masofa " + Mathf.Max(1, def.range) + traits;
             enemyUis.Add(ui);
         }
         builtEnemyCount = battle.EnemyCount;
     }
+
+    // ---------- yangilash ----------
 
     void Update()
     {
@@ -203,19 +346,27 @@ public class BattleHud : MonoBehaviour
             return;
         }
         if (inventory != null && inventory.IsOpen) inventory.Close();
+        if (builtSlotCount != Inventory.SlotCount) RebuildSlots();
         if (builtEnemyCount != battle.EnemyCount) RebuildEnemies();
 
-        // siz
-        if (stats != null) hpText.text = Mathf.CeilToInt(stats.health) + " / " + Mathf.RoundToInt(stats.maxHealth); 
-        float def = encounters != null ? encounters.PlayerDefense : 0f;
-        defText.text = "Himoya " + Mathf.RoundToInt(def);
+        // o'yinchi
+        if (pPortrait.sprite == null)
+        {
+            pPortrait.sprite = PlayerPortrait.For(inventory);
+            pPortrait.enabled = pPortrait.sprite != null;
+        }
+        if (stats != null) pHp.text = Mathf.CeilToInt(stats.health) + " / " + Mathf.RoundToInt(stats.maxHealth);
+        float defense = encounters != null ? encounters.PlayerDefense : 0f;
+        pDef.text = Mathf.RoundToInt(defense).ToString();
         for (int i = 0; i < apDots.Count; i++) apDots[i].color = i < battle.AP ? ApOn : ApOff;
 
-        // qurollar
-        for (int i = 0; i < slotUis.Length; i++)
+        // qurollar: kartochka o'z nisbatini saqlaydi
+        float aspect = weaponSp != null ? weaponSp.rect.width / Mathf.Max(1f, weaponSp.rect.height) : 3f;
+        float w = weaponContent.rect.width;
+        for (int i = 0; i < slotUis.Count; i++)
         {
             var ui = slotUis[i];
-            if (ui == null || ui.name == null) continue;
+            if (w > 10f) ui.le.preferredHeight = w / aspect;
             string n, ammo;
             float mn, mx;
             int rng, cost;
@@ -223,15 +374,20 @@ public class BattleHud : MonoBehaviour
             else { n = "Musht"; mn = 3f; mx = 5f; rng = 1; cost = 2; ammo = null; }
 
             int ammoCount = (ammo != null && inventory != null) ? inventory.Count(ammo) : -1;
-            ui.name.text = (i + 1) + ". " + n;
-            ui.dmg.text = ammoCount == 0 ? "O'q yo'q: musht bilan" : string.Format("Zarar {0:0}-{1:0}", mn, mx);
             var si = inventory != null ? inventory.SlotItem(i) : null;
-            string anti = si != null && si.antiArmor ? "  |  zirhteshar" : "";
-            ui.info.text = "Masofa " + rng + "  |  " + cost + " ochko" + (ammoCount >= 0 ? "  |  o'q " + ammoCount : "") + anti;
-            ui.bg.color = i == battle.SelectedSlot ? UiKit.ActiveColor : UiKit.CardColor;
+            var sp = si != null ? IconDatabase.Item(si.id) : null;
+            ui.icon.sprite = sp;
+            ui.icon.enabled = sp != null;
+            ui.name.text = n + (si != null && si.antiArmor ? "  (zirhteshar)" : "");
+            ui.dmg.text = ammoCount == 0 ? "O'q yo'q: musht bilan" : string.Format("{0:0}-{1:0}   masofa {2}", mn, mx, rng);
+            ui.ammo.text = ammoCount >= 0 ? "O'q: " + ammoCount : "";
+            SetCost(ui, cost);
+            bool sel = i == battle.SelectedSlot;
+            ui.strip.enabled = sel;
+            ui.bg.color = sel ? new Color(1f, 0.95f, 0.8f) : (weaponSp != null ? new Color(0.85f, 0.85f, 0.85f) : new Color(0.15f, 0.15f, 0.12f, 0.95f));
         }
 
-        // dushmanlar
+        // raqiblar
         for (int i = 0; i < enemyUis.Count; i++)
         {
             EnemyDef d;
@@ -239,17 +395,10 @@ public class BattleHud : MonoBehaviour
             bool boss;
             battle.GetEnemy(i, out d, out hp, out boss);
             var ui = enemyUis[i];
-            float f = d.hp > 0f ? Mathf.Clamp01(hp / d.hp) : 0f;
-            ui.fill.anchorMax = new Vector2(f, 1f);
-            ui.hp.text = hp > 0f ? Mathf.CeilToInt(hp) + "/" + Mathf.RoundToInt(d.hp) : "o'ldi";
-            var c = ui.bg.color;
-            c.a = hp > 0f ? 1f : 0.35f;
-            ui.bg.color = c;
+            ui.hp.text = hp > 0f ? Mathf.CeilToInt(hp) + " / " + Mathf.RoundToInt(d.hp) : "o'ldi";
+            ui.group.alpha = hp > 0f ? 1f : 0.35f;
         }
 
-        var e = battle.Encounter;
-        titleText.text = e != null ? e.name + (e.boss ? "  (BOSS)" : "") : "";
-        msgText.text = battle.Message;
         endTurnBtn.interactable = battle.PlayerTurn && !battle.Busy;
     }
 }

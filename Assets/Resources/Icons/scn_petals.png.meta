@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: de28980525263d14ba49a389e0a10359
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -926293968767842707
+    second: scn_petals_0
+  - first:
+      213: -8743282105255898826
+    second: scn_petals_1
+  - first:
+      213: 3599914974966413480
+    second: scn_petals_2
+  - first:
+      213: -5444929652094367236
+    second: scn_petals_3
+  - first:
+      213: -796783631481475370
+    second: scn_petals_4
+  - first:
+      213: -4962070277876257314
+    second: scn_petals_5
+  - first:
+      213: 6977875021371888238
+    second: scn_petals_6
+  - first:
+      213: -3119161017540600766
+    second: scn_petals_7
+  - first:
+      213: 3795757649608528007
+    second: scn_petals_8
+  - first:
+      213: 3027852568451709693
+    second: scn_petals_9
+  - first:
+      213: 5080181244225822967
+    second: scn_petals_10
+  - first:
+      213: 2423322200212205724
+    second: scn_petals_11
+  - first:
+      213: 4851667971305609115
+    second: scn_petals_12
+  - first:
+      213: 7233197903787210067
+    second: scn_petals_13
+  - first:
+      213: -8045983256792111117
+    second: scn_petals_14
+  - first:
+      213: -2528651361557071348
+    second: scn_petals_15
+  - first:
+      213: 7620716014323027397
+    second: scn_petals_16
+  - first:
+      213: -6699330193370947964
+    second: scn_petals_17
+  - first:
+      213: -3676809735633444195
+    second: scn_petals_18
+  - first:
+      213: -9163069739511380138
+    second: scn_petals_19
+  - first:
+      213: -2331485866099711904
+    second: scn_petals_20
+  - first:
+      213: 9198407378982269754
+    second: scn_petals_21
+  - first:
+      213: -5578390677805890654
+    second: scn_petals_22
+  - first:
+      213: -8773085132522180722
+    second: scn_petals_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: scn_petals_0
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 363
+        width: 103
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d66810a0b842523f0800000000000000
+      internalID: -926293968767842707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_1
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 421
+        width: 76
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6315139cf3f99a680800000000000000
+      internalID: -8743282105255898826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_2
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 313
+        width: 62
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a87b78b89775f130800000000000000
+      internalID: 3599914974966413480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_3
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 236
+        width: 315
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf98ce37459bf64b0800000000000000
+      internalID: -5444929652094367236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_4
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 330
+        width: 77
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de63ba328141f4f0800000000000000
+      internalID: -796783631481475370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_5
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 339
+        width: 68
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edd69a85f5f232bb0800000000000000
+      internalID: -4962070277876257314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_6
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 316
+        width: 93
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6251ff8c5466d060800000000000000
+      internalID: 6977875021371888238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_7
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 262
+        width: 101
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c1f30a49386b4d0800000000000000
+      internalID: -3119161017540600766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_8
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 265
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7805366b87d3da430800000000000000
+      internalID: 3795757649608528007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_9
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 258
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa71d66ed7150a20800000000000000
+      internalID: 3027852568451709693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_10
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 260
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f0aea8fced608640800000000000000
+      internalID: 5080181244225822967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_11
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 222
+        width: 66
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9077f7a3be51a120800000000000000
+      internalID: 2423322200212205724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_12
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 152
+        width: 96
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b979fcd8056945340800000000000000
+      internalID: 4851667971305609115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_13
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 226
+        width: 28
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355365d9b2b716460800000000000000
+      internalID: 7233197903787210067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_14
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 230
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f76a2e7bdce65090800000000000000
+      internalID: -8045983256792111117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_15
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 228
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0a3599ebfc68ecd0800000000000000
+      internalID: -2528651361557071348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_16
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 203
+        width: 26
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cdcad7b6d832c960800000000000000
+      internalID: 7620716014323027397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_17
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 231
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48e53170fa23703a0800000000000000
+      internalID: -6699330193370947964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_18
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 189
+        width: 110
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92eed8a60959fcc0800000000000000
+      internalID: -3676809735633444195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_19
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 199
+        width: 66
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6570b44be9c36d080800000000000000
+      internalID: -9163069739511380138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_20
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 202
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060684025f5e4afd0800000000000000
+      internalID: -2331485866099711904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_21
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 205
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a33f193a6ce47af70800000000000000
+      internalID: 9198407378982269754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_22
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 183
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a3870feb339592b0800000000000000
+      internalID: -5578390677805890654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scn_petals_23
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 184
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f21c3cd8dbf3680800000000000000
+      internalID: -8773085132522180722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      scn_petals_0: -926293968767842707
+      scn_petals_1: -8743282105255898826
+      scn_petals_10: 5080181244225822967
+      scn_petals_11: 2423322200212205724
+      scn_petals_12: 4851667971305609115
+      scn_petals_13: 7233197903787210067
+      scn_petals_14: -8045983256792111117
+      scn_petals_15: -2528651361557071348
+      scn_petals_16: 7620716014323027397
+      scn_petals_17: -6699330193370947964
+      scn_petals_18: -3676809735633444195
+      scn_petals_19: -9163069739511380138
+      scn_petals_2: 3599914974966413480
+      scn_petals_20: -2331485866099711904
+      scn_petals_21: 9198407378982269754
+      scn_petals_22: -5578390677805890654
+      scn_petals_23: -8773085132522180722
+      scn_petals_3: -5444929652094367236
+      scn_petals_4: -796783631481475370
+      scn_petals_5: -4962070277876257314
+      scn_petals_6: 6977875021371888238
+      scn_petals_7: -3119161017540600766
+      scn_petals_8: 3795757649608528007
+      scn_petals_9: 3027852568451709693
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

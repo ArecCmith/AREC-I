@@ -14,6 +14,7 @@ public class GridBattle : MonoBehaviour
     public float cellSize = 1f;
     public int playerAP = 8;
     public int moveRange = 3;      // bir yurishda ko'pi bilan necha katak (qobiliyatlar oshiradi)
+    public Color groundTint = new Color(0.93f, 0.84f, 0.68f, 1f);   // jang maydoni qog'ozi rangi
     [Range(0f, 1f)] public float armorFactor = 0.2f;   // zirhli nishonga oddiy qurol zararining qancha qismi o'tadi
     public float stepTime = 0.12f;
     public float[] obstacleDensity = { 0.08f, 0.10f, 0.18f, 0.10f, 0.08f }; // cho'l, dasht, o'rmon, tundra, muz
@@ -42,6 +43,7 @@ public class GridBattle : MonoBehaviour
         new Color(0.88f, 0.92f, 0.96f)
     };
 
+    static readonly string[] BiomeKeys = { "desert", "steppe", "forest", "tundra", "ice" };
     static readonly Color MoveColor = new Color(0.4f, 1f, 0.4f, 0.35f);
     static readonly Color PaidMoveColor = new Color(0.4f, 1f, 0.4f, 0.15f);   // yurish ochko talab qiladi
     static readonly Color HitColor = new Color(1f, 0.25f, 0.2f, 0.55f);
@@ -77,6 +79,7 @@ public class GridBattle : MonoBehaviour
 
     GameObject root;
     Transform playerTr;
+    Transform groundTr;   // jang maydoni fon rasmi
     SpriteRenderer playerImg;
     readonly List<GameObject> highlights = new List<GameObject>();
     int[] reach;
@@ -499,13 +502,31 @@ public class GridBattle : MonoBehaviour
         return go;
     }
 
+    // to'siq yoki bezak: rasmi bo'lsa rasm, bo'lmasa avvalgi shakl
     void MakeScenery(SceneryDef s, Vector3 pos, int order)
     {
+        bool obstacle = order >= 23;
+        var sp = IconDatabase.Load("Icons/scn_" + s.id);
+        if (sp != null)
+        {
+            var go = new GameObject(s.name);
+            go.transform.SetParent(root.transform, false);
+            go.transform.position = pos;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sp;
+            sr.sortingOrder = order;
+            // bezaklar xira chizma kabi, to'siqlar aniq
+            sr.color = obstacle ? Color.white : new Color(0.55f, 0.45f, 0.32f, 0.55f);
+            var b = sp.bounds.size;
+            float size = (obstacle ? 1.05f : 0.8f) * cellSize * Mathf.Max(0.6f, s.scale);
+            go.transform.localScale = Vector3.one * (size / Mathf.Max(b.x, b.y, 1e-4f));
+            return;
+        }
         bool round = s.shape == "round";
-        var go = MakeSprite(s.name, round ? circleSprite : squareSprite, s.color, pos, s.scale, order, root.transform);
+        var g = MakeSprite(s.name, round ? circleSprite : squareSprite, s.color, pos, s.scale, order, root.transform);
         if (s.shape == "tall")
-            go.transform.localScale = new Vector3(0.45f * s.scale * cellSize,
-                                                  Mathf.Min(0.95f, s.scale * 1.4f) * cellSize, 1f);
+            g.transform.localScale = new Vector3(0.45f * s.scale * cellSize,
+                                                 Mathf.Min(0.95f, s.scale * 1.4f) * cellSize, 1f);
     }
 
     Transform MakeToken(string n, Vector3 pos, Color ring, Color fill, float size)
@@ -522,27 +543,65 @@ public class GridBattle : MonoBehaviour
     {
         root = new GameObject("Battle");
         Color g = GroundColors[biome];
-
-        var bg = MakeSprite("bg", squareSprite, new Color(g.r * 0.55f, g.g * 0.55f, g.b * 0.55f, 1f),
-                            new Vector3(origin.x, origin.y, 0f), 1f, 19, root.transform);
-        bg.transform.localScale = new Vector3(W * cellSize + 0.2f, H * cellSize + 0.2f, 1f);
+        var groundSp = IconDatabase.Load("Icons/battle_bg_" + BiomeKeys[biome]) ?? IconDatabase.Load("Icons/battle_bg");
+        if (groundSp != null)
+        {
+            // qog'ozga chizilgan yer: kataklar ko'rinmaydi
+            var ground = new GameObject("ground");
+            ground.transform.SetParent(root.transform, false);
+            ground.transform.position = new Vector3(origin.x, origin.y, 0f);
+            var gsr = ground.AddComponent<SpriteRenderer>();
+            gsr.sprite = groundSp;
+            gsr.sortingOrder = 19;
+            groundTr = ground.transform;
+            var gb = groundSp.bounds.size;
+            ground.transform.localScale = new Vector3((W * cellSize + 0.6f) / Mathf.Max(gb.x, 1e-4f),
+                                                      (H * cellSize + 0.6f) / Mathf.Max(gb.y, 1e-4f), 1f);
+        }
+        else
+        {
+            var bg = MakeSprite("bg", squareSprite, new Color(g.r * 0.55f, g.g * 0.55f, g.b * 0.55f, 1f),
+                                new Vector3(origin.x, origin.y, 0f), 1f, 19, root.transform);
+            bg.transform.localScale = new Vector3(W * cellSize + 0.2f, H * cellSize + 0.2f, 1f);
+        }
 
         for (int y = 0; y < H; y++)
         {
             for (int x = 0; x < W; x++)
             {
-                float v = ((x + y) % 2 == 0) ? 1f : 0.94f;
-                MakeSprite("cell", squareSprite, new Color(g.r * v, g.g * v, g.b * v, 1f),
-                           CellPos(x, y), 0.95f, 20, root.transform);
-
+                if (groundSp == null)
+                {
+                    float v = ((x + y) % 2 == 0) ? 1f : 0.94f;
+                    MakeSprite("cell", squareSprite, new Color(g.r * v, g.g * v, g.b * v, 1f),
+                               CellPos(x, y), 0.95f, 20, root.transform);
+                }
                 int c = y * W + x;
                 if (decorDef[c] != null) MakeScenery(decorDef[c], CellPos(x, y), 21);
                 if (obstacleDef[c] != null) MakeScenery(obstacleDef[c], CellPos(x, y), 23);
             }
         }
 
-        MakeSprite("exit", squareSprite, new Color(0.95f, 0.78f, 0.2f, 1f),
-                   CellPos(exitX, exitY), 0.95f, 21, root.transform);
+        // chiqish: eshik belgisi
+        var exitSp = IconDatabase.Load("Icons/ui_icon_arrow");
+        if (exitSp != null)
+        {
+            var ex = new GameObject("exit");
+            ex.transform.SetParent(root.transform, false);
+            ex.transform.position = CellPos(exitX, exitY);
+            var esr = ex.AddComponent<SpriteRenderer>();
+            esr.sprite = exitSp;
+            esr.sortingOrder = 22;
+            esr.color = new Color(0.45f, 0.3f, 0.15f, 1f);   // qog'oz fonda ko'rinishi uchun to'q jigarrang
+            esr.flipX = exitX < W / 2;                         // maydondan tashqariga qaraydi
+            var eb = exitSp.bounds.size;
+            ex.transform.localScale = Vector3.one * (0.9f * cellSize / Mathf.Max(eb.x, eb.y, 1e-4f));
+            MakeSprite("exitGlow", squareSprite, new Color(0.95f, 0.78f, 0.3f, 0.35f), CellPos(exitX, exitY), 0.95f, 21, root.transform);
+        }
+        else
+        {
+            MakeSprite("exit", squareSprite, new Color(0.95f, 0.78f, 0.2f, 1f),
+                       CellPos(exitX, exitY), 0.95f, 21, root.transform);
+        }
 
         var pSprite = PlayerAvatar.SpriteFor(Inv);
         if (pSprite != null)
@@ -675,6 +734,13 @@ public class GridBattle : MonoBehaviour
 
     [Header("Jang ekrani")]
     public float sideFrac = 0.24f;   // chap va o'ng panellar ekranning qancha qismini egallaydi
+    [HideInInspector] public Rect viewRect;   // jang maydoni ko'rinadigan deraza (BattleHud o'rnatadi)
+
+    public void SetViewport(Rect r)
+    {
+        viewRect = r;
+        if (active && cam != null) FitCamera();
+    }
 
     Rect savedRect;
     Color savedBg;
@@ -698,13 +764,23 @@ public class GridBattle : MonoBehaviour
 
     void FitCamera()
     {
-        cam.rect = new Rect(sideFrac, 0f, 1f - 2f * sideFrac, 1f);
-        cam.backgroundColor = new Color(0.16f, 0.13f, 0.10f);
+        cam.rect = viewRect.width > 0f ? viewRect : new Rect(sideFrac, 0f, 1f - 2f * sideFrac, 1f);
+        cam.backgroundColor = groundTint * 0.8f;
         float aspect = cam.pixelHeight > 0 ? (float)cam.pixelWidth / cam.pixelHeight : 1f;
         float size = Mathf.Max(H * 0.52f, W * 0.52f / Mathf.Max(0.1f, aspect)) * cellSize;
         cam.transform.position = new Vector3(origin.x, origin.y, savedCamPos.z);
         cam.orthographicSize = size;
         if (camCtrl != null) camCtrl.enabled = false;   // jangda kamera qimirlamaydi
+                                                        // fon rasmi kamera ko'radigan butun derazani qoplaydi (chetlarda bo'sh joy qolmaydi)
+        if (groundTr != null)
+        {
+            var gsr = groundTr.GetComponent<SpriteRenderer>();
+            var gb = gsr.sprite.bounds.size;
+            float viewH = cam.orthographicSize * 2f;
+            float viewW = viewH * cam.aspect;
+            float k = Mathf.Max(viewW / Mathf.Max(gb.x, 1e-4f), viewH / Mathf.Max(gb.y, 1e-4f)) * 1.02f;
+            groundTr.localScale = new Vector3(k, k, 1f);
+        }
     }
 
     void RestoreCamera()
