@@ -404,8 +404,9 @@ MonoBehaviour:
   - rocket:30
   - body_armor:1
   - medkit:30
-  - armor:1
   - body_armor:1
+  - jacket:1
+  - fur_coat:1
   startWeapon: knife
   fistDamage: 4
   maxWeight: 30
