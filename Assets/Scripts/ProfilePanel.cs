@@ -120,9 +120,16 @@ public class ProfilePanel : MonoBehaviour
     void ApplyAbilities()
     {
         LoadAbilities();
-        float carry = 0f;
-        foreach (var a in abilities) if (AbilityOn(a) && a.effect == "carry") carry += a.value;
-        if (inventory != null) inventory.bonusCarry = carry;
+        AbilityBonus.Clear();
+        foreach (var a in abilities) if (AbilityOn(a)) AbilityBonus.Add(a.effect, a.value);
+
+        if (inventory != null) inventory.bonusCarry = AbilityBonus.Get("carry");
+        Inventory.SlotCount = Mathf.Clamp(3 + Mathf.RoundToInt(AbilityBonus.Get("weapon_slot")), 1, Inventory.MaxSlots);
+        if (stats != null)
+        {
+            stats.bonusFood = AbilityBonus.Get("max_food");
+            stats.bonusWater = AbilityBonus.Get("max_water");
+        }
     }
 
     static string TierName(string t)

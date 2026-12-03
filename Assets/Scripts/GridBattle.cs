@@ -12,7 +12,13 @@ public class GridBattle : MonoBehaviour
     [Header("Maydon")]
     public Vector2 origin = new Vector2(1000f, 0f);
     public float cellSize = 1f;
-    public int playerAP = 8;
+    public int playerAP = 6;       // boshlang'ich ochko uyalari
+    public int apRegen = 2;        // har raundda tiklanadigan ochko
+    bool firstTurn;
+    public int MaxAP { get { return playerAP + Mathf.RoundToInt(AbilityBonus.Get("ap_max")); } }
+    int ApRegen { get { return apRegen + Mathf.RoundToInt(AbilityBonus.Get("ap_regen")); } }
+    int MoveRange { get { return moveRange + Mathf.RoundToInt(AbilityBonus.Get("move_range")); } }
+    float abilityShield;
     public int moveRange = 3;      // bir yurishda ko'pi bilan necha katak (qobiliyatlar oshiradi)
     public Color groundTint = new Color(0.93f, 0.84f, 0.68f, 1f);   // jang maydoni qog'ozi rangi
     [Range(0f, 1f)] public float armorFactor = 0.2f;   // zirhli nishonga oddiy qurol zararining qancha qismi o'tadi
@@ -62,7 +68,7 @@ public class GridBattle : MonoBehaviour
     int ap;
     float armorShield, suitShield, shieldMax;
     bool suitHit;
-    public float Shield { get { return armorShield + suitShield; } }
+    public float Shield { get { return armorShield + suitShield + abilityShield; } }
     public float ShieldMax { get { return shieldMax; } }
 
     // zarba avval zirhga, keyin kostyumga, qolgani sog'liqqa
@@ -77,6 +83,12 @@ public class GridBattle : MonoBehaviour
             suitShield -= s;
             dmg -= s;
             suitHit = true;
+        }
+        if (dmg > 0f && abilityShield > 0f)
+        {
+            float q = Mathf.Min(abilityShield, dmg);
+            abilityShield -= q;
+            dmg -= q;
         }
         return dmg;
     }
@@ -152,6 +164,9 @@ public class GridBattle : MonoBehaviour
         if (Inv != null) Inv.BattleShield(out armorShield, out suitShield);
         shieldMax = armorShield + suitShield;
         suitHit = false;
+        abilityShield = AbilityBonus.Get("shield");
+        shieldMax += abilityShield;
+        firstTurn = true;
         biome = Mathf.Clamp(biomeIndex, 0, 4);
         regionId = region;
         W = e.gridW;
@@ -392,6 +407,23 @@ public class GridBattle : MonoBehaviour
                            origin.y + (y - (H - 1) * 0.5f) * cellSize, 0f);
     }
 
+    // qurol turi (class=auto / pistol / sniper) bo'yicha qobiliyat bonuslari
+    static void ApplyWeaponBonus(ItemDef w, ref float mn, ref float mx, ref int rng)
+    {
+        if (w == null || string.IsNullOrEmpty(w.tags)) return;
+        string cls = null;
+        foreach (var t in w.tags.Split(';'))
+        {
+            string s = t.Trim();
+            if (s.StartsWith("class=")) cls = s.Substring(6);
+        }
+        if (cls == null) return;
+        float k = 1f + AbilityBonus.Get("dmg_" + cls) / 100f;
+        mn *= k;
+        mx *= k;
+        rng += Mathf.RoundToInt(AbilityBonus.Get("range_" + cls));
+    }
+
     // ---------- qurol ----------
 
     void GetWeapon(out string name, out float mn, out float mx, out int rng, out int cost, out string ammo)
@@ -400,7 +432,7 @@ public class GridBattle : MonoBehaviour
         if (inv != null)
         {
             inv.GetSlotWeapon(selectedSlot, out name, out mn, out mx, out rng, out cost, out ammo);
-            if (ammo == null || inv.Count(ammo) > 0) return;
+            if (ammo == null || inv.Count(ammo) > 0) { ApplyWeaponBonus(inv.SlotItem(selectedSlot), ref mn, ref mx, ref rng); return; }
             name = "Musht (o'q yo'q)";
         }
         else
@@ -736,7 +768,7 @@ public class GridBattle : MonoBehaviour
         {
             for (int c = 0; c < W * H; c++)
             {
-                if (reach[c] <= 0 || reach[c] > moveRange || ap < MoveCost()) continue;
+                if (reach[c] <= 0 || reach[c] > MoveRange || ap < MoveCost()) continue;
                 PlaceHighlight(idx++, CellPos(c % W, c / W), freeMoveUsed ? PaidMoveColor : MoveColor);
             }
 
@@ -846,7 +878,8 @@ public class GridBattle : MonoBehaviour
 
     void StartPlayerTurn()
     {
-        ap = playerAP;
+        ap = firstTurn ? MaxAP : Mathf.Min(MaxAP, ap + ApRegen);
+        firstTurn = false;
         freeMoveUsed = false;
         playerTurn = true;
         petPhase = false;
@@ -991,6 +1024,12 @@ public class GridBattle : MonoBehaviour
             }
             else
             {
+                yield return Lunge(u.tr, playerTr.position);
+                if (Random.value * 100f < AbilityBonus.Get("dodge"))
+                {
+                    msg = u.def.name + " zarbasidan bo'yin tovladingiz";
+                    continue;
+                }
                 float dmg = Mathf.Max(1f, u.def.attack * Random.Range(0.8f, 1.2f));
                 totalDamage += dmg;
                 float toHp = AbsorbShield(dmg);
@@ -1343,7 +1382,7 @@ public class GridBattle : MonoBehaviour
         }
         int d = reach[c];
         if (d <= 0) { msg = "U yerga yo'l yo'q"; return; }
-        if (d > moveRange) { msg = "Bir yurishda ko'pi bilan " + moveRange + " katak yurish mumkin"; return; }
+        if (d > MoveRange) { msg = "Bir yurishda ko'pi bilan " + MoveRange + " katak yurish mumkin"; return; }
         int cost = MoveCost();
         if (ap < cost) { msg = "Ochko yetmaydi: yurish uchun 1 ochko kerak"; return; }
 

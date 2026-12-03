@@ -434,7 +434,8 @@ MonoBehaviour:
   spriteMaterial: {fileID: 2100000, guid: ebf243bbfcb47cd458baa80bef606083, type: 2}
   origin: {x: 1000, y: 0}
   cellSize: 1
-  playerAP: 8
+  playerAP: 6
+  apRegen: 2
   moveRange: 3
   groundTint: {r: 0.93, g: 0.84, b: 0.68, a: 1}
   armorFactor: 0.2

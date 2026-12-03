@@ -6,6 +6,9 @@ public class SurvivalStats : MonoBehaviour
 
     [Header("Ko'rsatkichlar")]
     public float maxValue = 100f;
+    [HideInInspector] public float bonusFood, bonusWater;   // qobiliyatlardan
+    public float MaxFood { get { return maxValue + bonusFood; } }
+    public float MaxWater { get { return maxValue + bonusWater; } }
     public float maxHealth = 100f;
     public string lastDamageSource = "";
 
@@ -139,8 +142,8 @@ public class SurvivalStats : MonoBehaviour
 
     public void Loot(float f, float w)
     {
-        food = Mathf.Min(maxValue, food + f);
-        water = Mathf.Min(maxValue, water + w);
+        food = Mathf.Min(MaxFood, food + f);
+        water = Mathf.Min(MaxWater, water + w);
     }
 
     public void SetNote(string n) { note = n; }
@@ -148,8 +151,8 @@ public class SurvivalStats : MonoBehaviour
     public void LoadState(float h, float f, float w, bool isDead)
     {
         health = Mathf.Clamp(h, 0f, maxHealth);
-        food = Mathf.Clamp(f, 0f, maxValue);
-        water = Mathf.Clamp(w, 0f, maxValue);
+        food = Mathf.Clamp(f, 0f, MaxFood);
+        water = Mathf.Clamp(w, 0f, MaxWater);
         dead = isDead || health <= 0f;
         if (travel != null) travel.locked = dead;
         note = dead ? "Siz halok bo'ldingiz" : "O'yin davom ettirildi";

@@ -18,6 +18,18 @@ public class GroundSystem : MonoBehaviour
 
     [Header("Qidirish")]
     public float searchDays = 0.25f;
+    [Header("Tun")]
+    public float startHour = 8f;        // o'yin 08:00 da boshlanadi
+    public float nightStart = 20f;
+    public float nightEnd = 6f;
+    public float nightSearchMul = 2f;   // tunda qidiruv vaqti necha baravar ko'p
+
+    public bool IsNight()
+    {
+        if (travel == null) return false;
+        float h = Mathf.Repeat(startHour + travel.Days * 24f, 24f);
+        return h >= nightStart || h < nightEnd;
+    }
     [Range(0f, 1f)] public float findChance = 0.85f;
     [Range(0f, 1f)] public float doubleChance = 0.2f;
 
@@ -407,7 +419,14 @@ public class GroundSystem : MonoBehaviour
     List<YieldEntry> Roll(ItemDef d)
     {
         var res = new List<YieldEntry>();
-        foreach (var y in Yields(d)) if (Random.value * 100f < y.chance) res.Add(y);
+        float meat = 1f + AbilityBonus.Get("meat_bonus") / 100f;
+        foreach (var y in Yields(d))
+        {
+            if (Random.value * 100f >= y.chance) continue;
+            int n = y.n;
+            if (y.id == "raw_meat" || y.id == "mutant_meat") n = Mathf.Max(1, Mathf.RoundToInt(n * meat));
+            res.Add(new YieldEntry { id = y.id, n = n, chance = y.chance });
+        }
         return res;
     }
 
@@ -925,7 +944,20 @@ public class GroundSystem : MonoBehaviour
     void DoSearch()
     {
         if (Busy()) { note = "Hozir mumkin emas"; return; }
-        if (city != null && city.HasSpot) { note = city.SearchSpot(); lastSig = null; return; }
+        bool night = IsNight();
+        if (night && AbilityBonus.Get("night_search") <= 0f)
+        {
+            note = "Tunda qidirib bo'lmaydi";
+            Toast.Show(note);
+            return;
+        }
+        if (city != null && city.HasSpot)
+        {
+            note = city.SearchSpot();
+            if (night) travel.AddDays(searchDays * (nightSearchMul - 1f));   // tunda qo'shimcha vaqt
+            lastSig = null;
+            return;
+        }
         int biome = travel.CurrentBiome;
         int cell = travel.PlayerCell;
         var found = new List<string>();
@@ -941,7 +973,8 @@ public class GroundSystem : MonoBehaviour
             }
         }
         note = found.Count > 0 ? "Topildi: " + string.Join(", ", found) : "Hech narsa topilmadi";
-        travel.AddDays(searchDays);
+        travel.AddDays(searchDays * (night ? nightSearchMul : 1f));
+        if (night) note += " (tunda sekinroq)";
         if (stats != null) stats.NotifySearched(biome);
     }
 

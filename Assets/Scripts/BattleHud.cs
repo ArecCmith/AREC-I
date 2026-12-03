@@ -39,6 +39,7 @@ public class BattleHud : MonoBehaviour
     Text pHp, pDef;
     Image pPortrait;
     readonly List<Image> apDots = new List<Image>();
+    RectTransform apRow;
     readonly List<SlotUi> slotUis = new List<SlotUi>();
     readonly List<EnemyUi> enemyUis = new List<EnemyUi>();
     Button endTurnBtn;
@@ -207,17 +208,8 @@ public class BattleHud : MonoBehaviour
         Rel(pPortrait.rectTransform, 0.08f, 0.04f, 0.92f, 0.96f);
         pHp = StatRow(body, 0.36f, 0.64f, 1f, 1f, "ui_icon_health", HpColor, 32);
         pDef = StatRow(body, 0.36f, 0.34f, 1f, 0.64f, "ui_icon_shield", DefColor, 32);
-        int maxAp = Mathf.Max(1, battle.playerAP);
-        var apRow = UiKit.NewRect("AP", body);
+        apRow = UiKit.NewRect("AP", body);
         Rel(apRow, 0.36f, 0.02f, 1f, 0.3f);
-        for (int i = 0; i < maxAp; i++)
-        {
-            var dot = UiKit.NewImage("ap" + i, apRow, ApOn, UiKit.Circle);
-            dot.preserveAspect = true;
-            dot.raycastTarget = false;
-            Rel(dot.rectTransform, (float)i / maxAp, 0f, (float)(i + 1) / maxAp, 1f);
-            apDots.Add(dot);
-        }
 
         // chap past: qurollar
         weaponContent = ScrollList(left.transform, Vector2.zero, Vector2.one,
@@ -243,6 +235,21 @@ public class BattleHud : MonoBehaviour
         endTurnBtn.colors = cb;
     }
     // ---------- ro'yxatlar ----------
+
+    void RebuildAp()
+    {
+        for (int i = apRow.childCount - 1; i >= 0; i--) Destroy(apRow.GetChild(i).gameObject);
+        apDots.Clear();
+        int maxAp = Mathf.Max(1, battle.MaxAP);
+        for (int i = 0; i < maxAp; i++)
+        {
+            var dot = UiKit.NewImage("ap" + i, apRow, ApOn, UiKit.Circle);
+            dot.preserveAspect = true;
+            dot.raycastTarget = false;
+            Rel(dot.rectTransform, (float)i / maxAp, 0f, (float)(i + 1) / maxAp, 1f);
+            apDots.Add(dot);
+        }
+    }
 
     void RebuildSlots()
     {
@@ -346,6 +353,7 @@ public class BattleHud : MonoBehaviour
             return;
         }
         if (inventory != null && inventory.IsOpen) inventory.Close();
+        if (apDots.Count != battle.MaxAP) RebuildAp();
         if (builtSlotCount != Inventory.SlotCount) RebuildSlots();
         if (builtEnemyCount != battle.EnemyCount) RebuildEnemies();
 

@@ -15,7 +15,7 @@ rifle_ammo,Miltiq o'qi,ammo,0,0,0,0,0,0,0,,0,0.03,0.2,0.3,0.3,0.3,0.1,1,,
 jacket,Kurtka,armor,0,0,0,0,0,0,0,,3,1.5,0.1,0.3,0.3,0.5,0.3,1,,slot=suit;shield=60
 fur_coat,Mo'yna po'stin,armor,0,0,0,0,0,0,0,,6,3.0,0,0,0.1,0.5,0.8,0.2,,slot=suit;shield=100
 rope,Arqon,misc,0,0,0,0,0,0,0,,0,0.5,0.3,0.5,0.5,0.3,0.1,1,,
-assault_rifle,Avtomat,weapon,0,0,0,14,20,5,3,rifle_ammo,0,3.0,0,0.02,0.02,0.02,0,0.05,,
+assault_rifle,Avtomat,weapon,0,0,0,14,20,5,3,rifle_ammo,0,3.0,0,0.02,0.02,0.02,0,0.05,,class=auto
 rpg,Granatomyot,weapon,0,0,0,60,90,5,6,rocket,0,6.0,0,0,0,0,0,0.04,,antiarmor
 rocket,Raketa,ammo,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0.12,,
 body_armor,Bronejilet,armor,0,0,0,0,0,0,0,,9,6.0,0,0,0,0,0,0.05,,slot=armor;shield=50

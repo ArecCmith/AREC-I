@@ -1,2 +1,22 @@
 id,name,tier,boss,effect,value,desc
+bear_hide,Ayiq terisi,bronze,brown_bear_boss,radprot,2,Radiatsiyadan himoya: +{0}%
+grizzly_step,Grizli qadami,silver,grizzly_boss,move_range,1,Bir yurishda: +{0} katak
+ice_king,Muz qiroli kuchi,gold,polar_bear_boss,weapon_slot,1,Qurol uyalari: +{0}
+wolf_back,Bo'ri yelkasi,bronze,black_wolf_boss,carry,10,Maksimal yuk: +{0} kg
+white_wolf_breath,Oq bo'ri nafasi,silver,white_wolf_boss,max_energy,25,Maksimal energiya: +{0}
+fox_hunger,Tulki ishtahasi,bronze,red_fox_boss,max_food,15,Maksimal ozuqa: +{0}
+fox_dodge,Tulki chaqqonligi,bronze,white_fox_boss,dodge,10,Zarbadan bo'yin tovlash: +{0}%
 strong_back,Kuchli yelka,bronze,rat_boss,carry,5,Maksimal yuk: +{0} kg
+ant_thirst,Chumoli sabri,bronze,black_ant_queen,max_water,15,Maksimal suv: +{0}
+ant_shell,Chumoli qobig'i,silver,red_ant_queen,shield,250,Jangda qo'shimcha qalqon: +{0}
+termite_will,Termit irodasi,gold,termite_queen,ap_regen,1,Har raundda ochko: +{0}
+bee_wings,Ari qanoti,bronze,honeybee_queen,travel_speed,5,Yurish tezligi: +{0}%
+wasp_sting,Ari nishi,silver,yellowjacket_queen,dmg_auto,10,Avtomatlar zarari: +{0}%
+hornet_eyes,Shershen ko'zi,silver,hornet_queen,night_search,1,Tunda ham qidirish mumkin (sekinroq)
+black_bee_heart,Qora ari yuragi,gold,black_bee_male,ap_max,3,Ochko uyalari: +{0}
+widow_bite,Qoraqurt chaqishi,bronze,black_widow_boss,dmg_pistol,5,To'pponchalar zarari: +{0}%
+tarantula_aim,Tarantul nigohi,silver,tarantula_boss,range_pistol,1,To'pponchalar masofasi: +{0}
+desert_butcher,Sahro qassobi,silver,camel_spider_boss,meat_bonus,50,Jasaddan go'sht: +{0}%
+scorpion_feast,Chayon to'qligi,bronze,yellow_scorpion_boss,max_food,20,Maksimal ozuqa: +{0}
+black_death_aim,Qora o'lim nishoni,gold,black_scorpion_boss,dmg_sniper,30,Snayperlar zarari: +{0}%
+scorpion_god,Chayonlar xudosi qudrati,gold,blue_scorpion_boss,ap_regen,2,Har raundda ochko: +{0}

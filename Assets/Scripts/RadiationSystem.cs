@@ -8,6 +8,7 @@ public class RadiationSystem : MonoBehaviour
     public ProgressionSystem progression;
     public GroundSystem ground;
     public GridBattle battle;
+    public Inventory inventory;
     public Transform mapQuad;   // BiomeGround
     public static RadiationSystem Instance { get; private set; }
     Color32[] idPx;
@@ -119,6 +120,8 @@ public class RadiationSystem : MonoBehaviour
         if (!Protected(cell))
         {
             float r = ZoneRate(cell);
+            float prot = AbilityBonus.Get("radprot") + (inventory != null ? inventory.RadProtection : 0f);
+            r *= 1f - Mathf.Clamp01(prot / 100f);
             if (r > 0f) stats.radiation += r * hours;
         }
         float f = Factor();
@@ -135,7 +138,7 @@ public class RadiationSystem : MonoBehaviour
         float f = Factor();
         float baseHp = progression != null ? progression.MaxHealthFor(progression.Level) : 100f;
         stats.maxHealth = Mathf.Max(1f, baseHp - healthPenalty * f);
-        stats.maxEnergy = Mathf.Max(1f, baseEnergy - energyPenalty * f);
+        stats.maxEnergy = Mathf.Max(1f, baseEnergy + AbilityBonus.Get("max_energy") - energyPenalty * f);
         if (stats.health > stats.maxHealth) stats.health = stats.maxHealth;
         if (stats.energy > stats.maxEnergy) stats.energy = stats.maxEnergy;
         if (battle != null && !battle.Active) battle.playerAP = Mathf.Max(1, baseAP - Mathf.RoundToInt(apPenalty * f));

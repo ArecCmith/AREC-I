@@ -43,6 +43,7 @@ public class TravelController : MonoBehaviour
     int pendingGoal = -1;
     List<int> path;
     bool moving;
+    bool pathBlocked;   // yo'l suvga yetib to'xtaydi
     int stepIndex;
     float progress;
     float days;
@@ -273,6 +274,7 @@ public class TravelController : MonoBehaviour
             s = biomeSpeed[b];
         }
         if (RoadSystem.Instance != null && RoadSystem.Instance.IsRoadCell(cell)) s *= RoadSystem.Instance.speedMul;
+        s *= 1f + AbilityBonus.Get("travel_speed") / 100f;
         return Mathf.Max(0.05f, s);
     }
 
@@ -298,6 +300,27 @@ public class TravelController : MonoBehaviour
     float Heuristic(int a, int b)
     {
         return EdgeKm(a, b) / (kmPerDay * maxSpeed);
+    }
+
+    // to'g'ri chiziq bo'ylab kataklar; suvga yetsa, undan oldin to'xtaydi
+    List<int> StraightPath(int start, int goal, out bool blocked)
+    {
+        blocked = false;
+        var res = new List<int> { start };
+        int x0 = start % Cols, y0 = start / Cols, x1 = goal % Cols, y1 = goal / Cols;
+        int dx = Mathf.Abs(x1 - x0), dy = Mathf.Abs(y1 - y0);
+        int sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+        int err = dx - dy, x = x0, y = y0;
+        while (x != x1 || y != y1)
+        {
+            int e2 = 2 * err;
+            if (e2 > -dy) { err -= dy; x += sx; }
+            if (e2 < dx) { err += dx; y += sy; }
+            int c = y * Cols + x;
+            if (!land[c]) { blocked = true; break; }
+            res.Add(c);
+        }
+        return res;
     }
 
     List<int> FindPath(int start, int goal)
@@ -469,7 +492,6 @@ public class TravelController : MonoBehaviour
         foreach (var h in TapHooks) if (h(w)) return;
         int cell;
         if (!WorldToCell(w, out cell)) { msg = "Xarita tashqarisi"; return; }
-        if (!land[cell]) { msg = "Bu yerga borib bo'lmaydi (dengiz)"; return; }
         if (cell == playerCell) { msg = "Siz shu joydasiz"; return; }
 
         if (cell == pendingGoal && path != null)
@@ -482,15 +504,17 @@ public class TravelController : MonoBehaviour
             return;
         }
 
-        var p = FindPath(playerCell, cell);
-        if (p == null)
+        bool blocked;
+        var p = StraightPath(playerCell, cell, out blocked);
+        if (p.Count < 2)
         {
             ClearPreview();
-            msg = "Quruqlik orqali yo'l topilmadi";
+            Toast.Show("Oldinda suv bor");
             return;
         }
         pendingGoal = cell;
         path = p;
+        pathBlocked = blocked;
         DrawPath();
         float d, km;
         Measure(path, out d, out km);
@@ -513,6 +537,8 @@ public class TravelController : MonoBehaviour
         moving = false;
         ClearPreview();
         msg = "Yetib keldingiz";
+        if (pathBlocked) Toast.Show("Oldinda suv bor");
+        pathBlocked = false;
     }
 
     void HandleStopTap()
