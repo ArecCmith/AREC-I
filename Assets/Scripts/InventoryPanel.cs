@@ -17,20 +17,19 @@ public class InventoryPanel : MonoBehaviour
     public float topOffset = 110f;
     public float bottomOffset = 140f;
     public int columns = 7;
+    public int rows = 3;
     public Color paperTint = new Color(0.88f, 0.78f, 0.6f, 1f);
     public Color gridLine = new Color(0.35f, 0.25f, 0.15f, 0.45f);
 
-    static readonly string[] TabNames = { "Hammasi", "Ovqat", "Ichimlik", "Dori", "Qurol", "Kiyim", "Boshqa" };
-    static readonly string[] TabIcons = { "all", "food", "drink", "med", "weapon", "wear", "other" };
+    static readonly string[] TabNames = { "Hammasi", "Ovqat", "Dori", "Jihoz", "Boshqa" };
+    static readonly string[] TabIcons = { "all", "food", "pills", "wear", "other" };
     static readonly string[][] TabTypes =
     {
         null,
-        new[] { "food" },
-        new[] { "drink" },
+        new[] { "food", "drink" },
         new[] { "med" },
-        new[] { "weapon", "ammo" },
-        new[] { "armor" },
-        new[] { "misc" }
+        new[] { "weapon", "ammo", "armor" },
+        new[] { "misc", "building" }
     };
     static readonly Color Ink = new Color(0.22f, 0.16f, 0.10f, 1f);
     static readonly Color Cream = new Color(0.95f, 0.9f, 0.8f, 1f);
@@ -46,6 +45,11 @@ public class InventoryPanel : MonoBehaviour
     readonly List<Image> papers = new List<Image>();
     Sprite parchSp, cardSp, btnGreenSp, btnLightSp, btnFrameSp;
     int tab;
+    int page;
+    Image prevBtn, nextBtn;
+    Text pageText;
+    static readonly Color ArrowOn = new Color(0.45f, 0.3f, 0.15f, 1f);
+    static readonly Color ArrowOff = new Color(0.45f, 0.3f, 0.15f, 0.25f);
     string selectedId;
     string lastSig;
     GameObject equipBox;
@@ -220,47 +224,53 @@ public class InventoryPanel : MonoBehaviour
         panelRt = panel.rectTransform;
         ApplyPanel();
 
-        // tepa: bo'limlar belgilari
+        // tepa: bo'limlar (kichik, chapda) va o'ngda yuk
         var tabs = Paper("Tabs", panel.transform);
-        UiKit.Place(tabs.rectTransform, new Vector2(0f, 1f), new Vector2(0.65f, 1f), new Vector2(24f, -154f), new Vector2(-8f, -24f));
-        var hl = tabs.gameObject.AddComponent<HorizontalLayoutGroup>();
-        hl.padding = new RectOffset(26, 26, 16, 16);
-        hl.spacing = 14f;
+        UiKit.Place(tabs.rectTransform, new Vector2(0f, 1f), new Vector2(0.65f, 1f), new Vector2(24f, -114f), new Vector2(-8f, -24f));
+        var tabRow = UiKit.NewRect("TabRow", tabs.transform);
+        UiKit.Place(tabRow, Vector2.zero, new Vector2(0.7f, 1f), new Vector2(22f, 12f), new Vector2(0f, -12f));
+        var hl = tabRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+        hl.spacing = 10f;
         hl.childControlWidth = true;
         hl.childControlHeight = true;
-        hl.childForceExpandWidth = true;
+        hl.childForceExpandWidth = false;
         hl.childForceExpandHeight = true;
+        hl.childAlignment = TextAnchor.MiddleLeft;
         for (int i = 0; i < TabNames.Length; i++)
         {
-            var cb = UiKit.NewImage("Tab" + i, tabs.transform, cardSp != null ? Color.white : UiKit.CardColor, cardSp);
+            var cb = UiKit.NewImage("Tab" + i, tabRow, cardSp != null ? Color.white : UiKit.CardColor, cardSp);
             if (cardSp != null && cardSp.border != Vector4.zero) cb.type = Image.Type.Sliced;
+            cb.gameObject.AddComponent<LayoutElement>().preferredWidth = 66f;
             var b = cb.gameObject.AddComponent<Button>();
             b.targetGraphic = cb;
             int idx = i;
-            b.onClick.AddListener(() => { tab = idx; lastSig = null; });
+            b.onClick.AddListener(() => { tab = idx; page = 0; lastSig = null; });
             var ic = IconDatabase.Load("Icons/ui_cat_" + TabIcons[i]);
             if (ic != null)
             {
                 var img = UiKit.NewImage("Icon", cb.transform, Color.white, ic);
                 img.raycastTarget = false;
                 img.preserveAspect = true;
-                UiKit.Place(img.rectTransform, new Vector2(0.15f, 0.12f), new Vector2(0.85f, 0.88f), Vector2.zero, Vector2.zero);
+                UiKit.Place(img.rectTransform, new Vector2(0.12f, 0.12f), new Vector2(0.88f, 0.88f), Vector2.zero, Vector2.zero);
             }
             else
             {
-                var t = InkText("Name", cb.transform, 24, TextAnchor.MiddleCenter);
-                UiKit.Place(t.rectTransform, Vector2.zero, Vector2.one, new Vector2(4f, 4f), new Vector2(-4f, -4f));
+                var t = InkText("Name", cb.transform, 16, TextAnchor.MiddleCenter);
+                UiKit.Place(t.rectTransform, Vector2.zero, Vector2.one, new Vector2(2f, 2f), new Vector2(-2f, -2f));
                 t.text = TabNames[i];
             }
             tabBgs.Add(cb);
         }
+        weightText = InkText("Weight", tabs.transform, 28, TextAnchor.MiddleRight);
+        weightText.fontStyle = FontStyle.Bold;
+        UiKit.Place(weightText.rectTransform, new Vector2(0.6f, 0f), Vector2.one, Vector2.zero, new Vector2(-30f, 0f));
 
         // chap: narsalar
         var items = Paper("Items", panel.transform);
-        UiKit.Place(items.rectTransform, Vector2.zero, new Vector2(0.65f, 1f), new Vector2(24f, 24f), new Vector2(-8f, -164f));
+        UiKit.Place(items.rectTransform, Vector2.zero, new Vector2(0.65f, 1f), new Vector2(24f, 24f), new Vector2(-8f, -124f));
         var sr = items.gameObject.AddComponent<ScrollRect>();
         gridVp = UiKit.NewRect("Viewport", items.transform);
-        UiKit.Place(gridVp, Vector2.zero, Vector2.one, new Vector2(Pad, Pad), new Vector2(-Pad, -Pad));
+        UiKit.Place(gridVp, Vector2.zero, Vector2.one, new Vector2(Pad, 96f), new Vector2(-Pad, -Pad));
         gridVp.gameObject.AddComponent<RectMask2D>();
         content = UiKit.NewRect("Content", gridVp);
         content.anchorMin = new Vector2(0f, 1f);
@@ -277,7 +287,7 @@ public class InventoryPanel : MonoBehaviour
         sr.viewport = gridVp;
         sr.content = content;
         sr.horizontal = false;
-        sr.vertical = true;
+        sr.vertical = false;
         sr.movementType = ScrollRect.MovementType.Clamped;
         sr.scrollSensitivity = 30f;
 
@@ -285,9 +295,9 @@ public class InventoryPanel : MonoBehaviour
         var detail = Paper("Detail", panel.transform);
         UiKit.Place(detail.rectTransform, new Vector2(0.65f, 0f), Vector2.one, new Vector2(8f, 24f), new Vector2(-24f, -24f));
 
-        weightText = InkText("Weight", detail.transform, 30, TextAnchor.MiddleLeft);
-        weightText.fontStyle = FontStyle.Bold;
-        UiKit.Place(weightText.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(Pad, -110f), new Vector2(-140f, -30f));
+        detailName = InkText("Name", detail.transform, 36, TextAnchor.MiddleLeft);
+        detailName.fontStyle = FontStyle.Bold;
+        UiKit.Place(detailName.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(Pad, -110f), new Vector2(-140f, -30f));
 
         var close = UiKit.NewImage("Close", detail.transform, btnFrameSp != null ? Color.white : UiKit.ButtonColor, btnFrameSp);
         if (btnFrameSp != null && btnFrameSp.border != Vector4.zero) close.type = Image.Type.Sliced;
@@ -314,21 +324,17 @@ public class InventoryPanel : MonoBehaviour
         sep.raycastTarget = false;
         UiKit.Place(sep.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(Pad, -124f), new Vector2(-Pad, -122f));
 
-        detailName = InkText("Name", detail.transform, 36, TextAnchor.MiddleLeft);
-        detailName.fontStyle = FontStyle.Bold;
-        UiKit.Place(detailName.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(Pad, -190f), new Vector2(-Pad, -130f));
-
         detailIconBg = UiKit.NewImage("IconBg", detail.transform, cardSp != null ? Color.white : UiKit.CardColor, cardSp);
         if (cardSp != null && cardSp.border != Vector4.zero) detailIconBg.type = Image.Type.Sliced;
         detailIconBg.raycastTarget = false;
-        UiKit.PlaceFixed(detailIconBg.rectTransform, new Vector2(0f, 1f), new Vector2(Pad + 85f, -285f), new Vector2(170f, 170f));
+        UiKit.PlaceFixed(detailIconBg.rectTransform, new Vector2(0f, 1f), new Vector2(Pad + 85f, -215f), new Vector2(170f, 170f));
         detailIcon = UiKit.NewImage("BigIcon", detailIconBg.transform, Color.white, null);
         detailIcon.raycastTarget = false;
         detailIcon.preserveAspect = true;
         UiKit.Place(detailIcon.rectTransform, Vector2.zero, Vector2.one, new Vector2(12f, 12f), new Vector2(-12f, -12f));
 
         infoBox = UiKit.NewRect("InfoScroll", detail.transform);
-        UiKit.Place(infoBox, Vector2.zero, Vector2.one, new Vector2(Pad + 190f, 290f), new Vector2(-Pad, -200f));
+        UiKit.Place(infoBox, Vector2.zero, Vector2.one, new Vector2(Pad + 190f, 290f), new Vector2(-Pad, -130f));
         var isr = infoBox.gameObject.AddComponent<ScrollRect>();
         var ivp = UiKit.NewImage("Viewport", infoBox, new Color(0f, 0f, 0f, 0.001f), null);
         UiKit.Place(ivp.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
@@ -347,7 +353,13 @@ public class InventoryPanel : MonoBehaviour
         isr.content = irt;
         isr.horizontal = false;
         isr.movementType = ScrollRect.MovementType.Clamped;
-        isr.scrollSensitivity = 30f;
+        // sahifalash: pastki burchaklarda strelkalar, o'rtada sahifa raqami
+        var arrowSp = IconDatabase.Load("Icons/ui_icon_arrow");
+        prevBtn = PageArrow(items.transform, arrowSp, true);
+        nextBtn = PageArrow(items.transform, arrowSp, false);
+        pageText = InkText("Page", items.transform, 28, TextAnchor.MiddleCenter);
+        pageText.fontStyle = FontStyle.Bold;
+        UiKit.Place(pageText.rectTransform, new Vector2(0.35f, 0f), new Vector2(0.65f, 0f), new Vector2(0f, 26f), new Vector2(0f, 86f));
 
         noteText = InkText("Note", detail.transform, 26, TextAnchor.MiddleCenter);
         noteText.fontStyle = FontStyle.Bold;
@@ -370,7 +382,7 @@ public class InventoryPanel : MonoBehaviour
         // narsa tanlanmaganda: qahramon va uning jihozlari (faqat ko'rish uchun)
         var eq = UiKit.NewRect("Equipment", detail.transform);
         equipBox = eq.gameObject;
-        UiKit.Place(eq, Vector2.zero, Vector2.one, new Vector2(Pad, Pad), new Vector2(-Pad, -200f));
+        UiKit.Place(eq, Vector2.zero, Vector2.one, new Vector2(Pad, Pad), new Vector2(-Pad, -130f));
         avatarImg = UiKit.NewImage("Avatar", eq, Color.white, null);
         avatarImg.preserveAspect = true;
         avatarImg.raycastTarget = false;
@@ -382,6 +394,17 @@ public class InventoryPanel : MonoBehaviour
             float y1 = 0.98f - row * 0.33f;
             EquipSlot(eq, i, new Vector2(right ? 0.78f : 0f, y1 - 0.3f), new Vector2(right ? 1f : 0.22f, y1), EquipNames[i]);
         }
+    }
+    Image PageArrow(Transform parent, Sprite sp, bool left)
+    {
+        var img = UiKit.NewImage(left ? "Prev" : "Next", parent, ArrowOn, sp != null ? sp : UiKit.Circle);
+        img.preserveAspect = true;
+        UiKit.PlaceFixed(img.rectTransform, left ? Vector2.zero : new Vector2(1f, 0f), new Vector2(left ? 80f : -80f, 56f), new Vector2(96f, 64f));
+        if (left) img.rectTransform.localScale = new Vector3(-1f, 1f, 1f);   // chapga qaragan strelka
+        var b = img.gameObject.AddComponent<Button>();
+        b.targetGraphic = img;
+        b.onClick.AddListener(() => { page += left ? -1 : 1; lastSig = null; });
+        return img;
     }
     void EquipSlot(Transform parent, int idx, Vector2 aMin, Vector2 aMax, string caption)
     {
@@ -424,7 +447,7 @@ public class InventoryPanel : MonoBehaviour
     void FitGrid()
     {
         if (gridLayout == null || gridVp == null || columns <= 0) return;
-        float c = Mathf.Floor(gridVp.rect.width / columns);
+        float c = Mathf.Floor(Mathf.Min(gridVp.rect.width / columns, gridVp.rect.height / Mathf.Max(1, rows)));
         if (c > 20f && (Mathf.Abs(gridLayout.cellSize.x - c) > 0.5f || gridLayout.constraintCount != columns))
         {
             gridLayout.cellSize = new Vector2(c, c);
@@ -437,12 +460,22 @@ public class InventoryPanel : MonoBehaviour
 
         if (selectedId != null && inventory.Count(selectedId) <= 0) selectedId = null;
 
+        var list = new List<ItemDef>();
         foreach (var d in ItemDatabase.All)
-        {
-            int n = inventory.Count(d.id);
-            if (n <= 0 || !InTab(d)) continue;
-            MakeCard(d, n);
-        }
+            if (inventory.Count(d.id) > 0 && InTab(d)) list.Add(d);
+        int per = Mathf.Max(1, columns * rows);
+        int pages = Mathf.Max(1, (list.Count + per - 1) / per);
+        page = Mathf.Clamp(page, 0, pages - 1);
+        for (int i = page * per; i < Mathf.Min(list.Count, (page + 1) * per); i++)
+            MakeCard(list[i], inventory.Count(list[i].id));
+
+        prevBtn.gameObject.SetActive(pages > 1);
+        nextBtn.gameObject.SetActive(pages > 1);
+        prevBtn.color = page > 0 ? ArrowOn : ArrowOff;
+        nextBtn.color = page < pages - 1 ? ArrowOn : ArrowOff;
+        prevBtn.GetComponent<Button>().interactable = page > 0;
+        nextBtn.GetComponent<Button>().interactable = page < pages - 1;
+        pageText.text = pages > 1 ? (page + 1) + " / " + pages : "";
 
         for (int i = 0; i < tabBgs.Count; i++)
             tabBgs[i].color = i == tab ? new Color(1f, 0.92f, 0.6f) : (cardSp != null ? new Color(0.82f, 0.78f, 0.7f) : UiKit.CardColor);
@@ -673,7 +706,7 @@ public class InventoryPanel : MonoBehaviour
                 float l = spoilage.InventoryLeft(d.id);
                 if (l >= 0f) spoilSig += l.ToString("0.#");
             }
-        string sig = inventory.SaveString() + "|" + inventory.SlotsString() + "|" + inventory.EquipString() + "|" + tab + "|" + selectedId + "|" + spoilSig + "|" + (quick != null ? quick.SaveString() : "") + "|" + inventory.WearString();
+        string sig = inventory.SaveString() + "|" + inventory.SlotsString() + "|" + inventory.EquipString() + "|" + tab + "|" + selectedId + "|" + spoilSig + "|" + (quick != null ? quick.SaveString() : "") + "|" + inventory.WearString() + "|" + page;
         if (sig != lastSig)
         {
             lastSig = sig;
@@ -681,7 +714,7 @@ public class InventoryPanel : MonoBehaviour
         }
 
         float w = inventory.TotalWeight;
-        weightText.text = string.Format("Yuk: {0:0.0} / {1:0} kg", w, inventory.MaxWeight);
+        weightText.text = string.Format("{0:0.0} / {1:0} kg", w, inventory.MaxWeight);
         weightText.color = w > inventory.MaxWeight ? new Color(0.69f, 0.18f, 0.12f) : (parchSp != null ? Ink : UiKit.TextColor);
         noteText.text = "";   // amallar haqida yozuvlar hozircha ko'rsatilmaydi
     }

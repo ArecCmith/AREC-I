@@ -608,7 +608,8 @@ MonoBehaviour:
   city: {fileID: 1142506517}
   topOffset: 110
   bottomOffset: 140
-  columns: 7
+  columns: 8
+  rows: 3
   paperTint: {r: 0.88, g: 0.78, b: 0.6, a: 1}
   gridLine: {r: 0.35, g: 0.25, b: 0.15, a: 0.45}
 --- !u!114 &1142506504
