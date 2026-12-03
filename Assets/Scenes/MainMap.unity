@@ -294,6 +294,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SurvivalStats
   travel: {fileID: 1142506493}
   maxValue: 100
+  bonusFood: 0
+  bonusWater: 0
   maxHealth: 100
   lastDamageSource: 
   maxEnergy: 100
@@ -832,6 +834,18 @@ MonoBehaviour:
   cam: {fileID: 1519820420}
   markerMaterial: {fileID: 2100000, guid: ebf243bbfcb47cd458baa80bef606083, type: 2}
   searchDays: 0.25
+  woodBiomes: 0200000004000000
+  woodItem: wood
+  woodMin: 3
+  woodMax: 5
+  woodHours: 1
+  woodEnergy: 5
+  needAxe: 0
+  axeItem: axe
+  startHour: 8
+  nightStart: 20
+  nightEnd: 6
+  nightSearchMul: 2
   findChance: 0.85
   doubleChance: 0.2
   huntDays: 0.1
@@ -904,6 +918,7 @@ MonoBehaviour:
   progression: {fileID: 1142506507}
   ground: {fileID: 1142506511}
   battle: {fileID: 1142506498}
+  inventory: {fileID: 0}
   mapQuad: {fileID: 1876660667}
   noiseScale: 0.09
   threshold: 0.68
@@ -1718,7 +1733,7 @@ Transform:
   m_GameObject: {fileID: 1876660662}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.3, y: -0.3, z: 0}
+  m_LocalPosition: {x: -7.647, y: -0.161, z: 0}
   m_LocalScale: {x: 120, y: 60, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

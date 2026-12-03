@@ -140,12 +140,13 @@ public class ProfilePanel : MonoBehaviour
     void BuildAbilities()
     {
         LoadAbilities();
-        var cardSp = IconDatabase.Load("Icons/ui_medal_card");
         var cream = new Color(0.95f, 0.9f, 0.8f, 1f);
         int on = 0;
         foreach (var a in abilities)
         {
             bool unlocked = AbilityOn(a);
+            // daraja bo'yicha kartochka: ui_medal_card_silver / _gold, bo'lmasa bronza
+            var cardSp = IconDatabase.Load("Icons/ui_medal_card_" + a.tier) ?? IconDatabase.Load("Icons/ui_medal_card");
             if (unlocked) on++;
             var bg = UiKit.NewImage(a.id, gridContent, cardSp != null ? Color.white : new Color(0.45f, 0.12f, 0.1f, 1f), cardSp);
             if (!unlocked) bg.color = new Color(bg.color.r * 0.55f, bg.color.g * 0.55f, bg.color.b * 0.55f, 1f);
@@ -164,18 +165,19 @@ public class ProfilePanel : MonoBehaviour
             mf.aspectMode = AspectRatioFitter.AspectMode.HeightControlsWidth;
             mf.aspectRatio = 1f;
 
+            float dy = a.tier == "gold" ? -0.08f : 0f;   // oltin kartochkada mato pastroqda
             var title = UiKit.NewText("Title", bg.transform, 32, TextAnchor.MiddleLeft);
             title.fontStyle = FontStyle.Bold;
             title.color = unlocked ? cream : new Color(0.7f, 0.65f, 0.58f);
-            UiKit.Place(title.rectTransform, new Vector2(0.27f, 0.62f), new Vector2(0.97f, 0.92f), Vector2.zero, Vector2.zero);
+            UiKit.Place(title.rectTransform, new Vector2(0.27f, 0.62f + dy), new Vector2(0.97f, 0.92f + dy), Vector2.zero, Vector2.zero);
             title.text = a.name + "  (" + TierName(a.tier) + ")";
             var line = UiKit.NewImage("Line", bg.transform, new Color(0.9f, 0.75f, 0.5f, 0.5f), null);
             line.raycastTarget = false;
-            UiKit.Place(line.rectTransform, new Vector2(0.27f, 0.6f), new Vector2(0.8f, 0.6f), new Vector2(0f, -1f), new Vector2(0f, 1f));
+            UiKit.Place(line.rectTransform, new Vector2(0.27f, 0.6f + dy), new Vector2(0.8f, 0.6f + dy), new Vector2(0f, -1f), new Vector2(0f, 1f));
 
             var desc = UiKit.NewText("Desc", bg.transform, 26, TextAnchor.UpperLeft);
             desc.color = unlocked ? cream : new Color(0.7f, 0.65f, 0.58f);
-            UiKit.Place(desc.rectTransform, new Vector2(0.27f, 0.08f), new Vector2(0.97f, 0.56f), Vector2.zero, Vector2.zero);
+            UiKit.Place(desc.rectTransform, new Vector2(0.27f, 0.08f + dy), new Vector2(0.97f, 0.56f + dy), Vector2.zero, Vector2.zero);
             var boss = EncounterDatabase.GetEnemy(a.boss);
             desc.text = string.Format(a.desc, a.value) +
                         (unlocked ? "" : "\nOchiladi: " + (boss != null ? boss.name : a.boss) + " yengilganda");

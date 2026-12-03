@@ -170,3 +170,42 @@ blue_scorpion_boss_carcass,Chayonlar xudosi jasadi,misc,0,0,0,0,0,0,0,,0,80,0,0,
 rat_carcass,Kalamush jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:1@50;bone:1@50
 rat_mutant_carcass,Mutant kalamush jasadi,misc,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:1;bone:1
 rat_boss_carcass,Kalamushlar qiroli jasadi,misc,0,0,0,0,0,0,0,,0,30,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,mutant_meat:3;bone:3;leather:1
+dried_meat,Quritilgan go'sht,food,15,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0.3,,
+sausage,Kolbasa,food,75,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0.5,,
+stew,Tushonka,food,100,50,0,0,0,0,0,,0,0.6,0.2,0.3,0.3,0.3,0.2,0.8,,
+jam,Murabbo,food,50,20,0,0,0,0,0,,0,0.5,0,0,0,0,0,0.5,,energy=50
+pickles,Tuzlama,food,50,20,0,0,0,0,0,,0,0.7,0,0,0,0,0,0.5,,,-25
+condensed_milk,Quyultirilgan sut,food,50,0,0,0,0,0,0,,0,0.4,0.1,0.2,0.2,0.2,0.1,0.6,,
+canned_porridge,Bo'tqa konservasi,food,20,0,0,0,0,0,0,,0,0.4,0.2,0.3,0.3,0.3,0.2,0.8,,
+homemade_can,Uy konservasi,food,30,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,
+candy_apple,Olma qandi,food,10,0,0,0,0,0,0,,0,0.1,0,0,0,0,0,0,,energy=10
+chocolate,Shokolad,food,10,0,0,0,0,0,0,,0,0.1,0,0.1,0.1,0.1,0,0.8,,energy=10
+smoked_lard,Dudlangan salo,food,25,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,,-2
+stale_bread,Qotgan buxanka,food,10,-5,0,0,0,0,0,,0,0.3,0.2,0.3,0.2,0.2,0.1,1,,
+cooked_fish,Qovurilgan baliq,food,20,0,0,0,0,0,0,,0,0.4,0,0,0,0,0,0,,spoil=10
+dried_fish,Quritilgan baliq,food,10,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0.2,,
+mushroom,Qo'ziqorin,food,10,0,0,0,0,0,0,,0,0.1,0,0,2,1,0,0,,spoil=3,-1
+raspberry,Maymunjon,food,5,5,0,0,0,0,0,,0,0.1,0,0.5,1.5,0.3,0,0,,fruit;seed=raspberry_seeds;spoil=10;energy=5
+vegetables,Sabzavotlar,food,10,10,0,0,0,0,0,,0,0.5,0,0.5,0.3,0,0,0.5,,fruit;seed=vegetable_seeds;spoil=10
+spoiled_vegetables,Aynigan sabzavotlar,food,10,0,-5,0,0,0,0,,0,0.5,0,0,0,0,0,0,,
+honey,Asal,food,25,0,0,0,0,0,0,,0,0.5,0,0,0.2,0,0,0.2,,,-10
+cheese,Pishloq,food,50,0,0,0,0,0,0,,0,0.4,0,0,0,0,0,0.3,,energy=15
+potato,Kartoshka,food,5,0,0,0,0,0,0,,0,0.5,0,0.5,0.2,0.2,0,0.3,,fruit;seed=potato_seeds;spoil=10
+apple,Olma,food,10,3,0,0,0,0,0,,0,0.2,0,0.5,0.5,0,0,0.3,,fruit;seed=apple_seeds;spoil=10
+corn,Makkajo'xori,food,8,0,0,0,0,0,0,,0,0.3,0,0.8,0.2,0,0,0.2,,fruit;seed=corn_seeds;spoil=10
+sugar,Shakar,food,5,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0.6,,
+salt,Tuz,misc,0,0,0,0,0,0,0,,0,0.5,0.3,0.2,0,0,0,0.8,,
+buckwheat,Grechka,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0.6,,
+rice,Guruch,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0.6,,
+pasta,Makaron,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0.6,,
+flour,Un,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0.5,,
+cooked_buckwheat,Grechka bo'tqasi,food,40,10,10,0,0,0,0,,0,0.5,0,0,0,0,0,0,,spoil=5
+cooked_rice,Pishirilgan guruch,food,40,10,10,0,0,0,0,,0,0.5,0,0,0,0,0,0,,spoil=5
+cooked_pasta,Pishirilgan makaron,food,40,10,10,0,0,0,0,,0,0.5,0,0,0,0,0,0,,spoil=5
+flatbread,Patir,food,50,0,30,0,0,0,0,,0,0.4,0,0,0,0,0,0,,spoil=7
+dry_ration,Quruq paek,misc,0,0,0,0,0,0,0,,0,1.0,0.1,0.1,0.1,0.1,0.1,0.3,,pack=stew:1;canned_porridge:1;chocolate:1;stale_bread:1
+potato_seeds,Kartoshka urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=potato;yield=5
+apple_seeds,Olma urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=apple;yield=4
+corn_seeds,Makkajo'xori urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=corn;yield=4
+raspberry_seeds,Maymunjon urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=raspberry;yield=5
+vegetable_seeds,Sabzavot urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=vegetables;yield=5

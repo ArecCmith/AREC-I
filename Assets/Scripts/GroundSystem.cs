@@ -18,6 +18,14 @@ public class GroundSystem : MonoBehaviour
 
     [Header("Qidirish")]
     public float searchDays = 0.25f;
+    [Header("Daraxt kesish")]
+    public int[] woodBiomes = { 2 };   // faqat o'rmon
+    public string woodItem = "wood";
+    public int woodMin = 3, woodMax = 5;
+    public float woodHours = 1f;
+    public float woodEnergy = 5f;
+    public bool needAxe = true;
+    public string axeItem = "axe";
     [Header("Tun")]
     public float startHour = 8f;        // o'yin 08:00 da boshlanadi
     public float nightStart = 20f;
@@ -111,7 +119,7 @@ public class GroundSystem : MonoBehaviour
     bool open;
     string lastSig;
     string note = "";
-    GameObject root, fishBtn;
+    GameObject root, fishBtn, woodBtn;
     RectTransform content;
     Text titleText, findText, meetText, noteText;
 
@@ -944,15 +952,15 @@ public class GroundSystem : MonoBehaviour
     void DoSearch()
     {
         if (Busy()) { note = "Hozir mumkin emas"; return; }
-        bool night = IsNight();
-        if (night && AbilityBonus.Get("night_search") <= 0f)
-        {
-            note = "Tunda qidirib bo'lmaydi";
-            Toast.Show(note);
-            return;
-        }
         if (city != null && city.HasSpot)
         {
+            bool night = IsNight();
+            if (night && AbilityBonus.Get("night_search") <= 0f)
+            {
+                note = "Tunda shaharda qidirib bo'lmaydi";
+                Toast.Show(note);
+                return;
+            }
             note = city.SearchSpot();
             if (night) travel.AddDays(searchDays * (nightSearchMul - 1f));   // tunda qo'shimcha vaqt
             lastSig = null;
@@ -973,8 +981,7 @@ public class GroundSystem : MonoBehaviour
             }
         }
         note = found.Count > 0 ? "Topildi: " + string.Join(", ", found) : "Hech narsa topilmadi";
-        travel.AddDays(searchDays * (night ? nightSearchMul : 1f));
-        if (night) note += " (tunda sekinroq)";
+        travel.AddDays(searchDays);
         if (stats != null) stats.NotifySearched(biome);
     }
 
@@ -985,6 +992,33 @@ public class GroundSystem : MonoBehaviour
         if (e == null) { note = "Bu yerda ov qiladigan hech kim yo'q"; return; }
         travel.AddDays(huntDays);
         note = encounters.StartEncounterById(e.id, null) ? "Iz topdingiz: " + e.name : "Ov natija bermadi";
+    }
+
+    bool CanChopHere()
+    {
+        if (travel == null || (city != null && city.HasSpot)) return false;
+        int id = travel.CurrentBiomeId;
+        foreach (var b in woodBiomes) if (b == id) return true;
+        return false;
+    }
+
+    void DoChop()
+    {
+        if (Busy()) { note = "Hozir mumkin emas"; return; }
+        if (!CanChopHere()) { note = "Bu yerda daraxt yo'q"; return; }
+        if (needAxe && !inventory.Has(axeItem))
+        {
+            var a = ItemDatabase.Get(axeItem);
+            note = (a != null ? a.name : "Bolta") + " kerak";
+            return;
+        }
+        if (stats != null && stats.energy < woodEnergy) { note = "Energiya yetarli emas"; return; }
+        int n = Random.Range(woodMin, woodMax + 1);
+        AddToGround(travel.PlayerCell, woodItem, n);
+        if (stats != null) stats.energy = Mathf.Max(0f, stats.energy - woodEnergy);
+        travel.AddDays(woodHours / 24f);
+        var w = ItemDatabase.Get(woodItem);
+        note = "Daraxt kesildi: " + (w != null ? w.name : woodItem) + " x" + n;
     }
 
     void DoFish()
@@ -1218,6 +1252,10 @@ public class GroundSystem : MonoBehaviour
         var fb = Btn(right.transform, "Baliqchilik", DoFish, 30, btnLightSp, out t1);
         UiKit.Place(fb.rectTransform, new Vector2(0f, 0.17f), new Vector2(1f, 0.28f), new Vector2(36f, 0f), new Vector2(-36f, -4f));
         fishBtn = fb.gameObject;
+        Text t4;
+        var wb = Btn(right.transform, "Daraxt kesish", DoChop, 30, btnLightSp, out t4);
+        UiKit.Place(wb.rectTransform, new Vector2(0f, 0.17f), new Vector2(1f, 0.28f), new Vector2(36f, 0f), new Vector2(-36f, -4f));
+        woodBtn = wb.gameObject;
         var sb = Btn(right.transform, "Qidirish", DoSearch, 32, btnLightSp, out t2);
         UiKit.Place(sb.rectTransform, Vector2.zero, new Vector2(0.5f, 0.16f), new Vector2(36f, 36f), new Vector2(-6f, 0f));
         var hb = Btn(right.transform, "Ovlash", OpenHunt, 32, btnGreenSp, out t3);
@@ -1573,7 +1611,16 @@ public class GroundSystem : MonoBehaviour
         foreach (var p in papers) if (p != null && p.color != paperTint) p.color = paperTint;
         if (huntPopup.activeSelf) ApplyHunt();
 
-        fishBtn.SetActive(travel.NearWater(travel.PlayerCell));
+        bool fishOn = travel.NearWater(travel.PlayerCell), woodOn = CanChopHere();
+        fishBtn.SetActive(fishOn);
+        woodBtn.SetActive(woodOn);
+        bool both = fishOn && woodOn;
+        var frt = (RectTransform)fishBtn.transform;
+        var wrt = (RectTransform)woodBtn.transform;
+        frt.anchorMax = new Vector2(both ? 0.5f : 1f, 0.28f);
+        frt.offsetMax = new Vector2(both ? -6f : -36f, -4f);
+        wrt.anchorMin = new Vector2(both ? 0.5f : 0f, 0.17f);
+        wrt.offsetMin = new Vector2(both ? 6f : 36f, 0f);
         string sig = travel.PlayerCell + "|" + SaveString() + "|" + Mathf.CeilToInt(FireHoursLeft(travel.PlayerCell)) + "|" +
              selectedBuilding + "|" + PlantSig(travel.PlayerCell) + "|" + seedIndex + "|" + inventory.SaveString() + "|" + (city != null ? city.SpotSig() : "");
         if (sig != lastSig)
