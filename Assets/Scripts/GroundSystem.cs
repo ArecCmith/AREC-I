@@ -955,14 +955,24 @@ public class GroundSystem : MonoBehaviour
         if (city != null && city.HasSpot)
         {
             bool night = IsNight();
-            if (night && AbilityBonus.Get("night_search") <= 0f)
+            bool ability = AbilityBonus.Get("night_search") > 0f;
+            if (night && !ability && !inventory.LampReady)
             {
-                note = "Tunda shaharda qidirib bo'lmaydi";
+                note = "Tunda shaharda qidirish uchun chiroq kerak";
                 Toast.Show(note);
                 return;
             }
+            bool wasSearched = city.SpotSearched;
             note = city.SearchSpot();
-            if (night) travel.AddDays(searchDays * (nightSearchMul - 1f));   // tunda qo'shimcha vaqt
+            if (night && !wasSearched)
+            {
+                travel.AddDays(searchDays * (nightSearchMul - 1f));   // tunda sekinroq
+                if (!ability)
+                {
+                    string l = inventory.UseLampCharge();
+                    if (l != null) note += "\n" + l;
+                }
+            }
             lastSig = null;
             return;
         }

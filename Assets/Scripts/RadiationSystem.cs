@@ -130,6 +130,7 @@ public class RadiationSystem : MonoBehaviour
         if (!Protected(cell))
         {
             float r = NetRate(cell);
+            if (ZoneRate(cell) > 0f && inventory != null) inventory.ConsumeFilter(hours);
             if (r > 0f) stats.radiation += r * hours;
         }
         float f = Factor();

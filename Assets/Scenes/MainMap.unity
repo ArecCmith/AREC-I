@@ -414,6 +414,13 @@ MonoBehaviour:
   - military_backpack:1
   - military_armor:1
   - military_uniform:1
+  - dry_ration:1
+  - chocolate:2
+  - flashlight:1
+  - battery:2
+  - gas_mask:1
+  - gas_filter:1
+  - military_uniform:1
   startWeapon: knife
   fistDamage: 4
   maxWeight: 30
@@ -423,6 +430,7 @@ MonoBehaviour:
   suitDamagedWear: 0.05
   suitBrokenWear: 0.1
   repairCostFactor: 0.4
+  filterHours: 24
 --- !u!114 &1142506498
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1042,6 +1050,7 @@ MonoBehaviour:
   walkDaysPerRadius: 0.03
   carModels: car_sedan:40;car_pickup:25;car_minibus:15;car_truck:10;car_bus:10
   carSearchDays: 0.1
+  maxStacks: 10
   garageVehicles: hospital.ambulance=car_ambulance;fire_station.depot=car_firetruck;police.garage=car_police;military.garage=car_army_truck;bank.garage=car_cashvan;factory.garage=car_truck;garage=car_sedan|car_pickup
   healthPerPlate: 2
 --- !u!114 &1142506518

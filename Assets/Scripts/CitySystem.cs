@@ -47,6 +47,7 @@ public class CitySystem : MonoBehaviour
     [Header("Mashinalar")]
     public string carModels = "car_sedan:40;car_pickup:25;car_minibus:15;car_truck:10;car_bus:5";
     public float carSearchDays = 0.1f;
+    public int maxStacks = 10;   // binoda eng ko'p necha xil narsa (2 qator x 5)
     // qaysi garajdan qaysi mashina chiqadi (majmua.qism yoki bino), | bilan bir nechta variant
     public string garageVehicles = "hospital.ambulance=car_ambulance;fire_station.depot=car_firetruck;police.garage=car_police;" +
                                    "military.garage=car_army_truck;bank.garage=car_cashvan;factory.garage=car_truck;garage=car_sedan|car_pickup";
@@ -119,6 +120,7 @@ public class CitySystem : MonoBehaviour
         public SpriteRenderer sr;     // xiralashtirish uchun (majmua qismlarida yo'q)
         public Color baseColor = Color.white;
         public string vehicle;
+        public List<KeyValuePair<string, int>> contents;   // binoning ichidagi narsalar (soni bilan)
     }
 
     class City
@@ -1183,20 +1185,50 @@ public class CitySystem : MonoBehaviour
                    ".\nQidirsangiz, uni yaqindan ko'rib chiqasiz: yoqilg'i, ichidagi narsalar va ehtiyot qismlar." +
                    "\n\nQidirish vaqti: " + Mathf.Max(1, Mathf.RoundToInt(carSearchDays * 24f)) + " soat";
         }
-        var sb = new StringBuilder("Topilishi mumkin:\n");
-        foreach (var kv in s.loot)
+        var sb = new StringBuilder("Ichida:\n");
+        foreach (var kv in Contents(s))
         {
             var d = ItemDatabase.Get(kv.Key);
-            if (d != null) sb.Append(d.name + "  " + Mathf.RoundToInt(kv.Value) + "%\n");
-        }
-        if (s.vehicle != null)
-        {
-            var vd = ItemDatabase.Get(s.vehicle);
-            if (vd != null) sb.Append(vd.name + "  100%\n");
+            if (d != null) sb.Append(d.name + (kv.Value > 1 ? "  x" + kv.Value : "") + "\n");
         }
         sb.Append("\nQidirish vaqti: " + Mathf.Max(1, Mathf.RoundToInt(s.days * 24f)) + " soat");
         return sb.ToString();
     }
+
+    // binoning ichidagisi: har safar bir xil chiqadi (shahar va bino bo'yicha)
+    List<KeyValuePair<string, int>> Contents(Spot s)
+    {
+        if (s.contents != null) return s.contents;
+        var res = new List<KeyValuePair<string, int>>();
+        var rnd = new System.Random(Hash(current.s.id + ":" + s.key));
+        foreach (var kv in s.loot)
+        {
+            if (res.Count >= maxStacks) break;
+            if (rnd.NextDouble() * 100.0 >= kv.Value) continue;
+            var d = ItemDatabase.Get(kv.Key);
+            int n = d != null && d.type == "ammo" ? rnd.Next(5, 21) : rnd.Next(1, 4);
+            res.Add(new KeyValuePair<string, int>(kv.Key, n));
+        }
+        int guard = 0;
+        while (res.Count < Mathf.Min(s.min, maxStacks) && s.loot.Count > 0 && guard++ < 20)
+        {
+            string k = s.loot[rnd.Next(s.loot.Count)].Key;
+            if (!res.Exists(x => x.Key == k)) res.Add(new KeyValuePair<string, int>(k, rnd.Next(1, 3)));
+        }
+        if (s.vehicle != null && res.Count < maxStacks) res.Add(new KeyValuePair<string, int>(s.vehicle, 1));
+        s.contents = res;
+        return res;
+    }
+
+    // qidiruv oynasi uchun: tanlangan binoning ichidagisi (mashina yoki qidirilgan bo'lsa: null)
+    public List<KeyValuePair<string, int>> SpotContents()
+    {
+        var s = Cur;
+        if (s == null || s.car || Searched(current).Contains(s.key)) return null;
+        return Contents(s);
+    }
+
+    public bool SpotSearched { get { return HasSpot && Searched(current).Contains(Cur.key); } }
 
     string RollCar()
     {
@@ -1234,27 +1266,15 @@ public class CitySystem : MonoBehaviour
             return ItemDatabase.Get(s.vehicle).name + " topildi! Uni chap jadvalda bosing";
         }
 
-        var found = new List<string>();
-        foreach (var kv in s.loot) if (Random.value * 100f < kv.Value) found.Add(kv.Key);
-        while (found.Count > s.max) found.RemoveAt(Random.Range(0, found.Count));
-        int guard = 0;
-        while (found.Count < s.min && s.loot.Count > 0 && guard++ < 10)
-            found.Add(s.loot[Random.Range(0, s.loot.Count)].Key);
-
         var names = new List<string>();
-        foreach (var id in found)
+        foreach (var kv in Contents(s))
         {
-            ground.AddToGround(cell, id, 1);
-            names.Add(ItemDatabase.Get(id).name);
+            ground.AddToGround(cell, kv.Key, kv.Value);
+            names.Add(ItemDatabase.Get(kv.Key).name + (kv.Value > 1 ? " x" + kv.Value : ""));
         }
         travel.AddDays(s.days);
         if (stats != null) stats.NotifySearched(travel.CurrentBiome);
-        if (s.vehicle != null)
-        {
-            ground.AddToGround(cell, s.vehicle, 1);
-            names.Add(ItemDatabase.Get(s.vehicle).name);
-        }
-        return names.Count > 0 ? "Topildi: " + string.Join(", ", names) : "Hech narsa topilmadi";
+        return names.Count > 0 ? "Topildi: " + string.Join(", ", names) : "Bino bo'sh ekan";
     }
 
     // ---------- raqamlar albomi ----------

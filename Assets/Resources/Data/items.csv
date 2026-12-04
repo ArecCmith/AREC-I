@@ -203,7 +203,7 @@ cooked_buckwheat,Grechka bo'tqasi,food,40,10,10,0,0,0,0,,0,0.5,0,0,0,0,0,0,,spoi
 cooked_rice,Pishirilgan guruch,food,40,10,10,0,0,0,0,,0,0.5,0,0,0,0,0,0,,spoil=5
 cooked_pasta,Pishirilgan makaron,food,40,10,10,0,0,0,0,,0,0.5,0,0,0,0,0,0,,spoil=5
 flatbread,Patir,food,50,0,30,0,0,0,0,,0,0.4,0,0,0,0,0,0,,spoil=7
-dry_ration,Quruq paek,misc,0,0,0,0,0,0,0,,0,1.0,0.1,0.1,0.1,0.1,0.1,0.3,,pack=stew:1;canned_porridge:1;chocolate:1;stale_bread:1
+dry_ration,Quruq paek,food,0,0,0,0,0,0,0,,0,1.0,0.1,0.1,0.1,0.1,0.1,0.3,,pack=stew:1|canned_porridge:1|chocolate:1|stale_bread:1
 potato_seeds,Kartoshka urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=potato;yield=5
 apple_seeds,Olma urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=apple;yield=4
 corn_seeds,Makkajo'xori urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=corn;yield=4
@@ -289,7 +289,7 @@ needle,Igna,misc,0,0,0,0,0,0,0,,0,0.02,0.1,0.2,0.2,0.2,0.1,0.8,,tool
 cooking_pot,Qozon,misc,0,0,0,0,0,0,0,,0,1.5,0.05,0.2,0.1,0.1,0.05,0.5,,tool
 fishing_rod,Qarmoq,misc,0,0,0,0,0,0,0,,0,0.8,0.05,0.2,0.2,0.2,0.05,0.3,,tool
 encyclopedia,Ensiklopediya,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0.3,,xp=50
-dynamite,Qo'lbola dinamit,weapon,0,0,0,200,300,3,2,dynamite,0,0.5,0,0,0,0,0,0.05,,grenade
+dynamite,Qo'lbola dinamit,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0.05,,explosive
 car_battery,Akkumulyator,misc,0,0,0,0,0,0,0,,0,10.0,0,0.05,0,0.05,0,0.4,,
 generator,Generator,misc,0,0,0,0,0,0,0,,0,40.0,0,0,0,0,0,0.05,,
 welder,Svarka apparati,misc,0,0,0,0,0,0,0,,0,15.0,0,0,0,0,0,0.05,,tool

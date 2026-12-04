@@ -56,14 +56,17 @@ public class Inventory : MonoBehaviour
 
     [HideInInspector] public float bonusCarry;   // qobiliyatlardan
     public float MaxWeight { get { return maxWeight + EquipTagFloat("carry") + bonusCarry; } }
-    public float RadProtection { get { return Mathf.Clamp01(EquipTagFloat("radprot")); } }
+    public float RadProtection { get { return EquipTagFloat("radprot"); } }   // soatiga birlik
 
     float EquipTagFloat(string key)
     {
         float s = 0f;
         foreach (var kv in equip)
         {
-            string v = TagValue(ItemDatabase.Get(kv.Value), key);
+            var ed = ItemDatabase.Get(kv.Value);
+            string flt = TagValue(ed, "filter");
+            if (flt != null && !Has(flt)) continue;
+            string v = TagValue(ed, key);
             float f;
             if (v != null && float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out f)) s += f;
         }
@@ -253,7 +256,27 @@ public class Inventory : MonoBehaviour
             case "food":
             case "drink":
             case "med":
+                string pack = TagValue(d, "pack");
+                if (pack != null)
+                {
+                    Remove(d.id, 1);
+                    var got = new List<string>();
+                    foreach (var p in pack.Split('|'))
+                    {
+                        var kv = p.Split(':');
+                        int n = 1;
+                        if (kv.Length > 1) int.TryParse(kv[1], out n);
+                        var pd = ItemDatabase.Get(kv[0].Trim());
+                        if (pd == null) continue;
+                        Add(pd.id, n);
+                        got.Add(pd.name + (n > 1 ? " x" + n : ""));
+                    }
+                    note = d.name + " ochildi: " + string.Join(", ", got);
+                    break;
+                }
                 stats.Loot(d.food, d.water);
+                float en = TagNum(d, "energy");
+                if (en > 0f) stats.energy = Mathf.Min(stats.maxEnergy, stats.energy + en);
                 stats.radiation = Mathf.Max(0f, stats.radiation + d.rad);
                 if (d.health < 0f) { stats.lastDamageSource = d.name; stats.Damage(-d.health); }
                 else stats.health = Mathf.Min(stats.maxHealth, stats.health + d.health);
@@ -487,11 +510,80 @@ public class Inventory : MonoBehaviour
         return d.name + " ta'mirlandi: " + Mathf.RoundToInt(SuitMax(d.id)) + " / " + Mathf.RoundToInt(baseS);
     }
 
+    // ---------- chiroq va filtr ----------
+    readonly Dictionary<string, int> lampCharges = new Dictionary<string, int>();
+    [Header("Chiroq va filtr")]
+    public float filterHours = 24f;   // bitta filtr radiatsiyada necha soatga yetadi
+    float filterUsed;
+
+    static float TagNum(ItemDef d, string key)
+    {
+        float f;
+        string v = TagValue(d, key);
+        return v != null && float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out f) ? f : 0f;
+    }
+
+    public int LampCharges(string id)
+    {
+        int v;
+        return lampCharges.TryGetValue(id, out v) ? v : Mathf.RoundToInt(TagNum(ItemDatabase.Get(id), "charges"));
+    }
+
+    // chiroq bormi va zaryadi (yoki almashtirish uchun batareyka) bormi
+    public bool LampReady
+    {
+        get
+        {
+            string l = Equipped("lamp");
+            if (l == null) return false;
+            if (LampCharges(l) > 0) return true;
+            string b = TagValue(ItemDatabase.Get(l), "battery");
+            return b != null && Has(b);
+        }
+    }
+
+    // bitta binoni qidirishga bir zaryad; tugasa, batareyka o'zi almashtiriladi
+    public string UseLampCharge()
+    {
+        string l = Equipped("lamp");
+        if (l == null) return null;
+        var d = ItemDatabase.Get(l);
+        int c = LampCharges(l);
+        string msg = "";
+        if (c <= 0)
+        {
+            string b = TagValue(d, "battery");
+            if (b == null || !Has(b)) return null;
+            Remove(b, 1);
+            c = Mathf.RoundToInt(TagNum(d, "charges"));
+            msg = "Batareyka almashtirildi. ";
+        }
+        lampCharges[l] = c - 1;
+        return msg + d.name + ": " + (c - 1) + " zaryad qoldi";
+    }
+
+    // radioaktiv hududdagi vaqt protivogaz filtrini sarflaydi
+    public void ConsumeFilter(float hours)
+    {
+        string m = Equipped("mask");
+        if (m == null) return;
+        string f = TagValue(ItemDatabase.Get(m), "filter");
+        if (f == null || !Has(f)) return;
+        filterUsed += hours;
+        while (filterUsed >= filterHours && Has(f))
+        {
+            filterUsed -= filterHours;
+            Remove(f, 1);
+        }
+    }
+
     public string WearString()
     {
         var parts = new List<string>();
         foreach (var kv in armorLeft) parts.Add("a:" + kv.Key + "=" + kv.Value.ToString(CultureInfo.InvariantCulture));
         foreach (var kv in suitMax) parts.Add("s:" + kv.Key + "=" + kv.Value.ToString(CultureInfo.InvariantCulture));
+        foreach (var kv in lampCharges) parts.Add("l:" + kv.Key + "=" + kv.Value);
+        parts.Add("f:filter=" + filterUsed.ToString(CultureInfo.InvariantCulture));
         return string.Join(";", parts);
     }
 
@@ -499,6 +591,8 @@ public class Inventory : MonoBehaviour
     {
         armorLeft.Clear();
         suitMax.Clear();
+        lampCharges.Clear();
+        filterUsed = 0f;
         if (string.IsNullOrEmpty(s)) return;
         foreach (var part in s.Split(';'))
         {
@@ -508,6 +602,8 @@ public class Inventory : MonoBehaviour
             string id = part.Substring(2, eq - 2);
             if (part.StartsWith("a:")) armorLeft[id] = v;
             else if (part.StartsWith("s:")) suitMax[id] = v;
+            else if (part.StartsWith("l:")) lampCharges[id] = Mathf.RoundToInt(v);
+            else if (part.StartsWith("f:")) filterUsed = v;
         }
     }
     public string SlotsString() { return string.Join(",", slots); }
