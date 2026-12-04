@@ -411,6 +411,9 @@ MonoBehaviour:
   - jacket:1
   - fur_coat:1
   - flamethrower:1
+  - military_backpack:1
+  - military_armor:1
+  - military_uniform:1
   startWeapon: knife
   fistDamage: 4
   maxWeight: 30
