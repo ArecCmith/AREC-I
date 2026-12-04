@@ -210,7 +210,7 @@ corn_seeds,Makkajo'xori urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop
 raspberry_seeds,Maymunjon urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=raspberry;yield=5
 vegetable_seeds,Sabzavot urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=vegetables;yield=5
 soda,Gazli ichimlik,drink,0,20,0,0,0,0,0,,0,0.5,0.2,0.3,0.2,0.2,0.1,1.5,,energy=15
-coffee_beans,Qahva donasi,misc,0,0,0,0,0,0,0,,0,0.2,0,0.1,0.1,0.1,0,1,,
+coffee_beans,Qahva paketi,misc,0,0,0,0,0,0,0,,0,0.05,0,0.1,0.1,0.1,0,1.5,,
 coffee,Damlangan qahva,drink,0,15,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,energy=25;spoil=1
 tea_leaves,Quruq choy,misc,0,0,0,0,0,0,0,,0,0.1,0.1,0.2,0.1,0.1,0,1,,
 tea,Damlangan choy,drink,0,20,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,spoil=1,-10
@@ -319,10 +319,7 @@ spring,Prujina,misc,0,0,0,0,0,0,0,,0,0.1,0,0.05,0.05,0.05,0,0.6,,
 soap,Sovun,misc,0,0,0,0,0,0,0,,0,0.1,0,0.1,0.1,0.1,0,0.8,,
 duct_tape,Izolenta,misc,0,0,0,0,0,0,0,,0,0.1,0,0.1,0.1,0.1,0,0.8,,
 glue,Qo'lbola yelim,misc,0,0,0,0,0,0,0,,0,0.2,0,0,0,0,0,0,,
-dried_hide,Quritilgan teri,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0,,
-thick_pelt,Qalin po'st,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0,,
-tanned_leather,Oshlangan teri,misc,0,0,0,0,0,0,0,,0,0.8,0,0,0,0,0,0.1,,
-thick_leather,Qalin charm,misc,0,0,0,0,0,0,0,,0,1.5,0,0,0,0,0,0.05,,
+dried_hide,Ishlov berilgan teri,misc,0,0,0,0,0,0,0,,0,0.8,0,0,0,0,0,0.1,,
 tanning_solution,Oshlash eritmasi,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0,,
 black_chitin,Qora xitin,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,
 thread,Ip,misc,0,0,0,0,0,0,0,,0,0.05,0,0.2,0.2,0.2,0,1,,
