@@ -19,6 +19,16 @@ public class RadiationSystem : MonoBehaviour
     [Range(0f, 1f)] public float threshold = 0.68f;   // kattaroq = kamroq radioaktiv joy
     public float minRate = 0.2f;                      // soatiga
     public float maxRate = 1.0f;
+    public float radScale = 10f;   // hududlar radiatsiyasini kuchaytirish (soatiga birlik)
+
+    // kiyim, niqob va qobiliyat himoyasidan keyingi radiatsiya (soatiga)
+    public float NetRate(int cell)
+    {
+        float r = ZoneRate(cell) * radScale;
+        if (r <= 0f) return 0f;
+        float prot = AbilityBonus.Get("radprot") + (inventory != null ? inventory.RadProtection : 0f);
+        return Mathf.Max(0f, r - prot);
+    }
     public int seed = 7;
     public float placeRadiusKm = 80f;
 
@@ -119,9 +129,7 @@ public class RadiationSystem : MonoBehaviour
         int cell = travel.PlayerCell;
         if (!Protected(cell))
         {
-            float r = ZoneRate(cell);
-            float prot = AbilityBonus.Get("radprot") + (inventory != null ? inventory.RadProtection : 0f);
-            r *= 1f - Mathf.Clamp01(prot / 100f);
+            float r = NetRate(cell);
             if (r > 0f) stats.radiation += r * hours;
         }
         float f = Factor();
@@ -163,7 +171,7 @@ public class RadiationSystem : MonoBehaviour
 
         int cell = travel.PlayerCell;
         bool safe = Protected(cell);
-        float rate = safe ? 0f : ZoneRate(cell);
+        float rate = safe ? 0f : NetRate(cell);
         badge.text = "Radiatsiya: " + Mathf.FloorToInt(stats.radiation) +
                      (rate > 0f ? "   (+" + rate.ToString("0.0") + "/soat)" : safe ? "   (uyda himoya)" : "");
         badge.color = stats.radiation >= startDose ? new Color(1f, 0.35f, 0.3f)

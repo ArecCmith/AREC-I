@@ -209,3 +209,48 @@ apple_seeds,Olma urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=apple;
 corn_seeds,Makkajo'xori urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=corn;yield=4
 raspberry_seeds,Maymunjon urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=raspberry;yield=5
 vegetable_seeds,Sabzavot urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=vegetables;yield=5
+soda,Gazli ichimlik,drink,0,20,0,0,0,0,0,,0,0.5,0.2,0.3,0.2,0.2,0.1,1.5,,energy=15
+coffee_beans,Qahva donasi,misc,0,0,0,0,0,0,0,,0,0.2,0,0.1,0.1,0.1,0,1,,
+coffee,Damlangan qahva,drink,0,15,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,energy=25;spoil=1
+tea_leaves,Quruq choy,misc,0,0,0,0,0,0,0,,0,0.1,0.1,0.2,0.1,0.1,0,1,,
+tea,Damlangan choy,drink,0,20,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,spoil=1,-10
+cleansing_brew,Tozalovchi damlama,drink,0,10,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,spoil=3,-30
+milk,Sut,drink,0,15,5,0,0,0,0,,0,0.5,0,0.3,0.2,0.1,0,0.5,,spoil=5,-5
+apple_juice,Olma sharbati,drink,0,25,0,0,0,0,0,,0,0.5,0,0.1,0.1,0,0,1,,energy=10
+moonshine,Samogon,drink,0,5,0,0,0,0,0,,0,0.5,0,0.2,0.2,0.2,0.1,0.5,,,-10
+alcohol,Alkogol,drink,0,0,-10,0,0,0,0,,0,0.5,0,0.1,0.1,0.1,0,0.8,,,-20
+red_wine,Qizil vino,drink,0,10,0,0,0,0,0,,0,0.8,0,0.1,0.1,0,0,0.5,,,-50
+homemade_wine,Uy vinosi,drink,0,10,0,0,0,0,0,,0,0.8,0,0,0,0,0,0,,,-50
+whiskey,Viski,drink,0,5,0,0,0,0,0,,0,0.8,0,0,0,0,0,0.3,,,-25
+ice,Muz,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,1,4,0,,
+ointment,Malham,med,0,0,40,0,0,0,0,,0,0.1,0.1,0.3,0.3,0.2,0.1,1,,
+med_spirit,Tibbiy spirt,med,0,0,-15,0,0,0,0,,0,0.3,0,0.1,0.1,0.1,0,1,,,-25
+painkillers,Og'riq qoldiruvchi,med,0,0,15,0,0,0,0,,0,0.05,0.1,0.2,0.2,0.1,0.1,1.2,,
+activated_charcoal,Faollashtirilgan ko'mir,med,0,0,0,0,0,0,0,,0,0.05,0.1,0.2,0.2,0.1,0.1,1,,,-10
+antibiotics,Antibiotik,med,0,0,30,0,0,0,0,,0,0.05,0,0.1,0.1,0.1,0,0.6,,
+homemade_ammo,Qo'lbola o'q,ammo,0,0,0,0,0,0,0,,0,0.03,0.1,0.2,0.2,0.2,0.1,0.8,,
+pistol_ammo,To'pponcha o'qi,ammo,0,0,0,0,0,0,0,,0,0.02,0.1,0.2,0.2,0.2,0.1,1,,
+shotgun_ammo,Drobovik o'qi,ammo,0,0,0,0,0,0,0,,0,0.04,0.1,0.3,0.3,0.2,0.1,0.8,,
+auto_ammo,Avtomat o'qi,ammo,0,0,0,0,0,0,0,,0,0.03,0,0.1,0.1,0.1,0,0.5,,
+homemade_rocket,Qo'lbola raketa,ammo,0,0,0,0,0,0,0,,0,1.5,0,0,0,0,0,0.05,,
+gasoline,Benzin,misc,0,0,0,0,0,0,0,,0,1.0,0,0.1,0,0.1,0,0.5,,
+diesel,Dizel,misc,0,0,0,0,0,0,0,,0,1.0,0,0.1,0,0.1,0,0.4,,
+crossbow,Arbalet,weapon,0,0,0,20,30,3,1,arrow,0,2.0,0,0.05,0.05,0.05,0,0.1,,
+heavy_crossbow,Og'ir arbalet,weapon,0,0,0,45,65,3,1,arrow,0,4.0,0,0,0,0,0,0.04,,
+homemade_pistol,Qo'lbola to'pponcha,weapon,0,0,0,25,35,3,1,homemade_ammo,0,1.0,0,0.05,0.05,0.05,0,0.15,,class=pistol
+pistol,To'pponcha,weapon,0,0,0,45,65,3,1,pistol_ammo,0,1.0,0,0.02,0.02,0.02,0,0.1,,class=pistol
+homemade_shotgun,Qo'lbola drobovik,weapon,0,0,0,90,120,2,2,shotgun_ammo,0,3.0,0,0.03,0.03,0.03,0,0.08,,class=shotgun
+shotgun,Bir stvolli drobovik,weapon,0,0,0,170,200,2,2,shotgun_ammo,0,3.5,0,0.02,0.02,0.02,0,0.05,,class=shotgun
+flamethrower,Olov sochar,weapon,0,0,0,100,120,2,2,gasoline,0,8.0,0,0,0,0,0,0.02,,burn=30
+mp5,MP-5,weapon,0,0,0,70,100,3,2,pistol_ammo,0,2.5,0,0,0,0,0,0.04,,class=auto
+homemade_auto,Qo'lbola avtomat,weapon,0,0,0,90,120,4,2,homemade_ammo,0,3.5,0,0.02,0.02,0.02,0,0.05,,class=auto
+akm,AKM,weapon,0,0,0,120,140,4,2,auto_ammo,0,3.5,0,0,0,0,0,0.03,,class=auto
+homemade_rifle,Qo'lbola vintovka,weapon,0,0,0,90,120,6,3,homemade_ammo,0,4.0,0,0.02,0.02,0.02,0,0.04,,class=sniper
+svd,SVD,weapon,0,0,0,100,150,6,3,rifle_ammo,0,4.5,0,0,0,0,0,0.02,,class=sniper
+homemade_mg,Qo'lbola pulemyot,weapon,0,0,0,300,400,4,3,homemade_ammo,0,9.0,0,0,0,0,0,0.01,,class=mg
+machine_gun,Pulemyot,weapon,0,0,0,400,500,4,3,auto_ammo,0,10.0,0,0,0,0,0,0.01,,class=mg
+homemade_grenade,Qo'lbola granata,weapon,0,0,0,70,100,4,2,homemade_grenade,0,0.5,0,0.05,0.05,0.05,0,0.15,,grenade
+grenade,Granata,weapon,0,0,0,120,180,4,2,grenade,0,0.4,0,0.02,0.02,0.02,0,0.08,,grenade
+flash_grenade,Yorug'lik granatasi,weapon,0,0,0,5,10,4,2,flash_grenade,0,0.3,0,0.02,0.02,0.02,0,0.08,,grenade;flash=2
+homemade_launcher,Qo'lbola granatomyot,weapon,0,0,0,400,600,5,3,homemade_rocket,0,5.0,0,0,0,0,0,0.02,,grenade
+rpg7,RPG-7,weapon,0,0,0,700,1000,6,4,rocket,0,6.3,0,0,0,0,0,0.01,,antiarmor;grenade

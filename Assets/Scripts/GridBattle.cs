@@ -38,6 +38,9 @@ public class GridBattle : MonoBehaviour
         public Transform hpBg, hpFill;
         public SpriteRenderer img;   // dushman rasmi (bo'lmasa null)
         public bool escaped;   // jang maydonidan qochib ketdi
+        public int stun;          // necha raund o'tkazib yuboradi
+        public int burn;          // necha raund yonadi
+        public float burnDmg;
     }
 
     static readonly Color[] GroundColors =
@@ -66,6 +69,34 @@ public class GridBattle : MonoBehaviour
     SceneryDef[] decorDef;
     int plX, plY, exitX, exitY;
     int ap;
+    int blindRounds;            // raqiblar ko'r (yorug'lik granatasi)
+    public int burnRounds = 2;  // yonish davomiyligi
+
+    ItemDef SlotDef() { return Inv != null ? Inv.SlotItem(selectedSlot) : null; }
+
+    static bool WTag(ItemDef w, string tag)
+    {
+        if (w == null || string.IsNullOrEmpty(w.tags)) return false;
+        foreach (var t in w.tags.Split(';'))
+        {
+            string s = t.Trim();
+            if (s == tag || s.StartsWith(tag + "=")) return true;
+        }
+        return false;
+    }
+
+    static float WNum(ItemDef w, string key)
+    {
+        if (w == null || string.IsNullOrEmpty(w.tags)) return 0f;
+        foreach (var t in w.tags.Split(';'))
+        {
+            string s = t.Trim();
+            float v;
+            if (s.StartsWith(key + "=") && float.TryParse(s.Substring(key.Length + 1),
+                System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v)) return v;
+        }
+        return 0f;
+    }
     float armorShield, suitShield, shieldMax;
     bool suitHit;
     public float Shield { get { return armorShield + suitShield + abilityShield; } }
@@ -167,6 +198,7 @@ public class GridBattle : MonoBehaviour
         abilityShield = AbilityBonus.Get("shield");
         shieldMax += abilityShield;
         firstTurn = true;
+        blindRounds = 0;
         biome = Mathf.Clamp(biomeIndex, 0, 4);
         regionId = region;
         W = e.gridW;
@@ -451,7 +483,7 @@ public class GridBattle : MonoBehaviour
         int d = Cheb(plX, plY, u.x, u.y);
         if (d > rng) return false;
         if (u.def.flying) return rng > 1;   // uchayotganga faqat uzoq masofali qurol yetadi
-        return d <= 1 || LineOfSight(plX, plY, u.x, u.y);
+        return d <= 1 || WTag(SlotDef(), "grenade") || LineOfSight(plX, plY, u.x, u.y);
     }
 
     bool EnemyCanHit(BUnit u)
@@ -477,11 +509,13 @@ public class GridBattle : MonoBehaviour
         float mn, mx;
         int rng, cost;
         GetWeapon(out wName, out mn, out mx, out rng, out cost, out ammo);
+        var w = ammo != null && Inv != null && Inv.Count(ammo) > 0 ? SlotDef() : (ammo == null ? SlotDef() : null);
+        bool grenade = WTag(w, "grenade");
 
         int d = Cheb(plX, plY, u.x, u.y);
         if (d > rng) { msg = string.Format("Juda uzoq: {0} masofasi {1} katak", wName, rng); return; }
         if (u.def.flying && rng <= 1) { msg = "Uchayotgan nishonga yaqin qurol yetmaydi"; return; }
-        if (d > 1 && !u.def.flying && !LineOfSight(plX, plY, u.x, u.y)) { msg = "To'siq o'qni to'sib turibdi"; return; }
+        if (d > 1 && !u.def.flying && !grenade && !LineOfSight(plX, plY, u.x, u.y)) { msg = "To'siq o'qni to'sib turibdi"; return; }
         if (ap < cost) { msg = string.Format("Ochko yetmaydi: zarba uchun {0} kerak", cost); return; }
 
         if (ammo != null && (Inv == null || !Inv.Remove(ammo, 1)))
@@ -489,24 +523,44 @@ public class GridBattle : MonoBehaviour
             msg = "O'q tugadi";
             return;
         }
-
         ap -= cost;
-        float raw = Random.Range(mn, mx);
+
+        // granata: nishon va uning atrofidagi 8 katak
+        var targets = new List<BUnit>();
+        if (grenade) { foreach (var o in units) if (o.hp > 0f && Cheb(o.x, o.y, u.x, u.y) <= 1) targets.Add(o); }
+        else targets.Add(u);
+
         bool anti = Inv != null && Inv.SlotAntiArmor(selectedSlot);
-        bool weak = u.def.armored && !anti;
-        if (weak) raw *= armorFactor;
-        float dmg = Mathf.Max(1f, raw - u.def.defense);
-        u.hp -= dmg;
-        UpdateHpBar(u);
-        msg = string.Format("{0}: {1} ga {2:0} zarar", wName, u.def.name, dmg);
-        if (weak) msg += " (zirh! zirhteshar qurol kerak)";
-        if (u.hp <= 0f)
+        float burn = WNum(w, "burn");
+        float total = 0f;
+        int killed = 0;
+        foreach (var t in targets)
         {
-            u.hp = 0f;
-            if (u.tr != null) u.tr.gameObject.SetActive(false);
-            msg += ". " + u.def.name + " o'ldi";
-            if (owner != null) owner.ReportKill(u.def);
+            float raw = Random.Range(mn, mx);
+            if (t.def.armored) raw *= anti ? 2f : armorFactor;   // zirhteshar: +100%
+            float dmg = Mathf.Max(1f, raw - t.def.defense);
+            t.hp -= dmg;
+            total += dmg;
+            UpdateHpBar(t);
+            if (grenade) t.stun = Mathf.Max(t.stun, 1);
+            if (burn > 0f) { t.burn = burnRounds; t.burnDmg = burn; }
+            if (t.hp <= 0f)
+            {
+                t.hp = 0f;
+                if (t.tr != null) t.tr.gameObject.SetActive(false);
+                killed++;
+                if (owner != null) owner.ReportKill(t.def);
+            }
         }
+        if (WTag(w, "flash")) blindRounds = Mathf.Max(blindRounds, Mathf.RoundToInt(WNum(w, "flash")));
+
+        msg = targets.Count > 1
+            ? string.Format("{0}: {1} ta nishonga jami {2:0} zarar", wName, targets.Count, total)
+            : string.Format("{0}: {1} ga {2:0} zarar", wName, u.def.name, total);
+        if (u.def.armored && !anti) msg += " (zirh! zirhteshar qurol kerak)";
+        if (burn > 0f) msg += ", yonmoqda";
+        if (blindRounds > 0 && WTag(w, "flash")) msg += ", raqiblar ko'r bo'ldi";
+        if (killed > 0) msg += ". O'ldi: " + killed;
 
         if (AliveCount() == 0)
         {
@@ -854,6 +908,12 @@ public class GridBattle : MonoBehaviour
             foreach (var u in units)
             {
                 if (u.hp <= 0f) continue;
+                if (u.stun > 0)
+                {
+                    u.stun--;
+                    msg = u.def.name + " o'ziga kela olmayapti";
+                    continue;
+                }
                 int d = Cheb(plX, plY, u.x, u.y);
                 if (d < best) { best = d; near = u; }
             }
@@ -938,7 +998,27 @@ public class GridBattle : MonoBehaviour
         foreach (var u in order)
         {
             if (u.hp <= 0f) continue;
-
+            if (u.burn > 0)
+            {
+                u.burn--;
+                u.hp -= u.burnDmg;
+                UpdateHpBar(u);
+                msg = u.def.name + " yonmoqda: -" + Mathf.RoundToInt(u.burnDmg);
+                if (u.hp <= 0f)
+                {
+                    u.hp = 0f;
+                    if (u.tr != null) u.tr.gameObject.SetActive(false);
+                    if (owner != null) owner.ReportKill(u.def);
+                    continue;
+                }
+                yield return new WaitForSeconds(0.25f);
+            }
+            if (u.stun > 0)
+            {
+                u.stun--;
+                msg = u.def.name + " o'ziga kela olmayapti";
+                continue;
+            }
             // qochuvchi (tulki): sog'lig'i kam bo'lsa, chetga yugurib qochadi
             if (u.def.flee && u.hp <= u.def.hp * fleeHp)
             {
@@ -1025,6 +1105,11 @@ public class GridBattle : MonoBehaviour
             else
             {
                 yield return Lunge(u.tr, playerTr.position);
+                if (blindRounds > 0)
+                {
+                    msg = u.def.name + " ko'r bo'lib, mo'ljalga ola olmadi";
+                    continue;
+                }
                 if (Random.value * 100f < AbilityBonus.Get("dodge"))
                 {
                     msg = u.def.name + " zarbasidan bo'yin tovladingiz";
@@ -1046,6 +1131,7 @@ public class GridBattle : MonoBehaviour
             }
         }
 
+        if (blindRounds > 0) blindRounds--;
         busy = false;
         if (AliveCount() == 0)   // hammasi o'ldi yoki qochib ketdi
         {

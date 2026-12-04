@@ -410,6 +410,7 @@ MonoBehaviour:
   - body_armor:1
   - jacket:1
   - fur_coat:1
+  - flamethrower:1
   startWeapon: knife
   fistDamage: 4
   maxWeight: 30
@@ -456,6 +457,7 @@ MonoBehaviour:
   - 0.03
   tapMaxMove: 15
   tapMaxTime: 0.35
+  burnRounds: 2
   pet: {fileID: 1142506518}
   sideFrac: 0.24
   viewRect:
@@ -924,6 +926,7 @@ MonoBehaviour:
   threshold: 0.68
   minRate: 0.2
   maxRate: 1
+  radScale: 10
   seed: 7
   placeRadiusKm: 80
   startDose: 100
