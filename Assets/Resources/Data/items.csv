@@ -272,3 +272,63 @@ bag,Sumka,armor,0,0,0,0,0,0,0,,0,0.8,0,0.1,0.1,0.1,0,0.6,,slot=bag;carry=15
 travel_bag,Yo'l sumkasi,armor,0,0,0,0,0,0,0,,0,1.2,0,0.05,0.05,0.05,0,0.3,,slot=bag;carry=25
 tourist_backpack,Sayyoh ryukzagi,armor,0,0,0,0,0,0,0,,0,1.5,0,0.03,0.05,0.03,0,0.15,,slot=bag;carry=40
 military_backpack,Harbiy ryukzak,armor,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0.05,,slot=bag;carry=50
+gauze_mask,Doka niqob,armor,0,0,0,0,0,0,0,,0,0.1,0.1,0.3,0.2,0.2,0.1,1,,slot=mask;radprot=1
+respirator,Respirator,armor,0,0,0,0,0,0,0,,0,0.3,0,0.1,0.1,0.1,0,0.6,,slot=mask;radprot=3
+gas_mask,Protivogaz,armor,0,0,0,0,0,0,0,,0,1.0,0,0.05,0.05,0.05,0,0.3,,slot=mask;radprot=5;filter=gas_filter
+military_gas_mask,Harbiy protivogaz,armor,0,0,0,0,0,0,0,,0,1.2,0,0,0,0,0,0.08,,slot=mask;radprot=8;filter=gas_filter
+gas_filter,Niqob filtri,misc,0,0,0,0,0,0,0,,0,0.3,0,0.05,0.05,0.05,0,0.5,,
+flashlight,Fonar,armor,0,0,0,0,0,0,0,,0,0.5,0.05,0.1,0.1,0.1,0.05,0.6,,slot=lamp;charges=10;battery=battery
+headlamp,Peshona fonari,armor,0,0,0,0,0,0,0,,0,0.3,0,0.05,0.05,0.05,0,0.3,,slot=lamp;charges=15;battery=battery
+battery,Batareyka,misc,0,0,0,0,0,0,0,,0,0.05,0.1,0.2,0.2,0.2,0.1,1.2,,
+helicopter,Vertolyot,armor,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,slot=vehicle;carry=8000;speed=150;fuel=diesel;fuel100=25
+shovel,Belkurak,misc,0,0,0,0,0,0,0,,0,2.0,0.1,0.3,0.2,0.2,0.1,0.5,,tool
+crowbar,Lom,misc,0,0,0,0,0,0,0,,0,2.5,0.1,0.2,0.1,0.1,0.1,0.6,,tool
+tools,Asboblar to'plami,misc,0,0,0,0,0,0,0,,0,2.0,0.05,0.1,0.1,0.1,0,0.5,,tool
+hacksaw,Temir arra,misc,0,0,0,0,0,0,0,,0,0.6,0.05,0.1,0.1,0.1,0,0.5,,tool
+needle,Igna,misc,0,0,0,0,0,0,0,,0,0.02,0.1,0.2,0.2,0.2,0.1,0.8,,tool
+cooking_pot,Qozon,misc,0,0,0,0,0,0,0,,0,1.5,0.05,0.2,0.1,0.1,0.05,0.5,,tool
+fishing_rod,Qarmoq,misc,0,0,0,0,0,0,0,,0,0.8,0.05,0.2,0.2,0.2,0.05,0.3,,tool
+encyclopedia,Ensiklopediya,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0.3,,xp=50
+dynamite,Qo'lbola dinamit,weapon,0,0,0,200,300,3,2,dynamite,0,0.5,0,0,0,0,0,0.05,,grenade
+car_battery,Akkumulyator,misc,0,0,0,0,0,0,0,,0,10.0,0,0.05,0,0.05,0,0.4,,
+generator,Generator,misc,0,0,0,0,0,0,0,,0,40.0,0,0,0,0,0,0.05,,
+welder,Svarka apparati,misc,0,0,0,0,0,0,0,,0,15.0,0,0,0,0,0,0.05,,tool
+bellows,Temirchi damlari,misc,0,0,0,0,0,0,0,,0,5.0,0,0,0,0,0,0.03,,
+forge,Temirchi o'chog'i,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,
+broken_gas_engine,Buzilgan benzin dvigateli,misc,0,0,0,0,0,0,0,,0,50.0,0,0.05,0,0.05,0,0.2,,
+broken_diesel_engine,Buzilgan dizel dvigateli,misc,0,0,0,0,0,0,0,,0,70.0,0,0.05,0,0.05,0,0.15,,
+pistol_casing,To'pponcha gilzasi,misc,0,0,0,0,0,0,0,,0,0.01,0,0.1,0.1,0.1,0,0.6,,
+auto_casing,Avtomat gilzasi,misc,0,0,0,0,0,0,0,,0,0.01,0,0.1,0.1,0.1,0,0.5,,
+shotgun_casing,Drobovik gilzasi,misc,0,0,0,0,0,0,0,,0,0.02,0,0.1,0.1,0.1,0,0.5,,
+rifle_casing,Vintovka gilzasi,misc,0,0,0,0,0,0,0,,0,0.01,0,0.1,0.1,0.1,0,0.4,,
+primers,O'q kapsulalari,misc,0,0,0,0,0,0,0,,0,0.01,0,0.05,0.05,0.05,0,0.4,,
+matches,Gugurt,misc,0,0,0,0,0,0,0,,0,0.05,0.2,0.3,0.3,0.3,0.2,1.2,,
+raw_brick,Xom g'isht,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0,,
+cement,Sement,misc,0,0,0,0,0,0,0,,0,5.0,0,0,0,0,0,0.4,,
+sulfuric_acid,Sulfat kislotasi,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0.2,,
+saltpeter,Selitra,misc,0,0,0,0,0,0,0,,0,0.5,0.1,0.1,0,0,0,0.2,,
+sulfur,Oltingugurt,misc,0,0,0,0,0,0,0,,0,0.5,0.1,0.05,0,0,0,0.2,,
+lead,Qo'rg'oshin,misc,0,0,0,0,0,0,0,,0,1.0,0,0.05,0,0.05,0,0.4,,
+aluminum_ingot,Alyuminiy quymasi,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0.2,,
+iron_ingot,Temir quymasi,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0.15,,
+steel_ingot,Po'lat quymasi,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0.08,,
+iron_pipe,Temir truba,misc,0,0,0,0,0,0,0,,0,2.0,0,0.1,0,0.1,0,0.6,,
+nails,Mix,misc,0,0,0,0,0,0,0,,0,0.1,0.1,0.2,0.1,0.2,0,1,,
+wire_coil,Sim o'rami,misc,0,0,0,0,0,0,0,,0,1.0,0,0.1,0.05,0.1,0,0.6,,
+spring,Prujina,misc,0,0,0,0,0,0,0,,0,0.1,0,0.05,0.05,0.05,0,0.6,,
+soap,Sovun,misc,0,0,0,0,0,0,0,,0,0.1,0,0.1,0.1,0.1,0,0.8,,
+duct_tape,Izolenta,misc,0,0,0,0,0,0,0,,0,0.1,0,0.1,0.1,0.1,0,0.8,,
+glue,Qo'lbola yelim,misc,0,0,0,0,0,0,0,,0,0.2,0,0,0,0,0,0,,
+dried_hide,Quritilgan teri,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0,,
+thick_pelt,Qalin po'st,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0,,
+tanned_leather,Oshlangan teri,misc,0,0,0,0,0,0,0,,0,0.8,0,0,0,0,0,0.1,,
+thick_leather,Qalin charm,misc,0,0,0,0,0,0,0,,0,1.5,0,0,0,0,0,0.05,,
+tanning_solution,Oshlash eritmasi,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0,,
+black_chitin,Qora xitin,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,
+thread,Ip,misc,0,0,0,0,0,0,0,,0,0.05,0,0.2,0.2,0.2,0,1,,
+rag,Latta,misc,0,0,0,0,0,0,0,,0,0.2,0.2,0.3,0.3,0.3,0.2,1.5,,
+cable,Elektr simi,misc,0,0,0,0,0,0,0,,0,0.5,0,0.05,0,0.05,0,0.8,,
+electrode,Elektrod,misc,0,0,0,0,0,0,0,,0,0.1,0,0,0,0,0,0.3,,
+spark_plug,Svecha,misc,0,0,0,0,0,0,0,,0,0.1,0,0.05,0,0.05,0,0.5,,
+weapon_parts,Qurol ehtiyot qismlari,misc,0,0,0,0,0,0,0,,0,0.5,0,0.02,0.02,0.02,0,0.2,,
+rubber,Rezina,misc,0,0,0,0,0,0,0,,0,0.5,0,0.05,0,0.05,0,0.5,,
