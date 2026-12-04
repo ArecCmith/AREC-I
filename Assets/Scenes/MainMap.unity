@@ -421,6 +421,9 @@ MonoBehaviour:
   - gas_mask:1
   - gas_filter:1
   - military_uniform:1
+  - helicopter:1
+  - diesel:30000
+  - encyclopedia:1
   startWeapon: knife
   fistDamage: 4
   maxWeight: 30

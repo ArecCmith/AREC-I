@@ -121,6 +121,9 @@ public class GroundSystem : MonoBehaviour
     string note = "";
     GameObject root, fishBtn, woodBtn;
     RectTransform content;
+    Text leftTitle;
+    GameObject takeAllBtn;
+    bool insideMode;   // shahardagi bino ichi ko'rsatilmoqda
     Text titleText, findText, meetText, noteText;
 
     public bool IsOpen { get { return open; } }
@@ -1179,13 +1182,14 @@ public class GroundSystem : MonoBehaviour
         // chap qog'oz: shu joydagi narsalar
         var left = Paper("Items", panel.transform);
         UiKit.Place(left.rectTransform, Vector2.zero, new Vector2(0.62f, 1f), new Vector2(24f, 24f), new Vector2(-8f, -24f));
-        var leftTitle = InkText("LeftTitle", left.transform, 36, TextAnchor.MiddleLeft);
+        leftTitle = InkText("LeftTitle", left.transform, 36, TextAnchor.MiddleLeft);
         leftTitle.fontStyle = FontStyle.Bold;
         UiKit.Place(leftTitle.rectTransform, new Vector2(0f, 1f), new Vector2(0.6f, 1f), new Vector2(40f, -100f), new Vector2(0f, -30f));
         leftTitle.text = "Shu joyda";
         Text tt;
         var takeAll = Btn(left.transform, "Hammasini olish", TakeAll, 28, btnLightSp, out tt);
         UiKit.Place(takeAll.rectTransform, new Vector2(0.6f, 1f), Vector2.one, new Vector2(0f, -104f), new Vector2(-36f, -30f));
+        takeAllBtn = takeAll.gameObject;
         var sep = UiKit.NewImage("Sep", left.transform, gridLine, null);
         sep.raycastTarget = false;
         UiKit.Place(sep.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(36f, -114f), new Vector2(-36f, -112f));
@@ -1283,11 +1287,13 @@ public class GroundSystem : MonoBehaviour
     void FitGrid()
     {
         if (gridLayout == null || gridVp == null || columns <= 0) return;
-        float c = Mathf.Floor(gridVp.rect.width / columns);
-        if (c > 20f && (Mathf.Abs(gridLayout.cellSize.x - c) > 0.5f || gridLayout.constraintCount != columns))
+        int cols = insideMode ? 5 : columns;
+        float c = Mathf.Floor(gridVp.rect.width / cols);
+        if (insideMode) c = Mathf.Floor(Mathf.Min(c, gridVp.rect.height / 2f));   // 2 qator to'liq ko'rinsin
+        if (c > 20f && (Mathf.Abs(gridLayout.cellSize.x - c) > 0.5f || gridLayout.constraintCount != cols))
         {
             gridLayout.cellSize = new Vector2(c, c);
-            gridLayout.constraintCount = columns;
+            gridLayout.constraintCount = cols;
         }
     }
     // ---------- ov oynasi ----------
@@ -1476,6 +1482,18 @@ public class GroundSystem : MonoBehaviour
         huntInfo.text = sb.ToString();
     }
 
+    // bo'sh katak (bino ichida 10 tadan kam narsa bo'lsa)
+    void MakeEmptySlot()
+    {
+        var bg = UiKit.NewImage("Empty", content, Color.clear, null);
+        bg.raycastTarget = false;
+        var lr = UiKit.NewImage("LineR", bg.transform, gridLine, null);
+        lr.raycastTarget = false;
+        UiKit.Place(lr.rectTransform, new Vector2(1f, 0f), Vector2.one, new Vector2(-1f, 8f), new Vector2(1f, -8f));
+        var lb = UiKit.NewImage("LineB", bg.transform, gridLine, null);
+        lb.raycastTarget = false;
+        UiKit.Place(lb.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(8f, -1f), new Vector2(-8f, 1f));
+    }
     void MakeCard(ItemDef d, int n)
     {
         bool building = IsBuilding(d);
@@ -1526,13 +1544,28 @@ public class GroundSystem : MonoBehaviour
 
         int cell = travel.PlayerCell;
         var c = CellItems(cell, false);
+
+        // shahardagi tanlangan bino: ichidagi narsalar 2 qator x 5 ustun
+        var inside = city != null && city.HasSpot ? city.SpotContents() : null;
+        insideMode = inside != null;
+        leftTitle.text = insideMode ? "Bino ichida" : "Shu joyda";
+        takeAllBtn.SetActive(!insideMode);
+        if (insideMode)
+        {
+            for (int i = 0; i < 10; i++)
+            {
+                var idf = i < inside.Count ? ItemDatabase.Get(inside[i].Key) : null;
+                if (idf != null) MakeCard(idf, inside[i].Value);
+                else MakeEmptySlot();
+            }
+        }
         // yonayotgan olov: olib bo'lmaydigan kartochka, birinchi bo'lib turadi
-        if (FireAt(cell))
+        else if (FireAt(cell))
         {
             var fd = ItemDatabase.Get("fire");
             if (fd != null) MakeCard(fd, 1);
         }
-        if (c != null)
+        if (c != null && !insideMode)
         {
             // avval binolar, keyin narsalar
             // avval binolar, keyin narsalar

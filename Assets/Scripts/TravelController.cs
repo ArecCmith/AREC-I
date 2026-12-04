@@ -44,6 +44,9 @@ public class TravelController : MonoBehaviour
     List<int> path;
     bool moving;
     bool pathBlocked;   // yo'l suvga yetib to'xtaydi
+    bool flight;          // vertolyotda uchish
+    float fuelAcc;        // sarflangan, lekin hali olinmagan yoqilg'i
+    Inventory inv;
     int stepIndex;
     float progress;
     float days;
@@ -156,6 +159,7 @@ public class TravelController : MonoBehaviour
         CreateVisuals();
         marker.position = CellToWorld(playerCell);
         ready = true;
+        inv = GetComponent<Inventory>();
     }
 
     // ---------- Katakchalar ----------
@@ -286,6 +290,27 @@ public class TravelController : MonoBehaviour
         return Mathf.Sqrt(dx * dx + dy * dy);
     }
 
+    // transport uyasidagi uchadigan transport (vertolyot)
+    ItemDef FlyVehicle()
+    {
+        if (inv == null) return null;
+        var v = ItemDatabase.Get(inv.Equipped("vehicle"));
+        return v != null && Inventory.HasFlag(v, "fly") ? v : null;
+    }
+
+    void BurnFuel(float km)
+    {
+        var v = FlyVehicle();
+        if (v == null || inv == null) return;
+        string f = Inventory.Str(v, "fuel");
+        if (f == null) return;
+        fuelAcc += km * Inventory.Num(v, "fuel100") / 100f;
+        while (fuelAcc >= 1f && inv.Has(f))
+        {
+            fuelAcc -= 1f;
+            inv.Remove(f, 1);
+        }
+    }
     float EdgeKm(int a, int b)
     {
         return EdgeKm(a % Cols, a / Cols, b % Cols, b / Cols);
@@ -293,6 +318,12 @@ public class TravelController : MonoBehaviour
 
     float EdgeDays(int a, int b)
     {
+        if (flight)
+        {
+            var fv = FlyVehicle();
+            float vs = fv != null ? Inventory.Num(fv, "speed") : 0f;
+            if (vs > 0f) return EdgeKm(a, b) / (vs * 24f);
+        }
         float sp = 0.5f * (SpeedOf(a) + SpeedOf(b));
         return EdgeKm(a, b) / (kmPerDay * sp);
     }
@@ -317,9 +348,12 @@ public class TravelController : MonoBehaviour
             if (e2 > -dy) { err -= dy; x += sx; }
             if (e2 < dx) { err += dx; y += sy; }
             int c = y * Cols + x;
-            if (!land[c]) { blocked = true; break; }
+            if (y + 0.5f - 90f >= mysteryLat) { blocked = true; break; }   // sirli orolga uchib ham bo'lmaydi
+            if (!land[c] && !flight) { blocked = true; break; }
             res.Add(c);
         }
+        if (flight)
+            while (res.Count > 1 && !land[res[res.Count - 1]]) { res.RemoveAt(res.Count - 1); blocked = true; }
         return res;
     }
 
@@ -504,12 +538,16 @@ public class TravelController : MonoBehaviour
             return;
         }
 
+        var flyV = FlyVehicle();
+        flight = flyV != null;
         bool blocked;
         var p = StraightPath(playerCell, cell, out blocked);
         if (p.Count < 2)
         {
             ClearPreview();
-            Toast.Show("Oldinda suv bor");
+            if (flight && cell / Cols + 0.5f - 90f >= mysteryLat) Toast.Show("Vertolyot suvga qo'na olmaydi. Quruqlikni bosing");
+            else if (flight) Toast.Show("Vertolyot suvga qo'na olmaydi. Quruqlikni bosing");
+            else Toast.Show("Oldinda suv bor");
             return;
         }
         pendingGoal = cell;
@@ -518,6 +556,20 @@ public class TravelController : MonoBehaviour
         DrawPath();
         float d, km;
         Measure(path, out d, out km);
+        if (flight)
+        {
+            string fuel = Inventory.Str(flyV, "fuel");
+            int need = Mathf.CeilToInt(km * Inventory.Num(flyV, "fuel100") / 100f);
+            int have = fuel != null ? inv.Count(fuel) : 0;
+            if (need > have)
+            {
+                ClearPreview();
+                var fd = ItemDatabase.Get(fuel);
+                msg = flyV.name + "ga yoqilg'i yetmaydi: " + (fd != null ? fd.name : fuel) + " " + need + " l kerak, sizda " + have + " l";
+                Toast.Show("Yoqilg'i yetmaydi");
+                return;
+            }
+        }
         float realMin = d * 1440f / Mathf.Max(0.01f, gameMinutesPerSecond) / 60f;
         msg = string.Format("Yo'l: {0:0} km, {1:0} soat (taxminan {2:0} real daqiqa).\nYo'lga chiqish uchun shu joyga yana bosing", km, d * 24f, realMin);
     }
@@ -578,6 +630,7 @@ public class TravelController : MonoBehaviour
         progress += frac;
         days += dDays;
         totalKm += EdgeKm(a, b) * frac;
+        if (flight) BurnFuel(EdgeKm(a, b) * frac);
         tickAcc += dDays;
 
         bool stepped = false;

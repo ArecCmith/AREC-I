@@ -97,6 +97,7 @@ public class InventoryPanel : MonoBehaviour
             case "weapon": return "";
             case "armor": return equipped ? "Yechish" : "Kiyish";
             default:
+                if (TagOf(d, "xp") != null) return "O'qish";
                 if (d.tags != null && d.tags.Contains("corpse")) return "Maydalash";
                 if (d.tags != null && d.tags.Contains("plate")) return "Albomga qo'yish";
                 return d.tags != null && d.tags.Contains("wood") ? "Yoqish (5 ta)" : "";
@@ -149,14 +150,31 @@ public class InventoryPanel : MonoBehaviour
                     else if (sh > 0f && sl == "suit") sb.Append("Qalqon: " + Mathf.CeilToInt(inventory.SuitMax(d.id)) + " / " + Mathf.RoundToInt(sh) + "\n");
                     string carry = TagOf(d, "carry"), rp = TagOf(d, "radprot");
                     if (carry != null) sb.Append("Yuk +" + carry + " kg\n");
-                    if (rp != null) sb.Append("Radiatsiyadan himoya " + Mathf.RoundToInt(float.Parse(rp, System.Globalization.CultureInfo.InvariantCulture) * 100f) + "%\n");
+                    if (rp != null) sb.Append("Radiatsiyadan himoya: soatiga -" + rp + "\n");
+                    string flt = TagOf(d, "filter");
+                    if (flt != null)
+                    {
+                        var fd = ItemDatabase.Get(flt);
+                        sb.Append((fd != null ? fd.name : flt) + " kerak (sizda " + inventory.Count(flt) + " ta)\n");
+                    }
+                    if (TagOf(d, "charges") != null) sb.Append("Zaryad: " + inventory.LampCharges(d.id) + " / " + TagOf(d, "charges") + " (1 bino = 1 zaryad)\n");
+                    string spd = TagOf(d, "speed");
+                    if (spd != null) sb.Append("Tezlik: soatiga " + spd + " km\n");
+                    string fuel = TagOf(d, "fuel"), f100 = TagOf(d, "fuel100");
+                    if (fuel != null && f100 != null)
+                    {
+                        var fd = ItemDatabase.Get(fuel);
+                        sb.Append("Yoqilg'i: 100 km ga " + f100 + " l " + (fd != null ? fd.name.ToLower() : fuel) + "\n");
+                    }
+                    if (d.tags != null && d.tags.Contains("fly")) sb.Append("Okean ustidan ucha oladi\n");
                     break;
                 }
             case "ammo":
                 sb.Append("O'q-dori\n");
                 break;
             default:
-                sb.Append("Turli narsa\n");
+                string xp = TagOf(d, "xp");
+                sb.Append(xp != null ? "O'qilsa: tajriba +" + xp + "\n" : "Turli narsa\n");
                 break;
         }
         if (d.rad != 0f) sb.Append("Radiatsiya " + (d.rad > 0f ? "+" : "") + Num(d.rad) + "\n");

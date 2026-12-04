@@ -251,6 +251,16 @@ public class Inventory : MonoBehaviour
             return;
         }
 
+        float xpv = TagNum(d, "xp");
+        if (xpv > 0f)
+        {
+            if (progression == null) progression = GetComponent<ProgressionSystem>();
+            if (progression != null) progression.AddXp(xpv);
+            Remove(d.id, 1);
+            note = d.name + " o'qildi: +" + Mathf.RoundToInt(xpv) + " tajriba";
+            return;
+        }
+
         switch (d.type)
         {
             case "food":
@@ -516,6 +526,10 @@ public class Inventory : MonoBehaviour
     public float filterHours = 24f;   // bitta filtr radiatsiyada necha soatga yetadi
     float filterUsed;
 
+    public static bool HasFlag(ItemDef d, string tag) { return ItemHasTag(d, tag); }
+    public static float Num(ItemDef d, string key) { return TagNum(d, key); }
+    public static string Str(ItemDef d, string key) { return TagValue(d, key); }
+    ProgressionSystem progression;
     static float TagNum(ItemDef d, string key)
     {
         float f;

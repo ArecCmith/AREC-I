@@ -280,7 +280,7 @@ gas_filter,Niqob filtri,misc,0,0,0,0,0,0,0,,0,0.3,0,0.05,0.05,0.05,0,0.5,,
 flashlight,Fonar,armor,0,0,0,0,0,0,0,,0,0.5,0.05,0.1,0.1,0.1,0.05,0.6,,slot=lamp;charges=10;battery=battery
 headlamp,Peshona fonari,armor,0,0,0,0,0,0,0,,0,0.3,0,0.05,0.05,0.05,0,0.3,,slot=lamp;charges=15;battery=battery
 battery,Batareyka,misc,0,0,0,0,0,0,0,,0,0.05,0.1,0.2,0.2,0.2,0.1,1.2,,
-helicopter,Vertolyot,armor,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,slot=vehicle;carry=8000;speed=150;fuel=diesel;fuel100=25
+helicopter,Vertolyot,armor,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,slot=vehicle;fly;carry=8000;speed=150;fuel=diesel;fuel100=25
 shovel,Belkurak,misc,0,0,0,0,0,0,0,,0,2.0,0.1,0.3,0.2,0.2,0.1,0.5,,tool
 crowbar,Lom,misc,0,0,0,0,0,0,0,,0,2.5,0.1,0.2,0.1,0.1,0.1,0.6,,tool
 tools,Asboblar to'plami,misc,0,0,0,0,0,0,0,,0,2.0,0.05,0.1,0.1,0.1,0,0.5,,tool
