@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f51c969f71a30aa4eb55c84d633fb426
+guid: 1d631d52297122a488a820c11c9afb7a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3105813560236947675
-    second: item_pistol_0
+      213: 7072453164181338305
+    second: medal_wasp_sting_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: item_pistol_0
+      name: medal_wasp_sting_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 1024
-        height: 1024
+        y: 108
+        width: 934
+        height: 916
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5274c73b50fe5e4d0800000000000000
-      internalID: -3105813560236947675
+      spriteID: 1c8bd9d6ea6662260800000000000000
+      internalID: 7072453164181338305
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      item_pistol_0: -3105813560236947675
+      medal_wasp_sting_0: 7072453164181338305
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
