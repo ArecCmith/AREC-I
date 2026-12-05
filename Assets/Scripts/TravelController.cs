@@ -44,6 +44,8 @@ public class TravelController : MonoBehaviour
     bool moving;
     bool pathBlocked;   // yo'l suvga yetib to'xtaydi
     bool flight;          // vertolyotda uchish
+    bool driving;         // velosiped yoki motorli aravada
+    float wearAcc;        // transport chidamliligi uchun yig'ilgan km
     Vector3 startPos, goalPos;   // yo'lning aniq boshi va oxiri (katak markazi emas)
     public Vector3 MarkerPos { get { return marker != null ? marker.position : Vector3.zero; } }
     float fuelAcc;        // sarflangan, lekin hali olinmagan yoqilg'i
@@ -299,9 +301,33 @@ public class TravelController : MonoBehaviour
         return v != null && Inventory.HasFlag(v, "fly") ? v : null;
     }
 
+    // transport uyasidagi yer usti transporti (yoqilg'isi tugagan bo'lsa null)
+    ItemDef DriveVehicle()
+    {
+        if (inv == null) return null;
+        var v = ItemDatabase.Get(inv.Equipped("vehicle"));
+        if (v == null || Inventory.HasFlag(v, "fly") || Inventory.Num(v, "speed") <= 0f) return null;
+        string f = Inventory.Str(v, "fuel");
+        if (f != null && !inv.Has(f)) return null;
+        return v;
+    }
+
+    void WearVehicle(float km)
+    {
+        var v = DriveVehicle();
+        if (v == null || Inventory.MaxDur(v) <= 0) return;
+        wearAcc += km;
+        while (wearAcc >= 1f)
+        {
+            wearAcc -= 1f;
+            string b = inv.UseDurability(v.id);
+            if (b != null) { msg = b + ". Piyoda davom etasiz"; Toast.Show(b); wearAcc = 0f; break; }
+        }
+    }
+
     void BurnFuel(float km)
     {
-        var v = FlyVehicle();
+        var v = flight ? FlyVehicle() : driving ? DriveVehicle() : null;
         if (v == null || inv == null) return;
         string f = Inventory.Str(v, "fuel");
         if (f == null) return;
@@ -326,6 +352,12 @@ public class TravelController : MonoBehaviour
             if (vs > 0f) return EdgeKm(a, b) / (vs * 24f);
         }
         float sp = 0.5f * (SpeedOf(a) + SpeedOf(b));
+        if (driving)
+        {
+            var dv = DriveVehicle();
+            float ds = dv != null ? Inventory.Num(dv, "speed") : 0f;
+            if (ds > 0f) return EdgeKm(a, b) / (ds * 24f * sp);   // km/soat, biom va yo'l ta'siri bilan
+        }
         return EdgeKm(a, b) / (kmPerDay * sp);
     }
 
@@ -564,6 +596,26 @@ public class TravelController : MonoBehaviour
         goalPos = blocked ? CellToWorld(path[path.Count - 1]) : new Vector3(w.x, w.y, -1f);
         DrawPath();
         float d, km;
+        driving = !flight && DriveVehicle() != null;
+        string driveNote = "";
+        if (driving)
+        {
+            var dv = DriveVehicle();
+            Measure(path, out d, out km);
+            string df = Inventory.Str(dv, "fuel");
+            if (df != null)
+            {
+                int dneed = Mathf.CeilToInt(km * Inventory.Num(dv, "fuel100") / 100f);
+                int dhave = inv.Count(df);
+                if (dneed > dhave)
+                {
+                    driving = false;
+                    var fdd = ItemDatabase.Get(df);
+                    driveNote = "\n" + dv.name + "ga yoqilg'i yetmaydi (" + (fdd != null ? fdd.name : df) + " " + dneed + " kerak, sizda " + dhave + "), piyoda yuriladi";
+                }
+            }
+            if (driving) driveNote = "\n" + dv.name + "da";
+        }
         Measure(path, out d, out km);
         if (flight)
         {
@@ -580,7 +632,8 @@ public class TravelController : MonoBehaviour
             }
         }
         float realMin = d * 1440f / Mathf.Max(0.01f, gameMinutesPerSecond) / 60f;
-        msg = string.Format("Yo'l: {0:0} km, {1:0} soat (taxminan {2:0} real daqiqa).\nYo'lga chiqish uchun shu joyga yana bosing", km, d * 24f, realMin);
+        msg = string.Format("Yo'l: {0:0} km, {1:0} soat (taxminan {2:0} real daqiqa).", km, d * 24f, realMin) + driveNote +
+      "\nYo'lga chiqish uchun shu joyga yana bosing";
     }
 
     void FlushTime()
@@ -640,7 +693,8 @@ public class TravelController : MonoBehaviour
         progress += frac;
         days += dDays;
         totalKm += EdgeKm(a, b) * frac;
-        if (flight) BurnFuel(EdgeKm(a, b) * frac);
+        if (flight || driving) BurnFuel(EdgeKm(a, b) * frac);
+        if (driving) WearVehicle(EdgeKm(a, b) * frac);
         tickAcc += dDays;
 
         bool stepped = false;

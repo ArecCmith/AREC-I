@@ -177,6 +177,8 @@ public class SpoilageSystem : MonoBehaviour
         {
             int cell = CellOf(key);
             float f = ground.HasHouse(cell) ? 1f / houseSlowdown : 1f;
+            float st = ground.StorageAt(cell);
+            if (st > 1f) f /= st;   // podval
             groundLeft[key] -= days * f;
             if (groundLeft[key] > 0f) continue;
             groundLeft.Remove(key);

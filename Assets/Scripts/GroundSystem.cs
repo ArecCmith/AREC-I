@@ -14,6 +14,7 @@ public class GroundSystem : MonoBehaviour
     public SpoilageSystem spoilage;
     public CitySystem city;
     public RadiationSystem radiation;
+    public WoodcutWindow woodWindow;
     public Camera cam;
     public Material markerMaterial;   // Marker (Sprites/Default)
 
@@ -67,6 +68,14 @@ public class GroundSystem : MonoBehaviour
     public float campfireHours = 6f;
     public float stoveFireHours = 24f;
     public float wellDays = 0.05f;
+    public string coalItem = "coal";
+    public int coalPerFire = 5;          // olov o'chganda qoladigan ko'mir
+
+    [Header("Tozalash stansiyasi")]
+    public string stationCost = "gasoline:50;activated_charcoal:100;antibiotics:10";
+    public string stationOutput = "water_bottle";
+    public int stationCount = 100;
+    public float stationHours = 1f;
 
     [Header("Jasadlar")]
     public float corpseRotDays = 3f;
@@ -156,10 +165,13 @@ public class GroundSystem : MonoBehaviour
         if (encounters != null) encounters.SafeAt = HasHouse;
         LoadVehicles();
         BuildUi();
+        if (woodWindow == null) woodWindow = GetComponent<WoodcutWindow>();
+        if (woodWindow == null) woodWindow = gameObject.AddComponent<WoodcutWindow>();
+        woodWindow.ground = this;
         root.SetActive(false);
     }
 
-    bool Busy()
+    public bool Busy()
     {
         return travel == null || travel.locked || travel.IsMoving || (stats != null && stats.IsDead);
     }
@@ -219,6 +231,77 @@ public class GroundSystem : MonoBehaviour
             if (HasTag(d, "house") && HasTag(d, "radproof")) return true;
         }
         return false;
+    }
+
+    // Podval: shu katakdagi ovqat necha baravar sekin buziladi (yo'q bo'lsa 1)
+    public float StorageAt(int cell)
+    {
+        var c = CellItems(cell, false);
+        if (c == null) return 1f;
+        float best = 1f;
+        foreach (var kv in c)
+        {
+            float v;
+            string s = TagValue(ItemDatabase.Get(kv.Key), "storage");
+            if (s != null && float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out v)) best = Mathf.Max(best, v);
+        }
+        return best;
+    }
+
+    // olov o'chganda ko'mir qoladi
+    void CheckFires()
+    {
+        if (travel == null || fireUntil.Count == 0) return;
+        List<int> done = null;
+        foreach (var kv in fireUntil)
+            if (kv.Value <= travel.Days) { if (done == null) done = new List<int>(); done.Add(kv.Key); }
+        if (done == null) return;
+        foreach (var cell in done)
+        {
+            fireUntil.Remove(cell);
+            AddToGround(cell, coalItem, coalPerFire);
+            if (cell == travel.PlayerCell)
+            {
+                var cd = ItemDatabase.Get(coalItem);
+                note = "Olov o'chdi: " + (cd != null ? cd.name : coalItem) + " x" + coalPerFire + " qoldi";
+            }
+        }
+        lastSig = null;
+    }
+
+    // ---------- tozalash stansiyasi ----------
+    List<KeyValuePair<string, int>> StationCost()
+    {
+        var l = new List<KeyValuePair<string, int>>();
+        foreach (var p in stationCost.Split(';'))
+        {
+            var kv = p.Split(':');
+            int n;
+            if (kv.Length >= 2 && int.TryParse(kv[1], out n)) l.Add(new KeyValuePair<string, int>(kv[0].Trim(), n));
+        }
+        return l;
+    }
+
+    string StationCostText()
+    {
+        var parts = new List<string>();
+        foreach (var kv in StationCost())
+        {
+            var d = ItemDatabase.Get(kv.Key);
+            parts.Add((d != null ? d.name : kv.Key) + " " + inventory.Count(kv.Key) + "/" + kv.Value);
+        }
+        return string.Join("\n", parts);
+    }
+
+    void RunStation()
+    {
+        foreach (var kv in StationCost())
+            if (inventory.Count(kv.Key) < kv.Value) { note = "Material yetarli emas"; return; }
+        foreach (var kv in StationCost()) inventory.Remove(kv.Key, kv.Value);
+        AddToGround(travel.PlayerCell, stationOutput, stationCount);
+        travel.AddDays(stationHours / 24f);
+        var o = ItemDatabase.Get(stationOutput);
+        note = "Stansiya ishladi: " + (o != null ? o.name : stationOutput) + " x" + stationCount + " (yerda)";
     }
 
     // ---------- yerdagi narsalar ----------
@@ -784,6 +867,16 @@ public class GroundSystem : MonoBehaviour
                        "\nOlovni o'zingiz bilan olib yura olmaysiz." + back;
             case "greenhouse":
                 return n + "\n\n" + GreenhouseStatus(travel.PlayerCell) + back;
+            case "basement":
+                return n + "\n\nShu joyda yerga qo'yilgan ovqat " + Mathf.RoundToInt(StorageAt(travel.PlayerCell)) +
+                       " baravar sekin buziladi.\nPodvalni ko'chirib bo'lmaydi." + back;
+            case "purification_station":
+                {
+                    var o = ItemDatabase.Get(stationOutput);
+                    return n + "\n\nYoqilg'i solinsa, " + stationCount + " ta " + (o != null ? o.name : stationOutput) +
+                           " beradi (" + Mathf.RoundToInt(stationHours) + " soat).\nKerak:\n" + StationCostText() +
+                           "\nStansiyani ko'chirib bo'lmaydi." + back;
+                }
             default:
                 if (HasTag(d, "car"))
                 {
@@ -817,6 +910,7 @@ public class GroundSystem : MonoBehaviour
             case "well": return "Suv olish";
             case "stove": return "Olov yoqish (5 yog'och)";
             case "fire": return "Yog'och qo'shish (5 yog'och)";
+            case "purification_station": return "Yoqilg'i solish";
             case "greenhouse":
                 {
                     Planting p;
@@ -843,8 +937,12 @@ public class GroundSystem : MonoBehaviour
     {
         if (selectedBuilding == null) return;
         if (IsCorpse(ItemDatabase.Get(selectedBuilding))) TakeStack(selectedBuilding);
-        else if (selectedBuilding == "greenhouse") seedIndex++;
-        lastSig = null;
+        else if (selectedBuilding == "purification_station")
+        {
+            RunStation();
+        }
+        else if (selectedBuilding == "greenhouse")
+            lastSig = null;
     }
 
     void OnBuildingAction()
@@ -1024,7 +1122,7 @@ public class GroundSystem : MonoBehaviour
         note = encounters.StartEncounterById(e.id, null) ? "Iz topdingiz: " + e.name : "Ov natija bermadi";
     }
 
-    bool CanChopHere()
+    public bool CanChopHere()
     {
         if (travel == null || (city != null && city.HasSpot)) return false;
         int id = travel.CurrentBiomeId;
@@ -1036,19 +1134,7 @@ public class GroundSystem : MonoBehaviour
     {
         if (Busy()) { note = "Hozir mumkin emas"; return; }
         if (!CanChopHere()) { note = "Bu yerda daraxt yo'q"; return; }
-        if (needAxe && !inventory.Has(axeItem))
-        {
-            var a = ItemDatabase.Get(axeItem);
-            note = (a != null ? a.name : "Bolta") + " kerak";
-            return;
-        }
-        if (stats != null && stats.energy < woodEnergy) { note = "Energiya yetarli emas"; return; }
-        int n = Random.Range(woodMin, woodMax + 1);
-        AddToGround(travel.PlayerCell, woodItem, n);
-        if (stats != null) stats.energy = Mathf.Max(0f, stats.energy - woodEnergy);
-        travel.AddDays(woodHours / 24f);
-        var w = ItemDatabase.Get(woodItem);
-        note = "Daraxt kesildi: " + (w != null ? w.name : woodItem) + " x" + n;
+        if (woodWindow != null) woodWindow.Open();
     }
 
     void DoFish()
@@ -1661,7 +1747,7 @@ public class GroundSystem : MonoBehaviour
             kv.Value.localScale = Vector3.one * s * (k > 0f ? k : 1f);
         }
         rotTimer += Time.deltaTime;
-        if (rotTimer > 1f) { rotTimer = 0f; CheckRot(); }
+        if (rotTimer > 1f) { rotTimer = 0f; CheckRot(); CheckFires(); }
         if (root == null || travel == null) return;
         if (travel.locked || (stats != null && stats.IsDead)) open = false;
         if (root.activeSelf != open) root.SetActive(open);

@@ -7,7 +7,7 @@ water_bottle,Suv shishasi,drink,0,30,0,0,0,0,0,,0,0.5,0.5,2,2,1,0.5,3,,,-2
 bandage,Bint,med,0,0,20,0,0,0,0,,0,0.1,0.5,1,1,0.5,0.3,2,,
 medkit,Aptechka,med,0,0,50,0,0,0,0,,0,0.5,0.2,0.3,0.3,0.2,0.1,1,,
 knife,Pichoq,weapon,0,0,0,20,30,1,1,,0,0.3,0.3,0.5,0.5,0.3,0.1,1,,cut;bleed=20;dur=50
-axe,Bolta,weapon,0,0,0,12,18,1,3,,0,1.5,0.1,0.3,1,0.5,0.1,0.5,,chop;antiarmor;dur=50
+axe,Bolta,weapon,0,0,0,12,18,1,3,,0,1.5,0.1,0.3,1,0.5,0.1,0.5,,chop;antiarmor;dur=50;woodhour=8
 bow,Kamon,weapon,0,0,0,8,14,4,3,arrow,0,1.0,0.1,0.2,0.3,0.1,0,0.2,,
 arrow,Kamon o'qi,ammo,0,0,0,0,0,0,0,,0,0.05,0.3,0.5,0.8,0.3,0,0.2,,
 rifle_ammo,Miltiq o'qi,ammo,0,0,0,0,0,0,0,,0,0.03,0.2,0.3,0.3,0.3,0.1,1,,
@@ -346,7 +346,7 @@ homemade_tools,Qo'lbola asboblar,misc,0,0,0,0,0,0,0,,0,2.5,0,0,0,0,0,0,,tool;too
 steel_tools,Po'lat asboblar,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0,,tool;toolkit;dur=250
 steel_crowbar,Po'lat lom,misc,0,0,0,0,0,0,0,,0,2.5,0,0,0,0,0,0,,tool;dur=150
 steel_shovel,Po'lat belkurak,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0,,tool;dig;dur=150
-chainsaw,Benzopila,misc,0,0,0,0,0,0,0,,0,6.0,0,0,0,0,0,0.02,,tool;fuel=gasoline;fuelhour=2
+chainsaw,Benzopila,misc,0,0,0,0,0,0,0,,0,6.0,0,0,0,0,0,0.02,,tool;woodhour=20;fuel=gasoline;fuelhour=5
 flint_hammer,Chaqmoqtoshli bolg'a,weapon,0,0,0,7,9,1,1,,0,1.0,0,0,0,0,0,0,,antiarmor;hammer;dur=20
 flint_knife,Chaqmoqtoshli pichoq,weapon,0,0,0,9,10,1,1,,0,0.3,0,0,0,0,0,0,,cut;bleed=5;dur=20
 spiked_club,Mixli dubinka,weapon,0,0,0,10,20,1,1,,0,1.5,0,0,0,0,0,0,,bleed=10;dur=20
@@ -354,7 +354,7 @@ hammer,Bolg'a,weapon,0,0,0,15,25,1,1,,0,1.2,0,0.05,0.05,0.05,0,0.4,,antiarmor;ha
 steel_hammer,Po'lat bolg'a,weapon,0,0,0,25,35,1,1,,0,1.5,0,0,0,0,0,0,,antiarmor;hammer;dur=150
 steel_knife,Po'lat pichoq,weapon,0,0,0,30,40,1,1,,0,0.3,0,0,0,0,0,0,,cut;bleed=30;dur=150
 molotov,Molotov kokteyli,weapon,0,0,0,10,15,4,2,molotov,0,0.6,0,0,0,0,0,0.05,,grenade;burn=10
-bicycle,Velosiped,armor,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0.05,,slot=vehicle;carry=40;speed=20;dur=500
-motor_cart,Motorli arava,armor,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,slot=vehicle;carry=150;speed=40;fuel=gasoline;fuel100=4;dur=1500
+bicycle,Velosiped,armor,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0.05,,slot=vehicle;carry=40;speed=20;dur=500;repair=bike_parts:2|@adhesive:1
+motor_cart,Motorli arava,armor,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,slot=vehicle;carry=150;speed=40;fuel=gasoline;fuel100=4;dur=1500;repair=bike_parts:2|@adhesive:1|oil:50
 basement,Podval,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,structure;storage=5
 purification_station,Tozalash stansiyasi,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,structure

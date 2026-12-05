@@ -477,16 +477,101 @@ public class Inventory : MonoBehaviour
         return d != null ? d.name : ing.key;
     }
 
-    public bool CanRepair(ItemDef d) { return d != null && SlotOf(d) == "suit" && ShieldOf(d) > 0f; }
+    // ---------- transport ta'miri: repair= tegi bo'yicha, har safar +50% ----------
+    [Header("Transport ta'miri")]
+    public float vehicleRepair = 0.5f;
+
+    static bool IsVehicleRepair(ItemDef d) { return d != null && MaxDur(d) > 0 && TagValue(d, "repair") != null; }
+
+    // "bike_parts:2|@adhesive:1|oil:50" -> (kalit, teg mi, soni)
+    static List<KeyValuePair<string, int>> RepairCost(ItemDef d)
+    {
+        var l = new List<KeyValuePair<string, int>>();
+        string v = TagValue(d, "repair");
+        if (v == null) return l;
+        foreach (var p in v.Split('|'))
+        {
+            var kv = p.Split(':');
+            int n;
+            if (kv.Length >= 2 && int.TryParse(kv[1], out n)) l.Add(new KeyValuePair<string, int>(kv[0].Trim(), n));
+        }
+        return l;
+    }
+
+    int HaveKey(string k)
+    {
+        if (!k.StartsWith("@")) return Count(k);
+        string tag = k.Substring(1);
+        int s = 0;
+        foreach (var kv in counts) if (ItemHasTag(ItemDatabase.Get(kv.Key), tag)) s += kv.Value;
+        return s;
+    }
+
+    void TakeKey(string k, int n)
+    {
+        if (!k.StartsWith("@")) { Remove(k, Mathf.Min(n, Count(k))); return; }
+        string tag = k.Substring(1);
+        var keys = new List<string>(counts.Keys);
+        keys.Sort((a, b) => (b == "glue").CompareTo(a == "glue"));   // avval yelim
+        foreach (var key in keys)
+        {
+            if (n <= 0) break;
+            if (!ItemHasTag(ItemDatabase.Get(key), tag)) continue;
+            int t = Mathf.Min(n, Count(key));
+            Remove(key, t);
+            n -= t;
+        }
+    }
+
+    static string KeyName(string k)
+    {
+        if (k == "@adhesive") return "Kley yoki izolenta";
+        var d = ItemDatabase.Get(k.TrimStart('@'));
+        return d != null ? d.name : k;
+    }
+
+    string VehicleRepairPreview(ItemDef d)
+    {
+        if (WearFraction(d) <= 0.001f) return "ta'mir kerak emas";
+        var parts = new List<string>();
+        foreach (var kv in RepairCost(d)) parts.Add(KeyName(kv.Key) + " " + HaveKey(kv.Key) + "/" + kv.Value);
+        return string.Join(", ", parts) + " (+" + Mathf.RoundToInt(vehicleRepair * 100f) + "%)";
+    }
+
+    string VehicleRepair(ItemDef d)
+    {
+        if (WearFraction(d) <= 0.001f) return d.name + " butun";
+        foreach (var kv in RepairCost(d)) if (HaveKey(kv.Key) < kv.Value) return "Ta'mir uchun material yetarli emas";
+        foreach (var kv in RepairCost(d)) TakeKey(kv.Key, kv.Value);
+        int max = MaxDur(d);
+        var l = DurList(d.id);
+        if (l != null && l.Count > 0)
+        {
+            l[0] = Mathf.Min(max, l[0] + Mathf.RoundToInt(max * vehicleRepair));
+            l.Sort();
+        }
+        return d.name + " ta'mirlandi: " + CurrentDur(d.id) + " / " + max;
+    }
+
+    public bool CanRepair(ItemDef d)
+    {
+        return d != null && ((SlotOf(d) == "suit" && ShieldOf(d) > 0f) || IsVehicleRepair(d));
+    }
 
     public float WearFraction(ItemDef d)
     {
+        if (IsVehicleRepair(d))
+        {
+            int max = MaxDur(d), cur = CurrentDur(d.id);
+            return max > 0 && cur >= 0 ? Mathf.Clamp01(1f - cur / (float)max) : 0f;
+        }
         float b = ShieldOf(d);
         return b > 0f ? Mathf.Clamp01(1f - SuitMax(d.id) / b) : 0f;
     }
 
     public string RepairPreview(ItemDef d)
     {
+        if (IsVehicleRepair(d)) return VehicleRepairPreview(d);
         var r = RecipeDatabase.ForResult(d.id);
         if (r == null) return "ta'mir retsepti hali yo'q";
         float miss = WearFraction(d);
@@ -502,6 +587,7 @@ public class Inventory : MonoBehaviour
 
     public string Repair(ItemDef d)
     {
+        if (IsVehicleRepair(d)) return VehicleRepair(d);
         var r = RecipeDatabase.ForResult(d.id);
         if (r == null) return "Bu kostyum uchun ta'mir retsepti hali yo'q";
         float baseS = ShieldOf(d);
