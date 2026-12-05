@@ -71,10 +71,7 @@ r_titanium_ingot,titanium_ingot,5,titanium_ore:1;sulfuric_acid:1;aluminum_ingot:
 r_medkit,medkit,1,bandage:2;@herb:3,0.3,12,,
 r_bow,bow,1,@wood:3;cloth:1,0.5,3,,
 r_axe,axe,1,@wood:2;scrap_metal:3,0.5,5,,
-r_rifle,rifle,1,@wood:2;scrap_metal:8,1.5,20,,
-r_assault_rifle,assault_rifle,1,scrap_metal:12;@wood:1;electronics:1,2,30,,
 r_rocket,rocket,1,scrap_metal:4;gunpowder:3,0.5,1,shop,
-r_rpg,rpg,1,scrap_metal:15;electronics:3,2,1,boss:legion_captain,
 r_tent,tent,1,cloth:10;rope:2,0.2,1,,
 r_stove,stove,1,brick:15;scrap_metal:5,0.5,6,,
 r_wooden_house,wooden_house,1,@wood:100;rope:5,2,5,,
@@ -91,3 +88,10 @@ r_steel_suit,steel_suit,1,steel_ingot:50;dried_hide:5;rubber:10;cloth:4;thread:3
 r_homemade_bag,homemade_bag,1,rag:10,0.3,1,,
 r_bag,bag,1,cloth:5,0.5,3,,sew
 r_tourist_backpack,tourist_backpack,1,dried_hide:5;cloth:4;rope:1,1,10,,sew
+r_homemade_ammo,homemade_ammo,5,lead:10;gunpowder:5;scrap_metal:5,0.3,5,,toolkit
+r_homemade_pistol,homemade_pistol,1,iron_pipe:1;wood:1;flint:1;nails:4;@adhesive:2,1,6,,cut
+r_homemade_shotgun,homemade_shotgun,1,iron_pipe:2;wood:1;flint:1;nails:5;@adhesive:4,1.5,9,,cut
+r_homemade_auto,homemade_auto,1,iron_pipe:2;scrap_metal:5;aluminum_ingot:3;spring:2;@adhesive:5,2,14,,toolkit
+r_homemade_rocket,homemade_rocket,1,scrap_metal:10;dynamite:1;@adhesive:5,1,18,,toolkit|welder|generator
+r_homemade_mg,homemade_mg,1,iron_pipe:2;wood:2;aluminum_ingot:3;@adhesive:5;screws:1;spring:1,3,20,,toolkit
+r_homemade_launcher,homemade_launcher,1,iron_pipe:5;steel_ingot:5;dynamite:1,3,22,,toolkit
