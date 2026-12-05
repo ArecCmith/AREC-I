@@ -424,6 +424,13 @@ MonoBehaviour:
   - helicopter:1
   - diesel:30000
   - encyclopedia:1
+  - flint:3
+  - wood:10
+  - glue:10
+  - duct_tape:5
+  - rag:5
+  - gasoline:5
+  - scrap_metal:40
   startWeapon: knife
   fistDamage: 4
   maxWeight: 30

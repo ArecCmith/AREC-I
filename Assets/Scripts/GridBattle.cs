@@ -41,6 +41,8 @@ public class GridBattle : MonoBehaviour
         public int stun;          // necha raund o'tkazib yuboradi
         public int burn;          // necha raund yonadi
         public float burnDmg;
+        public int bleed;         // necha raund qon yo'qotadi
+        public float bleedDmg;
     }
 
     static readonly Color[] GroundColors =
@@ -70,6 +72,7 @@ public class GridBattle : MonoBehaviour
     int plX, plY, exitX, exitY;
     int ap;
     int blindRounds;            // raqiblar ko'r (yorug'lik granatasi)
+    readonly HashSet<string> usedWeapons = new HashSet<string>();   // jangda ishlatilgan qurollar
     public int burnRounds = 2;  // yonish davomiyligi
 
     ItemDef SlotDef() { return Inv != null ? Inv.SlotItem(selectedSlot) : null; }
@@ -199,6 +202,7 @@ public class GridBattle : MonoBehaviour
         shieldMax += abilityShield;
         firstTurn = true;
         blindRounds = 0;
+        usedWeapons.Clear();
         biome = Mathf.Clamp(biomeIndex, 0, 4);
         regionId = region;
         W = e.gridW;
@@ -249,6 +253,11 @@ public class GridBattle : MonoBehaviour
         {
             string wear = Inv.ApplyBattleResult(armorShield, suitShield, suitHit);
             if (wear.Length > 0) message += "\n" + wear;
+            foreach (var id in usedWeapons)
+            {
+                string b = Inv.UseDurability(id);
+                if (b != null) message += "\n" + b;
+            }
         }
         if (owner != null) owner.GridBattleFinished(message);
     }
@@ -524,6 +533,7 @@ public class GridBattle : MonoBehaviour
             return;
         }
         ap -= cost;
+        if (w != null) usedWeapons.Add(w.id);
 
         // granata: nishon va uning atrofidagi 8 katak
         var targets = new List<BUnit>();
@@ -532,6 +542,7 @@ public class GridBattle : MonoBehaviour
 
         bool anti = Inv != null && Inv.SlotAntiArmor(selectedSlot);
         float burn = WNum(w, "burn");
+        float bleed = WNum(w, "bleed");
         float total = 0f;
         int killed = 0;
         foreach (var t in targets)
@@ -544,6 +555,7 @@ public class GridBattle : MonoBehaviour
             UpdateHpBar(t);
             if (grenade) t.stun = Mathf.Max(t.stun, 1);
             if (burn > 0f) { t.burn = burnRounds; t.burnDmg = burn; }
+            if (bleed > 0f) { t.bleed = 2; t.bleedDmg = bleed; }
             if (t.hp <= 0f)
             {
                 t.hp = 0f;
@@ -559,6 +571,7 @@ public class GridBattle : MonoBehaviour
             : string.Format("{0}: {1} ga {2:0} zarar", wName, u.def.name, total);
         if (u.def.armored && !anti) msg += " (zirh! zirhteshar qurol kerak)";
         if (burn > 0f) msg += ", yonmoqda";
+        if (bleed > 0f) msg += ", qon ketmoqda";
         if (blindRounds > 0 && WTag(w, "flash")) msg += ", raqiblar ko'r bo'ldi";
         if (killed > 0) msg += ". O'ldi: " + killed;
 
@@ -1004,6 +1017,21 @@ public class GridBattle : MonoBehaviour
                 u.hp -= u.burnDmg;
                 UpdateHpBar(u);
                 msg = u.def.name + " yonmoqda: -" + Mathf.RoundToInt(u.burnDmg);
+                if (u.hp <= 0f)
+                {
+                    u.hp = 0f;
+                    if (u.tr != null) u.tr.gameObject.SetActive(false);
+                    if (owner != null) owner.ReportKill(u.def);
+                    continue;
+                }
+                yield return new WaitForSeconds(0.25f);
+            }
+            if (u.bleed > 0)
+            {
+                u.bleed--;
+                u.hp -= u.bleedDmg;
+                UpdateHpBar(u);
+                msg = u.def.name + " qon yo'qotmoqda: -" + Mathf.RoundToInt(u.bleedDmg);
                 if (u.hp <= 0f)
                 {
                     u.hp = 0f;

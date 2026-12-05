@@ -49,6 +49,7 @@ public class CraftingSystem : MonoBehaviour
 
     GameObject root, popup;
     RectTransform grid, needRow;
+    GridLayoutGroup needGrid;
     Text titleText, levelText, timeText, resName, resInfo, popupNote;
     Image resIcon;
     Button craftBtn;
@@ -150,6 +151,7 @@ public class CraftingSystem : MonoBehaviour
             case "wood": return "Har qanday yog'och";
             case "metal": return "Har qanday metall";
             case "herb": return "Har qanday dorivor o'simlik";
+            case "adhesive": return "Kley yoki izolenta";
             default: return t;
         }
     }
@@ -162,6 +164,7 @@ public class CraftingSystem : MonoBehaviour
             case "wood": return "wood";
             case "metal": return "scrap_metal";
             case "herb": return "healing_leaf";
+            case "adhesive": return "glue";
             default: return t;
         }
     }
@@ -175,9 +178,61 @@ public class CraftingSystem : MonoBehaviour
 
     bool StationOk(RecipeDef r)
     {
-        if (string.IsNullOrEmpty(r.station)) return true;
-        if (r.station == "fire") return ground != null && travel != null && ground.FireAt(travel.PlayerCell);
+        foreach (var n in r.needs) if (!NeedOk(n)) return false;
         return true;
+    }
+
+    bool NeedOk(string n)
+    {
+        int cell = travel != null ? travel.PlayerCell : -1;
+        switch (n)
+        {
+            case "fire": return ground != null && ground.FireAt(cell);
+            case "stove": return ground != null && ground.HasStructure(cell, "stove");
+            case "well": return ground != null && ground.HasStructure(cell, "well");
+        }
+        return ToolFor(n) != null || (ground != null && ground.HasStructure(cell, n));
+    }
+
+    // talab qilingan asbob: shu nomdagi yoki shu guruhdagi narsa
+    string ToolFor(string n)
+    {
+        if (inventory.Has(n)) return n;
+        foreach (var d in ItemDatabase.All)
+            if (inventory.Has(d.id) && HasTag(d, n)) return d.id;
+        return null;
+    }
+
+    static string NeedName(string n)
+    {
+        switch (n)
+        {
+            case "fire": return "Olov";
+            case "stove": return "Pech";
+            case "well": return "Quduq";
+            case "cut": return "Pichoq";
+            case "chop": return "Bolta";
+            case "toolkit": return "Asboblar";
+            case "dig": return "Belkurak";
+            case "hammer": return "Bolg'a";
+            case "saw": return "Arra";
+        }
+        var d = ItemDatabase.Get(n);
+        return d != null ? d.name : n;
+    }
+
+    static string NeedIcon(string n)
+    {
+        switch (n)
+        {
+            case "cut": return "knife";
+            case "chop": return "axe";
+            case "toolkit": return "tools";
+            case "dig": return "shovel";
+            case "hammer": return "hammer";
+            case "saw": return "hacksaw";
+        }
+        return n;
     }
 
     // retsept qaysi bo'limga tegishli (natijaning turiga qarab)
@@ -214,18 +269,28 @@ public class CraftingSystem : MonoBehaviour
             else
             {
                 int left = ing.amount;
-                foreach (var kv in counts)
+                var keys = new List<string>(counts.Keys);
+                if (ing.key == "adhesive") keys.Sort((a, b) => (b == "glue").CompareTo(a == "glue"));
+                foreach (var k in keys)
                 {
                     if (left <= 0) break;
-                    if (!HasTag(ItemDatabase.Get(kv.Key), ing.key)) continue;
-                    int take = Mathf.Min(left, kv.Value);
-                    inventory.Remove(kv.Key, take);
+                    if (!HasTag(ItemDatabase.Get(k), ing.key)) continue;
+                    int take = Mathf.Min(left, counts[k]);
+                    inventory.Remove(k, take);
                     left -= take;
                 }
             }
             counts = Counts();
         }
 
+        string broken = "";
+        foreach (var n in r.needs)
+        {
+            if (n == "fire" || n == "stove" || n == "well") continue;
+            string tool = ToolFor(n);
+            string b = tool != null ? inventory.UseDurability(tool) : null;
+            if (b != null) broken += ". " + b;
+        }
         var res = ItemDatabase.Get(r.result);
         bool building = res != null && (HasTag(res, "house") || HasTag(res, "structure"));
         bool fire = res != null && HasTag(res, "fire");
@@ -234,6 +299,7 @@ public class CraftingSystem : MonoBehaviour
         else inventory.Add(r.result, r.count);
         if (r.time > 0f) travel.AddDays(r.time);
         note = (res != null ? res.name : r.result) + (r.count > 1 ? " x" + r.count : "") + (fire ? " yoqildi" : building ? " qurildi" : " yasaldi");
+        note += broken;
         travel.SetMessage(note);
     }
     // ---------- ajratish (inventardan chaqiriladi) ----------
@@ -576,6 +642,7 @@ public class CraftingSystem : MonoBehaviour
         nl.cellSize = new Vector2(130f, 180f);
         nl.spacing = new Vector2(12f, 12f);
         nl.childAlignment = TextAnchor.UpperCenter;
+        needGrid = nl;
 
         // o'rta ustun: soat, vaqt va strelka
         midRt = UiKit.NewRect("Middle", win.transform);
@@ -644,6 +711,33 @@ public class CraftingSystem : MonoBehaviour
         ApplyAreas();
     }
 
+    // kerakli narsalar ko'p bo'lsa, kataklar kichrayib hammasi qog'ozga sig'adi
+    void FitNeed()
+    {
+        if (needGrid == null || needRow == null) return;
+        int n = needRow.childCount;
+        var r = needRow.rect;
+        if (n == 0 || r.width < 10f || r.height < 10f) return;
+        float sp = needGrid.spacing.x, aspect = 180f / 130f;
+        float best = 0f;
+        int bestCols = 1;
+        for (int cols = 1; cols <= n; cols++)
+        {
+            int rows = Mathf.CeilToInt(n / (float)cols);
+            float w = (r.width - sp * (cols - 1)) / cols;
+            float h = (r.height - sp * (rows - 1)) / rows;
+            float c = Mathf.Min(w, h / aspect, 130f);
+            if (c > best) { best = c; bestCols = cols; }
+        }
+        best = Mathf.Floor(best);
+        if (needGrid.constraint != GridLayoutGroup.Constraint.FixedColumnCount || needGrid.constraintCount != bestCols ||
+            Mathf.Abs(needGrid.cellSize.x - best) > 0.5f)
+        {
+            needGrid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            needGrid.constraintCount = bestCols;
+            needGrid.cellSize = new Vector2(best, Mathf.Floor(best * aspect));
+        }
+    }
     void ApplyAreas()
     {
         if (needRt == null) return;
@@ -800,10 +894,10 @@ public class CraftingSystem : MonoBehaviour
             var sp = IconDatabase.Item(ing.isTag ? TagIcon(ing.key) : ing.key);
             IngCell(sp, IngName(ing), have + "/" + ing.amount, have >= ing.amount ? Good : Bad);
         }
-        if (!string.IsNullOrEmpty(r.station))
+        foreach (var n in r.needs)
         {
-            bool ok = StationOk(r);
-            IngCell(IconDatabase.Item("fire"), "Olov", ok ? "yonmoqda" : "kerak", ok ? Good : Bad);
+            bool ok = NeedOk(n);
+            IngCell(IconDatabase.Item(NeedIcon(n)), NeedName(n), ok ? "bor" : "kerak", ok ? Good : Bad);
         }
 
         timeText.text = FormatTime(r.time);
@@ -880,6 +974,7 @@ public class CraftingSystem : MonoBehaviour
         }
         popupNote.text = note;
         if (popup.activeSelf) ApplyAreas();
+        if (popup.activeSelf) { ApplyAreas(); FitNeed(); }
         foreach (var p in papers) if (p != null && p.color != paperTint) p.color = paperTint;
     }
 }

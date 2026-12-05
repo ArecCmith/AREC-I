@@ -17,6 +17,7 @@ public class RecipeDef
     public int unlockLevel = 1;
     public float time;
     public List<Ingredient> ingredients = new List<Ingredient>();
+    public List<string> needs = new List<string>();   // asboblar va stansiyalar: cut, toolkit, fire, stove...
 }
 
 public static class RecipeDatabase
@@ -79,6 +80,7 @@ public static class RecipeDatabase
             float t;
             if (float.TryParse(S(c, map, "time"), NumberStyles.Float, CultureInfo.InvariantCulture, out t)) r.time = Mathf.Max(0f, t);
             r.station = S(c, map, "station").ToLowerInvariant();
+            foreach (var s in r.station.Split('|')) if (s.Trim().Length > 0) r.needs.Add(s.Trim());
 
             if (string.IsNullOrEmpty(r.id) || ItemDatabase.Get(r.result) == null)
             {

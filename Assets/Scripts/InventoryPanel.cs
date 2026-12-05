@@ -177,6 +177,8 @@ public class InventoryPanel : MonoBehaviour
                 sb.Append(xp != null ? "O'qilsa: tajriba +" + xp + "\n" : "Turli narsa\n");
                 break;
         }
+        int md = Inventory.MaxDur(d);
+        if (md > 0) sb.Append("Chidamlilik: " + inventory.CurrentDur(d.id) + " / " + md + (inventory.Count(d.id) > 1 ? " (eng eskisi)" : "") + "\n");
         if (d.rad != 0f) sb.Append("Radiatsiya " + (d.rad > 0f ? "+" : "") + Num(d.rad) + "\n");
         sb.Append("Og'irlik: " + Num(d.weight) + " kg");
         return sb.ToString();

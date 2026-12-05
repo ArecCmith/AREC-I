@@ -573,6 +573,12 @@ public class Inventory : MonoBehaviour
             msg = "Batareyka almashtirildi. ";
         }
         lampCharges[l] = c - 1;
+        if (c - 1 <= 0 && TagValue(d, "battery") == null)   // batareyasiz chiroq (mash'al) yonib tugaydi
+        {
+            lampCharges.Remove(l);
+            Remove(l, 1);
+            return msg + d.name + " yonib tugadi";
+        }
         return msg + d.name + ": " + (c - 1) + " zaryad qoldi";
     }
 
@@ -591,6 +597,42 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    // ---------- chidamlilik: har bir nusxaning qolgan ishlatishlari, eng eskisi birinchi ----------
+    readonly Dictionary<string, List<int>> durs = new Dictionary<string, List<int>>();
+
+    public static int MaxDur(ItemDef d) { return Mathf.RoundToInt(TagNum(d, "dur")); }
+
+    List<int> DurList(string id)
+    {
+        int max = MaxDur(ItemDatabase.Get(id));
+        if (max <= 0) return null;
+        List<int> l;
+        if (!durs.TryGetValue(id, out l)) durs[id] = l = new List<int>();
+        int n = Count(id);
+        while (l.Count < n) l.Add(max);
+        l.Sort();
+        while (l.Count > n) l.RemoveAt(0);   // yo'qotilganlar: eng eskisi ketadi
+        return l;
+    }
+
+    public int CurrentDur(string id)
+    {
+        var l = DurList(id);
+        return l != null && l.Count > 0 ? l[0] : -1;
+    }
+
+    // bir marta ishlatish: eng eskirgan nusxa eskiradi, 0 ga yetsa sinadi
+    public string UseDurability(string id, int amount = 1)
+    {
+        var l = DurList(id);
+        if (l == null || l.Count == 0) return null;
+        l[0] -= amount;
+        if (l[0] > 0) return null;
+        l.RemoveAt(0);
+        var d = ItemDatabase.Get(id);
+        Remove(id, 1);
+        return (d != null ? d.name : id) + " yaroqsiz bo'ldi";
+    }
     public string WearString()
     {
         var parts = new List<string>();
@@ -598,18 +640,35 @@ public class Inventory : MonoBehaviour
         foreach (var kv in suitMax) parts.Add("s:" + kv.Key + "=" + kv.Value.ToString(CultureInfo.InvariantCulture));
         foreach (var kv in lampCharges) parts.Add("l:" + kv.Key + "=" + kv.Value);
         parts.Add("f:filter=" + filterUsed.ToString(CultureInfo.InvariantCulture));
+        foreach (var k in new List<string>(durs.Keys))
+        {
+            var l = DurList(k);
+            if (l != null && l.Count > 0) parts.Add("u:" + k + "=" + string.Join("|", l));
+        }
         return string.Join(";", parts);
     }
 
     public void LoadWear(string s)
     {
         armorLeft.Clear();
+        durs.Clear();
         suitMax.Clear();
         lampCharges.Clear();
         filterUsed = 0f;
         if (string.IsNullOrEmpty(s)) return;
         foreach (var part in s.Split(';'))
         {
+            if (part.StartsWith("u:"))
+            {
+                int e = part.IndexOf('=');
+                if (e > 2)
+                {
+                    var l = new List<int>();
+                    foreach (var dv in part.Substring(e + 1).Split('|')) { int x; if (int.TryParse(dv, out x)) l.Add(x); }
+                    durs[part.Substring(2, e - 2)] = l;
+                }
+                continue;
+            }
             int eq = part.IndexOf('=');
             float v;
             if (part.Length < 3 || eq < 3 || !float.TryParse(part.Substring(eq + 1), NumberStyles.Float, CultureInfo.InvariantCulture, out v)) continue;
