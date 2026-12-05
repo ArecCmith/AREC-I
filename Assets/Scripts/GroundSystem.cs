@@ -13,6 +13,7 @@ public class GroundSystem : MonoBehaviour
     public RestSystem rest;
     public SpoilageSystem spoilage;
     public CitySystem city;
+    public RadiationSystem radiation;
     public Camera cam;
     public Material markerMaterial;   // Marker (Sprites/Default)
 
@@ -981,20 +982,36 @@ public class GroundSystem : MonoBehaviour
         }
         int biome = travel.CurrentBiome;
         int cell = travel.PlayerCell;
+        int bid = travel.CurrentBiomeId;
+        bool road = RoadSystem.Instance != null && RoadSystem.Instance.IsRoadCell(cell);
+        float zone = radiation != null ? radiation.ZoneRate(cell) : 0f;
         var found = new List<string>();
-        if (Random.value < findChance)
+        if (BiomeLoot.For(bid, road).Count == 0) note = "Bu yerda hech narsa topilmaydi";
+        else
         {
-            int n = Random.value < doubleChance ? 2 : 1;
-            for (int i = 0; i < n; i++)
+            if (Random.value < findChance)
             {
-                var d = ItemDatabase.RandomForBiome(biome, RegionId());
-                if (d == null) continue;
-                AddToGround(cell, d.id, 1);
-                found.Add(d.name);
+                int n = Random.value < doubleChance ? 2 : 1;
+                if (zone > 0f) n *= 2;   // radioaktiv hududda ikki baravar ko'p
+                for (int i = 0; i < n; i++)
+                {
+                    string id = BiomeLoot.Roll(bid, road);
+                    var d = ItemDatabase.Get(id);
+                    if (d == null) continue;
+                    AddToGround(cell, id, 1);
+                    found.Add(d.name);
+                }
             }
+            note = found.Count > 0 ? "Topildi: " + string.Join(", ", found) : "Hech narsa topilmadi";
         }
-        note = found.Count > 0 ? "Topildi: " + string.Join(", ", found) : "Hech narsa topilmadi";
         travel.AddDays(searchDays);
+        // uy dam olishda himoya qiladi, qidiruvda emas
+        if (zone > 0f && radiation != null && stats != null && IsRadProtected(cell))
+        {
+            float dose = radiation.NetRate(cell) * searchDays * 24f;
+            stats.radiation += dose;
+            if (dose > 0f) note += "\nRadiatsiya +" + dose.ToString("0.#");
+        }
         if (stats != null) stats.NotifySearched(biome);
     }
 
@@ -1592,10 +1609,15 @@ public class GroundSystem : MonoBehaviour
             ? "Uy: " + house.name + (IsRadProtected(cell) ? " (radiatsiyadan himoya)" : "") + "\n\n"
             : "";
 
-        var finds = ItemDatabase.Findable(biome, RegionId());
+        bool onRoad = RoadSystem.Instance != null && RoadSystem.Instance.IsRoadCell(cell);
         var fnames = new List<string>();
-        for (int i = 0; i < finds.Count && i < 8; i++) fnames.Add(finds[i].name);
-        findText.text = houseLine + "Bu yerda topish mumkin:\n" + (fnames.Count > 0 ? string.Join(", ", fnames) : "-");
+        foreach (var kv in BiomeLoot.For(travel.CurrentBiomeId, onRoad))
+        {
+            var fd = ItemDatabase.Get(kv.Key);
+            if (fd != null && fnames.Count < 8) fnames.Add(fd.name);
+        }
+        if (radiation != null && radiation.ZoneRate(cell) > 0f && fnames.Count > 0) fnames.Add("(radioaktiv: 2 baravar ko'p)");
+        findText.text = houseLine + "Bu yerda topish mumkin:\n" + (fnames.Count > 0 ? string.Join(", ", fnames) : "hech narsa");
 
         var enames = new List<string>();
         foreach (var e in EncounterDatabase.Possible(biome, RegionId()))

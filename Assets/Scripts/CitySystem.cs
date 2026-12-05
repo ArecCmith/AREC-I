@@ -1049,25 +1049,37 @@ public class CitySystem : MonoBehaviour
         }
         if (stats != null && stats.IsDead) return;
 
-        if (pending != null && travel.PlayerCell == pending.cell)
+        // o'yinchi shahar ichida to'xtagan bo'lsa: shahar (va ostidagi bino) tanlanadi, o'yinchi o'rnidan siljimaydi
+        if (current == null && !hasLocal)
         {
-            var p = pending;
-            pending = null;
-            autoCell = travel.PlayerCell;
-            Enter(p, true);
-            return;
-        }
-        if (current == null && !hasLocal && autoCell != travel.PlayerCell)
-        {
-            autoCell = travel.PlayerCell;
-            List<Settlement> l;
-            Settlement best = null;
-            if (byCell.TryGetValue(travel.PlayerCell, out l))
-                foreach (var s in l) if (s.size >= 2 && (best == null || s.size > best.size)) best = s;
-            if (best != null) Enter(best, false);
+            Vector2 mp = travel.MarkerPos;
+            foreach (var c in spawned.Values)
+                if (((Vector2)c.s.center - mp).magnitude <= c.s.radius) { Attach(c, mp); break; }
         }
     }
 
+    void Attach(City c, Vector2 mp)
+    {
+        if (!c.built) BuildDetail(c);
+        current = c;
+        spot = -1;
+        hasLocal = true;
+        localPos = new Vector3(mp.x, mp.y, c.s.center.z);
+        ClearHighlight();
+        var d = mp - (Vector2)c.s.center;
+        int best = -1;
+        float bestA = float.MaxValue;
+        for (int i = 0; i < c.spots.Count; i++)
+            if (c.spots[i].area < bestA && InPoly(c.spots[i].poly, d)) { bestA = c.spots[i].area; best = i; }
+        if (best >= 0)
+        {
+            spot = best;
+            bool done = Searched(c).Contains(c.spots[best].key);
+            ShowHighlight(c, c.spots[best], done);
+            travel.SetMessage(SpotTitle() + (done ? " (qidirilgan)" : ". «Qidirish» tugmasini bosing"));
+        }
+        else travel.SetMessage(c.s.name + ": qidirish uchun binoni bosing");
+    }
     void Enter(Settlement s, bool walk)
     {
         Vector3 from = hasLocal ? localPos : travel.CellWorldPos(travel.PlayerCell);
@@ -1094,59 +1106,42 @@ public class CitySystem : MonoBehaviour
         travel.SetMessage(s.name + " (" + kind + "). Yaqinlashtirib, bino yoki mashinani bosing");
     }
 
+
     bool OnTap(Vector3 w)
     {
-        if (travel.locked || (stats != null && stats.IsDead)) return false;
+        if (travel.locked || (stats != null && stats.IsDead) || current == null) return false;
         float half = cam.orthographicSize;
+        var d = (Vector2)(w - current.s.center);
+        if (d.magnitude > current.s.radius || current.s.radius / half <= detailFrac) return false;
 
-        // 1) joriy aholi punkti ichida: binolar, majmua qismlari, mashinalar (eng kichik shakl tanlanadi)
-        if (current != null)
+        // bino, majmua qismi yoki mashina (eng kichik shakl tanlanadi)
+        int best = -1;
+        float bestA = float.MaxValue;
+        for (int i = 0; i < current.spots.Count; i++)
         {
-            var d = (Vector2)(w - current.s.center);
-            if (d.magnitude <= current.s.radius)
-            {
-                if (current.s.radius / half <= detailFrac) return true;
-                int best = -1;
-                float bestA = float.MaxValue;
-                for (int i = 0; i < current.spots.Count; i++)
-                {
-                    var sp = current.spots[i];
-                    if (sp.area < bestA && InPoly(sp.poly, d)) { bestA = sp.area; best = i; }
-                }
-                if (best < 0 || best == spot) return true;
-                Vector2 from = spot >= 0 ? current.spots[spot].pos : Vector2.zero;
-                float dist = (current.spots[best].pos - from).magnitude / current.s.radius;
-                spot = best;
-                var target = current.spots[best];
-                localPos = current.s.center + (Vector3)target.pos;
-                travel.SetMarkerOverride(new Vector3(localPos.x, localPos.y, -1f));
-                travel.AddDays(walkBaseDays + walkDaysPerRadius * dist);
-                bool done = Searched(current).Contains(target.key);
-                ShowHighlight(current, target, done);
-                travel.SetMessage(SpotTitle() + (done ? " (qidirilgan)" : ". Pastdagi «Qidirish» tugmasini bosing"));
-                return true;
-            }
+            var sp = current.spots[i];
+            if (sp.area < bestA && InPoly(sp.poly, d)) { bestA = sp.area; best = i; }
         }
+        if (best < 0)
+        {
+            // bo'sh joy: oddiy yurish
+            spot = -1;
+            ClearHighlight();
+            return false;
+        }
+        if (best == spot) return true;
 
-        // 2) boshqa aholi punktini bosish
-        Settlement hit = null;
-        float bd = float.MaxValue;
-        foreach (var c in spawned.Values)
-        {
-            float dd = ((Vector2)(w - c.s.center)).magnitude;
-            float rr = Mathf.Max(c.s.radius, half * 0.03f);
-            if (dd < rr && dd < bd) { bd = dd; hit = c.s; }
-        }
-        if (hit == null) { pending = null; return false; }
-        if (current != null && hit == current.s) return true;
-        if (hit.cell == travel.PlayerCell)
-        {
-            pending = null;
-            Enter(hit, true);
-            return true;
-        }
-        pending = hit;
-        return false;
+        Vector2 from = spot >= 0 ? current.spots[spot].pos : (Vector2)(localPos - current.s.center);
+        float dist = (current.spots[best].pos - from).magnitude / current.s.radius;
+        spot = best;
+        var target = current.spots[best];
+        localPos = current.s.center + (Vector3)target.pos;
+        travel.SetMarkerOverride(new Vector3(localPos.x, localPos.y, -1f));
+        travel.AddDays(walkBaseDays + walkDaysPerRadius * dist);
+        bool done = Searched(current).Contains(target.key);
+        ShowHighlight(current, target, done);
+        travel.SetMessage(SpotTitle() + (done ? " (qidirilgan)" : ". «Qidirish» tugmasini bosing"));
+        return true;
     }
 
     // ---------- qidiruv oynasi uchun ----------

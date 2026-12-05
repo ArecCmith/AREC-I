@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Net.Sockets;
 using UnityEngine;
 
 public class TravelController : MonoBehaviour
@@ -45,6 +44,8 @@ public class TravelController : MonoBehaviour
     bool moving;
     bool pathBlocked;   // yo'l suvga yetib to'xtaydi
     bool flight;          // vertolyotda uchish
+    Vector3 startPos, goalPos;   // yo'lning aniq boshi va oxiri (katak markazi emas)
+    public Vector3 MarkerPos { get { return marker != null ? marker.position : Vector3.zero; } }
     float fuelAcc;        // sarflangan, lekin hali olinmagan yoqilg'i
     Inventory inv;
     int stepIndex;
@@ -472,7 +473,7 @@ public class TravelController : MonoBehaviour
         line.positionCount = path.Count;
         for (int i = 0; i < path.Count; i++)
         {
-            Vector3 p = CellToWorld(path[i]);
+            Vector3 p = i == 0 ? startPos : i == path.Count - 1 ? goalPos : CellToWorld(path[i]);
             p.z = -0.9f;
             line.SetPosition(i, p);
         }
@@ -526,10 +527,16 @@ public class TravelController : MonoBehaviour
         foreach (var h in TapHooks) if (h(w)) return;
         int cell;
         if (!WorldToCell(w, out cell)) { msg = "Xarita tashqarisi"; return; }
-        if (cell == playerCell) { msg = "Siz shu joydasiz"; return; }
+        if (cell == playerCell)
+        {
+            ClearPreview();
+            if (land[cell] || FlyVehicle() != null) SetMarkerOverride(new Vector3(w.x, w.y, -1f));
+            return;
+        }
 
         if (cell == pendingGoal && path != null)
         {
+            markerOverride = null;
             moving = true;
             stepIndex = 0;
             progress = 0f;
@@ -553,6 +560,8 @@ public class TravelController : MonoBehaviour
         pendingGoal = cell;
         path = p;
         pathBlocked = blocked;
+        startPos = marker.position;
+        goalPos = blocked ? CellToWorld(path[path.Count - 1]) : new Vector3(w.x, w.y, -1f);
         DrawPath();
         float d, km;
         Measure(path, out d, out km);
@@ -585,7 +594,8 @@ public class TravelController : MonoBehaviour
     void Arrive()
     {
         FlushTime();
-        marker.position = CellToWorld(playerCell);
+        marker.position = goalPos;
+        markerOverride = goalPos;
         moving = false;
         ClearPreview();
         msg = "Yetib keldingiz";
@@ -609,7 +619,7 @@ public class TravelController : MonoBehaviour
         FlushTime();
         moving = false;
         ClearPreview();
-        marker.position = CellToWorld(playerCell);
+        markerOverride = marker.position;
         msg = "To'xtadingiz";
     }
 
@@ -652,7 +662,7 @@ public class TravelController : MonoBehaviour
                 interruptRequested = false;
                 moving = false;
                 ClearPreview();
-                marker.position = CellToWorld(playerCell);
+                markerOverride = marker.position;
                 msg = encounterStop ? "Yo'lda to'qnashuv!" : "Yo'l to'xtadi: resurs kam";
                 return;
             }
@@ -660,7 +670,9 @@ public class TravelController : MonoBehaviour
 
         if (stepIndex >= path.Count - 1) { Arrive(); return; }
 
-        marker.position = Vector3.Lerp(CellToWorld(path[stepIndex]), CellToWorld(path[stepIndex + 1]), progress);
+        Vector3 pa = stepIndex == 0 ? startPos : CellToWorld(path[stepIndex]);
+        Vector3 pb = stepIndex + 1 == path.Count - 1 ? goalPos : CellToWorld(path[stepIndex + 1]);
+        marker.position = Vector3.Lerp(pa, pb, progress);
 
         bool touching = Input.touchCount > 0 || Input.GetMouseButton(0);
         if (followCamera && !touching)

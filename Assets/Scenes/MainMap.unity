@@ -854,6 +854,7 @@ MonoBehaviour:
   rest: {fileID: 1142506510}
   spoilage: {fileID: 1142506513}
   city: {fileID: 1142506517}
+  radiation: {fileID: 1142506512}
   cam: {fileID: 1519820420}
   markerMaterial: {fileID: 2100000, guid: ebf243bbfcb47cd458baa80bef606083, type: 2}
   searchDays: 0.25

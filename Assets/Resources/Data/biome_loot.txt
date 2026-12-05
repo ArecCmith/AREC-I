@@ -1,0 +1,11 @@
+biome,items
+ice,ice:10
+mountain,berries:3;bone:2;flint:3;toothwort:2;healing_flower:2;healing_leaf:2;raspberry:2;nettle:2
+forest,wood:5;nettle:3;berries:4;mushroom:3;healing_moss:2;healing_leaf:2
+swamp,dirty_water:4;healing_moss:3;berries:4;mushroom:3;raspberry:2
+tundra,wood:5;nettle:3;berries:4;mushroom:3;healing_moss:2;healing_leaf:2
+steppe,healing_flower:3;healing_leaf:3;raspberry:3;flint:3;berries:2
+dry,
+desert,
+sahara,
+road,healing_flower:3;healing_leaf:3;raspberry:3;flint:3
