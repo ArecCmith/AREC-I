@@ -6,8 +6,8 @@ fruit,Meva,food,12,4,0,0,0,0,0,,0,0.3,1,2,1.5,0.3,0,1,,fruit;seed=fruit_seeds;sp
 water_bottle,Suv shishasi,drink,0,30,0,0,0,0,0,,0,0.5,0.5,2,2,1,0.5,3,,,-2
 bandage,Bint,med,0,0,20,0,0,0,0,,0,0.1,0.5,1,1,0.5,0.3,2,,
 medkit,Aptechka,med,0,0,50,0,0,0,0,,0,0.5,0.2,0.3,0.3,0.2,0.1,1,,
-knife,Pichoq,weapon,0,0,0,8,12,1,2,,0,0.3,0.3,0.5,0.5,0.3,0.1,1,,
-axe,Bolta,weapon,0,0,0,12,18,1,3,,0,1.5,0.1,0.3,1,0.5,0.1,0.5,,
+knife,Pichoq,weapon,0,0,0,20,30,1,1,,0,0.3,0.3,0.5,0.5,0.3,0.1,1,,cut;bleed=20;dur=50
+axe,Bolta,weapon,0,0,0,12,18,1,3,,0,1.5,0.1,0.3,1,0.5,0.1,0.5,,chop
 bow,Kamon,weapon,0,0,0,8,14,4,3,arrow,0,1.0,0.1,0.2,0.3,0.1,0,0.2,,
 rifle,Ov miltig'i,weapon,0,0,0,18,26,5,4,rifle_ammo,0,3.5,0.05,0.1,0.1,0.1,0.05,0.3,,
 arrow,Kamon o'qi,ammo,0,0,0,0,0,0,0,,0,0.05,0.3,0.5,0.8,0.3,0,0.2,,
@@ -23,7 +23,7 @@ wood,Yog'och,misc,0,0,0,0,0,0,0,,0,1.0,1,1.5,4,1.5,0,1,,wood
 scrap_metal,Temir parchasi,misc,0,0,0,0,0,0,0,,0,0.5,0.5,0.5,0.3,0.3,0.2,4,,metal
 cloth,Mato,misc,0,0,0,0,0,0,0,,0,0.2,0.3,0.3,0.3,0.3,0.2,3,,cloth
 leather,Teri,misc,0,0,0,0,0,0,0,,0,0.5,0.2,0.5,0.8,0.8,0.3,0.5,,leather
-gunpowder,Porox,misc,0,0,0,0,0,0,0,,0,0.2,0,0,0,0,0,0.6,,
+gunpowder,Porox,misc,0,0,0,0,0,0,0,,0,0.01,0,0,0,0,0,0.6,,
 healing_leaf,Dorivor barg,med,0,0,10,0,0,0,0,,0,0.05,0,0,2,0,0,0,,herb;spoil=6
 healing_mushroom,Dorivor qo'ziqorin,med,0,0,5,0,0,0,0,,0,0.1,0,0,1,0,0,0,,herb;spoil=5,-10
 healing_flower,Dorivor gul,med,0,0,8,0,0,0,0,,0,0.05,0,2,0,0,0,0,,herb;spoil=5
@@ -36,7 +36,7 @@ fuel,Yoqilg'i,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0,,fuel
 broken_battery,Buzilgan akkumulyator,misc,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,
 broken_engine,Buzilgan dvigatel,misc,0,0,0,0,0,0,0,,0,40,0,0,0,0,0,0,,
 car_parts,Avto ehtiyot qismlar,misc,0,0,0,0,0,0,0,,0,1.5,0,0,0,0,0,0.2,,
-oil,Moy,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0.2,,
+oil,Mashina moyi,misc,0,0,0,0,0,0,0,,0,0.01,0,0,0,0,0,0.2,,
 tire,Shina,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,
 tent,Mato chodir,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,house;tier1
 wooden_house,Yog'och uy,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,house;tier2;radproof
@@ -47,34 +47,34 @@ stove,Pech,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,structure
 fire,Olov,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,fire
 car_sedan,Sedan,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=4;empty=car_sedan_empty
 car_sedan_empty,Sedan (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_sedan;searched=car_sedan_wreck
-car_sedan_wreck,Sedan (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_sedan,,scrap_metal:4;broken_battery:1@50;broken_engine:1@30;car_parts:2@60;oil:1@40;tire:2@70;plate:1@80
+car_sedan_wreck,Sedan (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_sedan,,scrap_metal:4;broken_battery:1@50;broken_engine:1@30;car_parts:2@60;oil:50@40;tire:2@70;plate:1@80
 car_pickup,Pikap,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=6;empty=car_pickup_empty
 car_pickup_empty,Pikap (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_pickup;searched=car_pickup_wreck
-car_pickup_wreck,Pikap (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_pickup,,scrap_metal:5;broken_battery:1@50;broken_engine:1@30;car_parts:2@60;oil:1@45;tire:2@70;plate:1@80
+car_pickup_wreck,Pikap (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_pickup,,scrap_metal:5;broken_battery:1@50;broken_engine:1@30;car_parts:2@60;oil:50@45;tire:2@70;plate:1@80
 car_minibus,Mikroavtobus,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=8;empty=car_minibus_empty
 car_minibus_empty,Mikroavtobus (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_minibus;searched=car_minibus_wreck
-car_minibus_wreck,Mikroavtobus (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_minibus,,scrap_metal:7;broken_battery:1@50;broken_engine:1@30;car_parts:3@60;oil:1@40;tire:3@70;plate:1@80
+car_minibus_wreck,Mikroavtobus (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_minibus,,scrap_metal:7;broken_battery:1@50;broken_engine:1@30;car_parts:3@60;oil:50@40;tire:3@70;plate:1@80
 car_truck,Yuk mashinasi,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=12;empty=car_truck_empty
 car_truck_empty,Yuk mashinasi (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_truck;searched=car_truck_wreck
-car_truck_wreck,Yuk mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_truck,,scrap_metal:10;broken_battery:1@50;broken_engine:1@35;car_parts:3@60;oil:2@50;tire:4@70;plate:1@80
+car_truck_wreck,Yuk mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_truck,,scrap_metal:10;broken_battery:1@50;broken_engine:1@35;car_parts:3@60;oil:100@50;tire:4@70;plate:1@80
 car_bus,Avtobus,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=10;empty=car_bus_empty
 car_bus_empty,Avtobus (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_bus;searched=car_bus_wreck
-car_bus_wreck,Avtobus (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_bus,,scrap_metal:12;broken_battery:1@40;broken_engine:1@30;car_parts:4@60;oil:2@40;tire:4@60;plate:1@80
+car_bus_wreck,Avtobus (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_bus,,scrap_metal:12;broken_battery:1@40;broken_engine:1@30;car_parts:4@60;oil:100@40;tire:4@60;plate:1@80
 car_ambulance,Tez yordam mashinasi,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=8;empty=car_ambulance_empty
 car_ambulance_empty,Tez yordam mashinasi (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_ambulance;searched=car_ambulance_wreck
-car_ambulance_wreck,Tez yordam mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_ambulance,,scrap_metal:6;broken_battery:1@60;broken_engine:1@35;car_parts:3@60;oil:1@50;tire:2@70;electronics:1@50;plate:1@80
+car_ambulance_wreck,Tez yordam mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_ambulance,,scrap_metal:6;broken_battery:1@60;broken_engine:1@35;car_parts:3@60;oil:50@50;tire:2@70;electronics:1@50;plate:1@80
 car_firetruck,O't o'chirish mashinasi,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=14;empty=car_firetruck_empty
 car_firetruck_empty,O't o'chirish mashinasi (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_firetruck;searched=car_firetruck_wreck
-car_firetruck_wreck,O't o'chirish mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_firetruck,,scrap_metal:14;broken_battery:1@50;broken_engine:1@35;car_parts:4@60;oil:2@50;tire:4@70;rope:2@60;plate:1@80
+car_firetruck_wreck,O't o'chirish mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_firetruck,,scrap_metal:14;broken_battery:1@50;broken_engine:1@35;car_parts:4@60;oil:100@50;tire:4@70;rope:2@60;plate:1@80
 car_police,Politsiya mashinasi,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=5;empty=car_police_empty
 car_police_empty,Politsiya mashinasi (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_police;searched=car_police_wreck
-car_police_wreck,Politsiya mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_police,,scrap_metal:5;broken_battery:1@60;broken_engine:1@35;car_parts:2@60;oil:1@45;tire:2@70;electronics:1@60;plate:1@80
+car_police_wreck,Politsiya mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_police,,scrap_metal:5;broken_battery:1@60;broken_engine:1@35;car_parts:2@60;oil:50@45;tire:2@70;electronics:1@60;plate:1@80
 car_army_truck,Harbiy yuk mashinasi,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=16;empty=car_army_truck_empty
 car_army_truck_empty,Harbiy yuk mashinasi (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_army_truck;searched=car_army_truck_wreck
-car_army_truck_wreck,Harbiy yuk mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_army_truck,,scrap_metal:16;broken_battery:1@60;broken_engine:1@40;car_parts:5@70;oil:2@60;tire:4@70;plate:1@60
+car_army_truck_wreck,Harbiy yuk mashinasi (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_army_truck,,scrap_metal:16;broken_battery:1@60;broken_engine:1@40;car_parts:5@70;oil:100@60;tire:4@70;plate:1@60
 car_cashvan,Inkassator furgoni,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;fuel=8;empty=car_cashvan_empty
 car_cashvan_empty,Inkassator furgoni (yoqilg'isiz),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_cashvan;searched=car_cashvan_wreck
-car_cashvan_wreck,Inkassator furgoni (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_cashvan,,scrap_metal:12;broken_battery:1@60;broken_engine:1@35;car_parts:3@60;oil:1@50;tire:2@70;electronics:1@50;plate:1@80
+car_cashvan_wreck,Inkassator furgoni (qidirilgan),building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,car;structure;icon=car_cashvan,,scrap_metal:12;broken_battery:1@60;broken_engine:1@35;car_parts:3@60;oil:50@50;tire:2@70;electronics:1@50;plate:1@80
 plate_uzbekistan,O'zbekiston raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=uzbekistan;icon=plate,,scrap_metal:1
 plate_france,Fransiya raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=france;icon=plate,,scrap_metal:1
 plate_uk,Buyuk Britaniya raqami,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,plate;country=uk;icon=plate,,scrap_metal:1
@@ -235,7 +235,7 @@ auto_ammo,Avtomat o'qi,ammo,0,0,0,0,0,0,0,,0,0.03,0,0.1,0.1,0.1,0,0.5,,
 homemade_rocket,Qo'lbola raketa,ammo,0,0,0,0,0,0,0,,0,1.5,0,0,0,0,0,0.05,,
 gasoline,Benzin,misc,0,0,0,0,0,0,0,,0,1.0,0,0.1,0,0.1,0,0.5,,
 diesel,Dizel,misc,0,0,0,0,0,0,0,,0,1.0,0,0.1,0,0.1,0,0.4,,
-crossbow,Arbalet,weapon,0,0,0,20,30,3,1,arrow,0,2.0,0,0.05,0.05,0.05,0,0.1,,
+crossbow,Arbalet,weapon,0,0,0,20,30,3,1,arrow,0,2.0,0,0.05,0.05,0.05,0,0.1,,dur=25
 heavy_crossbow,Og'ir arbalet,weapon,0,0,0,45,65,3,1,arrow,0,4.0,0,0,0,0,0,0.04,,
 homemade_pistol,Qo'lbola to'pponcha,weapon,0,0,0,25,35,3,1,homemade_ammo,0,1.0,0,0.05,0.05,0.05,0,0.15,,class=pistol
 pistol,To'pponcha,weapon,0,0,0,45,65,3,1,pistol_ammo,0,1.0,0,0.02,0.02,0.02,0,0.1,,class=pistol
@@ -281,10 +281,10 @@ flashlight,Fonar,armor,0,0,0,0,0,0,0,,0,0.5,0.05,0.1,0.1,0.1,0.05,0.6,,slot=lamp
 headlamp,Peshona fonari,armor,0,0,0,0,0,0,0,,0,0.3,0,0.05,0.05,0.05,0,0.3,,slot=lamp;charges=15;battery=battery
 battery,Batareyka,misc,0,0,0,0,0,0,0,,0,0.05,0.1,0.2,0.2,0.2,0.1,1.2,,
 helicopter,Vertolyot,armor,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,slot=vehicle;fly;carry=8000;speed=150;fuel=diesel;fuel100=25
-shovel,Belkurak,misc,0,0,0,0,0,0,0,,0,2.0,0.1,0.3,0.2,0.2,0.1,0.5,,tool
-crowbar,Lom,misc,0,0,0,0,0,0,0,,0,2.5,0.1,0.2,0.1,0.1,0.1,0.6,,tool
-tools,Asboblar to'plami,misc,0,0,0,0,0,0,0,,0,2.0,0.05,0.1,0.1,0.1,0,0.5,,tool
-hacksaw,Temir arra,misc,0,0,0,0,0,0,0,,0,0.6,0.05,0.1,0.1,0.1,0,0.5,,tool
+shovel,Belkurak,misc,0,0,0,0,0,0,0,,0,2.0,0.1,0.3,0.2,0.2,0.1,0.5,,tool;dig;dur=50
+crowbar,Lom,misc,0,0,0,0,0,0,0,,0,2.5,0.1,0.2,0.1,0.1,0.1,0.6,,tool;dur=50
+tools,Asboblar to'plami,misc,0,0,0,0,0,0,0,,0,2.0,0.05,0.1,0.1,0.1,0,0.5,,tool;toolkit;dur=100
+hacksaw,Temir arra,misc,0,0,0,0,0,0,0,,0,0.6,0.05,0.1,0.1,0.1,0,0.5,,tool;saw;dur=150
 needle,Igna,misc,0,0,0,0,0,0,0,,0,0.02,0.1,0.2,0.2,0.2,0.1,0.8,,tool
 cooking_pot,Qozon,misc,0,0,0,0,0,0,0,,0,1.5,0.05,0.2,0.1,0.1,0.05,0.5,,tool
 fishing_rod,Qarmoq,misc,0,0,0,0,0,0,0,,0,0.8,0.05,0.2,0.2,0.2,0.05,0.3,,tool
@@ -306,9 +306,9 @@ matches,Gugurt,misc,0,0,0,0,0,0,0,,0,0.05,0.2,0.3,0.3,0.3,0.2,1.2,,
 raw_brick,Xom g'isht,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0,,
 cement,Sement,misc,0,0,0,0,0,0,0,,0,5.0,0,0,0,0,0,0.4,,
 sulfuric_acid,Sulfat kislotasi,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0.2,,
-saltpeter,Selitra,misc,0,0,0,0,0,0,0,,0,0.5,0.1,0.1,0,0,0,0.2,,
-sulfur,Oltingugurt,misc,0,0,0,0,0,0,0,,0,0.5,0.1,0.05,0,0,0,0.2,,
-lead,Qo'rg'oshin,misc,0,0,0,0,0,0,0,,0,1.0,0,0.05,0,0.05,0,0.4,,
+saltpeter,Selitra,misc,0,0,0,0,0,0,0,,0,0.01,0.1,0.1,0,0,0,0.2,,
+sulfur,Oltingugurt,misc,0,0,0,0,0,0,0,,0,0.01,0.1,0.05,0,0,0,0.2,,
+lead,Qo'rg'oshin,misc,0,0,0,0,0,0,0,,0,0.01,0,0.05,0,0.05,0,0.4,,
 aluminum_ingot,Alyuminiy quymasi,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0.2,,
 iron_ingot,Temir quymasi,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0.15,,
 steel_ingot,Po'lat quymasi,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0.08,,
@@ -317,8 +317,8 @@ nails,Mix,misc,0,0,0,0,0,0,0,,0,0.1,0.1,0.2,0.1,0.2,0,1,,
 wire_coil,Sim o'rami,misc,0,0,0,0,0,0,0,,0,1.0,0,0.1,0.05,0.1,0,0.6,,
 spring,Prujina,misc,0,0,0,0,0,0,0,,0,0.1,0,0.05,0.05,0.05,0,0.6,,
 soap,Sovun,misc,0,0,0,0,0,0,0,,0,0.1,0,0.1,0.1,0.1,0,0.8,,
-duct_tape,Izolenta,misc,0,0,0,0,0,0,0,,0,0.1,0,0.1,0.1,0.1,0,0.8,,
-glue,Qo'lbola yelim,misc,0,0,0,0,0,0,0,,0,0.2,0,0,0,0,0,0,,
+duct_tape,Izolenta,misc,0,0,0,0,0,0,0,,0,0.1,0,0.1,0.1,0.1,0,0.8,,adhesive
+glue,Qo'lbola yelim,misc,0,0,0,0,0,0,0,,0,0.2,0,0,0,0,0,0,,adhesive
 dried_hide,Ishlov berilgan teri,misc,0,0,0,0,0,0,0,,0,0.8,0,0,0,0,0,0.1,,
 tanning_solution,Oshlash eritmasi,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0,,
 black_chitin,Qora xitin,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,
@@ -329,3 +329,38 @@ electrode,Elektrod,misc,0,0,0,0,0,0,0,,0,0.1,0,0,0,0,0,0.3,,
 spark_plug,Svecha,misc,0,0,0,0,0,0,0,,0,0.1,0,0.05,0,0.05,0,0.5,,
 weapon_parts,Qurol ehtiyot qismlari,misc,0,0,0,0,0,0,0,,0,0.5,0,0.02,0.02,0.02,0,0.2,,
 rubber,Rezina,misc,0,0,0,0,0,0,0,,0,0.5,0,0.05,0,0.05,0,0.5,,
+flint,Chaqmoqtosh,misc,0,0,0,0,0,0,0,,0,0.3,1,1.5,0.3,0.3,0,0.3,,
+nettle,Qichitqi o't,misc,0,0,0,0,0,0,0,,0,0.1,0,0.5,2,1,0,0,,spoil=5
+coal,Ko'mir,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0.3,,
+screws,Vint,misc,0,0,0,0,0,0,0,,0,0.02,0,0.1,0.05,0.1,0,1,,
+bike_parts,Velosiped ehtiyot qismi,misc,0,0,0,0,0,0,0,,0,0.5,0,0.05,0,0.05,0,0.4,,
+lymph,Limfa,misc,0,0,0,0,0,0,0,,0,0.1,0,0,0,0,0,0,,spoil=5
+toothwort,Zubchatnik,misc,0,0,0,0,0,0,0,,0,0.1,0,0.3,0,0,0,0,,spoil=5
+titanium_ore,Titan rudasi,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0,,
+titanium_ingot,Titan quymasi,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0,,
+broken_welder,Buzilgan svarka apparati,misc,0,0,0,0,0,0,0,,0,15.0,0,0,0,0,0,0.15,,
+gas_motor,Benzinli motor,misc,0,0,0,0,0,0,0,,0,15.0,0,0,0,0,0,0.05,,
+gas_engine,Benzin dvigateli,misc,0,0,0,0,0,0,0,,0,50.0,0,0,0,0,0,0,,
+diesel_engine,Dizel dvigateli,misc,0,0,0,0,0,0,0,,0,70.0,0,0,0,0,0,0,,
+energy_pills,Energiya tabletkasi,med,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,energy=100
+biokarm,Biokarm,med,0,0,150,0,0,0,0,,0,0.1,0,0,0,0,0,0,,
+water_filter,Suv filtri,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0.1,,dur=20
+homemade_mask,Qo'lbola niqob,armor,0,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,slot=mask;radprot=2
+torch,Mash'al,armor,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,slot=lamp;charges=10
+homemade_fishing_rod,Qo'lbola qarmoq,misc,0,0,0,0,0,0,0,,0,0.6,0,0,0,0,0,0,,tool;dur=25
+homemade_tools,Qo'lbola asboblar,misc,0,0,0,0,0,0,0,,0,2.5,0,0,0,0,0,0,,tool;toolkit;dur=50
+steel_tools,Po'lat asboblar,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0,,tool;toolkit;dur=250
+steel_crowbar,Po'lat lom,misc,0,0,0,0,0,0,0,,0,2.5,0,0,0,0,0,0,,tool;dur=150
+steel_shovel,Po'lat belkurak,misc,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0,,tool;dig;dur=150
+chainsaw,Benzopila,misc,0,0,0,0,0,0,0,,0,6.0,0,0,0,0,0,0.02,,tool;fuel=gasoline;fuelhour=2
+flint_hammer,Chaqmoqtoshli bolg'a,weapon,0,0,0,7,9,1,1,,0,1.0,0,0,0,0,0,0,,antiarmor;hammer;dur=20
+flint_knife,Chaqmoqtoshli pichoq,weapon,0,0,0,9,10,1,1,,0,0.3,0,0,0,0,0,0,,cut;bleed=5;dur=20
+spiked_club,Mixli dubinka,weapon,0,0,0,10,20,1,1,,0,1.5,0,0,0,0,0,0,,bleed=10;dur=20
+hammer,Bolg'a,weapon,0,0,0,15,25,1,1,,0,1.2,0,0.05,0.05,0.05,0,0.4,,antiarmor;hammer;dur=50
+steel_hammer,Po'lat bolg'a,weapon,0,0,0,25,35,1,1,,0,1.5,0,0,0,0,0,0,,antiarmor;hammer;dur=150
+steel_knife,Po'lat pichoq,weapon,0,0,0,30,40,1,1,,0,0.3,0,0,0,0,0,0,,cut;bleed=30;dur=150
+molotov,Molotov kokteyli,weapon,0,0,0,10,15,4,2,molotov,0,0.6,0,0,0,0,0,0.05,,grenade;burn=10
+bicycle,Velosiped,armor,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0.05,,slot=vehicle;carry=40;speed=20;dur=500
+motor_cart,Motorli arava,armor,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,slot=vehicle;carry=150;speed=40;fuel=gasoline;fuel100=4;dur=1500
+basement,Podval,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,structure;storage=5
+purification_station,Tozalash stansiyasi,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,structure
