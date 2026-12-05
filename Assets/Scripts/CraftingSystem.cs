@@ -216,6 +216,7 @@ public class CraftingSystem : MonoBehaviour
             case "dig": return "Belkurak";
             case "hammer": return "Bolg'a";
             case "saw": return "Arra";
+            case "sew": return "Igna";
         }
         var d = ItemDatabase.Get(n);
         return d != null ? d.name : n;
@@ -231,6 +232,7 @@ public class CraftingSystem : MonoBehaviour
             case "dig": return "shovel";
             case "hammer": return "hammer";
             case "saw": return "hacksaw";
+            case "sew": return "needle";
         }
         return n;
     }
@@ -857,7 +859,10 @@ public class CraftingSystem : MonoBehaviour
                 if (am != null) sb.Append("\nO'q: " + am.name);
                 break;
             case "armor":
-                sb.Append("Himoya: +" + Mathf.RoundToInt(d.defense));
+                if (Inventory.Num(d, "shield") > 0f) sb.Append("Qalqon: " + Mathf.RoundToInt(Inventory.Num(d, "shield")) + "\n");
+                if (Inventory.Num(d, "radprot") > 0f) sb.Append("Radiatsiyadan himoya: soatiga -" + Inventory.Num(d, "radprot") + "\n");
+                if (Inventory.Num(d, "carry") > 0f) sb.Append("Yuk: +" + Mathf.RoundToInt(Inventory.Num(d, "carry")) + " kg\n");
+                sb.Append("Og'irlik: " + d.weight + " kg");
                 break;
             case "ammo":
                 sb.Append("O'q-dori");

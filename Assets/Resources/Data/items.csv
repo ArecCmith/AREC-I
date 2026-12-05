@@ -12,13 +12,10 @@ bow,Kamon,weapon,0,0,0,8,14,4,3,arrow,0,1.0,0.1,0.2,0.3,0.1,0,0.2,,
 rifle,Ov miltig'i,weapon,0,0,0,18,26,5,4,rifle_ammo,0,3.5,0.05,0.1,0.1,0.1,0.05,0.3,,
 arrow,Kamon o'qi,ammo,0,0,0,0,0,0,0,,0,0.05,0.3,0.5,0.8,0.3,0,0.2,,
 rifle_ammo,Miltiq o'qi,ammo,0,0,0,0,0,0,0,,0,0.03,0.2,0.3,0.3,0.3,0.1,1,,
-jacket,Kurtka,armor,0,0,0,0,0,0,0,,3,1.5,0.1,0.3,0.3,0.5,0.3,1,,slot=suit;shield=60
-fur_coat,Mo'yna po'stin,armor,0,0,0,0,0,0,0,,6,3.0,0,0,0.1,0.5,0.8,0.2,,slot=suit;shield=100
 rope,Arqon,misc,0,0,0,0,0,0,0,,0,0.5,0.3,0.5,0.5,0.3,0.1,1,,
 assault_rifle,Avtomat,weapon,0,0,0,14,20,5,3,rifle_ammo,0,3.0,0,0.02,0.02,0.02,0,0.05,,class=auto
 rpg,Granatomyot,weapon,0,0,0,60,90,5,6,rocket,0,6.0,0,0,0,0,0,0.04,,antiarmor
 rocket,Raketa,ammo,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0.12,,
-body_armor,Bronejilet,armor,0,0,0,0,0,0,0,,9,6.0,0,0,0,0,0,0.05,,slot=armor;shield=50
 wood,Yog'och,misc,0,0,0,0,0,0,0,,0,1.0,1,1.5,4,1.5,0,1,,wood
 scrap_metal,Temir parchasi,misc,0,0,0,0,0,0,0,,0,0.5,0.5,0.5,0.3,0.3,0.2,4,,metal
 cloth,Mato,misc,0,0,0,0,0,0,0,,0,0.2,0.3,0.3,0.3,0.3,0.2,3,,cloth
@@ -254,24 +251,24 @@ grenade,Granata,weapon,0,0,0,120,180,4,2,grenade,0,0.4,0,0.02,0.02,0.02,0,0.08,,
 flash_grenade,Yorug'lik granatasi,weapon,0,0,0,5,10,4,2,flash_grenade,0,0.3,0,0.02,0.02,0.02,0,0.08,,grenade;flash=2
 homemade_launcher,Qo'lbola granatomyot,weapon,0,0,0,400,600,5,3,homemade_rocket,0,5.0,0,0,0,0,0,0.02,,grenade
 rpg7,RPG-7,weapon,0,0,0,700,1000,6,4,rocket,0,6.3,0,0,0,0,0,0.01,,antiarmor;grenade
-simple_uniform,Oddiy forma,armor,0,0,0,0,0,0,0,,0,2.0,0.05,0.2,0.2,0.2,0.1,0.8,,slot=suit;shield=50;radprot=1
-military_uniform,Harbiy forma,armor,0,0,0,0,0,0,0,,0,3.0,0,0.05,0.05,0.05,0,0.3,,slot=suit;shield=100;radprot=2
-metal_suit,Metall forma,armor,0,0,0,0,0,0,0,,0,6.0,0,0,0,0,0,0.05,,slot=suit;shield=200;radprot=3
-armored_suit,Zirhlangan forma,armor,0,0,0,0,0,0,0,,0,7.0,0,0,0,0,0,0.04,,slot=suit;shield=300;radprot=3
-leather_metal_suit,Teri-metall forma,armor,0,0,0,0,0,0,0,,0,8.0,0,0,0,0,0,0.02,,slot=suit;shield=500;radprot=4
-chitin_suit,Xitin forma,armor,0,0,0,0,0,0,0,,0,6.0,0,0,0,0,0,0,,slot=suit;shield=700;radprot=5
-iron_suit,Temir forma,armor,0,0,0,0,0,0,0,,0,12.0,0,0,0,0,0,0,,slot=suit;shield=1000;radprot=5
-steel_suit,Po'lat forma,armor,0,0,0,0,0,0,0,,0,14.0,0,0,0,0,0,0,,slot=suit;shield=1500;radprot=5
-antirad_suit,Radiatsiyaga qarshi forma,armor,0,0,0,0,0,0,0,,0,12.0,0,0,0,0,0,0,,slot=suit;shield=1500;radprot=8
-hazmat_suit,Kimyoviy himoya kostyumi,armor,0,0,0,0,0,0,0,,0,4.0,0,0,0,0,0,0.03,,slot=suit;shield=200;radprot=10
-homemade_armor,Qo'lbola zirh,armor,0,0,0,0,0,0,0,,0,4.0,0,0.05,0.05,0.05,0,0.1,,slot=armor;shield=50
-simple_armor,Oddiy zirh,armor,0,0,0,0,0,0,0,,0,5.0,0,0.02,0.02,0.02,0,0.08,,slot=armor;shield=100
-military_armor,Harbiy zirh,armor,0,0,0,0,0,0,0,,0,8.0,0,0,0,0,0,0.03,,slot=armor;shield=200
-homemade_bag,Qo'lbola sumka,armor,0,0,0,0,0,0,0,,0,0.5,0.1,0.2,0.2,0.2,0.1,0.5,,slot=bag;carry=10
-bag,Sumka,armor,0,0,0,0,0,0,0,,0,0.8,0,0.1,0.1,0.1,0,0.6,,slot=bag;carry=15
-travel_bag,Yo'l sumkasi,armor,0,0,0,0,0,0,0,,0,1.2,0,0.05,0.05,0.05,0,0.3,,slot=bag;carry=25
-tourist_backpack,Sayyoh ryukzagi,armor,0,0,0,0,0,0,0,,0,1.5,0,0.03,0.05,0.03,0,0.15,,slot=bag;carry=40
-military_backpack,Harbiy ryukzak,armor,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0.05,,slot=bag;carry=50
+simple_uniform,Oddiy forma,armor,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0.8,,slot=suit;shield=50;radprot=1
+military_uniform,Harbiy forma,armor,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,slot=suit;shield=100;radprot=2
+metal_suit,Metall forma,armor,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,slot=suit;shield=200;radprot=3
+armored_suit,Zirhlangan forma,armor,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,slot=suit;shield=300;radprot=3
+leather_metal_suit,Teri-metall forma,armor,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,slot=suit;shield=500;radprot=4
+chitin_suit,Xitin forma,armor,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,slot=suit;shield=700;radprot=5
+iron_suit,Temir forma,armor,0,0,0,0,0,0,0,,0,6,0,0,0,0,0,0,,slot=suit;shield=1000;radprot=5
+steel_suit,Po'lat forma,armor,0,0,0,0,0,0,0,,0,7,0,0,0,0,0,0,,slot=suit;shield=1500;radprot=5
+antirad_suit,Radiatsiyaga qarshi forma,armor,0,0,0,0,0,0,0,,0,6,0,0,0,0,0,0,,slot=suit;shield=1200;radprot=8
+hazmat_suit,Kimyoviy himoya kostyumi,armor,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,slot=suit;shield=200;radprot=10
+homemade_armor,Qo'lbola zirh,armor,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,slot=armor;shield=50
+simple_armor,Oddiy zirh,armor,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,slot=armor;shield=100
+military_armor,Harbiy zirh,armor,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,slot=armor;shield=200
+homemade_bag,Qo'lbola sumka,armor,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,slot=bag;carry=10
+bag,Sumka,armor,0,0,0,0,0,0,0,,0,0.8,0,0,0,0,0,0,,slot=bag;carry=15
+travel_bag,Yo'l sumkasi,armor,0,0,0,0,0,0,0,,0,1.2,0,0,0,0,0,0,,slot=bag;carry=25
+tourist_backpack,Sayyoh ryukzagi,armor,0,0,0,0,0,0,0,,0,1.5,0,0,0,0,0,0,,slot=bag;carry=40
+military_backpack,Harbiy ryukzak,armor,0,0,0,0,0,0,0,,0,2.0,0,0,0,0,0,0,,slot=bag;carry=50
 gauze_mask,Doka niqob,armor,0,0,0,0,0,0,0,,0,0.1,0.1,0.3,0.2,0.2,0.1,1,,slot=mask;radprot=1
 respirator,Respirator,armor,0,0,0,0,0,0,0,,0,0.3,0,0.1,0.1,0.1,0,0.6,,slot=mask;radprot=3
 gas_mask,Protivogaz,armor,0,0,0,0,0,0,0,,0,1.0,0,0.05,0.05,0.05,0,0.3,,slot=mask;radprot=5;filter=gas_filter
@@ -285,7 +282,7 @@ shovel,Belkurak,misc,0,0,0,0,0,0,0,,0,2.0,0.1,0.3,0.2,0.2,0.1,0.5,,tool;dig;dur=
 crowbar,Lom,misc,0,0,0,0,0,0,0,,0,2.5,0.1,0.2,0.1,0.1,0.1,0.6,,tool;dur=50
 tools,Asboblar to'plami,misc,0,0,0,0,0,0,0,,0,2.0,0.05,0.1,0.1,0.1,0,0.5,,tool;toolkit;dur=100
 hacksaw,Temir arra,misc,0,0,0,0,0,0,0,,0,0.6,0.05,0.1,0.1,0.1,0,0.5,,tool;saw;dur=150
-needle,Igna,misc,0,0,0,0,0,0,0,,0,0.02,0.1,0.2,0.2,0.2,0.1,0.8,,tool
+needle,Igna,misc,0,0,0,0,0,0,0,,0,0.02,0.1,0.2,0.2,0.2,0.1,0.8,,tool;sew
 cooking_pot,Qozon,misc,0,0,0,0,0,0,0,,0,1.5,0.05,0.2,0.1,0.1,0.05,0.5,,tool
 fishing_rod,Qarmoq,misc,0,0,0,0,0,0,0,,0,0.8,0.05,0.2,0.2,0.2,0.05,0.3,,tool
 encyclopedia,Ensiklopediya,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0.3,,xp=50

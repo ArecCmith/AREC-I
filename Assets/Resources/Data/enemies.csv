@@ -4,15 +4,15 @@ boar,Yovvoyi to'ng'iz,45,9,4,2,1,0,0,,Qoziq tishlar,,boar_carcass,
 brown_bear,Qo'ng'ir ayiq,70,15,5,2,1,0,0,,Panjalar,,brown_bear_carcass,
 brown_bear_big,Katta qo'ng'ir ayiq,120,20,7,2,1,0,0,,Kuchli panjalar,,brown_bear_big_carcass,
 brown_bear_mutant,Mutant qo'ng'ir ayiq,350,40,12,2,1,0,0,,Mutant panjalar,,brown_bear_mutant_carcass,
-brown_bear_boss,Ulkan qo'ng'ir ayiq,1000,70,18,2,1,0,0,fur_coat:1;medkit:1,Qirg'in panjasi,,brown_bear_boss_carcass,
+brown_bear_boss,Ulkan qo'ng'ir ayiq,1000,70,18,2,1,0,0,medkit:1,Qirg'in panjasi,,brown_bear_boss_carcass,
 grizzly,Grizli,85,17,6,2,1,0,0,,Panjalar,,grizzly_carcass,
 grizzly_big,Katta grizli,140,23,8,2,1,0,0,,Kuchli panjalar,,grizzly_big_carcass,
 grizzly_mutant,Mutant grizli,380,44,13,2,1,0,0,,Mutant panjalar,,grizzly_mutant_carcass,
-grizzly_boss,Grizlilar qiroli,1100,75,20,2,1,0,0,fur_coat:1;medkit:1,Qirg'in panjasi,,grizzly_boss_carcass,
-polar_bear,Oq ayiq,80,17,5,2,1,0,0,fur_coat:0.3,Panjalar,,polar_bear_carcass,
-polar_bear_big,Katta oq ayiq,135,22,7,2,1,0,0,fur_coat:0.4,Kuchli panjalar,,polar_bear_big_carcass,
-polar_bear_mutant,Mutant oq ayiq,360,42,12,2,1,0,0,fur_coat:0.5,Mutant panjalar,,polar_bear_mutant_carcass,
-polar_bear_boss,Muz qiroli,1050,72,19,2,1,0,0,fur_coat:1;medkit:1,Qirg'in panjasi,,polar_bear_boss_carcass,
+grizzly_boss,Grizlilar qiroli,1100,75,20,2,1,0,0,medkit:1,Qirg'in panjasi,,grizzly_boss_carcass,
+polar_bear,Oq ayiq,80,17,5,2,1,0,0,,Panjalar,,polar_bear_carcass,
+polar_bear_big,Katta oq ayiq,135,22,7,2,1,0,0,,Kuchli panjalar,,polar_bear_big_carcass,
+polar_bear_mutant,Mutant oq ayiq,360,42,12,2,1,0,0,,Mutant panjalar,,polar_bear_mutant_carcass,
+polar_bear_boss,Muz qiroli,1050,72,19,2,1,0,0,medkit:1,Qirg'in panjasi,,polar_bear_boss_carcass,
 bandit,Qaroqchi,40,11,3,2,4,8,10,knife:0.3;rifle_ammo:0.5;bandage:0.4,Ov miltig'i,kite,,human
 lynx,Silovsin,30,9,1,4,1,0,0,,Tirnoqlar,,lynx_carcass,
 macaque,Makaka,15,4,0,4,1,0,0,,Tishlar,,macaque_carcass,
@@ -23,7 +23,7 @@ warden,Qamoqxona boshlig'i,220,20,7,2,3,30,20,rifle:0.5;medkit:0.5,Pulemyot,kite
 sand_chief,Bo'ron sardori,200,19,6,3,1,25,25,water_bottle:2;medkit:0.4,Qilich,flank,,human
 legion_soldier,Legion askari,50,13,5,2,4,6,5,rifle_ammo:0.6;canned_meat:0.3;assault_rifle:0.1,Avtomat,kite,,human
 legion_sniper,Legion merganchisi,35,18,2,1,6,4,4,rifle_ammo:0.8,Snayper miltig'i,kite,,human
-legion_captain,Legion kapitani,140,18,8,2,4,15,10,rpg:0.6;rocket:1;body_armor:0.3;medkit:0.5,Avtomat,kite,,human
+legion_captain,Legion kapitani,140,18,8,2,4,15,10,rpg:0.6;rocket:1;simple_armor:0.3;medkit:0.5,Avtomat,kite,,human
 legion_btr,BTR,160,16,8,3,4,0,0,rocket:0.4;rifle_ammo:1,Pulemyot,armored,,
 legion_tank,Tank,300,28,10,1,5,0,0,rocket:1;rifle_ammo:1,To'p,armored,,
 legion_heli,Vertolyot,120,20,4,4,5,0,0,rocket:0.6,Raketalar,flying,,
@@ -33,7 +33,7 @@ cult_leader,Kult sardori,130,17,6,2,3,15,10,medkit:0.6,To'pponcha,kite,,human
 sandwolf_raider,Qum bo'risi,40,12,3,3,3,6,8,rifle_ammo:0.5;fruit:0.3,Miltiq,kite,,human
 sandwolf_chief,Qum bo'rilari sardori,140,18,6,3,3,15,15,knife:0.3;medkit:0.5,Karabin,kite,,human
 frost_hunter,Sovuq tish ovchisi,45,13,4,2,4,8,4,leather:0.4;rifle_ammo:0.5,Ov miltig'i,kite,,human
-frost_chief,Sovuq tishlar boshlig'i,150,19,7,2,3,20,8,fur_coat:0.5;medkit:0.5,Karabin,kite,,human
+frost_chief,Sovuq tishlar boshlig'i,150,19,7,2,3,20,8,medkit:0.5,Karabin,kite,,human
 snake_mutant,Mutant ilon,45,16,2,1,1,0,0,,Zaharli jag',,snake_mutant_carcass,
 boar_mutant,Mutant to'ng'iz,120,18,8,2,1,0,0,,Suyak qoziqlar,,boar_mutant_carcass,
 lynx_mutant,Mutant silovsin,75,16,3,4,1,0,0,,Uzun tirnoqlar,,lynx_mutant_carcass,
@@ -79,19 +79,19 @@ black_scorpion_mutant,Mutant qora chayon,85,22,7,1,1,0,0,,O'ldiruvchi nish,,blac
 black_scorpion_boss,Qora o'lim,1000,50,15,2,1,0,0,medkit:1,Uch nish,,black_scorpion_boss_carcass,
 blue_scorpion,Moviy chayon,30,11,6,1,1,0,0,,Ulkan qisqichlar,,blue_scorpion_carcass,
 blue_scorpion_mutant,Mutant moviy chayon,100,20,9,1,1,0,0,,Ulkan qisqichlar,,blue_scorpion_mutant_carcass,
-blue_scorpion_boss,Chayonlar xudosi,2000,80,22,2,1,0,0,medkit:1;body_armor:0.5,Kristall nishlar,,blue_scorpion_boss_carcass,
+blue_scorpion_boss,Chayonlar xudosi,2000,80,22,2,1,0,0,medkit:1;simple_armor:0.5,Kristall nishlar,,blue_scorpion_boss_carcass,
 rat,Kalamush,12,5,0,3,1,0,0,,Tishlar,,rat_carcass,
 rat_mutant,Mutant kalamush,40,11,2,3,1,0,0,,Mutant tishlar,,rat_mutant_carcass,
 rat_boss,Kalamushlar qiroli,450,25,6,2,1,0,0,medkit:0.5,Ko'p tishlar,,rat_boss_carcass,
 black_wolf,Qora bo'ri,28,8,1,3,1,0,0,,Tishlar,flank,black_wolf_carcass,
 black_wolf_mutant,Mutant qora bo'ri,75,16,4,3,1,0,0,,Mutant jag',flank,black_wolf_mutant_carcass,
-black_wolf_boss,Qora bo'rilar yo'lboshchisi,300,26,8,3,1,0,0,fur_coat:0.5,Kuchli jag',flank,black_wolf_boss_carcass,
+black_wolf_boss,Qora bo'rilar yo'lboshchisi,300,26,8,3,1,0,0,,Kuchli jag',flank,black_wolf_boss_carcass,
 white_wolf,Oq bo'ri,32,9,2,3,1,0,0,,Tishlar,flank,white_wolf_carcass,
 white_wolf_mutant,Mutant oq bo'ri,80,17,5,3,1,0,0,,Mutant jag',flank,white_wolf_mutant_carcass,
-white_wolf_boss,Oq bo'rilar yo'lboshchisi,330,28,9,3,1,0,0,fur_coat:0.8,Kuchli jag',flank,white_wolf_boss_carcass,
+white_wolf_boss,Oq bo'rilar yo'lboshchisi,330,28,9,3,1,0,0,,Kuchli jag',flank,white_wolf_boss_carcass,
 red_fox,Qizil tulki,22,7,1,4,1,0,0,,Tishlar,flee,red_fox_carcass,
 red_fox_mutant,Mutant qizil tulki,65,14,3,4,1,0,0,,Mutant tishlar,flee,red_fox_mutant_carcass,
-red_fox_boss,Qari qizil tulki,280,24,7,4,1,0,0,fur_coat:0.4,Suyak niqob,flee,red_fox_boss_carcass,
+red_fox_boss,Qari qizil tulki,280,24,7,4,1,0,0,,Suyak niqob,flee,red_fox_boss_carcass,
 white_fox,Oq tulki,25,8,2,4,1,0,0,,Tishlar,flee,white_fox_carcass,
 white_fox_mutant,Mutant oq tulki,70,15,4,4,1,0,0,,Mutant tishlar,flee,white_fox_mutant_carcass,
-white_fox_boss,Qari oq tulki,300,26,8,4,1,0,0,fur_coat:0.6,Ikki jag',flee,white_fox_boss_carcass,
+white_fox_boss,Qari oq tulki,300,26,8,4,1,0,0,,Ikki jag',flee,white_fox_boss_carcass,
