@@ -135,6 +135,9 @@ public class GroundSystem : MonoBehaviour
     GameObject takeAllBtn;
     bool insideMode;   // shahardagi bino ichi ko'rsatilmoqda
     Text titleText, findText, meetText, noteText;
+    Text meetHead;
+    RectTransform findRow, meetRow, meetView;
+    GameObject sepLine;
 
     public bool IsOpen { get { return open; } }
     public Dictionary<int, Dictionary<string, int>> AllGround { get { return ground; } }
@@ -1352,6 +1355,56 @@ public class GroundSystem : MonoBehaviour
         UiKit.Place(findText.rectTransform, new Vector2(0f, 0.55f), Vector2.one, new Vector2(36f, 0f), new Vector2(-36f, -118f));
         meetText = InkText("Meet", right.transform, 26, TextAnchor.UpperLeft);
         UiKit.Place(meetText.rectTransform, new Vector2(0f, 0.38f), new Vector2(1f, 0.55f), new Vector2(36f, 0f), new Vector2(-36f, -8f));
+        meetText.gameObject.SetActive(false);
+
+        // sarlavha: X yonida ikki qator (biom va "topish mumkin")
+        titleText.fontStyle = FontStyle.Normal;
+        titleText.supportRichText = true;
+        titleText.verticalOverflow = VerticalWrapMode.Overflow;
+        UiKit.Place(titleText.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(36f, -116f), new Vector2(-130f, -16f));
+
+        // X tagida: topiladigan narsalar, bitta qator
+        findRow = UiKit.NewRect("FindRow", right.transform);
+        UiKit.Place(findRow, new Vector2(0f, 1f), Vector2.one, new Vector2(36f, -250f), new Vector2(-36f, -124f));
+        var fg = findRow.gameObject.AddComponent<GridLayoutGroup>();
+        fg.cellSize = new Vector2(110f, 110f);
+        fg.spacing = new Vector2(8f, 0f);
+        fg.childAlignment = TextAnchor.MiddleLeft;
+        fg.constraint = GridLayoutGroup.Constraint.FixedRowCount;
+        fg.constraintCount = 1;
+
+        var sepImg = UiKit.NewImage("Sep2", right.transform, gridLine, null);
+        sepImg.raycastTarget = false;
+        UiKit.Place(sepImg.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(36f, -263f), new Vector2(-36f, -261f));
+        sepLine = sepImg.gameObject;
+
+        meetHead = InkText("MeetHead", right.transform, 26, TextAnchor.MiddleLeft);
+        UiKit.Place(meetHead.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(36f, -315f), new Vector2(-36f, -270f));
+
+        // raqiblar: qatorda 6 tadan, sig'masa pastga suriladi
+        var mv = UiKit.NewImage("MeetView", right.transform, new Color(0f, 0f, 0f, 0.001f), null);
+        meetView = mv.rectTransform;
+        UiKit.Place(meetView, new Vector2(0f, 0.30f), Vector2.one, new Vector2(36f, 0f), new Vector2(-36f, -320f));
+        meetView.gameObject.AddComponent<RectMask2D>();
+        meetRow = UiKit.NewRect("MeetRow", meetView);
+        meetRow.anchorMin = new Vector2(0f, 1f);
+        meetRow.anchorMax = Vector2.one;
+        meetRow.pivot = new Vector2(0.5f, 1f);
+        meetRow.offsetMin = Vector2.zero;
+        meetRow.offsetMax = Vector2.zero;
+        var mg = meetRow.gameObject.AddComponent<GridLayoutGroup>();
+        mg.cellSize = new Vector2(110f, 110f);
+        mg.spacing = new Vector2(8f, 8f);
+        mg.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        mg.constraintCount = 6;
+        meetRow.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        var msr = meetView.gameObject.AddComponent<ScrollRect>();
+        msr.viewport = meetView;
+        msr.content = meetRow;
+        msr.horizontal = false;
+        msr.vertical = true;
+        msr.movementType = ScrollRect.MovementType.Clamped;
+        msr.scrollSensitivity = 30f;
 
         var ba = Btn(right.transform, "", OnBuildingAction, 30, btnGreenSp, out bActionText);
         UiKit.Place(ba.rectTransform, new Vector2(0f, 0.41f), new Vector2(0.58f, 0.51f), new Vector2(36f, 0f), new Vector2(-6f, 0f));
@@ -1381,6 +1434,66 @@ public class GroundSystem : MonoBehaviour
         BuildHunt(canvas.transform);
     }
 
+    // ---------- rasmli qatorlar ----------
+    RectTransform MakeRow(string n, Transform parent, float y0, float y1)
+    {
+        var row = UiKit.NewRect(n, parent);
+        UiKit.Place(row, new Vector2(0f, y0), new Vector2(1f, y1), new Vector2(36f, 0f), new Vector2(-36f, 0f));
+        var g = row.gameObject.AddComponent<GridLayoutGroup>();
+        g.cellSize = new Vector2(100f, 100f);
+        g.spacing = new Vector2(8f, 0f);
+        g.childAlignment = TextAnchor.MiddleLeft;
+        g.constraint = GridLayoutGroup.Constraint.FixedRowCount;
+        g.constraintCount = 1;
+        return row;
+    }
+
+    void ClearRow(RectTransform row)
+    {
+        for (int i = row.childCount - 1; i >= 0; i--) Destroy(row.GetChild(i).gameObject);
+    }
+
+    void RowIcon(RectTransform row, Sprite sp, string name)
+    {
+        var bg = UiKit.NewImage("I", row, new Color(0f, 0f, 0f, 0.06f), null);
+        var b = bg.gameObject.AddComponent<Button>();
+        b.targetGraphic = bg;
+        string n = name;
+        b.onClick.AddListener(() => Toast.Show(n));
+        if (sp != null)
+        {
+            var img = UiKit.NewImage("Icon", bg.transform, Color.white, sp);
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            UiKit.Place(img.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 6f), new Vector2(-6f, -6f));
+        }
+        else
+        {
+            var t = InkText("N", bg.transform, 18, TextAnchor.MiddleCenter);
+            UiKit.Place(t.rectTransform, Vector2.zero, Vector2.one, new Vector2(4f, 4f), new Vector2(-4f, -4f));
+            t.text = name;
+        }
+    }
+
+    // rasmlar qatorga sig'adigan kattalikda
+    static void FitRow(RectTransform row)
+    {
+        if (row == null || !row.gameObject.activeInHierarchy) return;
+        var g = row.GetComponent<GridLayoutGroup>();
+        int n = Mathf.Max(1, row.childCount);
+        var r = row.rect;
+        float c = Mathf.Floor(Mathf.Min(r.height, (r.width - g.spacing.x * (n - 1)) / n));
+        if (c > 10f && Mathf.Abs(g.cellSize.x - c) > 0.5f) g.cellSize = new Vector2(c, c);
+    }
+
+    // ustunlar soni belgilangan katakchalar: kenglikka moslab
+    static void FitCols(RectTransform content, RectTransform view, int cols)
+    {
+        if (content == null || view == null || !view.gameObject.activeInHierarchy) return;
+        var g = content.GetComponent<GridLayoutGroup>();
+        float c = Mathf.Floor((view.rect.width - g.spacing.x * (cols - 1)) / cols);
+        if (c > 10f && Mathf.Abs(g.cellSize.x - c) > 0.5f) g.cellSize = new Vector2(c, c);
+    }
     void ApplyPanel()
     {
         if (panelRt == null) return;
@@ -1691,34 +1804,52 @@ public class GroundSystem : MonoBehaviour
         titleText.text = where + ", " + travel.CurrentBiomeName.ToLower();
 
         var house = BestHouse(cell);
-        string houseLine = house != null
-            ? "Uy: " + house.name + (IsRadProtected(cell) ? " (radiatsiyadan himoya)" : "") + "\n\n"
-            : "";
+        var status = new List<string>();
+        if (FireAt(cell)) status.Add("olov " + Mathf.CeilToInt(FireHoursLeft(cell)) + " soat");
+        if (house != null) status.Add(house.name + (IsRadProtected(cell) ? ", radiatsiyadan himoya" : ""));
 
+        // topiladigan narsalar
         bool onRoad = RoadSystem.Instance != null && RoadSystem.Instance.IsRoadCell(cell);
-        var fnames = new List<string>();
+        var findIds = new List<string>();
         foreach (var kv in BiomeLoot.For(travel.CurrentBiomeId, onRoad))
-        {
-            var fd = ItemDatabase.Get(kv.Key);
-            if (fd != null && fnames.Count < 8) fnames.Add(fd.name);
-        }
-        if (radiation != null && radiation.ZoneRate(cell) > 0f && fnames.Count > 0) fnames.Add("(radioaktiv: 2 baravar ko'p)");
-        findText.text = houseLine + "Bu yerda topish mumkin:\n" + (fnames.Count > 0 ? string.Join(", ", fnames) : "hech narsa");
+            if (ItemDatabase.Get(kv.Key) != null && !findIds.Contains(kv.Key) && findIds.Count < 8) findIds.Add(kv.Key);
+        bool radZone = radiation != null && radiation.ZoneRate(cell) > 0f;
+        ClearRow(findRow);
+        foreach (var id in findIds) RowIcon(findRow, IconDatabase.Item(id), ItemDatabase.Get(id).name);
 
-        var enames = new List<string>();
+        // raqiblar (hammasi, 6 tadan qatorda)
+        var enemies = new List<EnemyDef>();
         foreach (var e in EncounterDatabase.Possible(biome, RegionId()))
             foreach (var m in e.members)
-                if (!enames.Contains(m.enemy.name)) enames.Add(m.enemy.name);
-        if (enames.Count > 8) enames.RemoveRange(8, enames.Count - 8);
-        meetText.text = "Bu yerda uchrashi mumkin:\n" + (enames.Count > 0 ? string.Join(", ", enames) : "-");
-
-        if (FireAt(cell))
-            findText.text = "Olov: " + Mathf.CeilToInt(FireHoursLeft(cell)) + " soat yonadi\n\n" + findText.text;
+                if (m.enemy != null && !enemies.Contains(m.enemy)) enemies.Add(m.enemy);
+        meetHead.text = "Bu yerda uchrashi mumkin:" + (enemies.Count == 0 ? " -" : "");
+        ClearRow(meetRow);
+        foreach (var en in enemies)
+        {
+            string key = string.IsNullOrEmpty(en.icon) ? en.id : en.icon;
+            RowIcon(meetRow, IconDatabase.Load("Icons/enemy_" + key), en.name);
+        }
 
         bool sel = selectedBuilding != null &&
            ((c != null && c.ContainsKey(selectedBuilding)) || (selectedBuilding == "fire" && FireAt(cell)));
         if (!sel) selectedBuilding = null;
-        meetText.gameObject.SetActive(!sel);
+        bool spot = !sel && city != null && city.HasSpot;
+        bool rows = !sel && !spot;
+
+        // sarlavha: biom nomi, ostida mayda "topish mumkin"
+        string head = "<b>" + travel.CurrentBiomeName + "</b>" +
+                      (status.Count > 0 ? "  <size=22>(" + string.Join(", ", status) + ")</size>" : "");
+        if (rows)
+            head += "\n<size=24>Bu yerda topish mumkin" + (radZone && findIds.Count > 0 ? " (radioaktiv: 2 baravar ko'p)" : "") +
+                    ":" + (findIds.Count == 0 ? " hech narsa" : "") + "</size>";
+        titleText.text = head;
+
+        findRow.gameObject.SetActive(rows);
+        sepLine.SetActive(rows);
+        meetHead.gameObject.SetActive(rows);
+        meetView.gameObject.SetActive(rows);
+        findText.gameObject.SetActive(!rows);
+
         string label = sel ? BuildingAction(selectedBuilding) : "";
         bActionBtn.SetActive(sel && label.Length > 0);
         string second = "";
@@ -1728,11 +1859,10 @@ public class GroundSystem : MonoBehaviour
         bTakeText.text = second;
         bActionText.text = label;
         if (sel) findText.text = BuildingInfo(selectedBuilding);
-        if (!sel && city != null && city.HasSpot)
+        if (spot)
         {
-            titleText.text = city.SpotTitle();
+            titleText.text = "<b>" + city.SpotTitle() + "</b>";
             findText.text = city.SpotInfo();
-            meetText.gameObject.SetActive(false);
         }
     }
 
@@ -1779,6 +1909,8 @@ public class GroundSystem : MonoBehaviour
             lastSig = sig;
             Rebuild();
         }
-        noteText.text = note;
+        noteText.text = selectedBuilding != null ? note : "";
+        FitRow(findRow);
+        FitCols(meetRow, meetView, 6);
     }
 }

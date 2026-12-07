@@ -18,6 +18,22 @@ public class PlaceLayer : MonoBehaviour
     public float cityDetailCamSize = 1.6f;
     public float placeRadiusKm = 80f;
 
+    [Header("Yozuvlar hajmi (uzoqlashganda kattalashadi)")]
+    public float labelRefCamSize = 6f;     // shu masofada yozuv asl hajmda
+    public float labelMinScale = 0.6f;     // eng kichik (yaqinlashganda)
+    public float labelMaxScale = 1.8f;     // eng katta (uzoqlashganda)
+    public float labelGap = 8f;            // shahar chetidan yozuvgacha (piksel)
+
+    public float LabelScaleFor(float camSize)
+    {
+        return Mathf.Clamp(camSize / Mathf.Max(0.01f, labelRefCamSize), labelMinScale, labelMaxScale);
+    }
+
+    [Header("Shahar belgisi hajmi (yaqinlashganda kattalashadi)")]
+    public float markerRefCamSize = 6f;    // shu masofada belgi hozirgidek ko'rinadi
+    public float markerMinMul = 0.4f;      // uzoqlashganda ekranda eng kamida shuncha
+    public float markerMaxMul = 6f;        // yaqinlashganda ekranda eng ko'pi bilan shuncha
+
     [Header("Joyga kirish")]
     public float citySearchDays = 0.5f;
     public float searchRegenDays = 10f;
@@ -32,6 +48,8 @@ public class PlaceLayer : MonoBehaviour
         public PlaceDef def;
         public Transform marker;
         public RectTransform label;
+        public Text text;
+        public int baseSize;
     }
 
     class PlaceState
@@ -83,8 +101,13 @@ public class PlaceLayer : MonoBehaviour
             sh.effectDistance = new Vector2(2f, -2f);
             var rt = t.rectTransform;
             rt.sizeDelta = new Vector2(320f, 40f);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            t.verticalOverflow = VerticalWrapMode.Overflow;
+            t.raycastTarget = false;
+            t.alignment = TextAnchor.UpperCenter;
+            rt.pivot = new Vector2(0.5f, 1f);   // yozuv nuqtadan pastga qarab
 
-            entries.Add(new Entry { def = p, marker = go.transform, label = rt });
+            entries.Add(new Entry { def = p, marker = go.transform, label = rt, text = t, baseSize = t.fontSize });
         }
         started = true;
     }
@@ -120,22 +143,35 @@ public class PlaceLayer : MonoBehaviour
     {
         if (!started) return;
         float size = cam.orthographicSize;
+        float lscale = LabelScaleFor(size);
 
         foreach (var e in entries)
         {
-            e.marker.localScale = Vector3.one * size * (0.02f + 0.008f * e.def.size);
+            // belgi xaritaga yopishgan: yaqinlashganda kattalashadi, lekin chegaradan chiqmaydi
+            float k = 0.02f + 0.008f * e.def.size;
+            float ms = Mathf.Clamp(markerRefCamSize * k, size * k * markerMinMul, size * k * markerMaxMul);
+            e.marker.localScale = Vector3.one * ms;
 
             Vector3 vp = cam.WorldToViewportPoint(e.marker.position);
             bool onScreen = vp.z > 0f && vp.x > -0.05f && vp.x < 1.05f && vp.y > -0.05f && vp.y < 1.05f;
-            bool cityDetail = e.def.type == "city" && size <= cityDetailCamSize;
+            bool cityDetail = e.def.type == "city" && CitySystem.Instance != null;   // shaharni CitySystem chizadi
             if (e.marker.gameObject.activeSelf == cityDetail) e.marker.gameObject.SetActive(!cityDetail);
-            bool show = onScreen && !cityDetail && (e.def.size >= 3 || size <= labelMaxCamSize);
+            bool show = onScreen;   // yozuvlar hech qachon yashirilmaydi
             if (e.label.gameObject.activeSelf != show) e.label.gameObject.SetActive(show);
             if (show)
             {
-                e.label.anchorMin = new Vector2(vp.x, vp.y);
-                e.label.anchorMax = new Vector2(vp.x, vp.y);
-                e.label.anchoredPosition = new Vector2(0f, 30f);
+                // yozuv joy belgisining (shahar bo'lsa, shahar doirasining) pastida
+                Vector3 bottom = e.marker.position - new Vector3(0f, e.marker.localScale.y * 0.5f, 0f);
+                Vector3 cc;
+                float cr;
+                if (e.def.type == "city" && CitySystem.Instance != null && CitySystem.Instance.Circle(e.def.id, out cc, out cr))
+                    bottom = new Vector3(cc.x, cc.y - cr, e.marker.position.z);
+                Vector3 bv = cam.WorldToViewportPoint(bottom);
+                e.label.anchorMin = new Vector2(bv.x, bv.y);
+                e.label.anchorMax = new Vector2(bv.x, bv.y);
+                int fs = Mathf.RoundToInt(e.baseSize * lscale);
+                if (e.text.fontSize != fs) e.text.fontSize = fs;
+                e.label.anchoredPosition = new Vector2(0f, -labelGap);
             }
         }
 
@@ -331,6 +367,7 @@ public class PlaceLayer : MonoBehaviour
         float bestD = float.MaxValue;
         foreach (var p in PlaceDatabase.All)
         {
+            if (p.type == "city" && CityMapView.Instance != null && CityMapView.Instance.isActiveAndEnabled) continue;   // shaharlarni CityMapView chizadi
             if (p.type != "base" || string.IsNullOrEmpty(p.faction)) continue;
             if (IsCleared(p)) continue;
             var f = FactionDatabase.Get(p.faction);

@@ -171,7 +171,6 @@ jam,Murabbo,food,50,20,0,0,0,0,0,,0,0.5,0,0,0,0,0,0.5,,energy=50
 pickles,Tuzlama,food,50,20,0,0,0,0,0,,0,0.7,0,0,0,0,0,0.5,,,-25
 condensed_milk,Quyultirilgan sut,food,50,0,0,0,0,0,0,,0,0.4,0.1,0.2,0.2,0.2,0.1,0.6,,
 canned_porridge,Bo'tqa konservasi,food,20,0,0,0,0,0,0,,0,0.4,0.2,0.3,0.3,0.3,0.2,0.8,,
-homemade_can,Uy konservasi,food,30,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,
 candy_apple,Olma qandi,food,10,0,0,0,0,0,0,,0,0.1,0,0,0,0,0,0,,energy=10
 chocolate,Shokolad,food,10,0,0,0,0,0,0,,0,0.1,0,0.1,0.1,0.1,0,0.8,,energy=10
 smoked_lard,Dudlangan salo,food,25,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,,-2

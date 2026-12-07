@@ -16,6 +16,9 @@ public static class PlaceDatabase
 {
     static List<PlaceDef> list;
 
+    // vaqtincha o'chirilgan joy turlari (qaytarish uchun turni shu ro'yxatdan olib tashlang)
+    public static readonly HashSet<string> Disabled = new HashSet<string> { "landmark", "base", "prison" };
+
     public static IReadOnlyList<PlaceDef> All
     {
         get { Load(); return list; }
@@ -81,6 +84,8 @@ public static class PlaceDatabase
             }
             if (string.IsNullOrEmpty(p.name)) p.name = p.id;
             if (p.type.Length == 0) p.type = "city";
+            if (Disabled.Contains(p.type)) continue;
+            if (Disabled.Contains("landmark")) p.landmark = "";   // shaharlardagi diqqatga sazovor joy yozuvi ham
             list.Add(p);
         }
         Debug.Log("Joylar yuklandi: " + list.Count);

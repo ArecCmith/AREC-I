@@ -30891,3 +30891,1830 @@ g1627778,Semuda,-2.862,112.973,0,id
 g1794593,Shuangshipu,33.917,106.525,0,china
 g1794626,Longbo,25.929,111.622,0,china
 g1627717,Sangatta,0.505,117.528,0,id
+g1489938,Tavricheskoye,54.587,73.637,1,russia
+g1500125,Lyubinskiy,55.158,72.693,1,russia
+g1484889,Zyuzel’skiy,56.486,60.133,0,russia
+g2015002,Tsimmermanovka,51.341,139.250,0,russia
+g1501178,Kutop’yugan,66.333,70.383,0,russia
+g2119711,Vostochnyy,48.272,142.625,0,russia
+g1495805,Ovgort,64.817,63.983,0,russia
+g2022764,Khani,57.038,121.004,0,russia
+g2016007,Stoyba,52.790,131.718,0,russia
+g1490349,Tagan,54.951,77.287,0,russia
+g2023810,Guney,50.514,114.556,0,russia
+g2016532,Sinda,48.960,136.307,0,russia
+g2016516,Sinsk,61.132,126.839,0,russia
+g2119962,Val,52.338,143.064,0,russia
+g1504438,Karaul,70.069,83.206,0,russia
+g2012468,Zlatoustovsk,52.968,133.599,0,russia
+g2023795,Gurskoye,50.312,138.092,0,russia
+g1485629,Yuzhno-Yeniseyskiy,58.784,94.629,0,russia
+g2122748,Novikovo,46.365,143.367,0,russia
+g1510943,Balykcha,51.285,87.718,0,russia
+g2122311,Oymyakon,63.462,142.795,0,russia
+g1486144,Yeletskiy,67.046,64.214,0,russia
+g1494694,Pokanayevka,56.516,97.661,0,russia
+g2123814,Leningradskiy,69.360,178.401,0,russia
+g1500935,Laborovaya,67.640,67.552,0,russia
+g4031533,Uelen,66.160,-169.810,0,russia
+g2019184,Nizhneyansk,71.440,136.136,0,russia
+g2016363,Sofiysk,52.256,133.993,0,russia
+g2127047,Artyk,64.181,145.127,0,russia
+g1511696,Amderma,69.758,61.666,0,russia
+g2023930,Gorno-Chuyskiy,57.643,111.722,0,russia
+g2022300,Khorintsy,60.663,121.446,0,russia
+g2026326,Bol’shoye Goloustnoye,52.042,105.410,0,russia
+g2025691,Chagda,58.751,130.606,0,russia
+g1537226,Orekhovo,57.222,86.686,0,russia
+g12489675,Etyrken,51.522,131.526,0,russia
+g2126998,Atka,60.834,151.790,0,russia
+g2012450,Zolotinka,56.182,124.864,0,russia
+g2055811,Yanchukan,56.251,112.798,0,russia
+g1507849,Chimeyevo,56.094,65.142,0,russia
+g1490649,Sumy,54.816,80.444,0,russia
+g2012899,Yllymakh,58.580,126.689,0,russia
+g2018662,Ogodzha,52.766,132.542,0,russia
+g2023425,Itaka,53.888,118.708,0,russia
+g1494190,Priiskovoe,54.654,88.695,0,russia
+g8207359,Amgun’,51.415,135.078,0,russia
+g1497339,Nori,66.153,72.382,0,russia
+g2124718,Khatyrka,62.062,175.288,0,russia
+g2125737,Enmelen,65.014,-175.845,0,russia
+g2020604,Macha,59.903,117.589,0,russia
+g2017244,Samarka,44.739,134.215,0,russia
+g4031498,Yanrakynnot,64.911,-172.495,0,russia
+g2016067,Starorybnoye,72.767,104.800,0,russia
+g2025205,Daban,60.132,119.214,0,russia
+g4031725,Enurmino,66.954,-171.863,0,russia
+g2119645,Vyvenka,60.188,165.467,0,russia
+g7902571,Oktyabr’skiy Vtoroy,54.901,100.977,0,russia
+g2027866,Allakh-Yun’,61.135,138.046,0,russia
+g2131995,Anninskiye Mineral’nyye Vody,52.767,140.171,0,russia
+g2025060,Del’gey,59.909,118.616,0,russia
+g2023436,Isit,60.812,125.332,0,russia
+g11888181,Kutarbitka,57.835,67.977,0,russia
+g2121854,Predporozhnyy,65.167,143.200,0,russia
+g1539018,Bor,61.182,61.037,0,russia
+g1492909,Savino,58.571,62.423,0,russia
+g2126676,Billings,69.877,175.751,0,russia
+g2121492,Sarylakh,64.348,142.531,0,russia
+g2021296,Kunerma,55.770,108.420,0,russia
+g2024369,Enkheluk,52.488,106.991,0,russia
+g2023183,Kankunskiy,57.622,126.026,0,russia
+g2015118,Torgo,58.457,119.524,0,russia
+g2016922,Severnyy,66.320,138.020,0,russia
+g1487750,Varshava,51.429,81.777,0,russia
+g2126838,Baranikha,68.501,168.265,0,russia
+g2017110,Sbega,53.315,118.519,0,russia
+g1511043,Bakhta,55.740,92.418,0,russia
+g2127263,Aliskerovo,67.776,167.524,0,russia
+g13731871,Station,64.893,125.241,0,russia
+g1509009,Bor,57.486,89.947,0,russia
+g13097883,Kedrovyy,56.236,92.330,0,russia
+g1484878,Oktyabr’skiy,57.534,87.049,0,russia
+g1484898,Zyryanovo,63.700,87.326,0,russia
+g1484912,Zyryanka,72.348,81.346,0,russia
+g1484945,Zverevskiy,55.833,90.883,0,russia
+g1484946,Zverevsk,71.667,83.167,0,russia
+g1484949,Zvarygino Vtoroye,57.883,86.567,0,russia
+g1484950,Zuyevka,60.667,66.233,0,russia
+g1484959,Zubrekovo,58.867,87.400,0,russia
+g1484969,Zotino,60.897,89.689,0,russia
+g1484977,Zorin,55.950,79.583,0,russia
+g1484984,Zolotyye Yurty,57.117,80.367,0,russia
+g1484985,Zolotushka,57.789,84.480,0,russia
+g1485038,Znamenka,53.163,79.479,0,russia
+g1485057,Zimov’ye Kezhemskoye,59.967,99.850,0,russia
+g1485061,Zimnyaya Pushta,59.683,68.317,0,russia
+g1485063,Zimnyaya,57.367,73.267,0,russia
+g1485065,Zimniye-Kiyevskiye,59.810,79.066,0,russia
+g1485067,Zimnik,59.450,79.933,0,russia
+g1485095,Zhuravlëvka,56.044,72.938,0,russia
+g1485096,Zhuravlëvka,55.733,80.367,0,russia
+g1485109,Zhukovskoye,58.202,63.014,0,russia
+g1485141,Zhirnovka,56.046,81.990,0,russia
+g1485158,Zhiguli,57.169,71.172,0,russia
+g1485170,Zhernovo,54.168,87.249,0,russia
+g1485176,Zherba,54.350,94.150,0,russia
+g1485181,Zhëltyy Yar,59.183,77.017,0,russia
+g1485184,Zheltonogino,54.817,84.300,0,russia
+g1485203,Zhdanova,59.383,63.367,0,russia
+g1485204,Zhdanova,58.617,88.867,0,russia
+g1485205,Zhayma,54.849,93.682,0,russia
+g1485209,Zharovskiy,53.777,93.909,0,russia
+g1485213,Zharkovo,55.753,78.769,0,russia
+g1485215,Zharkova,58.000,87.283,0,russia
+g1485248,Zenkovo,61.201,69.878,0,russia
+g1485253,Zenkovo,56.492,87.216,0,russia
+g1485300,Zelënaya Gorka,55.717,90.083,0,russia
+g1485326,Zaykino,58.637,82.453,0,russia
+g1485328,Zaychinka,55.917,70.533,0,russia
+g1485330,Zaychikha,49.625,85.732,0,russia
+g1485335,Zav’yalovo,58.017,80.683,0,russia
+g1485359,Zavodnyye,60.500,69.767,0,russia
+g1485401,Zaslonka,53.237,88.395,0,russia
+g1485408,Zaryam,61.300,71.333,0,russia
+g1485429,Zarya,57.722,87.936,0,russia
+g1485437,Zarosloye,55.478,68.612,0,russia
+g1485444,Zarechnyy,62.250,66.867,0,russia
+g1485448,Zarechnoye,60.131,62.901,0,russia
+g1485495,Zaozërnaya,56.391,71.873,0,russia
+g1485498,Zaozërnaya,55.700,62.700,0,russia
+g1485500,Zaostrovka,70.500,88.867,0,russia
+g1485506,Zamsheva,59.118,89.231,0,russia
+g1485507,Zamost’ye,55.767,82.900,0,russia
+g1485510,Zamiralovka,57.283,81.517,0,russia
+g1485542,Zakhar’yevskiy,52.258,89.192,0,russia
+g1485550,Zakharovka,57.233,83.000,0,russia
+g1485558,Zakaulova,57.469,80.831,0,russia
+g1485568,Zagotekot,52.317,93.317,0,russia
+g1485598,Zabiyakino,55.567,97.950,0,russia
+g1485600,Zabegalovka,59.833,81.983,0,russia
+g1485601,Zabegalovka,59.083,79.167,0,russia
+g1485641,Yuzhno-Aleksandrovka,55.854,96.177,0,russia
+g1485663,Yushch’-Kut-Seim-Kurt,64.050,64.200,0,russia
+g1485667,Yur'yevskoye,58.442,60.559,0,russia
+g1485676,Yurty Karagozskiye,53.333,99.700,0,russia
+g1485682,Yurt-Uguy,55.999,76.067,0,russia
+g1485693,Yurokhta,58.954,98.989,0,russia
+g1485702,Yurkovka,56.683,82.517,0,russia
+g1485707,Yurkharovo,67.791,77.073,0,russia
+g1485711,Yuribey,71.035,76.958,0,russia
+g1485744,Yun”yakha,66.467,61.983,0,russia
+g1485777,Yukh-Yam-Khot,66.144,65.673,0,russia
+g1485778,Yukhongort-Pugor,64.450,65.300,0,russia
+g1485782,Yuil’skiy Gorodok,63.550,69.167,0,russia
+g1485789,Yugantaygort,64.400,67.600,0,russia
+g1485790,Yuganskiy,60.767,73.767,0,russia
+g1485821,Yevsyavan’,66.833,62.967,0,russia
+g1485824,Yevstaf’yevo,57.467,68.600,0,russia
+g1485830,Yevseyevka,56.083,83.350,0,russia
+g1485831,Yevreygort,65.419,63.395,0,russia
+g1485870,Yeruda,59.871,92.882,0,russia
+g1485894,Yermolayevskiy,55.633,87.500,0,russia
+g1485911,Yermakova I.,62.100,75.450,0,russia
+g1485957,Yerëmino,58.583,79.417,0,russia
+g1485962,Yerëmino,54.650,82.533,0,russia
+g1485979,Yepoko,67.769,74.799,0,russia
+g1485982,Yeparkina,60.300,74.183,0,russia
+g1485986,Yepach,66.967,61.533,0,russia
+g1485996,Yeniseyskiy,53.800,92.067,0,russia
+g1486003,Yengida,61.643,94.835,0,russia
+g1486004,Yengida,60.950,94.017,0,russia
+g1486007,Yendyr’,61.633,67.217,0,russia
+g1486011,Yendra,60.711,67.910,0,russia
+g1486024,Yemninsk,59.783,63.600,0,russia
+g1486045,Yemanaul’skiye,58.060,66.946,0,russia
+g1486048,Yelutskiy,56.188,77.342,0,russia
+g1486058,Yel’tsovka,58.330,81.428,0,russia
+g1486072,Yelovyy Padun,59.402,61.260,0,russia
+g1486097,Yeloguy,62.897,87.432,0,russia
+g1486099,Yëlo,50.769,85.560,0,russia
+g1486104,Yel’nichnoye,56.922,76.157,0,russia
+g1486132,Yelizarovo,61.397,68.294,0,russia
+g1486135,Yelizarovka,57.750,77.350,0,russia
+g1486137,Yeliseygort,65.814,64.881,0,russia
+g1486162,Yelasska,56.650,77.900,0,russia
+g1486193,Yekimovka,58.800,68.400,0,russia
+g1486210,Yegyrsan,60.141,66.492,0,russia
+g1486222,Yegorino,55.730,63.455,0,russia
+g1486224,Yegommalymgort,64.933,66.150,0,russia
+g1486232,Yefremovka,55.958,77.958,0,russia
+g1486237,Yefimovskaya,58.933,64.531,0,russia
+g1486246,Yazulu,50.619,88.772,0,russia
+g1486280,Yasnaya Polyana,56.036,84.534,0,russia
+g1486308,Yary,68.907,66.516,0,russia
+g1486314,Yartsevo,60.250,90.212,0,russia
+g1486318,Yarsomovy,60.166,73.371,0,russia
+g1486328,Yar-Pan-Ty-Ya,70.167,80.833,0,russia
+g1486351,Yarono,68.137,69.357,0,russia
+g1486355,Yarma,54.397,98.836,0,russia
+g1486382,Yarchinsk,58.000,91.583,0,russia
+g1486402,Yaptiksale,69.386,72.525,0,russia
+g1486403,Yaptayakha,68.783,61.150,0,russia
+g1486405,Yanzeli,51.345,97.023,0,russia
+g1486408,Yanypaul’,62.332,60.806,0,russia
+g1486413,Yanov-Stan,65.978,84.324,0,russia
+g1486448,Yaminka,54.710,75.954,0,russia
+g1486454,Yambura,66.813,68.803,0,russia
+g1486478,Yalay,57.143,94.239,0,russia
+g1486481,Yalankul’,56.116,73.779,0,russia
+g1486482,Yalan’,58.350,91.200,0,russia
+g1486501,Yakovlevka,71.037,83.351,0,russia
+g1486511,Yakor’,54.283,81.200,0,russia
+g1486534,Yagodnyy,59.750,65.078,0,russia
+g1486548,Yagnyanda,59.900,96.067,0,russia
+g1486566,Yachmenyukha,54.494,87.520,0,russia
+g1486598,Vysokogornyy,51.400,61.417,0,russia
+g1486611,Vysokaya Griva,54.607,77.835,0,russia
+g1486642,Vydrino,56.837,99.025,0,russia
+g1486715,Voznesenka,57.433,91.533,0,russia
+g1486719,Voznesenka,56.971,96.995,0,russia
+g1486734,Voznesenka,54.767,92.109,0,russia
+g1486755,Voykovskiy,55.600,81.333,0,russia
+g1486766,Votman-Kurt,64.151,66.490,0,russia
+g1486776,Vostokina,62.033,70.967,0,russia
+g1486797,Vostochnyy,56.900,80.950,0,russia
+g1486813,Vostochnaya,75.500,92.000,0,russia
+g1486848,Vor”yapaul’,62.093,61.635,0,russia
+g1486851,Vorpavla,60.967,65.300,0,russia
+g1486853,Vorozheyka,58.215,90.275,0,russia
+g1486871,Voronovka,56.827,83.466,0,russia
+g1486899,Vorob’yëvo,54.867,81.600,0,russia
+g1486903,Vorob’yëva,52.317,87.733,0,russia
+g1486944,Volochanka,70.967,94.567,0,russia
+g1487043,Vladimirovka,51.047,84.209,0,russia
+g1487050,Vizhay,61.272,60.186,0,russia
+g1487080,Vishnevka,53.983,76.846,0,russia
+g1487100,Vilkiny,57.717,76.267,0,russia
+g1487121,Vezhakorskiye,63.400,65.433,0,russia
+g1487138,Vesenneye,53.619,90.709,0,russia
+g1487153,Vesëlyy,57.566,82.119,0,russia
+g1487157,Vesëlyy,54.342,76.195,0,russia
+g1487182,Vershinskaya,57.359,70.113,0,russia
+g1487187,Vershinka,56.934,89.353,0,russia
+g1487202,Vershina,61.805,68.355,0,russia
+g1487253,Verkhnyaya Tarka,56.750,78.750,0,russia
+g1487270,Verkhnyaya Solbiya,55.233,93.633,0,russia
+g1487278,Verkhnyaya Sakharnaya,55.350,96.233,0,russia
+g1487298,Verkhnyaya Matrënka,54.517,84.767,0,russia
+g1487314,Verkhnyaya Khankhara,51.200,82.900,0,russia
+g1487327,Verkhnyaya Kabyrza,52.883,88.617,0,russia
+g1487334,Verkhnyaya Gutara,54.218,96.974,0,russia
+g1487367,Verkhnyaya Baikha,65.600,84.867,0,russia
+g1487405,Verkhniy Taymet,52.483,88.283,0,russia
+g1487411,Verkhniy Suzun,54.133,82.733,0,russia
+g1487418,Verkhniy Shivey,51.239,96.244,0,russia
+g1487427,Matur,52.660,89.464,0,russia
+g1487459,Verkhniy Idzhir,52.100,92.300,0,russia
+g1487477,Verkhniy Chuzik,57.150,78.667,0,russia
+g1487496,Verkhniy Amyl,53.130,94.498,0,russia
+g1487511,Verkhneye Shchuch’ye,67.400,68.633,0,russia
+g1487522,Verkhneye Chunku,61.817,97.767,0,russia
+g1487538,Verkhne-Ural’skiy,58.917,65.700,0,russia
+g1487545,Verkhne-Sosnenskiy,55.450,85.067,0,russia
+g1487558,Verkhnenil’dina,63.285,61.500,0,russia
+g1487575,Verkhneil’inka,54.542,74.285,0,russia
+g1487604,Vereshchagino,64.242,87.575,0,russia
+g1487621,Vel’mo Pervoye,61.183,93.083,0,russia
+g1487665,Vatkul’,60.151,60.899,0,russia
+g1487668,Vatangi,66.483,69.450,0,russia
+g1487680,Vaspukhol’,60.777,66.960,0,russia
+g1487688,Vasisskaya,57.367,74.633,0,russia
+g1487732,Vashutkiny Ozëra,68.100,61.300,0,russia
+g1487754,Varovgort,65.628,65.669,0,russia
+g1487762,Varnek,69.714,60.053,0,russia
+g1487789,Varga-Chotyl’ky,63.733,81.100,0,russia
+g1487796,Vanzhil’-Kynak,60.389,84.233,0,russia
+g1487810,Vangash,59.973,93.613,0,russia
+g1487811,Van-Emtorskiye,62.150,82.367,0,russia
+g1487814,Vandykova M.,62.700,74.267,0,russia
+g1487856,Novyy Vagil’,59.895,61.684,0,russia
+g1487888,Uzhanikha,54.676,81.037,0,russia
+g1488006,Ust’-Yuribey,68.910,69.456,0,russia
+g1488009,Ust’-Yul,57.742,85.487,0,russia
+g1488023,Ust’ye,57.776,94.618,0,russia
+g1488028,Ust’yantsevo,54.853,61.902,0,russia
+g1488034,Yaga,54.707,98.229,0,russia
+g1488040,Ust’-Vagil’skaya,59.769,62.644,0,russia
+g1488060,Ust’-Tukh-Sigat,58.800,77.917,0,russia
+g1488077,Ust’-Tandovka,55.008,78.082,0,russia
+g1488094,Ust’-Sil’ga,58.937,80.169,0,russia
+g1488110,Ust’-Rechka,58.443,83.572,0,russia
+g1488112,Ust’-Puyva,64.409,60.039,0,russia
+g1488115,Ust’-Port,69.664,84.408,0,russia
+g1488117,Ust’-Pit,58.987,91.759,0,russia
+g1488127,Ust’-Namakan,70.617,94.983,0,russia
+g1488150,Ust’-Kuzho,55.033,95.600,0,russia
+g1488154,Ust’-Kureyka,66.500,87.250,0,russia
+g1488155,Ust’-Kurenga,57.417,75.567,0,russia
+g1488164,Ust’-Kolik”yëgan,61.095,78.272,0,russia
+g1488173,Ust’-Kezhma,57.998,99.153,0,russia
+g1488175,Ust’-Kem’,58.543,92.053,0,russia
+g1488184,Ust’-Kara,69.244,64.923,0,russia
+g1488192,Ust’-Kamo,60.729,97.519,0,russia
+g1488257,Ust’-Baikha,65.857,86.238,0,russia
+g1488319,Bol’shaya Usmanova,55.296,60.803,0,russia
+g1488340,Ush-Bel’dyr,51.472,98.052,0,russia
+g1488352,Usanovy,59.442,73.377,0,russia
+g1488403,Urman,55.555,92.981,0,russia
+g1488427,Urazayevka,56.524,88.404,0,russia
+g1488488,Umyt’ya,60.700,63.900,0,russia
+g1488516,Ul’vozh,66.633,60.583,0,russia
+g1488519,Ulus Zykova,53.883,99.400,0,russia
+g1488530,Ulugushskoye,56.069,62.340,0,russia
+g1488573,Ulangsospaul’,61.533,62.050,0,russia
+g1488633,Uglovskoy,54.167,78.517,0,russia
+g1488644,Uglovaya,55.142,92.813,0,russia
+g1488698,Uchami,63.813,96.445,0,russia
+g1488738,Tyumkiny,59.939,75.322,0,russia
+g1488775,Tyukhtet,53.250,93.750,0,russia
+g1488807,Tynep,62.800,88.867,0,russia
+g1488809,Tynay,58.419,70.176,0,russia
+g1488833,Tychkina,58.334,61.620,0,russia
+g1488836,Tychany,61.569,97.149,0,russia
+g1488849,Tyagun,53.951,85.658,0,russia
+g1488862,Tuyskiy,57.850,73.933,0,russia
+g1488875,Tutonchany,64.208,93.799,0,russia
+g1488891,Turvad-Paul’,62.050,60.117,0,russia
+g1488952,Turama,61.267,96.550,0,russia
+g1488968,Tungusy Pervyye,70.600,92.233,0,russia
+g1489023,Tulen’,57.388,96.269,0,russia
+g1489031,Tukshinskoye,54.650,95.567,0,russia
+g1489043,Tukay,55.399,90.818,0,russia
+g1489068,Tugan,57.300,92.833,0,russia
+g1489096,Tsynga,59.768,70.895,0,russia
+g1489115,Tsentral’nyy,58.750,84.467,0,russia
+g1489119,Tsentral’nyy,55.211,87.646,0,russia
+g1489183,Troshinskiy,55.383,82.017,0,russia
+g1489192,Troitskoye,58.467,65.500,0,russia
+g1489279,Trëkhust’ye-Kal’dzha,58.018,83.389,0,russia
+g1489297,Travyanka,57.700,62.317,0,russia
+g1489317,Tozhu,52.433,96.717,0,russia
+g1489379,Topol’noye,50.938,80.104,0,russia
+g1489410,Toni,55.549,99.400,0,russia
+g1489468,Tolokontsevo,56.452,71.208,0,russia
+g1489480,Tol’ka,64.000,82.044,0,russia
+g1489481,Tol’ka,63.398,80.091,0,russia
+g1489519,Tochka Nomer Tret’iy,59.155,81.557,0,russia
+g1489622,Tikhon’kina,58.550,87.933,0,russia
+g1489651,Tibeysale,67.204,79.453,0,russia
+g1489729,Terekhovo,56.552,74.633,0,russia
+g1489789,Tembenchi,66.900,94.883,0,russia
+g1489790,Tembenchi,64.950,98.850,0,russia
+g1489843,Tebis,55.305,77.509,0,russia
+g1489859,Taz,66.007,82.181,0,russia
+g1489881,Khantayskoye Ozero,68.219,89.986,0,russia
+g1489891,Taylokovo,60.100,65.667,0,russia
+g1489895,Taylakova,59.234,73.987,0,russia
+g1489906,Tayga,56.967,87.267,0,russia
+g1489927,Taybina P.,62.067,72.200,0,russia
+g1489994,Tatarskoye,64.733,87.768,0,russia
+g1490014,Tatarka,54.471,61.897,0,russia
+g1490018,Tatarka,50.533,84.500,0,russia
+g1490062,Tarys-Arzhan,50.377,98.192,0,russia
+g1490082,Tarlyk,55.525,72.629,0,russia
+g1490090,Tarkasale,68.353,71.877,0,russia
+g1490099,Ust’-Tereya,73.257,90.483,0,russia
+g1490188,Tamburyany,57.909,70.298,0,russia
+g1490198,Tambey,71.476,71.815,0,russia
+g1490199,Tambayevo,57.667,78.600,0,russia
+g1490328,Taimba,60.295,98.970,0,russia
+g1490338,Tagenarskoye,70.833,93.400,0,russia
+g1490352,Tadebyayakha,70.378,74.124,0,russia
+g1490392,Systyg-Khem,52.666,95.507,0,russia
+g1490412,Syrovskiye,59.217,71.900,0,russia
+g1490434,Synvar,62.270,67.870,0,russia
+g1490439,Sym,60.349,88.369,0,russia
+g1490451,Sychëva,57.533,69.283,0,russia
+g1490470,Syadaykharvuta,67.167,73.941,0,russia
+g1490472,Svyatoy Mys,65.011,64.764,0,russia
+g1490595,Sushnyaki Vtoryye,57.900,88.867,0,russia
+g1490650,Sumuma,60.600,96.167,0,russia
+g1490669,Sulomay,61.611,91.172,0,russia
+g1490678,Sukhtelinskiy,53.945,60.082,0,russia
+g1490721,Sukhaya Tunguska,65.167,87.917,0,russia
+g1490864,Stepino,56.433,79.067,0,russia
+g1490871,Stepanovka,59.233,78.350,0,russia
+g1490873,Stepanovka,58.643,86.766,0,russia
+g1490886,Stepanova,60.383,76.250,0,russia
+g1490896,Stel’makhi,57.450,89.200,0,russia
+g1490924,Staryy Katysh,59.450,66.800,0,russia
+g1490946,Staroverovskiy,60.567,87.617,0,russia
+g1490988,Staryy Karapuz,55.069,78.907,0,russia
+g1491056,Stan Samoyedskaya Rechka,70.483,90.267,0,russia
+g1491064,Stanovishche Vedenskoye,70.100,88.400,0,russia
+g1491084,Stakhanovets,66.983,81.600,0,russia
+g1491087,Srosty,51.900,81.033,0,russia
+g1491092,Stretenka,54.403,75.337,0,russia
+g1491190,Spasskoye,57.500,65.267,0,russia
+g1491213,Sovremennyy,58.983,94.017,0,russia
+g1491245,Sovetskaya Rechka,66.750,83.667,0,russia
+g1491266,Sos’va,63.649,62.110,0,russia
+g1491272,Sosnovyy Bor,61.602,80.944,0,russia
+g1491339,Sosnovaya,72.367,78.633,0,russia
+g1491364,Sorovaya,59.483,69.917,0,russia
+g1491599,Snezhnyy,52.860,60.019,0,russia
+g1491692,Slivnoye,55.570,67.260,0,russia
+g1491762,Skala,55.377,82.776,0,russia
+g1491867,Siglya,60.033,68.800,0,russia
+g1491874,Sidorovsk,66.607,82.283,0,russia
+g1492018,Shukhtungort,62.379,64.098,0,russia
+g1492024,Shuga,66.317,71.567,0,russia
+g1492082,Shmakovskaya,59.008,88.490,0,russia
+g1492097,Shkola,64.433,93.083,0,russia
+g1492277,Shelëpovo,53.717,82.950,0,russia
+g1492423,Shara-Sur,50.533,94.400,0,russia
+g1492439,Shantarino,54.114,62.229,0,russia
+g1492477,Shalamovka,58.433,80.533,0,russia
+g1492495,Shaim,60.335,64.141,0,russia
+g1492557,Sëyakha,70.165,72.509,0,russia
+g1492559,Sevi,52.504,94.915,0,russia
+g1492623,Severnaya Rechka,65.933,89.067,0,russia
+g1492624,Severnaya Naroda,65.026,60.361,0,russia
+g1492668,Serkova,57.248,63.064,0,russia
+g1492695,Sergeyeva,59.664,90.838,0,russia
+g1492858,Sedel’nikova,58.200,76.667,0,russia
+g1492897,Savvateyevka,57.817,81.533,0,russia
+g1492937,Komsomol’skiy,51.566,60.631,0,russia
+g1492969,Sartyn’ya,63.372,63.056,0,russia
+g1492988,Saroto,65.800,68.900,0,russia
+g1493089,Sangymgort,64.783,67.333,0,russia
+g1493139,Samburg,67.000,78.250,0,russia
+g1493192,Saleta,67.400,72.433,0,russia
+g1493259,Safronovka,60.517,65.317,0,russia
+g1493285,Sabo-Yakha,69.050,71.700,0,russia
+g1493288,Sabun,62.017,81.383,0,russia
+g1493435,Rusanova,69.600,63.533,0,russia
+g1493608,Rodovskiy,56.167,80.417,0,russia
+g1493641,Rezino,55.847,75.300,0,russia
+g1493768,Ratta,63.583,83.862,0,russia
+g1493794,Rassomash’ye,71.767,99.750,0,russia
+g1493844,Ragozinka,72.700,80.833,0,russia
+g1493859,Pyzh’yan,61.794,69.390,0,russia
+g1493871,Pyr’yakh,61.404,69.222,0,russia
+g1493999,Pura,73.150,86.683,0,russia
+g1494006,Punya,59.383,99.750,0,russia
+g1494008,Punga,62.762,64.352,0,russia
+g1494020,Pukh-Yug,61.016,79.895,0,russia
+g1494063,Protoka,68.467,86.417,0,russia
+g1494315,Posyr’yapaul’,61.585,61.202,0,russia
+g1494365,Portakh,60.517,62.583,0,russia
+g1494366,Porsa-Yakha,67.367,71.000,0,russia
+g1494425,Poom,51.483,89.467,0,russia
+g1494430,Ponomarëvo,59.333,91.167,0,russia
+g1494445,Ponilovskiy,60.333,61.550,0,russia
+g1494466,Polyarnaya Stantsiya,73.331,70.063,0,russia
+g1494478,Poluy,65.133,69.133,0,russia
+g1494502,Poltava,56.467,95.000,0,russia
+g1494505,Pol-Paul’,60.733,64.700,0,russia
+g1494560,Pol’kino,71.167,99.217,0,russia
+g1494568,Polinchet,57.347,98.111,0,russia
+g1494569,Polikarpovsk,70.410,82.669,0,russia
+g1494696,Pokachëva,62.798,72.671,0,russia
+g1494736,Padunskaya,55.035,85.046,0,russia
+g1494774,Podkhrebetnyy,71.483,98.583,0,russia
+g1494776,Podkamennyy,58.083,93.937,0,russia
+g1494852,Plotbishche Odinnadtsatoye,59.683,89.900,0,russia
+g1495004,Pichugino,53.764,74.596,0,russia
+g1495088,Petrovka,53.850,88.733,0,russia
+g1495129,Petropavlovka,56.572,91.972,0,russia
+g1495258,Pervomayskoye,54.585,90.781,0,russia
+g1495294,Pervomayskiy,53.455,77.631,0,russia
+g1495311,Pervaya Rassokha,71.200,96.600,0,russia
+g1495328,Permyaki,54.465,86.899,0,russia
+g1495347,Perevalochnaya Baza,61.867,93.333,0,russia
+g1495425,Payturma,71.621,94.850,0,russia
+g1495620,Panitsa,62.967,92.633,0,russia
+g1495622,Panimba,59.600,93.500,0,russia
+g1495715,Ozhogino,56.083,68.800,0,russia
+g1495777,Oyna,51.967,96.367,0,russia
+g1495829,Otradnyy,57.383,85.882,0,russia
+g1495952,Osinovka,57.233,71.950,0,russia
+g1495981,Oshper,66.283,61.067,0,russia
+g1495988,Oshkol’,54.750,89.300,0,russia
+g1496038,Orlovka,59.367,82.667,0,russia
+g1496112,Opol’chum,59.950,88.050,0,russia
+g1496126,Oninskaya Zastava,52.250,89.850,0,russia
+g1496301,Oktyabr’skiy,53.033,84.017,0,russia
+g1496333,Okhteur’ye,60.977,78.984,0,russia
+g1496359,Ognëvskoye,56.117,61.518,0,russia
+g1496450,Nyaru-Sale,68.517,67.750,0,russia
+g1496466,Nyamboyto,67.017,80.367,0,russia
+g1496494,Numto,63.667,71.333,0,russia
+g1496608,Novoyelanka,56.842,77.134,0,russia
+g1496732,Novosokol’sk,56.551,96.793,0,russia
+g1496772,Novosëlovo,58.967,63.757,0,russia
+g1496795,Novorozhdestvenskoye,56.492,86.001,0,russia
+g1496970,Novolyubinka,54.142,74.174,0,russia
+g1496972,Novoluzino,68.917,86.000,0,russia
+g1497162,Novoat’yalovo,57.030,66.676,0,russia
+g1497209,Novoakosomskaya,60.250,78.583,0,russia
+g1497227,Noven’kiy,61.250,67.600,0,russia
+g1497308,Novaya Aleksandrovka,57.467,67.767,0,russia
+g1497348,Noginsk,64.483,91.233,0,russia
+g1497448,Nizhnyaya Baikha,64.717,86.700,0,russia
+g1497602,Nikyako-Vogumma,70.183,79.433,0,russia
+g1497662,Nikolayevskiy,56.750,93.950,0,russia
+g1497791,Neya-To,70.133,70.767,0,russia
+g1497803,Nevonka,58.424,98.315,0,russia
+g1497829,Neruyuvom,67.083,60.150,0,russia
+g1497842,Nerkha,53.846,98.278,0,russia
+g1497856,Neperova,62.800,71.833,0,russia
+g1497876,Nemir,53.633,90.067,0,russia
+g1497913,Nëgotka,59.720,80.648,0,russia
+g1497919,Nefëdovo,58.822,72.559,0,russia
+g1497953,Nazarovo,55.667,77.557,0,russia
+g1497993,Naryn,50.250,96.350,0,russia
+g1497995,Naryn,50.200,95.767,0,russia
+g1498030,Faktoriya Nalim’ye,63.833,85.783,0,russia
+g1498123,Mys Vkhodnoy,73.833,86.750,0,russia
+g1498238,Munguy,70.435,83.773,0,russia
+g1498262,Muleshka,58.567,85.700,0,russia
+g1498432,Mordyyakha,70.388,67.288,0,russia
+g1498442,Monouchi,71.500,80.667,0,russia
+g1498453,Mongatalyang,71.983,75.267,0,russia
+g1498490,Molko-Igol-Pugol,61.750,79.033,0,russia
+g1498560,Moiseyevka,58.167,79.117,0,russia
+g1498677,Mirnoye,62.300,89.000,0,russia
+g1498726,Mimiya,54.817,94.700,0,russia
+g1498733,Milyasovy,60.600,71.617,0,russia
+g1498807,Mikhaylovka,56.548,75.934,0,russia
+g1498903,Mezhi,63.833,61.133,0,russia
+g1498955,Messo,68.034,78.693,0,russia
+g1499148,Mayskiy,54.867,79.533,0,russia
+g1499206,Matyuysale,72.000,76.467,0,russia
+g1499207,Matyushkinoskaya,59.933,77.067,0,russia
+g1499211,Matyl’ka,63.367,85.750,0,russia
+g1499307,Morrasale,69.714,66.810,0,russia
+g1499367,Marasale,67.683,73.150,0,russia
+g1499405,Mankur,62.817,95.550,0,russia
+g1499599,Malyye Noskinbashskiye,58.283,66.133,0,russia
+g1499926,Malaya Pylina,61.150,77.283,0,russia
+g1500054,Makovskoye,66.883,85.500,0,russia
+g1500086,Makarova,73.717,85.167,0,russia
+g1500118,Lyucha,60.183,97.300,0,russia
+g1500162,Lykovka,52.050,88.283,0,russia
+g1500596,Letyazhka,55.983,87.200,0,russia
+g1500648,Lepaly,63.600,84.833,0,russia
+g1500822,Laytamak,58.408,67.459,0,russia
+g1500848,Larshina,56.633,81.500,0,russia
+g1500852,Larlomkiny,59.204,74.759,0,russia
+g1500992,Kytat,56.621,91.268,0,russia
+g1501089,Kuz’movka,62.311,92.118,0,russia
+g1501108,Kuzhe-Baza,51.767,90.683,0,russia
+g1501204,Kushnik-Niya-Yu,64.867,62.633,0,russia
+g1501358,Kuragan,50.067,86.167,0,russia
+g1501443,Kul-Yegan-Pugol,62.317,79.833,0,russia
+g1501821,Kresty,70.861,89.903,0,russia
+g1502260,Kozhevnikova,59.767,88.850,0,russia
+g1502437,Kor’yevka,58.367,84.250,0,russia
+g1502530,Korliki,61.536,82.414,0,russia
+g1502562,Korda,61.417,98.117,0,russia
+g1502696,Kondoma,52.820,87.276,0,russia
+g1502748,Komsa,61.868,89.258,0,russia
+g1502798,Komarova,60.800,75.800,0,russia
+g1502900,Koloma,70.250,94.717,0,russia
+g1502973,Kokuyskaya,59.500,69.117,0,russia
+g1503079,Kochenyata,61.850,94.183,0,russia
+g1503424,Kikkiakki,63.790,82.764,0,russia
+g1503538,Khorvutta,68.483,77.983,0,russia
+g1503547,Khoroy,54.017,97.500,0,russia
+g1503602,Khokiley,69.983,81.983,0,russia
+g1503717,Kharvuta,67.300,69.750,0,russia
+g1503760,Kharampur,64.333,78.050,0,russia
+g1503781,Khanovey-Sede,68.267,77.150,0,russia
+g1503807,Khalyasavey,63.385,78.321,0,russia
+g1503813,Khal’mer-Yu,67.967,64.833,0,russia
+g1503814,Khal’mer-Yakha,68.767,76.617,0,russia
+g1503816,Khal’mervonga,71.317,77.767,0,russia
+g1503832,Khalandakanchik,57.467,99.933,0,russia
+g1503868,Kezhek,57.819,97.782,0,russia
+g1503889,Kerka Sorvacheva,67.350,61.800,0,russia
+g1503913,Kellog,62.485,86.273,0,russia
+g1503957,Kechimova P.,61.900,74.433,0,russia
+g1503965,Kazytsyno,56.367,99.050,0,russia
+g1504093,Kaytym,57.180,95.665,0,russia
+g1504183,Katyl’gskaya,59.150,76.200,0,russia
+g1504504,Karasino,66.883,86.700,0,russia
+g1504567,Kara-Khem,52.000,95.383,0,russia
+g1504661,Kanzh-Rap-Pugol,62.183,78.267,0,russia
+g1504920,Kamel’yaga,58.850,71.700,0,russia
+g1505047,Kalguty,49.400,88.100,0,russia
+g1505118,Kadyy-Bazhi,50.800,92.950,0,russia
+g1505240,Izba Ponomarëva,64.567,61.450,0,russia
+g1505382,Itatskiy,56.367,93.950,0,russia
+g1505484,Isakovka,55.746,74.419,0,russia
+g1505781,Kalinino,53.620,73.330,0,russia
+g1506029,Gyda,70.893,78.487,0,russia
+g1506220,Gorshkova,61.667,70.667,0,russia
+g1506365,Garevoye,56.642,92.647,0,russia
+g1506611,Georgiyevskiy,51.933,93.333,0,russia
+g1506687,Gar’,57.683,80.217,0,russia
+g1506906,Falileyevskaya,58.263,89.262,0,russia
+g1507071,Dvorets,58.371,99.950,0,russia
+g1507203,Drovyanoy,72.414,72.768,0,russia
+g1507498,Dedovskaya,61.633,87.283,0,russia
+g1507499,Dede-Balakta,52.300,99.317,0,russia
+g1507590,Chuyenel’,63.600,64.700,0,russia
+g1507694,Chulaksy,51.950,91.350,0,russia
+g1507710,Chuil’skiye,63.850,65.850,0,russia
+g1507712,Chugunly,56.526,72.755,0,russia
+g1507807,Chiskovo,64.050,95.500,0,russia
+g1507839,Chingasan,60.717,91.900,0,russia
+g1507846,Chindagatuy,49.417,87.017,0,russia
+g1507935,Chervinskiy,55.350,86.983,0,russia
+g1508065,Chernigovka,54.882,73.998,0,russia
+g1508183,Cherëmushka,58.133,69.717,0,russia
+g1508373,Chazylar,52.758,97.416,0,russia
+g1508424,Chasel’ka,65.094,81.455,0,russia
+g1508508,Byzynskiy,57.767,72.900,0,russia
+g1508572,Buyba,52.717,93.400,0,russia
+g1508716,Bulambuk,52.833,96.400,0,russia
+g1508724,Bukreyevo-Pleso,54.133,79.936,0,russia
+g1508757,Bugarikta,64.917,90.333,0,russia
+g1508758,Bugarikhta,59.733,94.400,0,russia
+g1508797,Brodovoye,57.250,99.067,0,russia
+g1508844,Boyarka,70.767,97.500,0,russia
+g1509104,Bol’shoy Porog,65.635,90.014,0,russia
+g1509106,Bol’shoy Porog,52.583,92.300,0,russia
+g1509152,Bol’shoy Lar’yak,61.072,80.777,0,russia
+g1509165,Bol’shoy Kun’yak,59.366,71.079,0,russia
+g1509728,Bol’shaya Kheta,67.733,83.767,0,russia
+g1509760,Bol’shaya Gryaznukha,62.433,62.083,0,russia
+g1509837,Bokovoye,57.323,90.599,0,russia
+g1510197,Berëzovskoye,51.767,83.583,0,russia
+g1510408,Belyaki,58.862,97.190,0,russia
+g1510688,Baykitskiy,62.067,96.583,0,russia
+g1511128,Azyakhovgort’,65.967,63.850,0,russia
+g1511166,Aypin R.,62.500,76.183,0,russia
+g1511235,Ust’-Avam,71.156,92.804,0,russia
+g1511251,Atuz,56.199,82.621,0,russia
+g1511256,Atnis,58.650,69.633,0,russia
+g1511429,Argausovskaya,58.383,87.267,0,russia
+g1511678,Amtol’chkurt,63.233,67.967,0,russia
+g1511695,Amelich,58.117,79.950,0,russia
+g1511767,Alinskoye,63.307,87.614,0,russia
+g1512106,Agata,66.926,93.491,0,russia
+g1512113,Agapitovo,68.033,86.450,0,russia
+g1512116,Agapa,71.450,89.250,0,russia
+g1512160,Achiry,58.792,67.310,0,russia
+g1512207,Abay,50.434,85.055,0,russia
+g1535959,Kamen’-Sadat,55.380,88.562,0,russia
+g1536853,Gar’,57.098,85.270,0,russia
+g1538099,Yagel’nyy,64.717,72.450,0,russia
+g1538680,Tsentral’nyy,58.951,86.002,0,russia
+g1538825,Nizhneozërnyy,58.946,62.608,0,russia
+g1539455,Purovsk,65.320,77.777,0,russia
+g1540307,Mayskoye,60.018,89.424,0,russia
+g1540310,Sandakches,61.267,88.554,0,russia
+g1540332,Surinda,62.557,97.406,0,russia
+g1540336,Babkino,64.133,99.083,0,russia
+g1540382,Messoyakha,69.178,82.341,0,russia
+g1540384,Yuyakha,69.151,83.817,0,russia
+g1540385,Verkhnekazymskiy,63.826,67.781,0,russia
+g1541078,Alakamys,53.213,61.661,0,russia
+g1543740,Menzhinskoye,55.776,69.872,0,russia
+g1543771,Ispravnik,55.345,69.752,0,russia
+g2012338,Zagornaya Selit’ba,51.137,127.250,0,russia
+g2012340,Vasilisinskiy,54.467,127.117,0,russia
+g2012341,Nikolayevskiy,54.900,129.000,0,russia
+g2012344,Olom,61.279,130.879,0,russia
+g2012346,Mikhaylo-Pavlovsk,49.679,113.015,0,russia
+g2012360,Baysa,53.283,112.050,0,russia
+g2012365,Zyul’zya,52.534,116.205,0,russia
+g2012375,Zyat’ya,57.600,102.783,0,russia
+g2012381,Zverevskoye,54.550,112.750,0,russia
+g2012393,Zuslany,51.067,104.083,0,russia
+g2012396,Zurgan-Debe,51.074,107.020,0,russia
+g2012398,Zun-Ul’durga,52.283,110.500,0,russia
+g2012400,Zun-Surkhekta,52.867,111.750,0,russia
+g2012409,Zun-Khasurta,52.200,109.067,0,russia
+g2012419,Zun-Ada,50.483,104.300,0,russia
+g2012420,Zulumay,53.688,101.317,0,russia
+g2012425,Zugdeli,55.040,111.132,0,russia
+g2012439,Zolotoy Yar,58.750,116.900,0,russia
+g2012449,Zolotogorka,52.350,129.833,0,russia
+g2012452,Zolotaya Podkova,56.117,125.600,0,russia
+g2012459,Zogi,52.483,105.600,0,russia
+g2012470,Zimov’ye Skryabina,47.700,138.283,0,russia
+g2012471,Zimov’ye Simikacha,58.767,115.983,0,russia
+g2012472,Zimov’ye Priduta,60.802,100.469,0,russia
+g2012480,Zimniki,52.900,110.550,0,russia
+g2012488,Zhurban,54.150,127.900,0,russia
+g2012499,Zholmykh,52.100,139.817,0,russia
+g2012500,Zholdongo,68.017,123.200,0,russia
+g2012501,Zhodoto,52.850,112.717,0,russia
+g2012512,Zhipkhegen,52.583,109.467,0,russia
+g2012515,Zhingan,49.083,134.400,0,russia
+g2012517,Zhindokon,50.075,108.056,0,russia
+g2012521,Zhilishche,56.950,102.233,0,russia
+g2012522,Zhilishche,55.267,102.300,0,russia
+g2012527,Zhilinda,70.139,113.988,0,russia
+g2012595,Zerma,55.767,103.067,0,russia
+g2012599,Zeren,52.033,119.546,0,russia
+g2012602,Zelënyy Mys,58.933,131.467,0,russia
+g2012610,Zelënoye Ozero,53.677,116.580,0,russia
+g2012613,Zekhina,56.233,105.700,0,russia
+g2012616,Zazayevo,52.554,137.228,0,russia
+g2012628,Zavitaya,57.717,115.567,0,russia
+g2012631,Zavershayushchiy,53.100,128.200,0,russia
+g2012633,Zaval’,54.684,102.054,0,russia
+g2012640,Zashulan,50.537,110.074,0,russia
+g2012651,Zarechnyy,55.617,103.950,0,russia
+g2012663,Zarechnaya,54.983,107.283,0,russia
+g2012669,Zaplëskino,54.384,105.168,0,russia
+g2012704,Zakuy,54.800,103.017,0,russia
+g2012712,Zakrytyy,57.267,115.133,0,russia
+g2012716,Zakharovo,50.537,109.383,0,russia
+g2012721,Zakharova,58.500,129.383,0,russia
+g2012722,Zakharova,57.483,136.967,0,russia
+g2012724,Zakharov,64.650,130.617,0,russia
+g2012727,Zakamenskaya,55.230,105.407,0,russia
+g2012729,Zakamennaya,52.080,118.917,0,russia
+g2012730,Zakamen’,52.212,120.712,0,russia
+g2012733,Zaimka,58.686,100.679,0,russia
+g2012766,Zabytyy,60.675,137.755,0,russia
+g2012784,Yuzhnyy Tigyan,73.484,111.653,0,russia
+g2012809,Yur’yevo,59.976,108.102,0,russia
+g2012811,Yuryakh-Torda,68.400,132.400,0,russia
+g2012812,Yuryakh-Tërdë,66.117,123.717,0,russia
+g2012813,Yuryakh-Ayaga,62.883,124.800,0,russia
+g2012819,Yurdyuk-Kumakh,68.130,134.986,0,russia
+g2012820,Yur,59.860,137.613,0,russia
+g2012826,Yumurchen,53.610,114.033,0,russia
+g2012831,Yulinsk,52.739,102.386,0,russia
+g2012836,Yuktukon,61.700,108.100,0,russia
+g2012837,Yuktukon,58.333,105.917,0,russia
+g2012838,Yuktekyan-Yëtëge,60.416,112.781,0,russia
+g2012844,Yukta,63.383,105.657,0,russia
+g2012846,Yukhtochka,58.193,125.484,0,russia
+g2012849,Yukhta,57.335,124.236,0,russia
+g2012857,Yukagir,71.776,139.848,0,russia
+g2012869,Yuchugey,66.877,132.241,0,russia
+g2012870,Yubileynyy,53.125,127.357,0,russia
+g2012875,Ytyk-Khatyng,62.880,132.136,0,russia
+g2012876,Ytyk,60.966,129.790,0,russia
+g2012878,Ytychan,62.383,134.633,0,russia
+g2012890,Ynakhsyt,63.567,119.207,0,russia
+g2012891,Ynakhsyt,62.617,128.367,0,russia
+g2012895,Ymyyakhtakh,60.428,130.733,0,russia
+g2012896,Ymyyakhtakh,59.984,133.801,0,russia
+g2012900,Ylgyndzha,63.383,128.917,0,russia
+g2012901,Ylas-Yuryakh,68.333,108.633,0,russia
+g2012902,Ylakh,62.500,116.767,0,russia
+g2012903,Ylagannakh,67.217,135.567,0,russia
+g2012905,Ygyatta,62.976,117.488,0,russia
+g2012924,Yert-Kyuyël’,60.969,120.752,0,russia
+g2012925,Yetëkyu,62.183,125.950,0,russia
+g2012926,Yëtëkhtëkh,62.900,122.600,0,russia
+g2012928,Yessey,68.465,102.188,0,russia
+g2012932,Yershova,60.467,122.383,0,russia
+g2012939,Yerofeyevskiy,54.750,125.733,0,russia
+g2012943,Yermaki,56.627,107.817,0,russia
+g2012948,Yergënnëyëkh,61.843,131.393,0,russia
+g2012954,Yerëma,60.364,107.763,0,russia
+g2012965,Yenyuka,57.967,121.700,0,russia
+g2012971,Engol’zha,63.656,118.276,0,russia
+g2012973,Yendongin,53.459,113.033,0,russia
+g2012975,Yendëyyër,61.449,131.860,0,russia
+g2012978,Yemel’yanov,49.883,130.733,0,russia
+g2012980,Yelovskiy Zaton,60.633,124.333,0,russia
+g2012995,Yel’nichnoye,54.100,128.650,0,russia
+g2012999,Yelkinda,52.867,118.000,0,russia
+g2013040,Yegorova,55.333,103.333,0,russia
+g2013044,Yeger,63.183,132.817,0,russia
+g2013051,Yedinka,47.153,138.714,0,russia
+g2013054,Yëdarma,58.754,102.579,0,russia
+g2013055,Yebya,63.150,134.467,0,russia
+g2013073,Yassy,53.900,110.567,0,russia
+g2013074,Yasnyy,55.533,127.017,0,russia
+g2013076,Yasnyy,52.700,135.783,0,russia
+g2013078,Yasnaya Polyana,45.878,136.816,0,russia
+g2013102,Yarida,49.400,133.333,0,russia
+g2013106,Yaral’in,67.101,108.603,0,russia
+g2013112,Yanyr,56.883,125.700,0,russia
+g2013115,Yantala,53.833,114.667,0,russia
+g2013119,Yanskiy,68.783,134.417,0,russia
+g2013122,Yansatay,69.900,132.283,0,russia
+g2013133,Yankan,51.300,133.750,0,russia
+g2013144,Yamutinza,45.500,135.500,0,russia
+g2013154,Yalim,60.383,138.300,0,russia
+g2013221,Vyselok Fëdorova,58.933,108.300,0,russia
+g2013231,Vyatskoye,48.739,135.717,0,russia
+g2013263,Voznesensk,52.083,114.250,0,russia
+g2013274,Voyevoli,65.900,101.300,0,russia
+g2013296,Voskresenskiy,59.450,117.200,0,russia
+g2013301,Voskresenovka,53.350,124.317,0,russia
+g2013312,Vorontsovka,58.853,112.902,0,russia
+g2013322,Volokon,58.352,106.714,0,russia
+g2013347,Vlasovo,70.744,134.801,0,russia
+g2013367,Vizirnyy,58.897,111.257,0,russia
+g2013377,Viska,59.517,106.700,0,russia
+g2013398,Viktorovskiy,55.800,127.467,0,russia
+g2013414,Vesenniy,58.248,114.734,0,russia
+g2013418,Vesëlyy Kut,48.167,135.433,0,russia
+g2013423,Vesëlyy,57.667,130.000,0,russia
+g2013427,Vesëlyy,54.583,124.583,0,russia
+g2013428,Vesëlyy,54.200,112.367,0,russia
+g2013430,Vesëlyy,45.479,137.019,0,russia
+g2013437,Vesëlaya Gorka,52.284,135.801,0,russia
+g2013445,Vershina Tutury,54.433,106.202,0,russia
+g2013450,Vershina Amedichi,56.800,122.300,0,russia
+g2013451,Vershina Aldana,56.583,123.433,0,russia
+g2013464,Verkhoyanskaya,63.617,130.600,0,russia
+g2013467,Verkhoturovka,46.100,137.367,0,russia
+g2013468,Verkhoturova,59.833,109.750,0,russia
+g2013469,Verkholugsk,57.461,107.734,0,russia
+g2013474,Verkhnyaya Unakha,54.983,126.917,0,russia
+g2013481,Verkhnyaya Talacha,51.934,115.014,0,russia
+g2013491,Verkhnyaya Pakhta,51.683,139.733,0,russia
+g2013494,Verkhnyaya Naumovka,49.017,133.433,0,russia
+g2013500,Verkhnyaya Manoma,49.322,137.077,0,russia
+g2013515,Verkhnyaya Kezhma,58.985,101.310,0,russia
+g2013521,Verkhnyaya Ippata,51.483,134.283,0,russia
+g2013536,Verkhnyaya Breyevka,43.789,133.835,0,russia
+g2013544,Verkhnyaya Amga,59.650,127.117,0,russia
+g2013561,Verkhniy Stan,58.383,115.983,0,russia
+g2013584,Verkhniy Khon,52.983,138.933,0,russia
+g2013591,Verkhniy Ikat,54.383,111.483,0,russia
+g2013608,Verkhniye,46.817,137.333,0,russia
+g2013616,Verkhniy Argun’,49.717,118.183,0,russia
+g2013617,Verkhniy Arangastakh,72.600,129.000,0,russia
+g2013633,Verkhneborovaya,51.177,129.044,0,russia
+g2013650,Bukhtumur,53.248,104.948,0,russia
+g2013665,Vereya,49.400,110.567,0,russia
+g2013671,Ventselëvo,47.784,131.934,0,russia
+g2013735,Valentin,43.119,134.303,0,russia
+g2013751,Uyutnyy,53.083,132.250,0,russia
+g2013755,Uyu,55.583,114.483,0,russia
+g2013764,Uyar,58.196,100.576,0,russia
+g2013768,Uy,57.800,136.433,0,russia
+g2013772,Uvaly,54.033,100.700,0,russia
+g2013786,Utugeya,55.267,127.800,0,russia
+g2013806,Utaza,45.433,134.717,0,russia
+g2013809,Utata,50.827,102.783,0,russia
+g2013823,Usun-Kyuyël’,61.783,133.700,0,russia
+g2013824,Usun-Kyuyël’,60.840,118.204,0,russia
+g2013827,Usun-Khal’dzhay,62.067,134.200,0,russia
+g2013828,Usun-Chemis,58.533,120.583,0,russia
+g2013830,Usun,64.520,121.041,0,russia
+g2013835,Ust’-Zhuya,58.800,118.200,0,russia
+g2013838,Ust’-Yudoma,59.163,135.163,0,russia
+g2013844,Ust’ye-Chony,62.883,111.133,0,russia
+g2013848,Ust’-Yansk,70.913,136.450,0,russia
+g2013850,Ust’-Vikhoreva,56.783,101.400,0,russia
+g2013855,Ust’-Urkima,55.314,123.162,0,russia
+g2013857,Ust’-Un’ya,54.400,129.700,0,russia
+g2013860,Ust’-Umal’ta,51.632,133.299,0,russia
+g2013866,Ust’-Tyrma,50.483,131.300,0,russia
+g2013869,Ust’-Tungir,55.400,120.600,0,russia
+g2013871,Ust’-Tu,52.322,128.135,0,russia
+g2013872,Ust’-Tokko,59.833,120.417,0,russia
+g2013881,Ust’-Talaya,56.833,115.567,0,russia
+g2013884,Ust’-Suordakh,61.333,137.367,0,russia
+g2013885,Ust’-Strelka,53.322,121.388,0,russia
+g2013886,Ust’-Sobolëvka,46.173,138.005,0,russia
+g2013887,Ust’-Sivak,52.733,127.467,0,russia
+g2013892,Ust’-Ozërnaya,50.704,117.092,0,russia
+g2013897,Ust’-Olenëk,72.987,119.817,0,russia
+g2013899,Ust’-Nyukzha,56.562,121.591,0,russia
+g2013903,Ust’-Natal’ya,62.285,137.689,0,russia
+g2013910,Ust’-Maloy,53.950,103.663,0,russia
+g2013911,Ust’-Molbo,59.762,119.354,0,russia
+g2013914,Ust’-Mil’,59.640,133.111,0,russia
+g2013933,Ust’-Khomoy,52.567,110.100,0,russia
+g2013943,Ust’-Karenga,54.442,116.521,0,russia
+g2013944,Ust’-Kadala,59.482,111.145,0,russia
+g2013948,Ust’-Inkindisk,52.500,130.733,0,russia
+g2013955,Ust’-Gorbylok,55.400,113.850,0,russia
+g2013961,Ust’-Dzhilinda,53.665,111.946,0,russia
+g2013970,Ust’-Charky,66.791,136.681,0,russia
+g2013974,Ust’-Burkal,49.867,109.083,0,russia
+g2013979,Ust’-Bom,53.800,130.483,0,russia
+g2013980,Ust’-Bokson,52.162,100.331,0,russia
+g2013991,Ust’-Antose,53.968,113.191,0,russia
+g2014024,Usol’tseva,52.050,102.450,0,russia
+g2014054,Ushma,55.067,113.267,0,russia
+g2014064,Uryupino,52.760,120.016,0,russia
+g2014066,Uryung-Khaya,72.811,113.236,0,russia
+g2014095,Urochishche Siryalyu,65.900,132.983,0,russia
+g2014106,Urku-Tërdë,68.383,110.483,0,russia
+g2014114,Urkan,53.889,129.619,0,russia
+g2014115,Urkan,48.417,131.900,0,russia
+g2014116,Urkalytu,50.933,134.383,0,russia
+g2014122,Urini-Tyma,60.033,112.400,0,russia
+g2014148,Urasalakh,62.767,126.600,0,russia
+g2014151,Urasa-Khonuta,66.869,134.254,0,russia
+g2014153,Urasa,60.850,135.267,0,russia
+g2014170,Uolbut,63.600,126.517,0,russia
+g2014171,Uolbut,62.331,124.201,0,russia
+g2014173,Uolba,52.933,134.417,0,russia
+g2014174,Uola-Dabana,63.400,117.117,0,russia
+g2014186,Yunkyur,66.558,132.915,0,russia
+g2014187,Unkyur,62.400,131.750,0,russia
+g2014204,Ungo,50.867,108.717,0,russia
+g2014248,Ulzyta,52.850,100.317,0,russia
+g2014279,Uluu-Sysa,63.017,128.633,0,russia
+g2014291,Ulus Ubukhan,53.767,107.883,0,russia
+g2014297,Ulus Sharagul,53.417,101.767,0,russia
+g2014315,Ulus Bukshar,54.667,110.883,0,russia
+g2014325,Ulunnakh,61.536,136.447,0,russia
+g2014329,Ulukut,59.550,135.017,0,russia
+g2014336,Ulu,60.315,127.432,0,russia
+g2014337,Ultulumyr,59.750,127.850,0,russia
+g2014345,Ul’ma,48.600,139.850,0,russia
+g2014379,Ulenkir-Kyuyel’,65.700,115.200,0,russia
+g2014403,Ul’ban,53.517,137.383,0,russia
+g2014404,Ulary,70.733,131.400,0,russia
+g2014413,Ulan-Odon,51.500,111.150,0,russia
+g2014451,Ulakhan-Sala,69.883,136.600,0,russia
+g2014453,Ulakhan-Otëkh,60.800,116.200,0,russia
+g2014459,Ulakhan-Kyuyel’,68.067,125.200,0,russia
+g2014460,Ulakhan-Kyuyel’,67.541,136.514,0,russia
+g2014461,Ulakhan-Kyuyel’,63.849,116.496,0,russia
+g2014479,Ulakhan-Aly,67.200,130.400,0,russia
+g2014480,Ulakhan-Alas,61.600,133.017,0,russia
+g2014503,Ukyr,49.465,108.878,0,russia
+g2014512,Ukukchan,68.367,136.400,0,russia
+g2014515,Uktycha,52.331,118.264,0,russia
+g2014522,Pervomayskoye,45.137,131.857,0,russia
+g2014527,Ukkan-Torde,60.167,129.617,0,russia
+g2014543,Ugun,58.673,128.534,0,russia
+g2014544,Ugumun,69.533,115.250,0,russia
+g2014548,Ugoyan,59.256,125.292,0,russia
+g2014549,Ugoyan,59.096,104.063,0,russia
+g2014552,Ugol’nyy,73.542,110.185,0,russia
+g2014572,Uglovoye,51.941,129.359,0,russia
+g2014602,Udzha,71.233,117.167,0,russia
+g2014611,Udskoye,54.506,134.406,0,russia
+g2014671,Tyumerekhtyakh,70.833,139.800,0,russia
+g2014678,Tyugyugyur,67.200,132.867,0,russia
+g2014697,Tyrka,54.509,107.136,0,russia
+g2014709,Typta,54.575,104.525,0,russia
+g2014729,Tymay,63.400,123.133,0,russia
+g2014745,Tyekan,55.316,107.732,0,russia
+g2014750,Tyanya,59.056,119.794,0,russia
+g2014806,Turkannakh,73.333,123.583,0,russia
+g2014813,Turgutuy,51.843,112.644,0,russia
+g2014840,Tuoy-Khaya,62.525,111.244,0,russia
+g2014860,Tuobuya,61.978,122.063,0,russia
+g2014862,Tunor,62.500,105.983,0,russia
+g2014869,Tungusy,59.367,124.383,0,russia
+g2014883,Tungokochen,53.533,115.617,0,russia
+g2014923,Tulun-Kyuyel’,63.267,127.033,0,russia
+g2014931,Tulovskiy,48.083,130.667,0,russia
+g2014944,Tulalyma,60.969,134.359,0,russia
+g2014958,Tukchi,57.369,139.518,0,russia
+g2014968,Tugur,53.774,136.826,0,russia
+g2014983,Tsvetmetzoloto,54.933,119.500,0,russia
+g2015052,Trudnyy,54.933,112.067,0,russia
+g2015087,Toyoku,63.149,120.907,0,russia
+g2015097,Tostuya,73.208,113.607,0,russia
+g2015100,Tory,51.790,103.018,0,russia
+g2015134,Topolinyy,64.075,135.970,0,russia
+g2015153,Tongulakh,61.957,124.522,0,russia
+g2015159,Tomtor,69.500,132.200,0,russia
+g2015165,Tomtor,62.652,132.930,0,russia
+g2015173,Tomporuk,62.917,137.250,0,russia
+g2015177,Tompa,55.134,109.734,0,russia
+g2015180,Tommot,58.133,124.783,0,russia
+g2015194,Tolonki,52.700,107.683,0,russia
+g2015196,Tolon,61.815,114.099,0,russia
+g2015209,Tolbuzino,53.137,125.442,0,russia
+g2015227,Tokiya,62.250,107.333,0,russia
+g2015246,Togoy,69.167,134.333,0,russia
+g2015265,Tit-Ary,71.989,127.091,0,russia
+g2015271,Tirgelir,61.910,128.743,0,russia
+g2015272,Tirekh-Yuryuya,64.718,133.133,0,russia
+g2015280,Tirekhtyakh,68.900,136.700,0,russia
+g2015281,Tirekh,66.775,129.518,0,russia
+g2015287,Tinyay,67.950,131.600,0,russia
+g2015288,Tinnaya,60.356,116.974,0,russia
+g2015322,Tikhaya,57.083,108.250,0,russia
+g2015330,Tigrovaya,43.600,131.267,0,russia
+g2015341,Tetere,59.650,105.217,0,russia
+g2015360,Terekhpreekh,65.901,131.058,0,russia
+g2015369,Tenya,60.817,133.117,0,russia
+g2015375,Tenkya,61.996,116.564,0,russia
+g2015377,Tëngyurgëstyakh,64.816,121.714,0,russia
+g2015392,Temirbaga,63.550,128.133,0,russia
+g2015404,Telemba-Buryatskaya,52.750,113.333,0,russia
+g2015419,Tege,66.200,121.633,0,russia
+g2015421,Tëbyuryuën,63.807,120.043,0,russia
+g2015437,Taymylyr,72.610,121.915,0,russia
+g2015482,Tas-Yuryakh,61.788,113.015,0,russia
+g2015486,Tas-Tumus,64.182,126.683,0,russia
+g2015490,Tastakh,71.017,137.583,0,russia
+g2015491,Tas-Myaym,61.533,124.200,0,russia
+g2015498,Tas-Khaybyt,70.433,132.983,0,russia
+g2015509,Tasey,52.215,112.955,0,russia
+g2015553,Tarasovo,51.633,120.050,0,russia
+g2015584,Tangmot,69.117,138.200,0,russia
+g2015589,Tanga,50.988,111.546,0,russia
+g2015590,Tandinskaya,63.300,131.833,0,russia
+g2015597,Tamyryma,65.650,122.200,0,russia
+g2015614,Tal’yany,52.195,103.265,0,russia
+g2015624,Taloy,55.050,114.383,0,russia
+g2015652,Talaya,58.900,134.367,0,russia
+g2015661,Talasy,63.417,135.800,0,russia
+g2015668,Talanda,50.817,137.467,0,russia
+g2015670,Talali,51.542,127.259,0,russia
+g2015673,Talakhtakh,70.783,133.500,0,russia
+g2015678,Talakh,61.700,126.633,0,russia
+g2015755,Syutyungdya,68.700,122.250,0,russia
+g2015756,Syutyungdya,66.063,122.535,0,russia
+g2015758,Syuryun-Kyuyël’,65.018,130.698,0,russia
+g2015768,Syul’dyukar,63.227,113.729,0,russia
+g2015778,Sytyn’ya,69.000,131.100,0,russia
+g2015800,Syndasko,73.264,108.210,0,russia
+g2015809,Sylgylyyr,60.600,128.200,0,russia
+g2015812,Sykyla,66.900,122.017,0,russia
+g2015815,Sygynnakh,63.366,129.853,0,russia
+g2015870,Suturina,50.500,110.683,0,russia
+g2015880,Sutam,55.700,126.183,0,russia
+g2015889,Surovo,55.621,105.615,0,russia
+g2015901,Suordakh,67.500,139.850,0,russia
+g2015905,Suon-Tit,58.071,123.719,0,russia
+g2015925,Sulun,50.652,133.590,0,russia
+g2015935,Sukpay,47.998,136.792,0,russia
+g2015963,Sukhanova,58.417,108.533,0,russia
+g2015966,Sukhana,68.750,118.000,0,russia
+g2015969,Sugulan,70.600,138.400,0,russia
+g2015971,Suglan,64.200,133.983,0,russia
+g2015996,Strelka-Chunya,61.740,102.798,0,russia
+g2016010,Storozhevoy,55.167,101.433,0,russia
+g2016042,Staryy Tabor,53.017,136.283,0,russia
+g2016070,Staroletov’ye,72.400,103.617,0,russia
+g2016087,Staraya Buor-Khaya,73.350,126.300,0,russia
+g2016092,Staraya,70.750,112.550,0,russia
+g2016168,Srednekhorskiy,47.677,136.228,0,russia
+g2016169,Sredne-Kalar,55.861,117.377,0,russia
+g2016174,Spornyy,51.700,139.017,0,russia
+g2016194,Soyuzzoloto,56.483,118.983,0,russia
+g2016197,Soyot,52.033,101.133,0,russia
+g2016212,Sosny,51.017,110.667,0,russia
+g2016220,Sosnovka,54.150,109.583,0,russia
+g2016230,Sosna,60.967,106.733,0,russia
+g2016245,Sordongnook,71.117,138.783,0,russia
+g2016246,Sordongnokh,59.433,136.200,0,russia
+g2016258,Sooli,48.633,137.083,0,russia
+g2016260,Son’ye,47.533,139.100,0,russia
+g2016279,Solov’yëvka,48.283,133.250,0,russia
+g2016281,Solov’yëva,57.633,135.400,0,russia
+g2016314,Soldatka,52.267,126.417,0,russia
+g2016323,Sokolovskiy,71.950,100.783,0,russia
+g2016331,Sokolinyy,62.300,116.100,0,russia
+g2016365,Sofiyevskiy,54.267,126.600,0,russia
+g2016373,Sobopol,67.106,126.151,0,russia
+g2016388,Soba,60.283,100.917,0,russia
+g2016399,Snegurka,61.733,138.167,0,russia
+g2016427,Slinkino,43.596,133.374,0,russia
+g2016448,Sklad,71.910,123.573,0,russia
+g2016463,Seyat,64.423,122.042,0,russia
+g2016465,Segyan-Kyuyël’,64.003,130.311,0,russia
+g2016490,Sitnikov Klyuch,47.900,139.183,0,russia
+g2016493,Siskovo,57.417,116.467,0,russia
+g2016541,Simenga,62.617,108.383,0,russia
+g2016543,Simasy,51.050,138.383,0,russia
+g2016549,Sillyakh,61.483,112.600,0,russia
+g2016560,Siktyakh,69.912,125.105,0,russia
+g2016604,Shumunda,49.499,111.299,0,russia
+g2016605,Shumnyy,56.017,115.333,0,russia
+g2016622,Shuka,55.650,111.550,0,russia
+g2016642,Shologontsy,66.248,114.287,0,russia
+g2016674,Shirokoye,53.550,132.967,0,russia
+g2016714,Shigna,52.516,101.169,0,russia
+g2016777,Shcherbakovka,43.571,134.632,0,russia
+g2016808,Sharakhayeva,54.933,117.017,0,russia
+g2016834,Shantar,54.862,137.496,0,russia
+g2016851,Shamanovo,55.600,101.917,0,russia
+g2016889,Sgibneva,53.471,122.795,0,russia
+g2016946,Serkino,60.167,113.867,0,russia
+g2016959,Sergeyevka,50.751,127.304,0,russia
+g2016968,Sergelyakh,59.281,123.274,0,russia
+g2016999,Sencha,67.873,126.681,0,russia
+g2017010,Semiozër’ye,49.821,110.447,0,russia
+g2017051,Sel’gon,49.587,135.416,0,russia
+g2017065,Selenda,58.239,134.889,0,russia
+g2017088,Segelenyakh,59.417,120.167,0,russia
+g2017105,Sebyan-Kyuyël’,65.287,130.009,0,russia
+g2017114,Sayylyk,67.755,135.648,0,russia
+g2017117,Sayylyk,63.987,118.653,0,russia
+g2017118,Sayylyk,63.858,123.843,0,russia
+g2017123,Sayyly,61.067,126.083,0,russia
+g2017145,Satys,62.550,117.800,0,russia
+g2017174,Sardokakh,62.550,123.417,0,russia
+g2017239,Samkhak,51.050,105.617,0,russia
+g2017318,Sadyn,64.380,119.749,0,russia
+g2017331,Rys’ya,59.200,112.033,0,russia
+g2017339,Rybnyy,57.769,128.162,0,russia
+g2017340,Rybnaya,72.267,105.300,0,russia
+g2017341,Rybatskoye,57.850,117.700,0,russia
+g2017344,Rybalka Vtoraya,53.933,133.083,0,russia
+g2017472,Razdol’ye,52.400,113.717,0,russia
+g2017491,Ravichi,59.200,133.567,0,russia
+g2017496,Rassoshino,54.300,114.250,0,russia
+g2017500,Rassokha,58.317,107.667,0,russia
+g2017504,Rasputino,56.200,102.283,0,russia
+g2017507,Raspadok,56.783,137.350,0,russia
+g2017550,Pushchina,58.190,109.309,0,russia
+g2017554,Purikan,54.633,123.950,0,russia
+g2017555,Purichi,59.350,115.000,0,russia
+g2017595,Pronchishcheva,75.667,113.333,0,russia
+g2017600,Proletarskiy,51.400,132.350,0,russia
+g2017712,Povarnya Eyutyan,71.300,125.700,0,russia
+g2017713,Povarnya Boltunova,71.333,132.200,0,russia
+g2017720,Potekhino,54.533,127.767,0,russia
+g2017758,Popigay,71.917,110.783,0,russia
+g2017777,Polyarnik,66.198,136.936,0,russia
+g2017791,Polovinka,59.983,124.900,0,russia
+g2017792,Polovinka,59.167,116.400,0,russia
+g2017793,Polovinka,57.467,124.983,0,russia
+g2017801,Polovinka,51.450,119.050,0,russia
+g2017818,Pokusagyr,73.667,105.917,0,russia
+g2017834,Pokrovka,50.162,128.647,0,russia
+g2017902,Ploskovo,59.400,108.133,0,russia
+g2017929,Pioner,54.500,128.700,0,russia
+g2017991,Pesterevskiy,57.967,113.400,0,russia
+g2018050,Pereval’noye,56.583,117.217,0,russia
+g2018082,Pavlovo,63.033,115.200,0,russia
+g2018087,Pavlova,59.800,128.633,0,russia
+g2018088,Pavlova,57.767,118.467,0,russia
+g2018129,Parfent’yeva,51.167,113.083,0,russia
+g2018190,Oyun-Yurege,69.517,134.783,0,russia
+g2018193,Oyun-Kyuyël’,68.500,139.200,0,russia
+g2018217,Ovchinnikovo,43.237,131.385,0,russia
+g2018227,Ottokh,64.917,123.000,0,russia
+g2018228,Ottokh,64.733,123.800,0,russia
+g2018229,Ottokh,61.173,121.910,0,russia
+g2018233,Ot-Siyen,71.583,121.200,0,russia
+g2018261,Ostrovnoy,54.370,125.785,0,russia
+g2018275,Os’kino,60.799,107.986,0,russia
+g2018298,Osenovka,70.433,120.983,0,russia
+g2018318,Orto-Kyuyël’,63.433,124.067,0,russia
+g2018349,Orogzhan,54.450,122.983,0,russia
+g2018360,Orochen,55.517,112.283,0,russia
+g2018386,Orkolikan,56.733,111.967,0,russia
+g2018430,Onon-Borzya,51.066,117.324,0,russia
+g2018501,Olovyannaya,52.935,101.149,0,russia
+g2018521,Olom,64.033,115.683,0,russia
+g2018522,Olom,60.740,119.466,0,russia
+g2018562,Olëng-Sala,62.200,119.750,0,russia
+g2018634,Okhotskiy Perevoz,61.878,135.527,0,russia
+g2018636,Okhotnichiy,46.523,136.959,0,russia
+g2018774,Nyachyky,67.146,137.403,0,russia
+g2018815,Novyy Put’,59.267,132.433,0,russia
+g2018819,Novyy Kayak,71.483,103.300,0,russia
+g2018826,Novyy,72.967,107.317,0,russia
+g2018922,Novo-Leninskoye,51.083,129.700,0,russia
+g2019005,Novaya Derevnya,57.250,103.133,0,russia
+g2019007,Novaya Chirinda,67.017,100.633,0,russia
+g2019011,Novaya Baza Vtoraya,58.536,137.350,0,russia
+g2019032,Nordvik,74.033,111.533,0,russia
+g2019047,Nogino,47.300,136.167,0,russia
+g2019214,Nimnyrskiy,57.828,125.378,0,russia
+g2019227,Nil’n,49.667,134.483,0,russia
+g2019255,Nikolayevskiy,54.100,119.350,0,russia
+g2019368,Nel’keskan,67.283,121.850,0,russia
+g2019420,Nayna,45.717,137.517,0,russia
+g2019446,Nasymotan,72.867,123.183,0,russia
+g2019492,Namskiy,60.600,113.567,0,russia
+g2019551,Nadezhdinskiy,49.967,111.900,0,russia
+g2019592,Muzhinay,54.900,108.900,0,russia
+g2019605,Mutoray,61.327,100.482,0,russia
+g2019607,Mutina,58.630,110.022,0,russia
+g2019609,Mutagou,47.783,135.583,0,russia
+g2019626,Murukta,67.767,102.017,0,russia
+g2019663,Munok,55.700,107.658,0,russia
+g2019678,Mundunda,59.200,121.783,0,russia
+g2019690,Muli-Datta,49.983,139.917,0,russia
+g2019714,Mukhino,52.273,127.217,0,russia
+g2019745,Moygoty,51.648,101.388,0,russia
+g2019760,Mostovoy,50.683,132.383,0,russia
+g2019768,Mostagakh,66.100,131.833,0,russia
+g2019808,Moni,51.433,136.217,0,russia
+g2019810,Mongoy,53.967,113.820,0,russia
+g2019843,Molodo,69.167,122.417,0,russia
+g2019863,Moklakan,54.730,118.877,0,russia
+g2019904,Mogot,55.605,124.920,0,russia
+g2019927,Modut,64.367,125.417,0,russia
+g2019974,Mil’kan,54.200,133.933,0,russia
+g2019998,Mikhaylovo,60.100,115.968,0,russia
+g2020012,Mikhaylovka,43.945,134.813,0,russia
+g2020021,Mikhalitsyno,52.767,138.200,0,russia
+g2020040,Metsa,47.235,135.605,0,russia
+g2020047,Merzayu,64.867,119.250,0,russia
+g2020071,Mendigi,61.200,132.534,0,russia
+g2020125,Mayskiy,59.617,116.133,0,russia
+g2020187,Masa-Suokh,67.608,132.175,0,russia
+g2020204,Mar-Kyuyël’,57.452,132.533,0,russia
+g2020213,Markhaya,61.983,109.683,0,russia
+g2020223,Markha,60.598,123.291,0,russia
+g2020231,Mar’ino,48.517,130.633,0,russia
+g2020245,Marfa-Dolgaya,54.000,104.667,0,russia
+g2020253,Marekta,53.967,116.000,0,russia
+g2020274,Manyka,71.483,138.200,0,russia
+g2020281,Mankyy-Tolono,62.853,127.416,0,russia
+g2020581,Magaras,62.147,128.061,0,russia
+g2020588,Magdan,53.609,105.308,0,russia
+g2020606,Maak,67.600,116.250,0,russia
+g2020620,Lyuksyugyun,63.719,124.973,0,russia
+g2020621,Lyuksini,59.533,110.167,0,russia
+g2020649,Luzhki,58.883,106.517,0,russia
+g2020686,Lugachi,52.383,120.017,0,russia
+g2020704,Lopcha,55.768,122.775,0,russia
+g2020717,Lokshak,54.833,130.533,0,russia
+g2020750,Lippelyakh,62.767,134.600,0,russia
+g2020855,Lenino,44.221,134.414,0,russia
+g2020861,Lempey,62.100,120.983,0,russia
+g2020954,Kyusyur,70.688,127.364,0,russia
+g2020961,Kyurel’kan,67.433,138.533,0,russia
+g2020985,Kyuletskiy Tretiy,64.800,120.400,0,russia
+g2020998,Kyuekh-Bulung,68.392,113.391,0,russia
+g2021004,Kytyylaakh,65.433,123.400,0,russia
+g2021015,Kysyl-Yuryakh,67.917,139.383,0,russia
+g2021019,Kysyl-Sulus,63.500,138.383,0,russia
+g2021024,Kystatyam,67.321,123.341,0,russia
+g2021056,Kyker,53.168,115.828,0,russia
+g2021144,Kustakh,62.814,120.228,0,russia
+g2021152,Kusany,63.117,126.167,0,russia
+g2021168,Kurun-Uryakh,57.250,134.667,0,russia
+g2021176,Kurung-Kyuyele,62.550,125.600,0,russia
+g2021196,Kurulga,50.117,112.763,0,russia
+g2021321,Kumakh-Yuryakh,71.700,115.200,0,russia
+g2021324,Kumakh-Suurt,71.475,127.255,0,russia
+g2021349,Kulli,54.250,121.417,0,russia
+g2021355,Kulinda,60.183,103.433,0,russia
+g2021373,Kul’chi,53.568,139.655,0,russia
+g2021388,Kuku-Shiga,50.200,114.033,0,russia
+g2021547,Kreshchenskoye,51.233,115.933,0,russia
+g2021716,Kosmun’,49.833,133.567,0,russia
+g2021761,Kormëzhka,54.550,114.900,0,russia
+g2021765,Korfovo,49.897,127.541,0,russia
+g2021772,Korennov,73.550,107.167,0,russia
+g2021773,Korek,60.317,109.333,0,russia
+g2021933,Kochekit,56.150,137.367,0,russia
+g2021946,Kobakh,70.233,130.083,0,russia
+g2021964,Klyuchi,59.083,110.467,0,russia
+g2022010,Kiyeng-Urasa,75.520,137.222,0,russia
+g2022036,Kis-Yuryakh,68.178,137.884,0,russia
+g2022053,Kir’yanovskaya Kontora,58.583,104.400,0,russia
+g2022086,Kirbey,69.100,104.467,0,russia
+g2022220,Khubiskhaya-Tuya,50.900,114.067,0,russia
+g2022251,Khotoy,61.628,125.040,0,russia
+g2022259,Khotogor,68.733,132.950,0,russia
+g2022283,Khoronnokh,66.367,120.817,0,russia
+g2022310,Khordogoy,62.609,115.675,0,russia
+g2022345,Khomustakh,65.183,121.000,0,russia
+g2022361,Khomokashevo,60.500,106.250,0,russia
+g2022363,Khomakar,62.167,108.233,0,russia
+g2022533,Khatystyr,65.350,126.600,0,russia
+g2022535,Khatystakh,58.500,121.633,0,russia
+g2022544,Khatyngnakh,66.530,131.834,0,russia
+g2022568,Khatan’ye,56.500,133.200,0,russia
+g2022588,Khasalakh,70.550,126.200,0,russia
+g2022593,Kharyyalakh,71.117,127.133,0,russia
+g2022632,Khargy-Kyuyel’,70.300,136.383,0,russia
+g2022682,Khara-Tas,65.747,135.209,0,russia
+g2022687,Khara Shibir,52.583,110.867,0,russia
+g2022692,Khara-Sele-Terde,66.783,138.033,0,russia
+g2022778,Khandagay,53.132,102.147,0,russia
+g2022799,Milyake,63.061,116.413,0,russia
+g2022811,Khamaky,60.133,111.580,0,russia
+g2022873,Khadakhan,53.555,103.297,0,russia
+g2022900,Kezhemskiy,56.560,102.436,0,russia
+g2022914,Këster,67.250,134.263,0,russia
+g2022925,Kerbo,62.714,101.117,0,russia
+g2022929,Kerbi,61.383,135.417,0,russia
+g2022939,Ken-Yuryakh,72.617,106.767,0,russia
+g2022956,Kencha,60.767,139.833,0,russia
+g2022962,Kempendyay,62.034,118.646,0,russia
+g2022968,Kelya,65.167,132.900,0,russia
+g2022975,Këlpëkhten,62.388,122.572,0,russia
+g2022982,Kël’,69.333,124.717,0,russia
+g2022986,Razvaliny Priiska Kedrovyy,54.150,120.400,0,russia
+g2023012,Kazanskiy,53.983,125.500,0,russia
+g2023156,Karamyshevo,57.567,100.917,0,russia
+g2023170,Kapshanza,46.583,135.067,0,russia
+g2023197,Kananda,63.833,103.800,0,russia
+g2023209,Kamniga,57.817,112.550,0,russia
+g2023269,Kalinovka,52.609,125.981,0,russia
+g2023281,Kalinino,49.387,129.285,0,russia
+g2023328,Kadakchan,58.922,139.555,0,russia
+g2023395,Ivanovskiy,49.333,130.717,0,russia
+g2023535,Inarigda,63.186,107.643,0,russia
+g2023563,Imtenzha,66.050,129.417,0,russia
+g2023571,Imeni Voroshilova,57.067,118.817,0,russia
+g2023606,Imeni Chernyshevskogo,64.241,123.139,0,russia
+g2023616,Ima,55.217,115.917,0,russia
+g2023714,Iireleekh,68.200,133.467,0,russia
+g2023762,Gynymskaya,57.750,130.667,0,russia
+g2023819,Gulya,54.670,120.996,0,russia
+g2023821,Guli-Tsentral’noye,71.000,100.600,0,russia
+g2023965,Gorbitsa,53.100,119.217,0,russia
+g2023985,Gonam,57.350,131.200,0,russia
+g2024016,Golikova,63.767,132.983,0,russia
+g2024060,Glubinnoye,46.068,135.389,0,russia
+g2024152,Gashkova,48.467,138.450,0,russia
+g2024288,Fanza Lyusintse,45.433,136.267,0,russia
+g2024310,Eyik,66.033,117.400,0,russia
+g2024354,Ergedzhey,61.097,117.195,0,russia
+g2024373,Engerdyakh,64.333,116.933,0,russia
+g2024378,Engazhimo,57.860,114.913,0,russia
+g2024390,Emel’dzhyan-Khomoto,70.983,130.300,0,russia
+g2024416,El’gendzha,65.884,137.949,0,russia
+g2024440,Elemes,62.983,133.600,0,russia
+g2024458,Ekonda,65.754,105.329,0,russia
+g2024502,Ebe,62.683,120.967,0,russia
+g2024580,Dzheyatula,58.167,128.000,0,russia
+g2024603,Dzhelon,68.150,129.217,0,russia
+g2024632,Dzhausa,49.300,139.283,0,russia
+g2024634,Dzhaur,50.033,138.483,0,russia
+g2024647,Dzhardzhan,68.737,124.029,0,russia
+g2024708,Dyupsya,63.023,130.725,0,russia
+g2024730,Dyrbylkey,50.267,117.433,0,russia
+g2024761,Dva Balagana,70.767,122.767,0,russia
+g2024773,Duroy,50.010,118.934,0,russia
+g2024806,Dulga-Kyuyel’,60.383,110.950,0,russia
+g2024967,Divitkan,55.822,107.019,0,russia
+g2025028,Dep-Dolbyr’,53.495,128.749,0,russia
+g2025030,Denisovo,55.883,100.917,0,russia
+g2025057,D’elind’e,64.950,135.800,0,russia
+g2025122,Darany,59.892,132.552,0,russia
+g2025143,Dal’nyaya Muya,54.341,103.617,0,russia
+g2025166,Dalëkiy,53.950,126.183,0,russia
+g2025225,Chuyungo,62.567,103.833,0,russia
+g2025352,Chirinda,67.650,100.467,0,russia
+g2025358,Chinkiyan,60.156,123.681,0,russia
+g2025385,Chilir,53.700,111.267,0,russia
+g2025401,Chigul’bakh,57.617,138.150,0,russia
+g2025441,Chërtovo-Ulovo,60.249,136.714,0,russia
+g2025523,Cheremnykh,57.283,121.500,0,russia
+g2025547,Chemdal’sk,59.626,103.328,0,russia
+g2025650,Chanchur,53.826,106.990,0,russia
+g2025689,Chagda,63.376,125.514,0,russia
+g2025951,Buor-Khaya,72.287,127.803,0,russia
+g2025958,Bunikar,61.450,109.183,0,russia
+g2025994,Bulgun’akhtaakh,62.467,127.200,0,russia
+g2026115,Botorchuna,66.350,124.400,0,russia
+g2026140,Borulakh,61.133,119.183,0,russia
+g2026173,Borisova,58.283,136.383,0,russia
+g2026208,Bolugur,60.602,131.471,0,russia
+g2026247,Bol’shoy Patom,59.600,114.133,0,russia
+g2026475,Bol’shaya Icheda,57.667,105.017,0,russia
+g2026595,Bobrovka,57.197,105.059,0,russia
+g2026650,Birikul’,48.496,131.194,0,russia
+g2026653,Birandzha,54.593,136.273,0,russia
+g2026669,Billeekh,65.183,122.400,0,russia
+g2026700,Bikche,65.867,124.983,0,russia
+g2026710,Bichi,51.957,138.269,0,russia
+g2026719,Bezymyannyy,52.383,131.383,0,russia
+g2026918,Belaya Zima,53.576,100.543,0,russia
+g2027147,Bappagay,63.033,123.983,0,russia
+g2027152,Banshchikovo,58.021,108.621,0,russia
+g2027167,Balyktakh,71.717,132.400,0,russia
+g2027202,Balagannakh,69.417,137.500,0,russia
+g2027248,Baganalakh,61.433,118.600,0,russia
+g2027311,Ayan,61.750,105.667,0,russia
+g2027313,Ayan,61.167,114.233,0,russia
+g2027376,Atalonova,56.200,104.067,0,russia
+g2027405,Ashinga,49.217,109.850,0,russia
+g2027442,Ary-Bykovskoye,72.150,129.241,0,russia
+g2027499,Ariadnoye,45.141,134.387,0,russia
+g2027616,Antipinskiy,73.167,128.833,0,russia
+g2027619,Antipenko,54.283,118.050,0,russia
+g2027637,Anmannykan,65.470,137.934,0,russia
+g2027649,Anikino,53.436,120.331,0,russia
+g2027673,Angakan,53.833,109.050,0,russia
+g2027763,Amo,63.567,104.350,0,russia
+g2027794,Ambar-Dielyarya,69.100,119.000,0,russia
+g2027816,Amakinskiy,71.017,114.383,0,russia
+g2028002,Alakit,66.133,110.633,0,russia
+g2028007,Alachakh,57.850,137.400,0,russia
+g2028033,Akra,60.747,136.852,0,russia
+g2028106,Adzhima,48.123,139.686,0,russia
+g2050771,Bazoy,53.107,104.391,0,russia
+g2055665,Perekratnyy,58.476,124.358,0,russia
+g2055766,Oktyabr’skiy,52.690,139.425,0,russia
+g2055781,Angoya,56.017,110.950,0,russia
+g2055819,Khani,56.916,119.973,0,russia
+g2055842,Marakan,58.704,114.595,0,russia
+g2055851,Tareya,56.247,100.429,0,russia
+g2055854,Educhanka,57.364,102.149,0,russia
+g2056001,Muostakh,71.555,130.026,0,russia
+g2114830,Novaya Inya,59.376,144.860,0,russia
+g2116271,Yana,59.737,149.375,0,russia
+g2117305,Gornyy,44.929,147.565,0,russia
+g2117967,Ostrog,55.586,155.870,0,russia
+g2118060,Aktivnyy,45.483,148.651,0,russia
+g2118338,Gubanovka,48.057,153.238,0,russia
+g2118493,Siamo,52.071,158.325,0,russia
+g2118724,Khiva,46.070,150.301,0,russia
+g2119009,Urvitovo,44.414,146.352,0,russia
+g2119143,Van-der-Lind,45.579,149.402,0,russia
+g2119249,Plamennyy,68.500,176.250,0,russia
+g2119262,Keniskhvin,66.867,171.700,0,russia
+g2119263,Koynergirgin,65.417,179.517,0,russia
+g2119284,Zyryanka,65.524,148.622,0,russia
+g2119303,Zolotogorskaya,63.583,160.717,0,russia
+g2119309,Zludyanka,68.402,160.700,0,russia
+g2119310,Zimov’ye Setekyuyelyakh,68.189,152.576,0,russia
+g2119311,Zimov’ye Mys,68.757,159.205,0,russia
+g2119312,Zimov’ye,69.357,153.558,0,russia
+g2119317,Zhurba,61.783,152.400,0,russia
+g2119322,Zhupanovo,54.083,159.977,0,russia
+g2119338,Zhirkova,68.250,145.400,0,russia
+g2119339,Zhirkova,67.568,155.793,0,russia
+g2119363,Zeikomae,43.422,146.075,0,russia
+g2119374,Zatish’ye,69.285,161.192,0,russia
+g2119375,Zatish’ye,66.133,159.167,0,russia
+g2119377,Zashiversk,67.450,142.617,0,russia
+g2119379,Zarya,53.483,141.050,0,russia
+g2119392,Zapadnyy,69.779,171.586,0,russia
+g2119397,Zaozërnaya,62.650,150.983,0,russia
+g2119421,Yyastyy,67.917,151.583,0,russia
+g2119426,Yuzhnyy Khatyngnakh,67.417,152.450,0,russia
+g2119438,Yuzhnyy,69.430,171.945,0,russia
+g2119452,Yuzhnaya Itkana,61.617,162.367,0,russia
+g2119458,Yuyettyakh,67.067,151.800,0,russia
+g2119462,Yur’yevskaya,59.683,142.300,0,russia
+g2119475,Yukvo,53.433,141.867,0,russia
+g2119476,Yukhyasen,67.683,154.750,0,russia
+g2119482,Yugo-Tala,66.102,151.024,0,russia
+g2119484,Yudomskaya,60.900,140.600,0,russia
+g2119486,Yudman,58.915,141.863,0,russia
+g2119489,Ytbyltakh,68.200,142.967,0,russia
+g2119504,Yevseykina,68.397,157.968,0,russia
+g2119513,Yeropol,65.250,168.667,0,russia
+g2119518,Yerekhtenya-Tala,67.517,146.700,0,russia
+g2119519,Yenzha,68.383,151.750,0,russia
+g2119527,Yemet,60.600,168.083,0,russia
+g2119529,Yelovskiy,56.833,160.950,0,russia
+g2119543,Yelikchan,69.650,150.000,0,russia
+g2119581,Yar,70.917,151.300,0,russia
+g2119602,Yamsk,59.585,154.142,0,russia
+g2119604,Yamakosi,49.483,144.200,0,russia
+g2119608,Yakutskoye Zhil’yë,71.072,149.825,0,russia
+g2119609,Yakutskiye Yurty,69.883,147.433,0,russia
+g2119616,Yakimova,69.067,146.183,0,russia
+g2119625,Yagodnoye,64.650,170.400,0,russia
+g2119634,Yagocha,62.583,164.683,0,russia
+g2119643,Vyyer,52.983,141.900,0,russia
+g2119664,Vydelennaya,68.867,179.367,0,russia
+g2119684,V. Sleptsova,65.117,147.033,0,russia
+g2119692,Vozdushnaya,62.917,160.567,0,russia
+g2119695,Voyampolka-Osedlaya,58.433,159.367,0,russia
+g2119725,Voron’yë Gnezdo,50.117,143.117,0,russia
+g2119728,Volynkina,61.983,160.400,0,russia
+g2119748,Krasnyy,46.263,141.245,0,russia
+g2119789,Vilka,65.283,173.733,0,russia
+g2119793,Viliga,61.600,156.900,0,russia
+g2119800,Viakhtu,51.576,141.941,0,russia
+g2119805,Veyberovo,54.917,156.017,0,russia
+g2119816,Vetka,63.750,156.617,0,russia
+g2119828,Vesenniy,66.454,164.578,0,russia
+g2119842,Verkhnyaya Talovka,62.083,165.300,0,russia
+g2119844,Verkhnyaya Ozernaya,57.367,161.700,0,russia
+g2119845,Verkhnyaya Lancha,71.867,147.067,0,russia
+g2119850,Verkhniy Paren’,62.653,162.382,0,russia
+g2119854,Verkhniye Pakhachi,61.003,169.136,0,russia
+g2119857,Verkhniy Debin,62.917,148.933,0,russia
+g2119861,Verkhniy-Ag-Yuryakh,63.700,150.000,0,russia
+g2119862,Verkhneye Penzhino,64.222,164.239,0,russia
+g2119865,Verkhneye Agnevo,50.483,142.200,0,russia
+g2119868,Verkhne-Tarynskiy,63.691,143.870,0,russia
+g2119870,Verkhne-Nerskiy,64.067,146.300,0,russia
+g2119875,Verkhne-Antagachakskiy,64.783,144.817,0,russia
+g2119882,Ven-Kyuyel’,68.700,153.733,0,russia
+g2119887,Velikaya,64.054,176.161,0,russia
+g2119899,Vayegi,64.166,171.041,0,russia
+g2119903,Vatyna,61.233,172.383,0,russia
+g2119911,Vasil'yevo,50.017,155.417,0,russia
+g2119928,Van’kina,69.033,147.500,0,russia
+g2119941,Val’vekvegen,67.683,175.350,0,russia
+g2119950,Val’kelvaam,62.733,177.617,0,russia
+g2119952,Valkarkoy,65.460,-178.236,0,russia
+g2119966,Vakarevo,64.887,171.613,0,russia
+g2119976,Vaamochkino,62.650,176.600,0,russia
+g2119991,Uyega,60.722,142.762,0,russia
+g2120002,Utuncha,71.000,143.600,0,russia
+g2120013,Utkholok,57.510,157.206,0,russia
+g2120027,Utashud,51.559,157.710,0,russia
+g2120035,Ust’-Tigil’,58.021,158.202,0,russia
+g2120038,Ust’-Syapyakine,66.517,151.983,0,russia
+g2120039,Ust’-Sugoy,64.283,154.567,0,russia
+g2120041,Ust’-Sopochnyy,56.116,155.742,0,russia
+g2120056,Ust’-Khayryuzovo,57.094,156.742,0,russia
+g2120057,Ust’-Khakchan,63.404,146.568,0,russia
+g2120061,Ust’-Chaun,68.784,170.518,0,russia
+g2120078,Us’ka-Orochskaya,49.350,140.047,0,russia
+g2120094,Ushakovskoye (historical),70.981,-178.480,0,russia
+g2120098,Usenga,68.933,149.800,0,russia
+g2120109,Ursalakh,68.715,157.234,0,russia
+g2120121,Urdakh,68.233,150.567,0,russia
+g2120126,Urak,59.867,141.067,0,russia
+g2120137,Uolbut,68.067,154.050,0,russia
+g2120172,Ul’va,51.321,142.678,0,russia
+g2120174,Ulttakh,63.100,144.033,0,russia
+g2120175,Ulovo,70.567,154.100,0,russia
+g2120176,Ullyagan,65.367,160.383,0,russia
+g2120181,Ul’beya,59.617,144.083,0,russia
+g2120187,Ulakjhan-Taryn,65.833,145.833,0,russia
+g2120209,Ukta,70.917,145.583,0,russia
+g2120212,Ukrainka,46.000,142.133,0,russia
+g2120218,Ukinskiy,57.934,162.026,0,russia
+g2120224,Ukelayat,61.717,173.467,0,russia
+g2120240,Ugulan,60.467,155.167,0,russia
+g2120250,Ugol’naya Zyryanka,65.750,149.747,0,russia
+g2120254,Ugol’naya,64.717,175.267,0,russia
+g2120274,Udanna,65.900,143.633,0,russia
+g2120288,Ubiyenka,65.250,171.583,0,russia
+g2120325,Tynnakh,66.617,153.200,0,russia
+g2120350,Tylmay,60.767,170.000,0,russia
+g2120367,Tyellakh,62.150,148.533,0,russia
+g2120379,Tustakh-Sen,69.126,156.201,0,russia
+g2120398,Tunguska,61.300,152.050,0,russia
+g2120410,Tumi,54.200,142.400,0,russia
+g2120417,Tumanskaya,63.954,178.227,0,russia
+g2120421,Tumannaya Stantsiya,70.122,170.551,0,russia
+g2120428,Tukainka,62.700,146.800,0,russia
+g2120429,Tukainka,62.433,147.700,0,russia
+g2120479,Transportnyy,61.497,148.184,0,russia
+g2120492,Torgovyy Punkt Yakuttorga,65.950,160.867,0,russia
+g2120499,Topolovka,61.365,160.127,0,russia
+g2120521,Tomsyu,67.972,146.216,0,russia
+g2120571,Tkeenmon,60.567,169.233,0,russia
+g2120643,Tenkeli,70.183,140.758,0,russia
+g2120644,Tenkeli,62.533,158.283,0,russia
+g2120668,Tëbyulekh,70.433,144.117,0,russia
+g2120674,Tayshina,65.100,151.250,0,russia
+g2120729,Tarasovka,52.550,141.250,0,russia
+g2120731,Taranay,46.624,142.431,0,russia
+g2120740,Tanyurer,64.842,174.280,0,russia
+g2120752,Tamak,60.667,171.550,0,russia
+g2120763,Talon,59.763,148.657,0,russia
+g2120766,Talkino,50.283,155.900,0,russia
+g2120774,Tala-Kyuyël’,68.648,155.453,0,russia
+g2120775,Tala-Kyuyël’,66.451,150.099,0,russia
+g2120790,Takhtoyamsk,60.198,154.680,0,russia
+g2120798,Tadleo,65.833,177.533,0,russia
+g2120815,Syurkum,50.133,140.517,0,russia
+g2120821,Syrki,68.217,155.167,0,russia
+g2120829,Sygannakh,67.783,144.200,0,russia
+g2120831,Syangannakh,68.383,149.600,0,russia
+g2120835,Syaganakh,68.917,152.417,0,russia
+g2120843,Svobodnoye,46.803,143.425,0,russia
+g2120874,Surdaakh,68.300,143.950,0,russia
+g2120883,Suokurdakh,70.017,145.800,0,russia
+g2120887,Suntar,63.336,141.731,0,russia
+g2120912,Suglan,70.550,142.467,0,russia
+g2120946,Stolbovaya,64.750,153.817,0,russia
+g2120956,Staryye Koryaki,53.250,158.100,0,russia
+g2120975,Staraya Sedanka,57.433,159.050,0,russia
+g2120982,Stanovaya,69.583,159.405,0,russia
+g2120983,Stanovaya,62.267,152.767,0,russia
+g2121020,Sredniy,59.212,153.372,0,russia
+g2121062,Sordongnookh,70.450,146.100,0,russia
+g2121082,Soluntakh,71.633,143.867,0,russia
+g2121124,Smyty,71.783,142.400,0,russia
+g2121136,Slezovka,67.000,153.000,0,russia
+g2121150,Slautnoye,63.171,167.976,0,russia
+g2121187,Sivuch,59.033,152.400,0,russia
+g2121195,Sin’zrun,67.017,172.600,0,russia
+g2121246,Shubertovskiy Kombinat Nomer Pervyy,55.733,161.833,0,russia
+g2121275,Shitikova,65.250,175.067,0,russia
+g2121310,Shestakova,68.250,147.200,0,russia
+g2121313,Shepetkovo,66.567,159.400,0,russia
+g2121315,Shel’tinga,59.400,147.867,0,russia
+g2121346,Sharomy,54.400,158.210,0,russia
+g2121360,Shalash,50.617,143.700,0,russia
+g2121365,Shakhty,53.567,156.550,0,russia
+g2121414,Sever,62.917,166.083,0,russia
+g2121456,Semënovka,50.873,156.667,0,russia
+g2121463,Selerikan,64.300,141.467,0,russia
+g2121467,Seklyuk,64.633,172.550,0,russia
+g2121505,Sanga-Tolon,61.833,149.633,0,russia
+g2121564,Rybokonservnyy Zavod Lyuri,60.433,170.733,0,russia
+g2121586,Sabo,53.152,142.944,0,russia
+g2121598,Ruch’ishki,69.569,165.797,0,russia
+g2121648,Rekinniki,60.850,163.667,0,russia
+g2121663,Razvedchik,64.750,141.183,0,russia
+g2121667,Razdol’noye,63.683,153.217,0,russia
+g2121682,Ratmanova,65.750,169.083,0,russia
+g2121735,Pyatistennoye,67.967,161.396,0,russia
+g2121759,Pustoretsk,60.233,162.533,0,russia
+g2121770,Pul’sa,51.800,140.383,0,russia
+g2121823,Privol’noye,53.842,156.123,0,russia
+g2121832,Primorskiy,52.833,157.317,0,russia
+g2121935,Pomazkino,67.951,156.450,0,russia
+g2121940,Polyarnyy,69.667,141.767,0,russia
+g2121971,Pokhval’nyy,69.391,147.707,0,russia
+g2121978,Pogyndeno,68.183,163.950,0,russia
+g2122000,Podgornyy,45.860,149.789,0,russia
+g2122056,Pil’vo,50.042,142.178,0,russia
+g2122061,Pil’ngvo,51.017,143.600,0,russia
+g2122070,Pilgyn,62.117,161.417,0,russia
+g2122075,Pilenga,50.117,143.917,0,russia
+g2122092,Petushkova,65.800,173.333,0,russia
+g2122099,Petrovo,43.733,145.533,0,russia
+g2122128,Peschanoye,59.967,164.717,0,russia
+g2122129,Peschanka,54.850,167.417,0,russia
+g2122167,Pereval’naya,66.967,179.567,0,russia
+g2122227,Paren’,62.417,163.092,0,russia
+g2122237,Pankara,58.617,162.400,0,russia
+g2122241,Palyavaam,68.740,173.818,0,russia
+g2122332,Otrozhnyy,65.123,172.798,0,russia
+g2122333,Otradnoye,51.917,156.500,0,russia
+g2122357,Ostrovnoye,53.254,159.569,0,russia
+g2122401,Osenikovo,70.818,148.891,0,russia
+g2122410,Orto-Doydu,66.867,142.767,0,russia
+g2122412,Oroyëk,64.826,152.687,0,russia
+g2122418,Orlovskaya,64.150,169.333,0,russia
+g2122433,Orlinaya,63.767,145.800,0,russia
+g2122447,Ordonoakhtaakh,68.933,143.300,0,russia
+g2122450,Opyt,64.083,152.767,0,russia
+g2122498,Omolon,64.117,161.000,0,russia
+g2122499,Omolon,63.200,158.400,0,russia
+g2122552,Olenyakh,67.900,140.900,0,russia
+g2122560,Olenevod,56.850,157.633,0,russia
+g2122565,Ol’chanskiy,64.800,142.583,0,russia
+g2122617,Okeanskiy,44.600,147.233,0,russia
+g2122718,Nukh,60.200,151.800,0,russia
+g2122720,Novyy Yeropol,64.842,168.761,0,russia
+g2122742,Novoolyutorka,60.233,166.800,0,russia
+g2122768,Noto,49.122,144.252,0,russia
+g2122774,Nongokan,63.820,140.083,0,russia
+g2122821,Nizhne-Ozërnaya,57.250,162.667,0,russia
+g2122906,Neryuchinskaya,61.900,146.600,0,russia
+g2122909,Neryuchi,61.983,147.350,0,russia
+g2123029,Nalgimskaya,63.847,168.849,0,russia
+g2123096,Rechnaya,62.909,149.777,0,russia
+g2123101,Myaundzha,60.733,150.783,0,russia
+g2123130,Munugudzhak,63.767,160.000,0,russia
+g2123138,Mundar,66.967,145.400,0,russia
+g2123147,Mukhomornoye,66.394,173.331,0,russia
+g2123190,Morskaya,64.433,178.217,0,russia
+g2123194,Moroshechnoye,56.366,156.224,0,russia
+g2123234,Molodovskaya,63.567,162.117,0,russia
+g2123256,Mitoginskiy,53.172,156.100,0,russia
+g2123260,Mirskaya,61.200,153.050,0,russia
+g2123381,Mayno-Gytkino,63.600,176.500,0,russia
+g2123434,Mashura,55.067,158.967,0,russia
+g2123546,Malki,53.329,157.475,0,russia
+g2123560,Malaya Yercha,69.867,148.600,0,russia
+g2123624,Maglyy,67.117,150.233,0,russia
+g2123705,Longri,54.033,142.983,0,russia
+g2123728,Lisenkovo,54.833,166.517,0,russia
+g2123797,Lesnaya,59.467,160.557,0,russia
+g2123841,Lauchan,55.750,156.790,0,russia
+g2123875,Labaznoye,66.750,162.667,0,russia
+g2123889,Kyurbelyakhskiy,62.833,145.600,0,russia
+g2123895,Kyubyume,63.428,140.602,0,russia
+g2123899,Kytrytkyn,65.583,170.983,0,russia
+g2123905,Kyrgatyr,65.450,177.817,0,russia
+g2123919,Kyllakh,67.050,144.417,0,russia
+g2123922,Kylaybyt,64.417,144.067,0,russia
+g2123925,Kycham-Kyuyel’,65.533,146.707,0,russia
+g2123962,Kushka,61.800,157.783,0,russia
+g2123985,Kurdat,63.888,143.101,0,russia
+g2124024,Kulyuka,65.450,161.700,0,russia
+g2124140,Krestovaya,69.633,164.633,0,russia
+g2124170,Krasnyy Olenevod,62.767,175.317,0,russia
+g2124223,Koz’mino,69.550,167.200,0,russia
+g2124353,Kondakova,69.635,152.032,0,russia
+g2124354,Kondakova,68.067,157.433,0,russia
+g2124359,Komsomol’skiy,69.132,172.744,0,russia
+g2124402,Kol’ Tretiy,53.667,140.500,0,russia
+g2124485,Kiselëva,71.533,148.333,0,russia
+g2124555,Khurchan,61.467,150.567,0,russia
+g2124742,Khastakh,66.667,141.267,0,russia
+g2124746,Kharstan,72.183,140.400,0,russia
+g2124769,Khanyangda,58.017,140.533,0,russia
+g2124808,Khailino,60.958,166.847,0,russia
+g2124821,Khachalycha,62.133,145.800,0,russia
+g2124823,Khabdzhylakh,66.946,146.861,0,russia
+g2124846,Ketanda,60.634,141.313,0,russia
+g2124866,Keniut,62.417,179.100,0,russia
+g2124908,Kedon,64.120,159.246,0,russia
+g2124949,Kavacha,60.267,169.850,0,russia
+g2124975,Karginto,64.600,161.667,0,russia
+g2124990,Karaginskiy,58.967,163.950,0,russia
+g2125010,Kanchalan,65.178,176.766,0,russia
+g2125188,Istinnyakh,67.967,142.000,0,russia
+g2125189,Istekhskiy,69.533,143.200,0,russia
+g2125280,Imeni Tret’yey Pyatiletki,63.283,152.133,0,russia
+g2125322,Ilirney,67.256,167.961,0,russia
+g2125350,Ikechurun,66.550,171.017,0,russia
+g2125545,Glinka,54.584,167.962,0,russia
+g2125593,Geologicheskiy,67.619,-178.661,0,russia
+g2125633,Ganaly,53.696,157.623,0,russia
+g2125761,El’vuney,69.967,168.167,0,russia
+g2125833,Dzhoboro,68.750,150.800,0,russia
+g2125838,Dzhigudzhak,64.600,157.233,0,russia
+g2125844,Dzhargalakh,69.083,144.850,0,russia
+g2125985,Dezhnëv,66.050,169.950,0,russia
+g2125986,Devyatka,50.817,155.550,0,russia
+g2126044,Darpir,64.017,147.717,0,russia
+g2126046,D’argaalaakh,69.267,141.050,0,russia
+g2126049,Dana,61.633,163.167,0,russia
+g2126050,Dal’stroya,68.317,177.650,0,russia
+g2126059,Dal’niy,67.583,160.758,0,russia
+g2126109,Chubukulakh,66.200,154.367,0,russia
+g2126146,Chirineyveyem,68.417,166.833,0,russia
+g2126149,Chirikova,71.483,149.800,0,russia
+g2126158,Chinaun,67.850,158.717,0,russia
+g2126166,Chil’chikan,59.216,142.517,0,russia
+g2126172,Chikhachëvo,51.798,141.161,0,russia
+g2126175,Chikhachëva,72.300,146.983,0,russia
+g2126274,Chay,72.841,140.866,0,russia
+g2126289,Chaplino,64.405,-172.241,0,russia
+g2126338,Bytyktakh,69.317,150.900,0,russia
+g2126345,Bystryy,68.583,172.417,0,russia
+g2126409,Burkand’ya,63.381,147.549,0,russia
+g2126426,Burgakhchan,61.100,142.600,0,russia
+g2126455,Bulur,63.567,154.333,0,russia
+g2126504,Boraka,65.450,141.200,0,russia
+g2126577,Bol’sheretsk,52.438,156.360,0,russia
+g2126719,Berëzovo,63.409,172.745,0,russia
+g2126724,Berëzovka,67.132,156.581,0,russia
+g2126768,Belogolovoye,56.664,156.704,0,russia
+g2126933,Ayanka,64.000,165.483,0,russia
+g2126934,Ayanka,63.725,167.586,0,russia
+g2126935,Ayan,69.100,154.967,0,russia
+g2126965,Avan’,64.283,173.300,0,russia
+g2127074,Arka,60.083,142.336,0,russia
+g2127105,Arangas,60.583,149.667,0,russia
+g2127159,Angarka,66.834,164.250,0,russia
+g2127186,Anapka,59.972,163.790,0,russia
+g2127217,Amka,59.033,140.883,0,russia
+g2127222,Ambarchik,69.625,162.303,0,russia
+g2127252,Allyar,71.350,140.150,0,russia
+g2127266,Alganskaya,64.233,172.017,0,russia
+g2127337,Aginskiy,55.455,158.019,0,russia
+g2127372,Abkit,64.217,157.367,0,russia
+g2132102,Beringa,59.201,149.059,0,russia
+g2132125,Ushki,59.205,146.216,0,russia
+g4031447,Kul’telyvik,64.717,-173.833,0,russia
+g4031456,Ratmanova,65.749,-169.060,0,russia
+g4031460,Meynynytum,65.133,-179.700,0,russia
+g4031485,Zvëzdnyy,70.935,-179.618,0,russia
+g4031487,Yuniveyem,66.149,-173.908,0,russia
+g4031509,Vel’kalli,65.617,-179.383,0,russia
+g4031516,Vankarem,67.842,-175.836,0,russia
+g4031520,Utkan,66.603,-171.208,0,russia
+g4031557,Ryrkaypiy,68.917,-179.483,0,russia
+g4031564,Rene,65.967,-178.833,0,russia
+g4031578,Polyarnik,66.967,-179.333,0,russia
+g4031590,Nutepel’men,67.426,-174.925,0,russia
+g4031606,Neshkan,67.038,-172.964,0,russia
+g4031607,Neran,65.400,-175.933,0,russia
+g4031724,Epran,65.550,-177.233,0,russia
+g4031785,Achchen,64.883,-174.667,0,russia
+g6902139,Danilovka,51.020,127.850,0,russia
+g7290412,Khanymey,63.723,75.964,0,russia
+g7620177,Marevyy,55.312,125.900,0,russia
+g7894618,Kydzhimit,53.264,110.979,0,russia
+g7895848,Kul’kison,52.049,111.014,0,russia
+g7899076,Gryazi,50.017,111.169,0,russia
+g7901149,Tarbinskaya,55.810,97.013,0,russia
+g7916149,Bol’shaya Zaimka,54.250,85.199,0,russia
+g8222770,Zimov’ye,49.611,131.584,0,russia
+g8358162,Priluki,57.752,95.730,0,russia
+g8701851,Isa,51.757,131.029,0,russia
+g11287855,Chay-Tumus,72.331,125.744,0,russia
+g11497697,Yamal Peninsula,70.816,69.873,0,russia
+g12233374,Barsukovsiy,64.341,75.565,0,russia
+g12359283,Mutnovskaya GeoES,52.538,158.202,0,russia
+g12359286,Dolina Gejzerov,54.437,160.138,0,russia
+g12382061,Khodutka,52.107,157.657,0,russia
+g12382211,Novozapolyarnyj,66.746,79.550,0,russia
+g12382214,Zapolyarnyj,66.453,73.863,0,russia
+g12382215,Longyugan,64.785,70.943,0,russia
+g12382216,Priozyornyj,64.302,71.088,0,russia
+g12531308,Timokhov Klyuch,45.760,135.021,0,russia
+g12534888,Port Utrennij,71.010,73.851,0,russia
+g12534975,Uschan,60.791,145.654,0,russia
+g12550085,Razyezd Nomer Dvadtsat’ Odin,49.823,135.939,0,russia
+g12557152,Sorum,64.214,69.042,0,russia
+g12594835,Fëdorovo,57.032,138.801,0,russia
+g13044567,Nagadan,49.672,117.243,0,russia
+g13102418,Zanta,50.861,114.969,0,russia
+g13104028,Faktoriya Nyadbaki,61.180,143.672,0,russia
+g13112898,Dugda,53.351,130.002,0,russia
+g13119879,Toko,56.172,131.006,0,russia
+g13236993,El'ga port,55.117,135.703,0,russia
+g13264597,Aganskoe mestorozhdenie,61.417,76.169,0,russia
+g13264718,Hadyr'yahinskoe mestorozhdenie,65.231,79.534,0,russia
+g13308121,mestorozhdenie Kupol,66.790,169.550,0,russia
+g13308249,rudnik Valunistyj,66.378,177.552,0,russia
+g13308254,mestorozhdenie Dvojnoe,67.640,169.203,0,russia
+g13308259,Kekura,67.041,166.524,0,russia
+g13308261,Mestorozhdenie Klyon,67.225,161.341,0,russia
+g13308263,Mandrikovo,67.262,159.171,0,russia
+g13308289,mestorozhdenie Dal'nee,62.460,159.829,0,russia
+g13308296,Dzhul'etta,61.157,154.017,0,russia
+g13308308,Nyavlenga,60.753,153.530,0,russia
+g13308310,Lunnoe,63.077,155.138,0,russia
+g13357350,Mayak,58.838,151.348,0,russia
+g13459545,Molodëzhnyy,63.302,149.075,0,russia
+g13506545,Kapranovskiy,62.173,155.298,0,russia
+g13589564,Ametistovoe,61.311,164.936,0,russia
+g13589565,Ozernovskoe,57.573,160.880,0,russia
+g13631399,Nyuchakan,55.412,106.246,0,russia
+g13631441,Lunskoe OBTK,51.420,143.366,0,russia
+g13631442,Oil Platform PA-B,52.933,143.497,0,russia
+g13665287,Shinginskoe mestorozhdenie,58.325,78.485,0,russia
+g13680675,Yaraktinskoe field,57.984,106.799,0,russia
+g13680676,Icheda,57.877,105.881,0,russia
+g12105152,Bovanenkovo,70.354,68.437,0,russia
+g12382063,Kipelye istochniki,55.155,160.118,0,russia
+g12382065,Goryacherechenskie goryachie istochniki,53.507,158.764,0,russia
+g12402371,Messoyahskoe mestorozhdenie,68.518,79.948,0,russia
+g12502643,Burde,50.319,135.369,0,russia
+g13264623,Arkticheskoe mestorozhdenie,69.496,71.007,0,russia
+g13535767,Tourist Complex Ostrov Zav'yalova,59.079,150.634,0,russia
+g13590579,Maletojvayamskoe,60.332,164.731,0,russia
+g13608351,Ust-Tegusskoe,58.710,73.988,0,russia
+g13665268,Krapivinskoe mestorozhdenie,58.073,75.612,0,russia
+g13732667,Kharasavej,71.183,66.873,0,russia
