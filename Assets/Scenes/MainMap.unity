@@ -169,6 +169,144 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &829048519
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 829048522}
+  - component: {fileID: 829048521}
+  - component: {fileID: 829048520}
+  m_Layer: 0
+  m_Name: Factions
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &829048520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829048519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaf74fff73901c14fa09cb1262ca5255, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FactionWindow
+  travel: {fileID: 0}
+  inventory: {fileID: 0}
+  stats: {fileID: 0}
+  crafting: {fileID: 0}
+  currency: rifle_ammo
+  clinicHours: 2
+  transitKmPerDay: 400
+  sameCountryTransit: 1
+  emblemArea:
+    serializedVersion: 2
+    x: 0.086
+    y: 0.802
+    width: 0.059
+    height: 0.101
+  titleArea:
+    serializedVersion: 2
+    x: 0.228
+    y: 0.812
+    width: 0.543
+    height: 0.071
+  closeArea:
+    serializedVersion: 2
+    x: 0.879
+    y: 0.811
+    width: 0.043
+    height: 0.073
+  tabAreas:
+  - serializedVersion: 2
+    x: 0.082
+    y: 0.623
+    width: 0.171
+    height: 0.103
+  - serializedVersion: 2
+    x: 0.082
+    y: 0.511
+    width: 0.171
+    height: 0.095
+  - serializedVersion: 2
+    x: 0.082
+    y: 0.386
+    width: 0.171
+    height: 0.101
+  - serializedVersion: 2
+    x: 0.082
+    y: 0.27
+    width: 0.171
+    height: 0.095
+  contentArea:
+    serializedVersion: 2
+    x: 0.307
+    y: 0.255
+    width: 0.615
+    height: 0.48
+  currencyArea:
+    serializedVersion: 2
+    x: 0.074
+    y: 0.114
+    width: 0.588
+    height: 0.066
+  bottomArea:
+    serializedVersion: 2
+    x: 0.699
+    y: 0.101
+    width: 0.235
+    height: 0.095
+  rowHeight: 120
+  tabFont: 30
+--- !u!114 &829048521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829048519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2caa56f6612f1d043b2a218b9ff6871f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FactionMapView
+  travel: {fileID: 0}
+  mapView: {fileID: 0}
+  places: {fileID: 0}
+  cam: {fileID: 0}
+  window: {fileID: 0}
+  offsetKm: 1
+  emblemKm: 12
+  emblemMinPx: 28
+  cityLabelPx: 34
+  nearKm: 120
+  cityMatchDeg: 1
+  labelFont: 22
+  sortingOrder: 6
+  labelColor: {r: 1, g: 0.88, b: 0.6, a: 1}
+--- !u!4 &829048522
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829048519}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.69916, y: 15.69825, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1142506492
 GameObject:
   m_ObjectHideFlags: 0
@@ -1048,39 +1186,21 @@ MonoBehaviour:
   ground: {fileID: 1142506511}
   encounters: {fileID: 1142506496}
   progression: {fileID: 1142506507}
+  mapView: {fileID: 0}
   cam: {fileID: 1519820420}
-  mapQuad: {fileID: 1876660667}
-  markerMaterial: {fileID: 2100000, guid: ebf243bbfcb47cd458baa80bef606083, type: 2}
-  snowMaterial: {fileID: 0}
   cityGround: {fileID: 2800000, guid: d04d0ba7a009c7645829f0309ffd78e3, type: 3}
-  radiusKm:
-  - 6
-  - 10
-  - 18
-  - 30
-  showMaxHalfKm:
-  - 500
-  - 1000
-  - 2000
-  - 10000
   detailFrac: 0.12
   labelScale: 0.02
-  villageFont: 20
-  cityMinPx: 6
-  maxSpawned: 600
-  refreshSeconds: 0.25
-  groundTileKm: 6
-  groundTint: {r: 1, g: 1, b: 1, a: 1}
-  ringColor: {r: 0.82, g: 0.76, b: 0.62, a: 1}
-  highlightColor: {r: 0.55, g: 1, b: 0.45, a: 1}
-  highlightWidth: 0.01
-  minLandShare: 0.75
   walkBaseDays: 0.01
   walkDaysPerRadius: 0.03
-  carModels: car_sedan:40;car_pickup:25;car_minibus:15;car_truck:10;car_bus:10
   carSearchDays: 0.1
   maxStacks: 10
   garageVehicles: hospital.ambulance=car_ambulance;fire_station.depot=car_firetruck;police.garage=car_police;military.garage=car_army_truck;bank.garage=car_cashvan;factory.garage=car_truck;garage=car_sedan|car_pickup
+  highlightColor: {r: 0.55, g: 1, b: 0.45, a: 1}
+  highlightWidth: 0.001
+  buildingScale: 1
+  complexScale: 1
+  complexAngleOffset: 2
   healthPerPlate: 2
 --- !u!114 &1142506518
 MonoBehaviour:
@@ -1820,3 +1940,4 @@ SceneRoots:
   - {fileID: 1876660667}
   - {fileID: 251246506}
   - {fileID: 1142506494}
+  - {fileID: 829048522}

@@ -138,6 +138,8 @@ public class GroundSystem : MonoBehaviour
     Text meetHead;
     RectTransform findRow, meetRow, meetView;
     GameObject sepLine;
+    RectTransform lootGrid;   // shahardagi bino: topiladigan narsalar 2 x 5
+    Text spotText;
 
     public bool IsOpen { get { return open; } }
     public Dictionary<int, Dictionary<string, int>> AllGround { get { return ground; } }
@@ -1373,6 +1375,20 @@ public class GroundSystem : MonoBehaviour
         fg.constraint = GridLayoutGroup.Constraint.FixedRowCount;
         fg.constraintCount = 1;
 
+        // shahardagi bino: topiladigan narsalar, 2 qator x 5 ustun
+        lootGrid = UiKit.NewRect("LootGrid", right.transform);
+        UiKit.Place(lootGrid, new Vector2(0f, 1f), Vector2.one, new Vector2(36f, -370f), new Vector2(-36f, -124f));
+        var lg = lootGrid.gameObject.AddComponent<GridLayoutGroup>();
+        lg.cellSize = new Vector2(110f, 110f);
+        lg.spacing = new Vector2(8f, 8f);
+        lg.childAlignment = TextAnchor.UpperLeft;
+        lg.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        lg.constraintCount = 5;
+        lootGrid.gameObject.SetActive(false);
+        spotText = InkText("SpotInfo", right.transform, 26, TextAnchor.UpperLeft);
+        UiKit.Place(spotText.rectTransform, new Vector2(0f, 0.3f), Vector2.one, new Vector2(36f, 0f), new Vector2(-36f, -380f));
+        spotText.gameObject.SetActive(false);
+
         var sepImg = UiKit.NewImage("Sep2", right.transform, gridLine, null);
         sepImg.raycastTarget = false;
         UiKit.Place(sepImg.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(36f, -263f), new Vector2(-36f, -261f));
@@ -1768,12 +1784,7 @@ public class GroundSystem : MonoBehaviour
         takeAllBtn.SetActive(!insideMode);
         if (insideMode)
         {
-            for (int i = 0; i < 10; i++)
-            {
-                var idf = i < inside.Count ? ItemDatabase.Get(inside[i].Key) : null;
-                if (idf != null) MakeCard(idf, inside[i].Value);
-                else MakeEmptySlot();
-            }
+            for (int i = 0; i < 10; i++) MakeEmptySlot();   // qidirilmaguncha ichi ko'rinmaydi
         }
         // yonayotgan olov: olib bo'lmaydigan kartochka, birinchi bo'lib turadi
         else if (FireAt(cell))
@@ -1859,11 +1870,30 @@ public class GroundSystem : MonoBehaviour
         bTakeText.text = second;
         bActionText.text = label;
         if (sel) findText.text = BuildingInfo(selectedBuilding);
+        var loot = spot ? city.SpotLoot() : null;
+        lootGrid.gameObject.SetActive(loot != null);
+        spotText.gameObject.SetActive(spot);
         if (spot)
         {
-            titleText.text = "<b>" + city.SpotTitle() + "</b>";
-            findText.text = city.SpotInfo();
+            findText.gameObject.SetActive(false);
+            titleText.text = "<b>" + city.SpotTitle() + "</b>" +
+                             (loot != null ? "\n<size=24>Bu yerda topish mumkin:</size>" : "");
+            ClearRow(lootGrid);
+            if (loot != null)
+                foreach (var id in loot) RowIcon(lootGrid, IconDatabase.Item(id), ItemDatabase.Get(id).name);
+            spotText.text = city.SpotInfo();
+            spotText.rectTransform.offsetMax = new Vector2(-36f, loot != null ? -380f : -124f);   // mashinada matn yuqoridan
         }
+    }
+
+    // 2 qator x 5 ustun: kenglik va balandlikka sig'adigan kattalik
+    void FitLoot()
+    {
+        if (lootGrid == null || !lootGrid.gameObject.activeInHierarchy) return;
+        var g = lootGrid.GetComponent<GridLayoutGroup>();
+        var r = lootGrid.rect;
+        float c = Mathf.Floor(Mathf.Min((r.width - g.spacing.x * 4f) / 5f, (r.height - g.spacing.y) / 2f));
+        if (c > 10f && Mathf.Abs(g.cellSize.x - c) > 0.5f) g.cellSize = new Vector2(c, c);
     }
 
     void Update()
@@ -1912,5 +1942,7 @@ public class GroundSystem : MonoBehaviour
         noteText.text = selectedBuilding != null ? note : "";
         FitRow(findRow);
         FitCols(meetRow, meetView, 6);
+        FitLoot();
     }
 }
+ 

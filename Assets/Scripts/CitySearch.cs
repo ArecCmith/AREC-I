@@ -78,7 +78,10 @@ public class CitySearch
     List<KeyValuePair<string, int>> Contents(CitySpot s)
     {
         var l = memory.GetContents(CityId, s.key);
-        if (l == null)
+        // eski (foizli) ro'yxat qolgan bo'lsa va hali qidirilmagan bo'lsa: qaytadan hammasi bilan to'ldiriladi
+        bool stale = l != null && s.loot != null && !memory.IsSearched(CityId, s.key) &&
+                     l.Count < Mathf.Min(s.loot.Count, maxStacks);
+        if (l == null || stale)
         {
             l = Roll(s);
             memory.SetContents(CityId, s.key, l);
@@ -91,29 +94,24 @@ public class CitySearch
         var res = new List<KeyValuePair<string, int>>();
         if (s.loot != null)
         {
+            // o'ng oynada ko'rsatilgan hamma narsa topiladi, faqat soni tasodifiy
             foreach (var kv in s.loot)
             {
                 if (res.Count >= maxStacks) break;
-                if (Random.value * 100f >= kv.Value) continue;
+                if (res.Exists(x => x.Key == kv.Key)) continue;
                 var d = ItemDatabase.Get(kv.Key);
                 int n = d != null && d.type == "ammo" ? Random.Range(5, 21) : Random.Range(1, 4);
                 res.Add(new KeyValuePair<string, int>(kv.Key, n));
             }
-            int guard = 0;
-            while (res.Count < Mathf.Min(s.min, maxStacks) && s.loot.Count > 0 && guard++ < 20)
-            {
-                string k = s.loot[Random.Range(0, s.loot.Count)].Key;
-                if (!res.Exists(x => x.Key == k)) res.Add(new KeyValuePair<string, int>(k, Random.Range(1, 3)));
-            }
         }
-        if (s.vehicle != null && res.Count < maxStacks) res.Add(new KeyValuePair<string, int>(s.vehicle, 1));
+        if (s.vehicle != null) res.Add(new KeyValuePair<string, int>(s.vehicle, 1));   // garajdagi mashina qo'shimcha
         return res;
     }
 
     public string Title()
     {
         var s = Cur;
-        return s == null ? "" : interior.City.name + ": " + s.title;
+        return s == null ? "" : s.title;
     }
 
     public string Sig() { return CityId + ":" + Selected + ":" + CurSearched; }
@@ -122,8 +120,7 @@ public class CitySearch
     {
         var s = Cur;
         if (s == null) return "";
-        if (memory.IsSearched(CityId, s.key))
-            return s.car ? "Bu mashina qidirilgan." : "Bu joy qidirilgan, bu yerda boshqa hech narsa yo'q.";
+        if (memory.IsSearched(CityId, s.key)) return "";   // qidirilgan: o'ng oyna bo'sh
         if (s.car)
         {
             var vd = s.vehicle != null ? ItemDatabase.Get(s.vehicle) : null;
@@ -131,14 +128,17 @@ public class CitySearch
                    ".\nQidirsangiz, uni yaqindan ko'rib chiqasiz: yoqilg'i, ichidagi narsalar va ehtiyot qismlar." +
                    "\n\nQidirish vaqti: " + Mathf.Max(1, Mathf.RoundToInt(carSearchDays * 24f)) + " soat";
         }
-        var sb = new StringBuilder("Ichida:\n");
-        foreach (var kv in Contents(s))
-        {
-            var d = ItemDatabase.Get(kv.Key);
-            if (d != null) sb.Append(d.name + (kv.Value > 1 ? "  x" + kv.Value : "") + "\n");
-        }
-        sb.Append("\nQidirish vaqti: " + Mathf.Max(1, Mathf.RoundToInt(s.days * 24f)) + " soat");
-        return sb.ToString();
+        return "Qidirish vaqti: " + Mathf.Max(1, Mathf.RoundToInt(s.days * 24f)) + " soat";
+    }
+
+    // binodan topilishi mumkin bo'lgan narsalar (ko'pi bilan 10 ta; mashina uchun null)
+    public List<string> LootIds()
+    {
+        var s = Cur;
+        if (s == null || s.car || s.loot == null || memory.IsSearched(CityId, s.key)) return null;
+        var l = new List<string>();
+        foreach (var kv in s.loot) if (l.Count < 10 && !l.Contains(kv.Key)) l.Add(kv.Key);
+        return l;
     }
 
     // qidiruv oynasi uchun (mashina yoki qidirilgan bo'lsa: null)

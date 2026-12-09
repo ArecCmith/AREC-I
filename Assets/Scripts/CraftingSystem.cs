@@ -372,6 +372,7 @@ public class CraftingSystem : MonoBehaviour
 
     // Savdogarlar qo'shilganda ishlatiladi
     public void UnlockRecipe(string id) { unlocked.Add(id); }
+    public bool HasRecipe(string id) { return unlocked.Contains(id); }
 
     public string SaveString() { return string.Join(",", unlocked); }
 
@@ -932,6 +933,7 @@ public class CraftingSystem : MonoBehaviour
             if (res == null) continue;
             if (cat != 0 && CatOf(res) != CatIds[cat]) continue;
             bool unl = IsUnlocked(r);
+            if (!unl && r.unlock == "faction") continue;   // fraksiya chizmasi: sotib olinmaguncha ko'rinmaydi
             MakeCell(r, res, unl, unl && CanCraft(r, counts));
             shown++;
         }

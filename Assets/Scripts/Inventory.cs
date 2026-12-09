@@ -606,6 +606,47 @@ public class Inventory : MonoBehaviour
         return d.name + " ta'mirlandi: " + Mathf.RoundToInt(SuitMax(d.id)) + " / " + Mathf.RoundToInt(baseS);
     }
 
+    // ---------- fraksiya ustaxonasi: to'liq ta'mir ----------
+    // 0..1: buyum qanchalik eskirgan (kostyum, zirh yoki chidamlilik)
+    public float FactionWear(string id)
+    {
+        var d = ItemDatabase.Get(id);
+        if (d == null || !Has(id)) return 0f;
+        float w = 0f, b = ShieldOf(d);
+        if (b > 0f)
+        {
+            string slot = SlotOf(d);
+            if (slot == "suit") w = Mathf.Max(w, 1f - SuitMax(id) / b);
+            else if (slot == "armor") w = Mathf.Max(w, 1f - ArmorLeft(id) / b);
+        }
+        int max = MaxDur(d);
+        if (max > 0)
+        {
+            var l = DurList(id);
+            if (l != null && l.Count > 0) w = Mathf.Max(w, 1f - l[0] / (float)max);
+        }
+        return Mathf.Clamp01(w);
+    }
+
+    public List<string> WornItems()
+    {
+        var res = new List<string>();
+        foreach (var id in new List<string>(counts.Keys))
+            if (FactionWear(id) > 0.001f) res.Add(id);
+        return res;
+    }
+
+    public void FactionRepair(string id)
+    {
+        var d = ItemDatabase.Get(id);
+        if (d == null) return;
+        suitMax.Remove(id);
+        armorLeft.Remove(id);
+        int max = MaxDur(d);
+        var l = max > 0 ? DurList(id) : null;
+        if (l != null && l.Count > 0) { l[0] = max; l.Sort(); }
+    }
+
     // ---------- chiroq va filtr ----------
     readonly Dictionary<string, int> lampCharges = new Dictionary<string, int>();
     [Header("Chiroq va filtr")]

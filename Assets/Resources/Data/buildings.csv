@@ -1,10 +1,23 @@
-id,name,kind,village,weight,days,min,max,loot,color
-house,Xususiy uy,small,1,4,0.15,1,2,fruit:35;bread:20;water_bottle:25;wood:40;rope:15;axe:5;simple_uniform:5,#8C6B4A
-brick_house,G'ishtli uy,small,1,3,0.2,1,3,canned_meat:25;bread:20;water_bottle:30;cloth:30;rope:15;knife:8;simple_uniform:8,#8A5A4A
-shop,Do'kon,small,1,2,0.2,1,3,canned_meat:30;water_bottle:30;rope:25;cloth:20;electronics:15,#5A7A9A
-cafe,Kafe,small,1,1.5,0.15,1,3,canned_meat:30;bread:40;water_bottle:40;fruit:20,#A0704A
-pharmacy,Dorixona,small,1,1,0.15,1,3,bandage:60;medkit:20;antirad:25;herbs:20,#5A9A7A
-garage,Garaj,small,1,1.5,0.2,1,3,scrap_metal:60;electronics:25;rope:20;gunpowder:10;oil:30;tire:20,#6A6A6A
-police_post,Militsiya posti,small,1,0.6,0.2,1,2,rifle_ammo:40;bandage:30;knife:15;gunpowder:10;simple_uniform:10,#4A5A7A
-apartment5,5 qavatli uy,medium,0,3,0.3,2,4,canned_meat:35;bread:25;water_bottle:35;bandage:20;cloth:40;rope:15;knife:10;electronics:10;medkit:5;simple_uniform:8,#9A8F7A
-apartment9,9 qavatli uy,medium,0,2,0.4,2,5,canned_meat:40;bread:25;water_bottle:40;bandage:25;cloth:40;rope:20;knife:10;electronics:15;medkit:8;simple_uniform:10,#8A8A8A
+id,name,kind,village,weight,days,min,max,loot,color,parts
+house,Xususiy uy,small,1,4,0.15,1,2,fruit:35;bread:20;water_bottle:25;wood:40;rope:15;axe:5;simple_uniform:5;potato:20;matches:15;rag:20,#8C6B4A,1
+brick_house,G'ishtli uy,small,1,3,0.2,1,3,canned_meat:25;bread:20;water_bottle:30;cloth:30;rope:15;knife:8;simple_uniform:8;soap:15;jam:15;matches:15,#8A5A4A,1
+shop,Do'kon,small,1,2,0.2,1,3,canned_meat:30;water_bottle:30;rope:25;cloth:20;electronics:15;chocolate:15;soda:20;sugar:15;salt:15;matches:20,#5A7A9A,1
+cafe,Kafe,small,1,1.5,0.15,1,3,canned_meat:30;bread:40;water_bottle:40;fruit:20;coffee_beans:20;tea_leaves:20;sugar:20;cheese:15;milk:15;knife:8,#A0704A,1
+pharmacy,Dorixona,small,1,1,0.15,1,3,bandage:60;medkit:20;antirad:25;healing_leaf:20;painkillers:30;antibiotics:15;ointment:25;med_spirit:20;activated_charcoal:20;gauze_mask:20,#5A9A7A,1
+garage,Garaj,small,1,1.5,0.2,1,3,scrap_metal:60;electronics:25;rope:20;gunpowder:10;oil:30;tire:20;car_parts:15;gasoline:15;tools:8;spark_plug:20,#6A6A6A,1
+police_post,Militsiya posti,small,1,0.6,0.2,1,2,rifle_ammo:40;bandage:30;knife:15;gunpowder:10;simple_uniform:10;pistol_ammo:30;flashlight:15;duct_tape:15;battery:15;canned_meat:20,#4A5A7A,1
+apartment5,5 qavatli uy,medium,0,3,0.3,2,4,canned_meat:35;bread:25;water_bottle:35;bandage:20;cloth:40;rope:15;knife:10;electronics:10;medkit:5;simple_uniform:8,#9A8F7A,1
+apartment9,9 qavatli uy,medium,0,2,0.4,2,5,canned_meat:40;bread:25;water_bottle:40;bandage:25;cloth:40;rope:20;knife:10;electronics:15;medkit:8;simple_uniform:10,#8A8A8A,1
+block_a,5 qavatli panelli uy,medium,0,2,0.3,2,4,canned_meat:30;bread:20;water_bottle:30;cloth:35;rag:30;rope:15;knife:8;battery:10;simple_uniform:8;soap:15,#B09A5A,2
+block_b,9 qavatli beton uy,medium,0,1.5,0.4,2,5,canned_porridge:30;canned_meat:30;water_bottle:35;bandage:20;cloth:35;electronics:15;battery:12;headlamp:5;simple_uniform:10;matches:15,#7E8288,2
+block_c,3 qavatli g'ishtli uy,medium,0,2,0.3,2,4,flour:20;salt:20;sugar:20;tea_leaves:20;rag:30;nails:20;wood:30;rope:15;knife:8;potato:20,#9A5040,2
+library,Kutubxona,small,0,0.6,0.2,1,3,rag:40;glue:25;thread:20;battery:15;headlamp:8;activated_charcoal:10;encyclopedia:15;matches:20;tea_leaves:15;water_bottle:20,#C8B890,1
+electronics,Elektronika do'koni,small,0,0.8,0.2,1,3,electronics:60;battery:40;wire_coil:35;broken_battery:20;car_battery:5;headlamp:10;cable:30;screws:25;flashlight:15;duct_tape:20,#4A6A9A,1
+atelier,Atelye,small,0,0.8,0.15,1,3,cloth:60;thread:50;needle:25;rag:40;simple_uniform:15;leather:20;bag:10;homemade_bag:15;glue:15;gauze_mask:10,#5A8A5A,1
+restaurant,Restoran,small,0,1,0.2,1,3,canned_meat:35;canned_porridge:30;rice:30;flour:25;salt:30;sugar:25;tea_leaves:20;water_bottle:30;knife:15;cooking_pot:10,#4A8A8A,1
+university,Universitet,medium,0,0.5,0.4,2,5,electronics:30;battery:25;wire_coil:20;glue:20;bandage:20;medkit:8;activated_charcoal:15;saltpeter:10;headlamp:8;encyclopedia:20,#A89A80,1
+warehouse_a,Angar-ombor,medium,0,1,0.4,2,5,scrap_metal:50;iron_pipe:25;nails:35;wire_coil:25;oil:30;gasoline:15;tools:8;rope:25;tire:15;diesel:10,#A0603A,2
+warehouse_b,G'ishtli ombor,medium,1,1,0.35,2,4,flour:35;rice:30;sugar:25;salt:30;canned_porridge:30;cloth:20;rope:20;coal:20;buckwheat:30;pasta:25,#6A6A70,2
+ruin_a,Qulagan panelli uy,medium,0,1.2,0.3,2,4,brick:60;scrap_metal:50;iron_pipe:30;nails:20;wire_coil:15;cement:20;cable:15;screws:15;rag:15;wood:25,#8A8478,1
+ruin_b,Yonib ketgan bino,small,1,1.5,0.2,1,3,brick:70;coal:40;scrap_metal:30;iron_pipe:20;nails:15;wood:30;rag:15;cooking_pot:5;matches:10;spring:10,#5A3A30,1
+ruin_c,Vayron zavod sexi,medium,0,0.8,0.4,2,5,scrap_metal:70;iron_pipe:45;coal:50;brick:40;wire_coil:20;electrode:10;spring:20;cable:20;oil:15;iron_ingot:5,#7A5A40,1

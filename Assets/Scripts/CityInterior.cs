@@ -31,6 +31,8 @@ public class CityInterior
         public int min = 1, max = 2;
         public Color color = Color.gray;
         public Sprite sprite;
+        public int parts = 1;   // 2 = chap va o'ng korpus, alohida qidiriladi
+        public Sprite spriteL, spriteR;   // ikki korpusli binoning chap va o'ng yarmi
         public readonly List<KeyValuePair<string, float>> loot = new List<KeyValuePair<string, float>>();
     }
 
@@ -63,9 +65,14 @@ public class CityInterior
     public Color groundNoTex = new Color(0.55f, 0.47f, 0.36f, 1f);
     public float groundTileKm = 6f;
     public float carSize = 0.045f;   // radiusga nisbatan
+    public float buildingScale = 1.1f;   // oddiy binolar: uchastkaga nisbatan
+    public float complexScale = 1.0f;    // majmualar: kvartalga nisbatan (1 = kvartalni to'liq egallaydi)
+    public float complexAngleOffset = 0f;   // majmua rasmiga qo'shimcha burilish (gradus)
 
     readonly Dictionary<string, string[]> garageMap = new Dictionary<string, string[]>();
-    readonly Material mat, groundMat;
+    readonly Material mat, groundMat, baseMat;
+    readonly Dictionary<Texture, Material> texMats = new Dictionary<Texture, Material>();
+    readonly float baseFill = 1f;   // asos rasmda tuproq doirasi rasm eniga nisbatan qancha
     readonly Sprite square, carFallback;
     Mesh disc;
 
@@ -77,6 +84,14 @@ public class CityInterior
             groundMat = new Material(mat) { name = "CityGroundMat" };
             groundMat.mainTexture = cityGround;
             cityGround.wrapMode = TextureWrapMode.Repeat;
+        }
+        var baseTex = Resources.Load<Texture2D>(IconIndex.Fix("Icons/city_base"));   // butun shahar uchun bitta yaxlit rasm
+        if (baseTex != null)
+        {
+            baseMat = new Material(mat) { name = "CityBaseMat" };
+            baseMat.mainTexture = baseTex;
+            baseTex.wrapMode = TextureWrapMode.Clamp;
+            baseFill = OpaqueFill(baseTex);
         }
         square = MakeSquare();
         carFallback = IconDatabase.Load("Icons/car_spot");
@@ -94,6 +109,9 @@ public class CityInterior
         Clear();
         if (mat != null) Object.Destroy(mat);
         if (groundMat != null) Object.Destroy(groundMat);
+        if (baseMat != null) Object.Destroy(baseMat);
+        foreach (var m in texMats.Values) if (m != null) Object.Destroy(m);
+        texMats.Clear();
     }
 
     // ---------- turlar ----------
@@ -161,7 +179,16 @@ public class CityInterior
                 Color col;
                 if (ColorUtility.TryParseHtmlString(S(c, m, "color"), out col)) t.color = col;
                 ParseList(S(c, m, "loot"), t.loot);
+                t.parts = Mathf.Clamp((int)F(S(c, m, "parts"), 1f), 1, 2);
                 t.sprite = IconDatabase.Load("Icons/bld_" + t.id);
+                if (t.parts >= 2 && t.sprite != null)
+                {
+                    var r = t.sprite.rect;
+                    float hw = r.width * 0.5f, ppu = t.sprite.pixelsPerUnit;
+                    // ikkala yarmi ham o'rtadagi chiziqdan boshlanadi: birga qo'yilganda yaxlit rasm
+                    t.spriteL = Sprite.Create(t.sprite.texture, new Rect(r.x, r.y, hw, r.height), new Vector2(1f, 0.5f), ppu);
+                    t.spriteR = Sprite.Create(t.sprite.texture, new Rect(r.x + hw, r.y, hw, r.height), new Vector2(0f, 0.5f), ppu);
+                }
                 btypes[t.id] = t;
             }
 
@@ -170,7 +197,7 @@ public class CityInterior
             {
                 var t = new CType { id = S(c, m, "id"), name = S(c, m, "name") };
                 if (t.id.Length == 0) continue;
-                var tex = Resources.Load<Texture2D>("Icons/cmp_" + t.id);   // qismlar shakli to'liq rasmga nisbatan
+                var tex = Resources.Load<Texture2D>(IconIndex.Fix("Icons/cmp_" + t.id));   // qismlar shakli to'liq rasmga nisbatan
                 if (tex != null) t.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), tex.width);
                 ctypes[t.id] = t;
             }
@@ -224,21 +251,23 @@ public class CityInterior
         if (L == null) return;
 
         // tuproq
-        disc = MakeDisc(c.radiusKm, groundMat != null ? groundTint : groundNoTex);
+        bool whole = baseMat != null;
+        disc = MakeDisc(c.radiusKm, whole || groundMat != null ? groundTint : groundNoTex, whole);
         var g = new GameObject("Ground");
         g.transform.SetParent(Root, false);
         g.transform.localScale = new Vector3(R, R, 1f);
         g.AddComponent<MeshFilter>().sharedMesh = disc;
         var gr = g.AddComponent<MeshRenderer>();
-        gr.sharedMaterial = groundMat != null ? groundMat : mat;
+        gr.sharedMaterial = whole ? baseMat : groundMat != null ? groundMat : mat;
         gr.sortingOrder = 3;
 
         // asfalt ko'chalar
         var mains = new List<Vector2[]>();
         var streets = new List<Vector2[]>();
         foreach (var r in L.roads) (r.main ? mains : streets).Add(new[] { r.a * R, r.b * R });
-        if (streets.Count > 0) LineMesh(Root, streets, CityData.StreetW * R, roadColor, 4, false, "Streets", mat);
-        if (mains.Count > 0) LineMesh(Root, mains, CityData.MainRoadW * R, roadColor, 4, false, "MainRoads", mat);
+        float kmToWorld = R / Mathf.Max(0.1f, c.radiusKm);
+        if (streets.Count > 0) LineMesh(Root, streets, CityData.StreetKm * kmToWorld, roadColor, 4, false, "Streets", mat);
+        if (mains.Count > 0) LineMesh(Root, mains, CityData.MainRoadKm * kmToWorld, roadColor, 4, false, "MainRoads", mat);
 
         foreach (var p in L.plots)
         {
@@ -260,14 +289,20 @@ public class CityInterior
 
     float Z(Vector2 p) { return p.y / Mathf.Max(R, 1e-4f) * 0.01f; }   // pastdagilar oldinda
 
-    // burilgan uchastkaga to'g'ri turgan rasm sig'adigan kattalik
+    // uchastkaning kichik tomoni (rasm shu kattalikka moslanadi)
     static float Fit(CityPlot p, Vector2 half)
     {
-        float a = p.angle * Mathf.Deg2Rad;
-        float k = 1f / (Mathf.Abs(Mathf.Cos(a)) + Mathf.Abs(Mathf.Sin(a)));
-        return 2f * Mathf.Min(half.x, half.y) * k;
+        return 2f * Mathf.Min(half.x, half.y);
     }
 
+    // burchakni -45..45 oralig'iga keltiradi (kvadrat kvartal uchun 90° da bir xil)
+    static float Snap90(float a) { return Mathf.Repeat(a + 45f, 90f) - 45f; }
+
+    static Vector2 Rot(Vector2 v, float deg)
+    {
+        float a = deg * Mathf.Deg2Rad, c = Mathf.Cos(a), s = Mathf.Sin(a);
+        return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c);
+    }
     SpriteRenderer SR(Sprite sp, Color col, int order)
     {
         var go = new GameObject("S");
@@ -276,10 +311,34 @@ public class CityInterior
         sr.sprite = sp;
         sr.color = col;
         sr.sortingOrder = order;
-        sr.sharedMaterial = mat;
+        sr.sharedMaterial = MatFor(sp);
         return sr;
     }
 
+    // har bir rasm uchun alohida material: Unity har xil rasmlarni bitta rasm qilib chizib yubormasligi uchun
+    Material MatFor(Sprite sp)
+    {
+        if (sp == null || sp.texture == null) return mat;
+        Material m;
+        if (!texMats.TryGetValue(sp.texture, out m))
+        {
+            m = new Material(mat) { name = "City_" + sp.texture.name };
+            m.mainTexture = sp.texture;
+            texMats[sp.texture] = m;
+        }
+        return m;
+    }
+
+    // rasm o'rtasidagi qatordan shaffof bo'lmagan doira chetini topadi (1 = rasm chetigacha)
+    static float OpaqueFill(Texture2D t)
+    {
+        if (t == null || !t.isReadable) return 1f;
+        int w = t.width, y = t.height / 2;
+        for (int x = 0; x < w / 2; x++)
+            if (t.GetPixel(x, y).a > 0.08f)
+                return Mathf.Clamp((w * 0.5f - x) / (w * 0.5f), 0.5f, 1f);
+        return 1f;
+    }
     void AddBuilding(CityInfo c, CityPlot p)
     {
         BType t;
@@ -289,8 +348,45 @@ public class CityInterior
         var sp = t.sprite != null ? t.sprite : square;
         var sr = SR(sp, t.sprite != null ? Color.white : t.color, 6);
         var b = sp.bounds.size;
-        sr.transform.localScale = Vector3.one * (box * 0.95f / Mathf.Max(b.x, b.y, 1e-4f));
+        sr.transform.localScale = Vector3.one * (box * buildingScale / Mathf.Max(b.x, b.y, 1e-4f));
         sr.transform.localPosition = new Vector3(pos.x, pos.y, Z(pos));
+
+        // eniga uzun bino: chap va o'ng yarmi alohida joy
+        if (t.parts >= 2)
+        {
+            // rasm ikki yarmga: har bir korpus qidirilganda faqat o'z yarmi hiralashadi
+            SpriteRenderer srR = null;
+            if (t.spriteL != null)
+            {
+                sr.sprite = t.spriteL;
+                srR = SR(t.spriteR, Color.white, 6);
+                srR.transform.localScale = sr.transform.localScale;
+                srR.transform.localPosition = sr.transform.localPosition;
+            }
+            Vector2 hh = new Vector2(half.x * 0.5f, half.y);
+            string[] side = { "chap korpus", "o'ng korpus" };
+            for (int k = 0; k < 2; k++)
+            {
+                Vector2 c2 = pos + Rot(new Vector2((k == 0 ? -1f : 1f) * hh.x, 0f), p.angle);
+                var pl = RotRect(c2, hh, p.angle);
+                spots.Add(new CitySpot
+                {
+                    key = p.key * 64 + 1 + k,
+                    title = t.name + " — " + side[k],
+                    days = t.days,
+                    min = t.min,
+                    max = t.max,
+                    loot = t.loot,
+                    pos = c2,
+                    poly = pl,
+                    area = PolyArea(pl),
+                    sr = t.spriteL != null ? (k == 0 ? sr : srR) : null,
+                    baseColor = Color.white
+                });
+            }
+            return;
+        }
+
         var poly = RotRect(pos, half, p.angle);
         spots.Add(new CitySpot
         {
@@ -315,17 +411,20 @@ public class CityInterior
         if (!ctypes.TryGetValue(p.type.Substring(2), out t) || t.sprite == null) return;
         Vector2 pos = p.pos * R, half = p.half * R;
         float box = Fit(p, half);
-        float W = box, H = W * t.sprite.rect.height / Mathf.Max(1f, t.sprite.rect.width);
-        if (H > box) { W *= box / H; H = box; }
+        float lim = box * complexScale;
+        float W = lim, H = W * t.sprite.rect.height / Mathf.Max(1f, t.sprite.rect.width);
+        if (H > lim) { W *= lim / H; H = lim; }
         var sr = SR(t.sprite, Color.white, 6);
         sr.transform.localScale = Vector3.one * W;   // sprite eni 1 birlik
         sr.transform.localPosition = new Vector3(pos.x, pos.y, Z(pos));
+        float rot = Snap90(p.angle + complexAngleOffset);   // kvartal bilan bir tomonga, eng kichik burilish
+        sr.transform.localRotation = Quaternion.Euler(0f, 0f, rot);
         for (int k = 0; k < t.parts.Count; k++)
         {
             var part = t.parts[k];
             var poly = new Vector2[part.poly.Count];
             for (int i = 0; i < poly.Length; i++)
-                poly[i] = pos + new Vector2((part.poly[i].x - 0.5f) * W, (0.5f - part.poly[i].y) * H);
+                poly[i] = pos + Rot(new Vector2((part.poly[i].x - 0.5f) * W, (0.5f - part.poly[i].y) * H), rot);
             Vector2 cen = Vector2.zero;
             foreach (var q in poly) cen += q;
             cen /= poly.Length;
@@ -351,7 +450,7 @@ public class CityInterior
         var sp = md != null ? IconDatabase.Item(car.model) : null;
         if (sp == null) sp = carFallback;
         Vector2 pos = car.pos * R;
-        float sz = carSize * R;
+        float sz = CityData.CarKm * R / Mathf.Max(0.1f, City.radiusKm);
         SpriteRenderer sr;
         if (sp != null)
         {
@@ -398,7 +497,7 @@ public class CityInterior
         return Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
     }
 
-    Mesh MakeDisc(float radiusKm, Color col)
+    Mesh MakeDisc(float radiusKm, Color col, bool whole)
     {
         int n = 64;
         var v = new Vector3[n + 1];
@@ -407,12 +506,13 @@ public class CityInterior
         var tri = new int[n * 3];
         float tile = radiusKm / Mathf.Max(0.1f, groundTileKm);
         v[0] = Vector3.zero;
-        uv[0] = Vector2.zero;
+        uv[0] = whole ? new Vector2(0.5f, 0.5f) : Vector2.zero;
         for (int i = 0; i < n; i++)
         {
             float a = i * Mathf.PI * 2f / n;
             v[i + 1] = new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0f);
-            uv[i + 1] = new Vector2(v[i + 1].x, v[i + 1].y) * tile;
+            uv[i + 1] = whole ? new Vector2(v[i + 1].x * 0.5f * baseFill + 0.5f, v[i + 1].y * 0.5f * baseFill + 0.5f)   // rasmdagi doira shahar doirasiga
+      : new Vector2(v[i + 1].x, v[i + 1].y) * tile;                       // eski tuproq takrorlanadi
             tri[i * 3] = 0;
             tri[i * 3 + 1] = (i + 1) % n + 1;
             tri[i * 3 + 2] = i + 1;

@@ -95,3 +95,9 @@ r_homemade_auto,homemade_auto,1,iron_pipe:2;scrap_metal:5;aluminum_ingot:3;sprin
 r_homemade_rocket,homemade_rocket,1,scrap_metal:10;dynamite:1;@adhesive:5,1,18,,toolkit|welder|generator
 r_homemade_mg,homemade_mg,1,iron_pipe:2;wood:2;aluminum_ingot:3;@adhesive:5;screws:1;spring:1,3,20,,toolkit
 r_homemade_launcher,homemade_launcher,1,iron_pipe:5;steel_ingot:5;dynamite:1,3,22,,toolkit
+r_helicopter,helicopter,1,diesel_engine:1;car_parts:30;steel_ingot:40;aluminum_ingot:60;cable:20;electronics:30;screws:50;@adhesive:20,10,1,faction,toolkit|generator|welder
+r_mp5,mp5,1,steel_ingot:6;spring:4;screws:10;weapon_parts:5,1,1,faction,toolkit|welder
+r_flamethrower,flamethrower,1,iron_pipe:4;steel_ingot:5;rubber:5;spring:2;screws:10,1.5,1,faction,toolkit|welder
+r_machine_gun,machine_gun,1,steel_ingot:15;weapon_parts:12;spring:8;screws:20,2,1,faction,toolkit|welder|generator
+r_rpg7,rpg7,1,iron_pipe:2;steel_ingot:8;weapon_parts:6;electronics:3,2,1,faction,toolkit|welder
+r_grenade,grenade,2,gunpowder:100;steel_ingot:1;spring:1,0.3,1,faction,toolkit

@@ -64,7 +64,7 @@ public class CityMapView : MonoBehaviour
         unitsPerKm = mapQuad.lossyScale.y / (180f * 111f);
         var sh = Shader.Find("Sprites/Default");
         mat = new Material(sh) { name = "CityMapMat" };
-        coverSp = Resources.Load<Sprite>("Icons/city_cover");
+        coverSp = IconDatabase.Load("Icons/city_cover");   // shaffof hoshiyasi kesiladi: doira shahar chegarasiga to'liq teng
         ringSp = MakeCircle(false);
         discSp = MakeCircle(true);
         holder = new GameObject("CityMap").transform;

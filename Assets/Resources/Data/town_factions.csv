@@ -1,0 +1,5 @@
+id,name,country,lat,lon,banner,neighbors,repair,heal,rad,transit,shop
+kremlin,Qizil qal'a,RU,55.7558,37.6173,faction_kremlin,KZ|UA|BY|FI|EE|LV|LT|PL|GE|AZ|MN|CN|KP|NO,40,0.5,1,8,akm:600;auto_ammo:3;military_uniform:250;military_armor:500;medkit:60;antirad:40;gas_mask:150;bp:r_rpg7:1200;bp:r_machine_gun:1500;bp:r_grenade:400
+neva,Neva floti,RU,59.9343,30.3351,faction_neva,KZ|UA|BY|FI|EE|LV|LT|PL|GE|AZ|MN|CN|KP|NO,35,0.5,1,8,fishing_rod:60;dried_fish:15;dry_ration:20;water_filter:120;diesel:2;rope:10;hazmat_suit:400;bp:r_helicopter:3000;bp:r_mp5:600
+siberia,Sibir ittifoqi,RU,55.0084,82.9357,faction_siberia,KZ|UA|BY|FI|EE|LV|LT|PL|GE|AZ|MN|CN|KP|NO,30,0.4,1,7,dried_meat:12;tourist_backpack:300;axe:80;leather:20;healing_root:25;matches:5;respirator:120;bp:r_flamethrower:900
+ural,Ural temirchilari,RU,56.8389,60.6057,faction_ural,KZ|UA|BY|FI|EE|LV|LT|PL|GE|AZ|MN|CN|KP|NO,25,0.5,1,8,steel_ingot:40;iron_ingot:20;tools:150;steel_tools:300;welder:500;generator:800;electrode:15;screws:3;bp:r_machine_gun:1500;bp:r_mp5:600

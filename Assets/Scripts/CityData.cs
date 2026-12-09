@@ -51,11 +51,14 @@ public class CityLayout
 
 public static class CityData
 {
-    public const string Magic = "CWB1";
+    public const string Magic = "CWB2";
     public const string ResPath = "Data/city_world";
     public const float Q = 30000f;          // koordinatalarni short ga siqish
     public const float MainRoadW = 0.05f;   // asosiy ko'cha eni (radiusga nisbatan)
     public const float StreetW = 0.03f;     // oddiy ko'cha eni
+    public const float MainRoadKm = 0.60f;  // katta ko'cha eni, km (hamma shaharda bir xil)
+    public const float StreetKm = 0.42f;    // shoxcha ko'cha eni, km
+    public const float CarKm = 1.1f;       // mashina uzunligi, km
     public const int CarKeyBase = 100000;
 
     static List<CityInfo> all;
@@ -104,6 +107,7 @@ public static class CityData
             return;
         }
         data = ta.bytes;
+        Resources.UnloadAsset(ta);   // xotirada faqat bitta nusxa qolsin
         using (var r = new BinaryReader(new MemoryStream(data)))
         {
             if (new string(r.ReadChars(4)) != Magic)
@@ -161,6 +165,7 @@ public static class CityData
         using (var r = new BinaryReader(new MemoryStream(data)))
         {
             r.BaseStream.Position = layoutBase + c.offset;
+            float angle = r.ReadByte() * 360f / 256f;   // butun shahar burchagi
 
             int nr = r.ReadUInt16();
             for (int i = 0; i < nr; i++)
@@ -175,12 +180,13 @@ public static class CityData
             int np = r.ReadUInt16();
             for (int i = 0; i < np; i++)
             {
-                var p = new CityPlot { key = i };
+                var p = new CityPlot { key = i, angle = angle };
                 p.pos = V(r);
-                p.half = V(r);
-                p.angle = r.ReadByte() * 360f / 256f;
+                float hx = r.ReadByte() * 0.5f / 255f;
+                float hy = r.ReadByte() * 0.5f / 255f;
+                p.half = new Vector2(hx, hy);
                 p.cls = r.ReadByte();
-                p.type = T(r.ReadUInt16());
+                p.type = T(r.ReadByte());
                 L.plots.Add(p);
             }
 
@@ -190,7 +196,7 @@ public static class CityData
                 var car = new CityCar { key = CarKeyBase + i };
                 car.pos = V(r);
                 car.angle = r.ReadByte() * 360f / 256f;
-                car.model = T(r.ReadUInt16());
+                car.model = T(r.ReadByte());
                 L.cars.Add(car);
             }
         }

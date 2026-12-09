@@ -32,6 +32,9 @@ public class CitySystem : MonoBehaviour
                                    "military.garage=car_army_truck;bank.garage=car_cashvan;factory.garage=car_truck;garage=car_sedan|car_pickup";
     public Color highlightColor = new Color(0.55f, 1f, 0.45f, 1f);
     public float highlightWidth = 0.004f;
+    public float buildingScale = 1.1f;   // oddiy binolar hajmi
+    public float complexScale = 1.0f;    // majmualar hajmi (1 = kvartalni to'liq egallaydi)
+    public float complexAngleOffset = 0f;   // majmua rasmiga qo'shimcha burilish (0, 45 yoki -45 ni sinab ko'ring)
 
     [Header("Albom")]
     public float healthPerPlate = 2f;
@@ -125,6 +128,9 @@ public class CitySystem : MonoBehaviour
     {
         current = c;
         Vector3 center = mapView.Center(c);
+        interior.buildingScale = buildingScale;
+        interior.complexScale = complexScale;
+        interior.complexAngleOffset = complexAngleOffset;
         interior.Build(c, center, mapView.Radius(c));
         foreach (int k in memory.Searched(c.id))
             foreach (var sp in interior.spots)
@@ -225,6 +231,7 @@ public class CitySystem : MonoBehaviour
     public string SpotInfo() { return search != null ? search.Info() : ""; }
     public List<KeyValuePair<string, int>> SpotContents() { return search != null ? search.ContentsForUi() : null; }
     public bool SpotSearched { get { return search != null && search.CurSearched; } }
+    public List<string> SpotLoot() { return search != null ? search.LootIds() : null; }
 
     public string SearchSpot()
     {

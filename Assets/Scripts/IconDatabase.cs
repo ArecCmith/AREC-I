@@ -39,8 +39,9 @@ public static class IconDatabase
     {
         Sprite s;
         if (cache.TryGetValue(path, out s)) return s;
-        var tex = Resources.Load<Texture2D>(path);
-        s = tex != null ? Trimmed(tex) : Resources.Load<Sprite>(path);
+        string real = IconIndex.Fix(path);
+        var tex = Resources.Load<Texture2D>(real);
+        s = tex != null ? Trimmed(tex) : Resources.Load<Sprite>(real);
         cache[path] = s;
         return s;
     }
