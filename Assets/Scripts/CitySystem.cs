@@ -35,6 +35,8 @@ public class CitySystem : MonoBehaviour
     public float buildingScale = 1.1f;   // oddiy binolar hajmi
     public float complexScale = 1.0f;    // majmualar hajmi (1 = kvartalni to'liq egallaydi)
     public float complexAngleOffset = 0f;   // majmua rasmiga qo'shimcha burilish (0, 45 yoki -45 ni sinab ko'ring)
+    public float decorPerKm2 = 0.25f;       // bezak zichligi (1 km² ga)
+    public float decorKm = 1.4f;            // bezak kattaligi (km)
 
     [Header("Albom")]
     public float healthPerPlate = 2f;
@@ -131,6 +133,8 @@ public class CitySystem : MonoBehaviour
         interior.buildingScale = buildingScale;
         interior.complexScale = complexScale;
         interior.complexAngleOffset = complexAngleOffset;
+        interior.decorPerKm2 = decorPerKm2;
+        interior.decorKm = decorKm;
         interior.Build(c, center, mapView.Radius(c));
         foreach (int k in memory.Searched(c.id))
             foreach (var sp in interior.spots)

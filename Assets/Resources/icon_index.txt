@@ -473,6 +473,12 @@ Icons/scn/scn_snowdrift
 Icons/scn/scn_stump
 Icons/scn/scn_tree
 Icons/scn/scn_tulip
+Icons/shahar/cdecor_barricade
+Icons/shahar/cdecor_bushes
+Icons/shahar/cdecor_crater
+Icons/shahar/cdecor_lamp
+Icons/shahar/cdecor_rubble
+Icons/shahar/cdecor_trash
 Icons/shahar/city_base1
 Icons/shahar/city_cover
 Icons/transport/item_car_ambulance

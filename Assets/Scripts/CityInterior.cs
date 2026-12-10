@@ -68,6 +68,19 @@ public class CityInterior
     public float buildingScale = 1.1f;   // oddiy binolar: uchastkaga nisbatan
     public float complexScale = 1.0f;    // majmualar: kvartalga nisbatan (1 = kvartalni to'liq egallaydi)
     public float complexAngleOffset = 0f;   // majmua rasmiga qo'shimcha burilish (gradus)
+    public float decorPerKm2 = 0.25f;       // bezak zichligi (1 km² ga)
+    public float decorKm = 1.4f;            // bezakning eng katta tomoni (km)
+    public int decorMax = 250;              // bitta shaharda eng ko'pi
+
+    // shahar bezaklari va nisbiy kattaligi
+    static readonly string[] DecorPaths =
+    {
+        "Icons/cdecor_rubble", "Icons/cdecor_trash", "Icons/cdecor_barricade", "Icons/cdecor_bushes",
+        "Icons/cdecor_crater", "Icons/cdecor_lamp", "Decor/decor_deadtree", "Decor/decor_stump", "Decor/decor_drybush"
+    };
+    static readonly float[] DecorSize = { 1.1f, 0.9f, 1.0f, 1.0f, 1.2f, 1.0f, 1.3f, 0.6f, 0.8f };
+    static Sprite[] decorSprites;
+    readonly List<Vector3> blockers = new List<Vector3>();   // bino, majmua, mashina: x, y, radius
 
     readonly Dictionary<string, string[]> garageMap = new Dictionary<string, string[]>();
     readonly Material mat, groundMat, baseMat;
@@ -275,6 +288,7 @@ public class CityInterior
             else if (p.type.StartsWith("c:")) AddComplex(c, p);
         }
         foreach (var car in L.cars) AddCar(car);
+        AddDecor(c, mains, streets, kmToWorld);
     }
 
     public void Clear()
@@ -282,6 +296,7 @@ public class CityInterior
         if (Root != null) Object.Destroy(Root.gameObject);
         Root = null;
         spots.Clear();
+        blockers.Clear();
         if (disc != null) Object.Destroy(disc);
         disc = null;
         City = null;
@@ -350,8 +365,9 @@ public class CityInterior
         var b = sp.bounds.size;
         sr.transform.localScale = Vector3.one * (box * buildingScale / Mathf.Max(b.x, b.y, 1e-4f));
         sr.transform.localPosition = new Vector3(pos.x, pos.y, Z(pos));
+        blockers.Add(new Vector3(pos.x, pos.y, box * buildingScale * 0.6f));
 
-        // eniga uzun bino: chap va o'ng yarmi alohida joy
+        // eniga uzun bino
         if (t.parts >= 2)
         {
             // rasm ikki yarmga: har bir korpus qidirilganda faqat o'z yarmi hiralashadi
@@ -416,6 +432,7 @@ public class CityInterior
         if (H > lim) { W *= lim / H; H = lim; }
         var sr = SR(t.sprite, Color.white, 6);
         sr.transform.localScale = Vector3.one * W;   // sprite eni 1 birlik
+        blockers.Add(new Vector3(pos.x, pos.y, Mathf.Max(W, H) * 0.55f));
         sr.transform.localPosition = new Vector3(pos.x, pos.y, Z(pos));
         float rot = Snap90(p.angle + complexAngleOffset);   // kvartal bilan bir tomonga, eng kichik burilish
         sr.transform.localRotation = Quaternion.Euler(0f, 0f, rot);
@@ -464,6 +481,7 @@ public class CityInterior
             sr.transform.localScale = new Vector3(sz, sz * 0.55f, 1f);
         }
         sr.transform.localPosition = new Vector3(pos.x, pos.y, Z(pos));
+        blockers.Add(new Vector3(pos.x, pos.y, sz * 0.6f));
         var poly = Ellipse(pos, sz * 0.6f, sz * 0.4f, 12);
         spots.Add(new CitySpot
         {
@@ -477,6 +495,57 @@ public class CityInterior
             sr = sr,
             baseColor = sr.color
         });
+    }
+
+    // ---------- bezaklar (faqat ko'rinish uchun, bosilmaydi) ----------
+    // har bir shaharda bir xil joyda chiqadi: tasodif shahar nomidan olinadi
+    void AddDecor(CityInfo c, List<Vector2[]> mains, List<Vector2[]> streets, float kmToWorld)
+    {
+        if (decorSprites == null)
+        {
+            decorSprites = new Sprite[DecorPaths.Length];
+            for (int i = 0; i < DecorPaths.Length; i++) decorSprites[i] = IconDatabase.Load(DecorPaths[i]);
+        }
+        var rnd = new System.Random(Hash(c.id) ^ 0x5bd1e995);
+        float areaKm2 = Mathf.PI * c.radiusKm * c.radiusKm;
+        int want = Mathf.Min(decorMax, Mathf.RoundToInt(areaKm2 * decorPerKm2));
+        float mainH = CityData.MainRoadKm * kmToWorld * 0.5f, streetH = CityData.StreetKm * kmToWorld * 0.5f;
+        var placed = new List<Vector3>();
+        for (int t = 0; t < want * 6 && placed.Count < want; t++)
+        {
+            int k = rnd.Next(decorSprites.Length);
+            var sp = decorSprites[k];
+            float size = decorKm * DecorSize[k] * kmToWorld;
+            float r = size * 0.5f;
+            float rr = Mathf.Max(0f, R * 0.95f - r) * Mathf.Sqrt((float)rnd.NextDouble());
+            float a = (float)rnd.NextDouble() * Mathf.PI * 2f;
+            bool flip = rnd.NextDouble() < 0.5;
+            if (sp == null) continue;
+            var p = new Vector2(Mathf.Cos(a) * rr, Mathf.Sin(a) * rr);
+            if (!DecorFree(p, r, mains, mainH, streets, streetH, placed)) continue;
+            var sr = SR(sp, Color.white, 5);
+            var b = sp.bounds.size;
+            sr.transform.localScale = Vector3.one * (size / Mathf.Max(b.x, b.y, 1e-4f));
+            sr.transform.localPosition = new Vector3(p.x, p.y, Z(p) + 0.001f);
+            sr.flipX = flip;
+            placed.Add(new Vector3(p.x, p.y, r));
+        }
+    }
+
+    bool DecorFree(Vector2 p, float r, List<Vector2[]> mains, float mainH, List<Vector2[]> streets, float streetH, List<Vector3> placed)
+    {
+        foreach (var o in blockers) if ((new Vector2(o.x, o.y) - p).magnitude < o.z + r) return false;
+        foreach (var l in mains) if (SegDist(p, l[0], l[1]) < mainH + r) return false;
+        foreach (var l in streets) if (SegDist(p, l[0], l[1]) < streetH + r) return false;
+        foreach (var o in placed) if ((new Vector2(o.x, o.y) - p).magnitude < o.z + r) return false;
+        return true;
+    }
+
+    static float SegDist(Vector2 p, Vector2 a, Vector2 b)
+    {
+        Vector2 ab = b - a;
+        float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / Mathf.Max(1e-12f, ab.sqrMagnitude));
+        return (p - (a + ab * t)).magnitude;
     }
 
     public static void Dim(CitySpot s)

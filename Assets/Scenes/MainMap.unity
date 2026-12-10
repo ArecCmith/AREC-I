@@ -1208,6 +1208,8 @@ MonoBehaviour:
   buildingScale: 1
   complexScale: 1
   complexAngleOffset: 2
+  decorPerKm2: 1
+  decorKm: 2.2
   healthPerPlate: 2
 --- !u!114 &1142506518
 MonoBehaviour:
