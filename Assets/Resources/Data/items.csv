@@ -88,8 +88,8 @@ raw_meat,Xom go'sht,food,10,0,-5,0,0,0,0,,0,0.6,0,0,0,0,0,0,,spoil=3
 cooked_meat,Qovurilgan go'sht,food,30,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,spoil=5
 cooked_mutant_meat,Pishirilgan mutant go'shti,food,28,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,spoil=5,6
 bone,Suyak,misc,0,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,
-fat,Yog',misc,0,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,
-rotten_food,Aynigan ovqat,food,2,0,-10,0,0,0,0,,0,0.3,0,0,0,0,0,0,,
+fat,Yog',misc,0,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,bait
+rotten_food,Aynigan ovqat,food,2,0,-10,0,0,0,0,,0,0.3,0,0,0,0,0,0,,bait
 berry_seeds,Rezavor urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=berries;yield=5
 fruit_seeds,Meva urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=fruit;yield=4
 snake_carcass,Ilon jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:1;leather:1;bone:1
@@ -174,7 +174,7 @@ canned_porridge,Bo'tqa konservasi,food,20,0,0,0,0,0,0,,0,0.4,0.2,0.3,0.3,0.3,0.2
 candy_apple,Olma qandi,food,10,0,0,0,0,0,0,,0,0.1,0,0,0,0,0,0,,energy=10
 chocolate,Shokolad,food,10,0,0,0,0,0,0,,0,0.1,0,0.1,0.1,0.1,0,0.8,,energy=10
 smoked_lard,Dudlangan salo,food,25,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,,-2
-stale_bread,Qotgan buxanka,food,10,-5,0,0,0,0,0,,0,0.3,0.2,0.3,0.2,0.2,0.1,1,,
+stale_bread,Qotgan buxanka,food,10,-5,0,0,0,0,0,,0,0.3,0.2,0.3,0.2,0.2,0.1,1,,bait
 cooked_fish,Qovurilgan baliq,food,20,0,0,0,0,0,0,,0,0.4,0,0,0,0,0,0,,spoil=10
 dried_fish,Quritilgan baliq,food,10,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0.2,,
 mushroom,Qo'ziqorin,food,10,0,0,0,0,0,0,,0,0.1,0,0,2,1,0,0,,spoil=3,-1
@@ -228,7 +228,7 @@ auto_ammo,Avtomat o'qi,ammo,0,0,0,0,0,0,0,,0,0.03,0,0.1,0.1,0.1,0,0.5,,
 homemade_rocket,Qo'lbola raketa,ammo,0,0,0,0,0,0,0,,0,1.5,0,0,0,0,0,0.05,,
 gasoline,Benzin,misc,0,0,0,0,0,0,0,,0,1.0,0,0.1,0,0.1,0,0.5,,
 diesel,Dizel,misc,0,0,0,0,0,0,0,,0,1.0,0,0.1,0,0.1,0,0.4,,
-crossbow,Arbalet,weapon,0,0,0,20,30,3,1,arrow,0,2.0,0,0.05,0.05,0.05,0,0.1,,dur=25
+crossbow,Arbalet,weapon,0,0,0,20,30,3,1,arrow,0,2.0,0,0.05,0.05,0.05,0,0.1,,dur=25;repair=@adhesive:1|nails:2
 heavy_crossbow,Og'ir arbalet,weapon,0,0,0,45,65,3,1,arrow,0,4.0,0,0,0,0,0,0.04,,
 homemade_pistol,Qo'lbola to'pponcha,weapon,0,0,0,25,35,3,1,homemade_ammo,0,1.0,0,0.05,0.05,0.05,0,0.15,,class=pistol
 pistol,To'pponcha,weapon,0,0,0,45,65,3,1,pistol_ammo,0,1.0,0,0.02,0.02,0.02,0,0.1,,class=pistol
@@ -280,7 +280,7 @@ tools,Asboblar to'plami,misc,0,0,0,0,0,0,0,,0,2.0,0.05,0.1,0.1,0.1,0,0.5,,tool;t
 hacksaw,Temir arra,misc,0,0,0,0,0,0,0,,0,0.6,0.05,0.1,0.1,0.1,0,0.5,,tool;saw;dur=150
 needle,Igna,misc,0,0,0,0,0,0,0,,0,0.02,0.1,0.2,0.2,0.2,0.1,0.8,,tool;sew
 cooking_pot,Qozon,misc,0,0,0,0,0,0,0,,0,1.5,0.05,0.2,0.1,0.1,0.05,0.5,,tool
-fishing_rod,Qarmoq,misc,0,0,0,0,0,0,0,,0,0.8,0.05,0.2,0.2,0.2,0.05,0.3,,tool
+fishing_rod,Qarmoq,misc,0,0,0,0,0,0,0,,0,0.8,0.05,0.2,0.2,0.2,0.05,0.3,,tool;dur=50
 encyclopedia,Ensiklopediya,misc,0,0,0,0,0,0,0,,0,1.0,0,0,0,0,0,0.3,,xp=50
 dynamite,Qo'lbola dinamit,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0.05,,explosive
 car_battery,Akkumulyator,misc,0,0,0,0,0,0,0,,0,10.0,0,0.05,0,0.05,0,0.4,,

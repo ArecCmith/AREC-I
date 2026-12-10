@@ -101,3 +101,4 @@ r_flamethrower,flamethrower,1,iron_pipe:4;steel_ingot:5;rubber:5;spring:2;screws
 r_machine_gun,machine_gun,1,steel_ingot:15;weapon_parts:12;spring:8;screws:20,2,1,faction,toolkit|welder|generator
 r_rpg7,rpg7,1,iron_pipe:2;steel_ingot:8;weapon_parts:6;electronics:3,2,1,faction,toolkit|welder
 r_grenade,grenade,2,gunpowder:100;steel_ingot:1;spring:1,0.3,1,faction,toolkit
+r_filter_water,water_bottle,1,dirty_water:1,0.02,1,,water_filter
