@@ -283,12 +283,12 @@ MonoBehaviour:
   places: {fileID: 0}
   cam: {fileID: 0}
   window: {fileID: 0}
-  offsetKm: 1
   emblemKm: 12
-  emblemMinPx: 28
-  cityLabelPx: 34
-  nearKm: 120
+  gapKm: 3
+  searchMaxKm: 400
   cityMatchDeg: 1
+  nearKm: 120
+  emblemMinPx: 28
   labelFont: 22
   sortingOrder: 6
   labelColor: {r: 1, g: 0.88, b: 0.6, a: 1}
@@ -897,6 +897,7 @@ MonoBehaviour:
   saveSystem: {fileID: 1142506500}
   cam: {fileID: 1519820420}
   markerMaterial: {fileID: 2100000, guid: ebf243bbfcb47cd458baa80bef606083, type: 2}
+  window: {fileID: 0}
   playerName: Test I
   respawnHealthPart: 0.5
   respawnFood: 40
@@ -908,7 +909,13 @@ MonoBehaviour:
   loss2: 0.2
   drop2: 0.2
   bagLifeDays: 30
-  maxTokens: 30
+  tokenKm: 20
+  bagKm: 20
+  mergeKm: 25
+  cityGapKm: 1
+  hideHalfKm: 200
+  tokenOrder: 7
+  bagOrder: 8
 --- !u!114 &1142506509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1534,6 +1541,7 @@ MonoBehaviour:
   cam: {fileID: 1519820420}
   mapQuad: {fileID: 1876660667}
   places: {fileID: 1142506504}
+  worldMap: {fileID: 0}
   showMaxHalfKm:
   - 200
   - 600

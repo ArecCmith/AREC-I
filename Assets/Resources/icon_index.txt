@@ -538,6 +538,7 @@ Icons/ui/ui_cat_vehicle
 Icons/ui/ui_cat_weapon
 Icons/ui/ui_cat_wear
 Icons/ui/ui_craft_window
+Icons/ui/ui_death_window
 Icons/ui/ui_faction_window
 Icons/ui/ui_frame_dark
 Icons/ui/ui_icon_arrow
@@ -575,3 +576,5 @@ Icons/ui/ui_round_frame
 Icons/ui/ui_slot
 Icons/ui/ui_topbar
 Icons/ui/ui_wood_window
+Icons/xarita/death_bag
+Icons/xarita/death_token
