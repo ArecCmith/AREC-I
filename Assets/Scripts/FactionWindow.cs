@@ -465,7 +465,7 @@ public class FactionWindow : MonoBehaviour
             {
                 if (!Pay(price)) { Refresh(); return; }
                 travel.Teleport(dest.lat, dest.lon);
-                travel.AddDays(days);
+                travel.AddDaysQuiet(days);   // karvonda: vaqt o'tadi, resurs va radiatsiya o'zgarmaydi
                 travel.SetMessage(dest.name + " hududiga yetib keldingiz");
                 Toast.Show(dest.name + " hududiga yetib keldingiz");
                 note = "";

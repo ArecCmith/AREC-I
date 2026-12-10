@@ -37,10 +37,12 @@ public class FactionMapView : MonoBehaviour
         public Text text;
         public Vector3 pos;
         public float r;
+        public readonly List<Vector3> avoid = new List<Vector3>();   // atrofdagi shaharlar: x, y = markaz, z = radius
     }
 
     readonly List<View> views = new List<View>();
     readonly List<Material> mats = new List<Material>();
+    readonly List<Vector3> zones = new List<Vector3>();
     Transform holder, labelRoot;
     float upk;
 
@@ -79,6 +81,15 @@ public class FactionMapView : MonoBehaviour
         foreach (var f in TownFactionDatabase.All)
         {
             var v = new View { f = f, city = NearestCity(f) };
+            // atrofdagi barcha aholi punktlari (ko'rinib turgan-turmaganidan qat'i nazar)
+            float cosLat = Mathf.Max(0.2f, Mathf.Cos(f.lat * Mathf.Deg2Rad));
+            foreach (var oc in CityData.All)
+            {
+                if (oc == v.city) continue;
+                if (Mathf.Abs(oc.lat - f.lat) > 1.5f || Mathf.Abs(oc.lon - f.lon) * cosLat > 1.5f) continue;
+                var oz = mapView.Center(oc);
+                v.avoid.Add(new Vector3(oz.x, oz.y, mapView.Radius(oc)));
+            }
             v.tr = new GameObject("Faction_" + f.id).transform;
             v.tr.SetParent(holder, false);
             v.sr = v.tr.gameObject.AddComponent<SpriteRenderer>();
@@ -111,15 +122,18 @@ public class FactionMapView : MonoBehaviour
         }
     }
 
+    // radius ichidagi eng yirik shahar (poytaxt, viloyat markazi); bir xil kattalikda bo'lsa eng yaqini
     CityInfo NearestCity(TownFaction f)
     {
         CityInfo best = null;
-        float bestD = cityMatchDeg * cityMatchDeg;
+        float bestScore = float.MaxValue, lim = cityMatchDeg * cityMatchDeg;
         foreach (var c in CityData.All)
         {
             float dy = c.lat - f.lat, dx = (c.lon - f.lon) * Mathf.Cos(f.lat * Mathf.Deg2Rad);
             float d = dx * dx + dy * dy;
-            if (d < bestD || (best != null && Mathf.Approximately(d, bestD) && c.size > best.size)) { bestD = d; best = c; }
+            if (d > lim) continue;
+            float score = d - c.size * 10f - (c.curated ? 5f : 0f);
+            if (score < bestScore) { bestScore = score; best = c; }
         }
         return best;
     }
@@ -155,6 +169,21 @@ public class FactionMapView : MonoBehaviour
             }
             v.r = Mathf.Max(emblemKm * upk, emblemMinPx * px);
             v.pos = new Vector3(c.x, c.y - below - offsetKm * upk - v.r, -0.4f);
+
+            // boshqa shahar doirasiga tushib qolsa, uning (va nomining) ostiga suriladi
+            for (int k = 0; k < 4; k++)
+            {
+                bool moved = false;
+                foreach (var z in v.avoid)
+                {
+                    if (((Vector2)v.pos - new Vector2(z.x, z.y)).magnitude < z.z + v.r)
+                    {
+                        v.pos.y = z.y - z.z - (cityLabelPx * mul + gap) * px - offsetKm * upk - v.r;
+                        moved = true;
+                    }
+                }
+                if (!moved) break;
+            }
             v.tr.position = v.pos;
             if (v.sr.sprite != null)
             {

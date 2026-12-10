@@ -206,7 +206,7 @@ MonoBehaviour:
   currency: rifle_ammo
   clinicHours: 2
   transitKmPerDay: 400
-  sameCountryTransit: 1
+  sameCountryTransit: 0
   emblemArea:
     serializedVersion: 2
     x: 0.086

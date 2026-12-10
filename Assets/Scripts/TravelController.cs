@@ -80,6 +80,12 @@ public class TravelController : MonoBehaviour
         if (TimePassed != null) TimePassed(d, biome[playerCell]);
     }
 
+    // faqat soat suriladi: ochlik, radiatsiya, buzilish va to'qnashuvlar ishlamaydi (tranzit uchun)
+    public void AddDaysQuiet(float d)
+    {
+        days += d;
+    }
+
     public void SetMessage(string m) { msg = m; }
     public string Message { get { return msg; } }
     public RegionDef CurrentRegion
