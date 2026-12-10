@@ -4,7 +4,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // ===== Fraksiyalar: xaritadagi belgi =====
-// Belgi shahar doirasi va shahar nomining pastida turadi, ostida fraksiya nomi.
+// Joy bir marta tanlanadi va qimirlamaydi: shahar atrofini aylanib, hech bir shahar doirasiga
+// va boshqa fraksiyaga tegmaydigan eng yaqin bo'sh joyga qo'yiladi.
 // Belgini bosganda: o'yinchi yaqin bo'lsa fraksiya oynasi ochiladi, uzoq bo'lsa o'sha tomonga yuradi.
 public class FactionMapView : MonoBehaviour
 {
@@ -14,15 +15,15 @@ public class FactionMapView : MonoBehaviour
     public Camera cam;
     public FactionWindow window;
 
-    [Header("Joylashuv")]
-    public float offsetKm = 1f;          // shahar nomidan keyingi bo'sh joy (km)
-    public float emblemKm = 12f;         // belgi radiusi (km)
-    public float emblemMinPx = 28f;      // uzoqlashganda belgi radiusi kamida shuncha piksel
-    public float cityLabelPx = 34f;      // shahar nomi egallaydigan balandlik (piksel)
+    [Header("Joylashuv (km)")]
+    public float emblemKm = 12f;         // belgi radiusi
+    public float gapKm = 3f;             // belgi bilan shahar doirasi orasidagi eng kam bo'sh joy
+    public float searchMaxKm = 400f;     // bo'sh joy shu masofagacha qidiriladi
+    public float cityMatchDeg = 1f;      // fraksiya shu radiusdagi eng yirik shaharga bog'lanadi
     public float nearKm = 120f;          // o'yinchi shuncha yaqin bo'lsa oyna ochiladi
-    public float cityMatchDeg = 1f;      // fraksiya shu masofadagi eng yaqin shaharga bog'lanadi
 
     [Header("Ko'rinish")]
+    public float emblemMinPx = 28f;      // uzoqlashganda belgi radiusi kamida shuncha piksel
     public int labelFont = 22;
     public int sortingOrder = 6;
     public Color labelColor = new Color(1f, 0.88f, 0.6f, 1f);
@@ -35,16 +36,17 @@ public class FactionMapView : MonoBehaviour
         public SpriteRenderer sr;
         public RectTransform label;
         public Text text;
-        public Vector3 pos;
-        public float r;
-        public readonly List<Vector3> avoid = new List<Vector3>();   // atrofdagi shaharlar: x, y = markaz, z = radius
+        public Vector3 pos;      // bir marta hisoblanadi
+        public float r;          // ekrandagi radius (uzoqda kattalashadi)
     }
 
     readonly List<View> views = new List<View>();
     readonly List<Material> mats = new List<Material>();
-    readonly List<Vector3> zones = new List<Vector3>();
     Transform holder, labelRoot;
     float upk;
+
+    // joy tanlashda qaysi tomonlar avval tekshiriladi (gradus): pastki o'ng, pastki chap, o'ng, chap...
+    static readonly float[] Preferred = { 315f, 225f, 0f, 180f, 45f, 135f, 270f, 90f };
 
     void Start()
     {
@@ -78,20 +80,16 @@ public class FactionMapView : MonoBehaviour
     {
         yield return null;
         var sh = Shader.Find("Sprites/Default");
+        var placed = new List<Vector3>();   // joylangan belgilar: x, y, radius
         foreach (var f in TownFactionDatabase.All)
         {
             var v = new View { f = f, city = NearestCity(f) };
-            // atrofdagi barcha aholi punktlari (ko'rinib turgan-turmaganidan qat'i nazar)
-            float cosLat = Mathf.Max(0.2f, Mathf.Cos(f.lat * Mathf.Deg2Rad));
-            foreach (var oc in CityData.All)
-            {
-                if (oc == v.city) continue;
-                if (Mathf.Abs(oc.lat - f.lat) > 1.5f || Mathf.Abs(oc.lon - f.lon) * cosLat > 1.5f) continue;
-                var oz = mapView.Center(oc);
-                v.avoid.Add(new Vector3(oz.x, oz.y, mapView.Radius(oc)));
-            }
+            v.pos = FindSpot(f, v.city, placed);
+            placed.Add(new Vector3(v.pos.x, v.pos.y, emblemKm * upk));
+
             v.tr = new GameObject("Faction_" + f.id).transform;
             v.tr.SetParent(holder, false);
+            v.tr.position = v.pos;
             v.sr = v.tr.gameObject.AddComponent<SpriteRenderer>();
             v.sr.sprite = IconDatabase.Load("Icons/" + f.banner);
             v.sr.sortingOrder = sortingOrder;
@@ -145,46 +143,64 @@ public class FactionMapView : MonoBehaviour
         return new Vector3(p.x + (u - 0.5f) * s.x, p.y + (v - 0.5f) * s.y, -0.4f);
     }
 
+    // shahar atrofini aylana bo'ylab ko'zdan kechiradi: avval eng yaqin halqa, unda avval qulay tomonlar
+    Vector3 FindSpot(TownFaction f, CityInfo city, List<Vector3> placed)
+    {
+        Vector3 c = city != null ? mapView.Center(city) : LatLonToWorld(f.lat, f.lon);
+        c.z = -0.4f;
+        float own = city != null ? mapView.Radius(city) : 0f;
+        float er = emblemKm * upk, gap = gapKm * upk;
+
+        // atrofdagi barcha aholi punktlari (haqiqiy o'lchamda)
+        var avoid = new List<Vector3>();
+        float degLat = searchMaxKm / 111f + 1f;
+        float cosLat = Mathf.Max(0.2f, Mathf.Cos(f.lat * Mathf.Deg2Rad));
+        foreach (var oc in CityData.All)
+        {
+            if (Mathf.Abs(oc.lat - f.lat) > degLat || Mathf.Abs(oc.lon - f.lon) * cosLat > degLat) continue;
+            var oz = mapView.Center(oc);
+            avoid.Add(new Vector3(oz.x, oz.y, mapView.Radius(oc)));
+        }
+
+        // tekshiriladigan burchaklar: avval qulaylari, keyin har 15 gradus
+        var angles = new List<float>(Preferred);
+        for (float a = 0f; a < 360f; a += 15f) if (!angles.Contains(a)) angles.Add(a);
+
+        float step = er;
+        for (float d = own + gap + er; d <= own + searchMaxKm * upk; d += step)
+        {
+            foreach (float a in angles)
+            {
+                float rad = a * Mathf.Deg2Rad;
+                var p = new Vector3(c.x + Mathf.Cos(rad) * d, c.y + Mathf.Sin(rad) * d, -0.4f);
+                if (Free(p, er, gap, avoid, placed)) return p;
+            }
+        }
+        Debug.LogWarning(f.name + ": atrofda bo'sh joy topilmadi, shahar pastiga qo'yildi");
+        return new Vector3(c.x, c.y - own - gap - er, -0.4f);
+    }
+
+    static bool Free(Vector3 p, float er, float gap, List<Vector3> avoid, List<Vector3> placed)
+    {
+        foreach (var z in avoid)
+            if (((Vector2)p - new Vector2(z.x, z.y)).magnitude < z.z + er + gap) return false;
+        foreach (var z in placed)
+            if (((Vector2)p - new Vector2(z.x, z.y)).magnitude < z.z + er + gap) return false;
+        return true;
+    }
+
     void Update()
     {
         if (views.Count == 0 || cam == null) return;
         float half = cam.orthographicSize;
         float px = 2f * half / Mathf.Max(1, Screen.height);
         float mul = places != null ? places.LabelScaleFor(half) : 1f;
-        float gap = places != null ? places.labelGap : 8f;
+        float gapPx = places != null ? places.labelGap : 8f;
 
         foreach (var v in views)
         {
-            Vector3 c;
-            float below;
-            if (v.city != null)
-            {
-                c = mapView.Center(v.city);
-                below = mapView.Radius(v.city) * mapView.ScaleOf(v.city) + (cityLabelPx * mul + gap) * px;   // doira + shahar nomi
-            }
-            else
-            {
-                c = LatLonToWorld(v.f.lat, v.f.lon);
-                below = 0f;
-            }
+            // joy o'zgarmaydi, faqat uzoqlashganda belgi ko'rinadigan kattalikda qoladi
             v.r = Mathf.Max(emblemKm * upk, emblemMinPx * px);
-            v.pos = new Vector3(c.x, c.y - below - offsetKm * upk - v.r, -0.4f);
-
-            // boshqa shahar doirasiga tushib qolsa, uning (va nomining) ostiga suriladi
-            for (int k = 0; k < 4; k++)
-            {
-                bool moved = false;
-                foreach (var z in v.avoid)
-                {
-                    if (((Vector2)v.pos - new Vector2(z.x, z.y)).magnitude < z.z + v.r)
-                    {
-                        v.pos.y = z.y - z.z - (cityLabelPx * mul + gap) * px - offsetKm * upk - v.r;
-                        moved = true;
-                    }
-                }
-                if (!moved) break;
-            }
-            v.tr.position = v.pos;
             if (v.sr.sprite != null)
             {
                 var b = v.sr.sprite.bounds.size;
@@ -196,7 +212,7 @@ public class FactionMapView : MonoBehaviour
             if (v.label.gameObject.activeSelf != on) v.label.gameObject.SetActive(on);
             if (!on) continue;
             v.label.anchorMin = v.label.anchorMax = new Vector2(bv.x, bv.y);
-            v.label.anchoredPosition = new Vector2(0f, -gap);
+            v.label.anchoredPosition = new Vector2(0f, -gapPx);
             int fs = Mathf.RoundToInt(labelFont * mul);
             if (v.text.fontSize != fs) v.text.fontSize = fs;
         }

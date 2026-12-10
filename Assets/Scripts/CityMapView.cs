@@ -12,6 +12,7 @@ public class CityMapView : MonoBehaviour
     public Camera cam;
     public Transform mapQuad;            // BiomeGround (Quad)
     public PlaceLayer places;            // nom hajmi sozlamalari (Label Ref/Min/Max, Gap)
+    public WorldMapSystem worldMap;      // globus xaritasi: ochiq bo'lsa faqat yirik shaharlar va poytaxtlar
 
     [Header("Qachongacha ko'rinadi (ekran yarmi, km): qishloq, shaharcha, shahar, yirik")]
     public float[] showMaxHalfKm = { 200f, 600f, 2500f, 100000f };
@@ -45,6 +46,8 @@ public class CityMapView : MonoBehaviour
     Transform holder, labelRoot;
     float unitsPerKm, refreshT;
     int insideIndex = -1;
+    readonly HashSet<int> capitals = new HashSet<int>();
+    bool lastWorld;
 
     public float UnitsPerKm { get { return unitsPerKm; } }
     public int Version { get; private set; }
@@ -70,8 +73,38 @@ public class CityMapView : MonoBehaviour
         holder = new GameObject("CityMap").transform;
         labelRoot = UiKit.MakeCanvas("CityLabels", 5).transform;
 
-        foreach (var c in CityData.All) if (c.size >= 2 || c.curated) big.Add(c);
+        if (worldMap == null) worldMap = FindFirstObjectByType<WorldMapSystem>();
+        LoadCapitals();
+        foreach (var c in CityData.All) if (c.size >= 2 || c.curated || capitals.Contains(c.index)) big.Add(c);
         big.Sort((a, b) => b.size.CompareTo(a.size));   // uzoqdan avval yiriklar
+    }
+
+    // capitals.csv: har bir poytaxt koordinatasiga eng yaqin eng yirik shahar poytaxt hisoblanadi
+    void LoadCapitals()
+    {
+        capitals.Clear();
+        var ta = Resources.Load<TextAsset>("Data/capitals");
+        if (ta == null) return;
+        var ci = System.Globalization.CultureInfo.InvariantCulture;
+        var lines = ta.text.Split('\n');
+        for (int li = 1; li < lines.Length; li++)
+        {
+            var p = lines[li].Trim().Split(',');
+            float lat, lon;
+            if (p.Length < 3 || !float.TryParse(p[1], System.Globalization.NumberStyles.Float, ci, out lat) ||
+                !float.TryParse(p[2], System.Globalization.NumberStyles.Float, ci, out lon)) continue;
+            CityInfo best = null;
+            float bestScore = float.MaxValue, cosLat = Mathf.Max(0.2f, Mathf.Cos(lat * Mathf.Deg2Rad));
+            foreach (var c in CityData.All)
+            {
+                float dy = c.lat - lat, dx = (c.lon - lon) * cosLat;
+                float d = dx * dx + dy * dy;
+                if (d > 0.8f * 0.8f) continue;
+                float score = d - c.size * 10f - (c.curated ? 5f : 0f);
+                if (score < bestScore) { bestScore = score; best = c; }
+            }
+            if (best != null) capitals.Add(best.index);
+        }
     }
 
     void OnDestroy()
@@ -175,7 +208,11 @@ public class CityMapView : MonoBehaviour
     void Consider(CityInfo c, Vector2 cc, float hw, float hh, float halfKm)
     {
         if (want.Count >= maxShown) return;
-        if (!c.curated && halfKm > showMaxHalfKm[c.size]) return;
+        if (worldMap != null && worldMap.IsOpen)
+        {
+            if (!capitals.Contains(c.index)) return;   // dunyo xaritasi: faqat poytaxtlar
+        }
+        else if (!c.curated && halfKm > showMaxHalfKm[c.size]) return;
         Vector3 p = Center(c);
         float r = Radius(c) + hh * 0.05f;
         if (Mathf.Abs(p.x - cc.x) > hw + r || Mathf.Abs(p.y - cc.y) > hh + r) return;
@@ -266,6 +303,8 @@ public class CityMapView : MonoBehaviour
     void Update()
     {
         if (cam == null || mapQuad == null) return;
+        bool world = worldMap != null && worldMap.IsOpen;
+        if (world != lastWorld) { lastWorld = world; refreshT = 0f; }
         refreshT -= Time.deltaTime;
         if (refreshT <= 0f)
         {
