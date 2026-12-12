@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: 695f7ffad43851941852e0196451a745
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6970242050001171288
+    second: faction_dragon_bridge_0
+  - first:
+      213: -554482274863836716
+    second: faction_dragon_bridge_1
+  - first:
+      213: -5548416079368832555
+    second: faction_dragon_bridge_2
+  - first:
+      213: -2370071291453752790
+    second: faction_dragon_bridge_3
+  - first:
+      213: -6767761744148478458
+    second: faction_dragon_bridge_4
+  - first:
+      213: 4841131616345632203
+    second: faction_dragon_bridge_5
+  - first:
+      213: -6864350506530962419
+    second: faction_dragon_bridge_6
+  - first:
+      213: 6607174471537228120
+    second: faction_dragon_bridge_7
+  - first:
+      213: -7792511120832005755
+    second: faction_dragon_bridge_8
+  - first:
+      213: 1053180494175047644
+    second: faction_dragon_bridge_9
+  - first:
+      213: -6295285812083935204
+    second: faction_dragon_bridge_10
+  - first:
+      213: 3637759147703942034
+    second: faction_dragon_bridge_11
+  - first:
+      213: -4536290223131781972
+    second: faction_dragon_bridge_12
+  - first:
+      213: 3566467098982951916
+    second: faction_dragon_bridge_13
+  - first:
+      213: 880045339110582564
+    second: faction_dragon_bridge_14
+  - first:
+      213: -9076553497317018722
+    second: faction_dragon_bridge_15
+  - first:
+      213: -3635182592529003563
+    second: faction_dragon_bridge_16
+  - first:
+      213: 1645847152282750525
+    second: faction_dragon_bridge_17
+  - first:
+      213: 4239851211331043859
+    second: faction_dragon_bridge_18
+  - first:
+      213: 5996670344598083568
+    second: faction_dragon_bridge_19
+  - first:
+      213: 2176997436814982709
+    second: faction_dragon_bridge_20
+  - first:
+      213: 1491774970313945439
+    second: faction_dragon_bridge_21
+  - first:
+      213: 2444630570876410048
+    second: faction_dragon_bridge_22
+  - first:
+      213: -992497129349291587
+    second: faction_dragon_bridge_23
+  - first:
+      213: 8851001724862781115
+    second: faction_dragon_bridge_24
+  - first:
+      213: -8306237329346122773
+    second: faction_dragon_bridge_25
+  - first:
+      213: 4844742925564390385
+    second: faction_dragon_bridge_26
+  - first:
+      213: -6291782106923348804
+    second: faction_dragon_bridge_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_dragon_bridge_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1008
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ac803319c9b44f90800000000000000
+      internalID: -6970242050001171288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1023
+        height: 1023
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d19d7c0f451e48f0800000000000000
+      internalID: -554482274863836716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_2
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 1011
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d9b72bf8f01003b0800000000000000
+      internalID: -5548416079368832555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_3
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 1011
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a3c84b7b0db1fd0800000000000000
+      internalID: -2370071291453752790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_4
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 1000
+        width: 32
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6064d830d841412a0800000000000000
+      internalID: -6767761744148478458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_5
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 1009
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcda13f3e872f2340800000000000000
+      internalID: 4841131616345632203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_6
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 1005
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04037c459decb0a0800000000000000
+      internalID: -6864350506530962419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_7
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 1000
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8597101fc2661bb50800000000000000
+      internalID: 6607174471537228120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_8
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 1015
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589f68e0c607bd390800000000000000
+      internalID: -7792511120832005755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_9
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 1009
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf8ca75416ad9e00800000000000000
+      internalID: 1053180494175047644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 993
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c183e2368e6a2a8a0800000000000000
+      internalID: -6295285812083935204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1007
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b3251dbaaeb7230800000000000000
+      internalID: 3637759147703942034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_12
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 995
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4172c831cdb01c0800000000000000
+      internalID: -4536290223131781972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 981
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb2ff93ee2ae7130800000000000000
+      internalID: 3566467098982951916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 968
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 429acefb29c863c00800000000000000
+      internalID: 880045339110582564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 845
+        width: 38
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e93f69f0faa990280800000000000000
+      internalID: -9076553497317018722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 962
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5db00ae21bc3d8dc0800000000000000
+      internalID: -3635182592529003563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_17
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 994
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3ec662d34937d610800000000000000
+      internalID: 1645847152282750525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_18
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 977
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31285e7863af6da30800000000000000
+      internalID: 4239851211331043859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_19
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 982
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f753ec18e3783350800000000000000
+      internalID: 5996670344598083568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_20
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 975
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53efa4272af363e10800000000000000
+      internalID: 2176997436814982709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_21
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 918
+        width: 29
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51b1668e69d3b410800000000000000
+      internalID: 1491774970313945439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_22
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 956
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c816205d821de120800000000000000
+      internalID: 2444630570876410048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_23
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 997
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db16a8c8e11f932f0800000000000000
+      internalID: -992497129349291587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_24
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 962
+        width: 18
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6d0d49c2315da70800000000000000
+      internalID: 8851001724862781115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_25
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 996
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb2c3448215abc80800000000000000
+      internalID: -8306237329346122773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_26
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 72
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fb2a52b50cfb3340800000000000000
+      internalID: 4844742925564390385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_dragon_bridge_27
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 62
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbccca052891fa8a0800000000000000
+      internalID: -6291782106923348804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_dragon_bridge_0: -6970242050001171288
+      faction_dragon_bridge_1: -554482274863836716
+      faction_dragon_bridge_10: -6295285812083935204
+      faction_dragon_bridge_11: 3637759147703942034
+      faction_dragon_bridge_12: -4536290223131781972
+      faction_dragon_bridge_13: 3566467098982951916
+      faction_dragon_bridge_14: 880045339110582564
+      faction_dragon_bridge_15: -9076553497317018722
+      faction_dragon_bridge_16: -3635182592529003563
+      faction_dragon_bridge_17: 1645847152282750525
+      faction_dragon_bridge_18: 4239851211331043859
+      faction_dragon_bridge_19: 5996670344598083568
+      faction_dragon_bridge_2: -5548416079368832555
+      faction_dragon_bridge_20: 2176997436814982709
+      faction_dragon_bridge_21: 1491774970313945439
+      faction_dragon_bridge_22: 2444630570876410048
+      faction_dragon_bridge_23: -992497129349291587
+      faction_dragon_bridge_24: 8851001724862781115
+      faction_dragon_bridge_25: -8306237329346122773
+      faction_dragon_bridge_26: 4844742925564390385
+      faction_dragon_bridge_27: -6291782106923348804
+      faction_dragon_bridge_3: -2370071291453752790
+      faction_dragon_bridge_4: -6767761744148478458
+      faction_dragon_bridge_5: 4841131616345632203
+      faction_dragon_bridge_6: -6864350506530962419
+      faction_dragon_bridge_7: 6607174471537228120
+      faction_dragon_bridge_8: -7792511120832005755
+      faction_dragon_bridge_9: 1053180494175047644
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

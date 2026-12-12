@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: b37c796cdf0372e4dbe24e4dca921928
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -212306618907001861
+    second: faction_sugar_cane_0
+  - first:
+      213: 4252617504107748868
+    second: faction_sugar_cane_1
+  - first:
+      213: -2975341762486060053
+    second: faction_sugar_cane_2
+  - first:
+      213: 5502133287640385933
+    second: faction_sugar_cane_3
+  - first:
+      213: 3066981993545799841
+    second: faction_sugar_cane_4
+  - first:
+      213: -6010518019809199767
+    second: faction_sugar_cane_5
+  - first:
+      213: -3381445375967168385
+    second: faction_sugar_cane_6
+  - first:
+      213: -4669699489743939454
+    second: faction_sugar_cane_7
+  - first:
+      213: -6114162929020935382
+    second: faction_sugar_cane_8
+  - first:
+      213: 7926923216424636446
+    second: faction_sugar_cane_9
+  - first:
+      213: -7519065402362002071
+    second: faction_sugar_cane_10
+  - first:
+      213: 1980658320775236107
+    second: faction_sugar_cane_11
+  - first:
+      213: -3526395465314724680
+    second: faction_sugar_cane_12
+  - first:
+      213: -1054074886162090613
+    second: faction_sugar_cane_13
+  - first:
+      213: 5295876802772687915
+    second: faction_sugar_cane_14
+  - first:
+      213: 7757781209124752467
+    second: faction_sugar_cane_15
+  - first:
+      213: -5858639113897163148
+    second: faction_sugar_cane_16
+  - first:
+      213: 1565375567569178859
+    second: faction_sugar_cane_17
+  - first:
+      213: -282724399043759643
+    second: faction_sugar_cane_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_sugar_cane_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1023
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfb7594414cbd0df0800000000000000
+      internalID: -212306618907001861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_1
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 1010
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40e53f1b615540b30800000000000000
+      internalID: 4252617504107748868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_2
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 1016
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb32a95e6675b6d0800000000000000
+      internalID: -2975341762486060053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_3
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 1013
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8948a4d2118b5c40800000000000000
+      internalID: 5502133287640385933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_4
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 1004
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a811d1afdb109a20800000000000000
+      internalID: 3066981993545799841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_5
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 1007
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9693031c4b9569ca0800000000000000
+      internalID: -6010518019809199767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_6
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 1008
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f78f612a851b211d0800000000000000
+      internalID: -3381445375967168385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_7
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 1003
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2885df12e05e13fb0800000000000000
+      internalID: -4669699489743939454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_8
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 995
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2368d4d531262ba0800000000000000
+      internalID: -6114162929020935382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_9
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 985
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1099ccaaa6120e60800000000000000
+      internalID: 7926923216424636446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_10
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 1001
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9658841bad9e6a790800000000000000
+      internalID: -7519065402362002071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_11
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 996
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0aca3faf36bc7b10800000000000000
+      internalID: 1980658320775236107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_12
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 999
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b41e58020abf0fc0800000000000000
+      internalID: -3526395465314724680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_13
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 998
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b85f5abc97c2f51f0800000000000000
+      internalID: -1054074886162090613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_14
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 994
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2c5f73b4ebbe7940800000000000000
+      internalID: 5295876802772687915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_15
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 998
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35cc41f38ec29ab60800000000000000
+      internalID: 7757781209124752467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 675
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47643fc24cee1bea0800000000000000
+      internalID: -5858639113897163148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_17
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 687
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be05905f8c459b510800000000000000
+      internalID: 1565375567569178859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_sugar_cane_18
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 677
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e139a138af831cf0800000000000000
+      internalID: -282724399043759643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_sugar_cane_0: -212306618907001861
+      faction_sugar_cane_1: 4252617504107748868
+      faction_sugar_cane_10: -7519065402362002071
+      faction_sugar_cane_11: 1980658320775236107
+      faction_sugar_cane_12: -3526395465314724680
+      faction_sugar_cane_13: -1054074886162090613
+      faction_sugar_cane_14: 5295876802772687915
+      faction_sugar_cane_15: 7757781209124752467
+      faction_sugar_cane_16: -5858639113897163148
+      faction_sugar_cane_17: 1565375567569178859
+      faction_sugar_cane_18: -282724399043759643
+      faction_sugar_cane_2: -2975341762486060053
+      faction_sugar_cane_3: 5502133287640385933
+      faction_sugar_cane_4: 3066981993545799841
+      faction_sugar_cane_5: -6010518019809199767
+      faction_sugar_cane_6: -3381445375967168385
+      faction_sugar_cane_7: -4669699489743939454
+      faction_sugar_cane_8: -6114162929020935382
+      faction_sugar_cane_9: 7926923216424636446
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -63,6 +63,8 @@ public class GroundSystem : MonoBehaviour
     public float fishDays = 0.25f;
     [Range(0f, 1f)] public float fishChance = 0.7f;
     public string fishItem = "fish";
+    public string[] rodItems = { "fishing_rod", "homemade_fishing_rod" };   // avval birinchisi ishlatiladi
+    public string baitTag = "bait";                                         // xo'rak: aynigan ovqat, yog', qotgan non
 
     [Header("Olov va quduq")]
     public float campfireHours = 6f;
@@ -140,6 +142,10 @@ public class GroundSystem : MonoBehaviour
     GameObject sepLine;
     RectTransform lootGrid;   // shahardagi bino: topiladigan narsalar 2 x 5
     Text spotText;
+    TownFaction facHere;            // o'yinchi turgan fraksiya
+    GameObject searchGo, huntGo;    // «Qidirish» va «Ovlash» tugmalari
+    Image facImage;                 // o'ng tomonda fraksiya rasmi
+    GameObject facBtn;              // «Kirish»
 
     public bool IsOpen { get { return open; } }
     public Dictionary<int, Dictionary<string, int>> AllGround { get { return ground; } }
@@ -1146,13 +1152,30 @@ public class GroundSystem : MonoBehaviour
     {
         if (Busy()) { note = "Hozir mumkin emas"; return; }
         if (!travel.NearWater(travel.PlayerCell)) { note = "Yaqinda suv yo'q"; return; }
+
+        // qarmoq kerak
+        string rod = null;
+        foreach (var r in rodItems) if (inventory.Has(r)) { rod = r; break; }
+        if (rod == null) { note = "Baliq tutish uchun qarmoq kerak"; return; }
+
+        // xo'rak kerak: har urinishga bittadan
+        string bait = null;
+        foreach (var d in ItemDatabase.All)
+            if (HasTag(d, baitTag) && inventory.Has(d.id)) { bait = d.id; break; }
+        if (bait == null) { note = "Xo'rak kerak: aynigan ovqat, yog' yoki qotgan non"; return; }
+        inventory.Remove(bait, 1);
+
         int caught = 0;
         if (Random.value < fishChance)
         {
             caught = Random.value < 0.3f ? 2 : 1;
             AddToGround(travel.PlayerCell, fishItem, caught);
         }
-        note = caught > 0 ? "Baliq tutdingiz: " + caught + " ta" : "Baliq tutilmadi";
+        var bd = ItemDatabase.Get(bait);
+        note = (caught > 0 ? "Baliq tutdingiz: " + caught + " ta" : "Baliq tutilmadi") +
+               " (xo'rak: " + (bd != null ? bd.name : bait) + ")";
+        string broken = inventory.UseDurability(rod);
+        if (broken != null) note += "\n" + broken;
         travel.AddDays(fishDays);
     }
 
@@ -1446,6 +1469,20 @@ public class GroundSystem : MonoBehaviour
         UiKit.Place(sb.rectTransform, Vector2.zero, new Vector2(0.5f, 0.16f), new Vector2(36f, 36f), new Vector2(-6f, 0f));
         var hb = Btn(right.transform, "Ovlash", OpenHunt, 32, btnGreenSp, out t3);
         UiKit.Place(hb.rectTransform, new Vector2(0.5f, 0f), new Vector2(1f, 0.16f), new Vector2(6f, 36f), new Vector2(-36f, 0f));
+        searchGo = sb.gameObject;
+        huntGo = hb.gameObject;
+
+        // fraksiya: katta rasm va bitta «Kirish» tugmasi
+        facImage = UiKit.NewImage("FactionImage", right.transform, Color.white, null);
+        facImage.raycastTarget = false;
+        facImage.preserveAspect = true;
+        UiKit.Place(facImage.rectTransform, new Vector2(0f, 0.18f), Vector2.one, new Vector2(36f, 0f), new Vector2(-36f, -130f));
+        facImage.gameObject.SetActive(false);
+        Text t5;
+        var eb = Btn(right.transform, "Kirish", EnterFaction, 34, btnGreenSp, out t5);
+        UiKit.Place(eb.rectTransform, Vector2.zero, new Vector2(1f, 0.16f), new Vector2(36f, 36f), new Vector2(-36f, 0f));
+        facBtn = eb.gameObject;
+        facBtn.SetActive(false);
 
         BuildHunt(canvas.transform);
     }
@@ -1780,6 +1817,8 @@ public class GroundSystem : MonoBehaviour
         // shahardagi tanlangan bino: ichidagi narsalar 2 qator x 5 ustun
         var inside = city != null && city.HasSpot ? city.SpotContents() : null;
         insideMode = inside != null;
+        if (facHere != null && !insideMode) { ShowFaction(); return; }
+        HideFaction();
         leftTitle.text = insideMode ? "Bino ichida" : "Shu joyda";
         takeAllBtn.SetActive(!insideMode);
         if (insideMode)
@@ -1886,6 +1925,45 @@ public class GroundSystem : MonoBehaviour
         }
     }
 
+    // fraksiya hududi: chap tomon bo'sh, o'ngda rasm va «Kirish»
+    void ShowFaction()
+    {
+        leftTitle.text = "Shu joyda";
+        takeAllBtn.SetActive(false);
+        selectedBuilding = null;
+        titleText.text = "<b>" + facHere.name + "</b>";
+        facImage.sprite = IconDatabase.Load("Icons/" + facHere.banner);
+        facImage.gameObject.SetActive(facImage.sprite != null);
+        facBtn.SetActive(true);
+        findRow.gameObject.SetActive(false);
+        sepLine.SetActive(false);
+        meetHead.gameObject.SetActive(false);
+        meetView.gameObject.SetActive(false);
+        findText.gameObject.SetActive(false);
+        bActionBtn.SetActive(false);
+        bTakeBtn.SetActive(false);
+        lootGrid.gameObject.SetActive(false);
+        spotText.gameObject.SetActive(false);
+        searchGo.SetActive(false);
+        huntGo.SetActive(false);
+    }
+
+    void HideFaction()
+    {
+        facImage.gameObject.SetActive(false);
+        facBtn.SetActive(false);
+        searchGo.SetActive(true);
+        huntGo.SetActive(true);
+    }
+
+    void EnterFaction()
+    {
+        var fmv = FactionMapView.Instance;
+        if (facHere == null || fmv == null || fmv.window == null) return;
+        open = false;
+        fmv.window.Open(facHere);
+    }
+
     // 2 qator x 5 ustun: kenglik va balandlikka sig'adigan kattalik
     void FitLoot()
     {
@@ -1922,7 +2000,8 @@ public class GroundSystem : MonoBehaviour
         foreach (var p in papers) if (p != null && p.color != paperTint) p.color = paperTint;
         if (huntPopup.activeSelf) ApplyHunt();
 
-        bool fishOn = travel.NearWater(travel.PlayerCell), woodOn = CanChopHere();
+        facHere = FactionMapView.Instance != null ? FactionMapView.Instance.FactionHere() : null;
+        bool fishOn = facHere == null && travel.NearWater(travel.PlayerCell), woodOn = facHere == null && CanChopHere();
         fishBtn.SetActive(fishOn);
         woodBtn.SetActive(woodOn);
         bool both = fishOn && woodOn;
@@ -1933,7 +2012,7 @@ public class GroundSystem : MonoBehaviour
         wrt.anchorMin = new Vector2(both ? 0.5f : 0f, 0.17f);
         wrt.offsetMin = new Vector2(both ? 6f : 36f, 0f);
         string sig = travel.PlayerCell + "|" + SaveString() + "|" + Mathf.CeilToInt(FireHoursLeft(travel.PlayerCell)) + "|" +
-             selectedBuilding + "|" + PlantSig(travel.PlayerCell) + "|" + seedIndex + "|" + inventory.SaveString() + "|" + (city != null ? city.SpotSig() : "");
+             selectedBuilding + "|" + PlantSig(travel.PlayerCell) + "|" + seedIndex + "|" + inventory.SaveString() + "|" + (city != null ? city.SpotSig() : "") + "|" + (facHere != null ? facHere.id : "");
         if (sig != lastSig)
         {
             lastSig = sig;

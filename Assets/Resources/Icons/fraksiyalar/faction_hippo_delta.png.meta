@@ -1,0 +1,806 @@
+fileFormatVersion: 2
+guid: bbbd1ee0a7457674faa1b6955fd81d74
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 275892770408763839
+    second: faction_hippo_delta_0
+  - first:
+      213: 6546041688208150484
+    second: faction_hippo_delta_1
+  - first:
+      213: 2753295307731682543
+    second: faction_hippo_delta_2
+  - first:
+      213: -3459303306154272011
+    second: faction_hippo_delta_3
+  - first:
+      213: -3374917815934235823
+    second: faction_hippo_delta_4
+  - first:
+      213: 5661908797312923449
+    second: faction_hippo_delta_5
+  - first:
+      213: -3923485674867382191
+    second: faction_hippo_delta_6
+  - first:
+      213: 8623672088860190916
+    second: faction_hippo_delta_7
+  - first:
+      213: 3338253364460444814
+    second: faction_hippo_delta_8
+  - first:
+      213: 1074504712571474166
+    second: faction_hippo_delta_9
+  - first:
+      213: 2140523585385200116
+    second: faction_hippo_delta_10
+  - first:
+      213: 4334684228162002614
+    second: faction_hippo_delta_11
+  - first:
+      213: -2727348406656960466
+    second: faction_hippo_delta_12
+  - first:
+      213: 5434346466533737739
+    second: faction_hippo_delta_13
+  - first:
+      213: 5508536153642142824
+    second: faction_hippo_delta_14
+  - first:
+      213: 8888464898567159544
+    second: faction_hippo_delta_15
+  - first:
+      213: -5086780119211716423
+    second: faction_hippo_delta_16
+  - first:
+      213: 984294031091641570
+    second: faction_hippo_delta_17
+  - first:
+      213: -8106673820365673367
+    second: faction_hippo_delta_18
+  - first:
+      213: -6803911839127895398
+    second: faction_hippo_delta_19
+  - first:
+      213: 3043351076797604270
+    second: faction_hippo_delta_20
+  - first:
+      213: -3703019175385232467
+    second: faction_hippo_delta_21
+  - first:
+      213: -8095210674652824247
+    second: faction_hippo_delta_22
+  - first:
+      213: -2677452760033859409
+    second: faction_hippo_delta_23
+  - first:
+      213: -7838767457971491413
+    second: faction_hippo_delta_24
+  - first:
+      213: -220269121446943002
+    second: faction_hippo_delta_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_hippo_delta_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1003
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb11050530b24d300800000000000000
+      internalID: 275892770408763839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_1
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 1006
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df8b86ab3638da50800000000000000
+      internalID: 6546041688208150484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_2
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1001
+        width: 61
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe4c81bae7ba53620800000000000000
+      internalID: 2753295307731682543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_3
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 1008
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa1752a8f51effc0800000000000000
+      internalID: -3459303306154272011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_4
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 1018
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15b4a13a022e921d0800000000000000
+      internalID: -3374917815934235823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_5
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 1009
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937fe769d04239e40800000000000000
+      internalID: 5661908797312923449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_6
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1014
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1582234f09afc89c0800000000000000
+      internalID: -3923485674867382191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_7
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1003
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c866fb13107da770800000000000000
+      internalID: 8623672088860190916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_8
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 1009
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8cdae68fbbd35e20800000000000000
+      internalID: 3338253364460444814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 962
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f05e46d75869ee00800000000000000
+      internalID: 1074504712571474166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_10
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 953
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f9fa342cdaa4bd10800000000000000
+      internalID: 2140523585385200116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 927
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be9511e654e72c30800000000000000
+      internalID: 4334684228162002614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 898
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28fb720313862ad0800000000000000
+      internalID: -2727348406656960466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_13
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 897
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b058424a15daa6b40800000000000000
+      internalID: 5434346466533737739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 887
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86c8c3e3270427c40800000000000000
+      internalID: 5508536153642142824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_15
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 870
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8febf9d6bbb2a5b70800000000000000
+      internalID: 8888464898567159544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_16
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 470
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b0ddd7be602869b0800000000000000
+      internalID: -5086780119211716423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 453
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec21cdc43ae8ad00800000000000000
+      internalID: 984294031091641570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_18
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 456
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96c25238c1f4f7f80800000000000000
+      internalID: -8106673820365673367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 446
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9205b12b36a391a0800000000000000
+      internalID: -6803911839127895398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_20
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 434
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1e2531ea72c3a20800000000000000
+      internalID: 3043351076797604270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_21
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 431
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dab04beedab3c9cc0800000000000000
+      internalID: -3703019175385232467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 415
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94d3e5b18c808af80800000000000000
+      internalID: -8095210674652824247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_23
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 426
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa8ea4786e6c7dad0800000000000000
+      internalID: -2677452760033859409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_24
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 419
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bada7be478a173390800000000000000
+      internalID: -7838767457971491413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hippo_delta_25
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 415
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e6ea2da66271fcf0800000000000000
+      internalID: -220269121446943002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_hippo_delta_0: 275892770408763839
+      faction_hippo_delta_1: 6546041688208150484
+      faction_hippo_delta_10: 2140523585385200116
+      faction_hippo_delta_11: 4334684228162002614
+      faction_hippo_delta_12: -2727348406656960466
+      faction_hippo_delta_13: 5434346466533737739
+      faction_hippo_delta_14: 5508536153642142824
+      faction_hippo_delta_15: 8888464898567159544
+      faction_hippo_delta_16: -5086780119211716423
+      faction_hippo_delta_17: 984294031091641570
+      faction_hippo_delta_18: -8106673820365673367
+      faction_hippo_delta_19: -6803911839127895398
+      faction_hippo_delta_2: 2753295307731682543
+      faction_hippo_delta_20: 3043351076797604270
+      faction_hippo_delta_21: -3703019175385232467
+      faction_hippo_delta_22: -8095210674652824247
+      faction_hippo_delta_23: -2677452760033859409
+      faction_hippo_delta_24: -7838767457971491413
+      faction_hippo_delta_25: -220269121446943002
+      faction_hippo_delta_3: -3459303306154272011
+      faction_hippo_delta_4: -3374917815934235823
+      faction_hippo_delta_5: 5661908797312923449
+      faction_hippo_delta_6: -3923485674867382191
+      faction_hippo_delta_7: 8623672088860190916
+      faction_hippo_delta_8: 3338253364460444814
+      faction_hippo_delta_9: 1074504712571474166
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

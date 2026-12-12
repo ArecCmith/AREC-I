@@ -1,0 +1,572 @@
+fileFormatVersion: 2
+guid: 9bded1edabc8a684da9c26042d82b854
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3328932342692001282
+    second: faction_black_mountain_0
+  - first:
+      213: 3386025497631328636
+    second: faction_black_mountain_1
+  - first:
+      213: -4720676744111674839
+    second: faction_black_mountain_2
+  - first:
+      213: 3827972689378854014
+    second: faction_black_mountain_3
+  - first:
+      213: 4733251790445240384
+    second: faction_black_mountain_4
+  - first:
+      213: 6737312975070481198
+    second: faction_black_mountain_5
+  - first:
+      213: 6726096295372547097
+    second: faction_black_mountain_6
+  - first:
+      213: -1557101180232286249
+    second: faction_black_mountain_7
+  - first:
+      213: -3424818776801957188
+    second: faction_black_mountain_8
+  - first:
+      213: -5352884827722250958
+    second: faction_black_mountain_9
+  - first:
+      213: -4140585131046939527
+    second: faction_black_mountain_10
+  - first:
+      213: 2069543511836258523
+    second: faction_black_mountain_11
+  - first:
+      213: 5976020493843002758
+    second: faction_black_mountain_12
+  - first:
+      213: -4148734202202911909
+    second: faction_black_mountain_13
+  - first:
+      213: 3499327844712906234
+    second: faction_black_mountain_14
+  - first:
+      213: -8148134800800973077
+    second: faction_black_mountain_15
+  - first:
+      213: -4572102310762747864
+    second: faction_black_mountain_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_black_mountain_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9c888fba14dc1d0800000000000000
+      internalID: -3328932342692001282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_1
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 1017
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c790bba00449dfe20800000000000000
+      internalID: 3386025497631328636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_2
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 1003
+        width: 75
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92aa6cf2389cc7eb0800000000000000
+      internalID: -4720676744111674839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_3
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 1011
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74c25821e0bf1530800000000000000
+      internalID: 3827972689378854014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_4
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 1015
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04068f1fc63efa140800000000000000
+      internalID: 4733251790445240384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_5
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1011
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2bc4bb747ebf7d50800000000000000
+      internalID: 6737312975070481198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_6
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 1010
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91460cab1f4e75d50800000000000000
+      internalID: 6726096295372547097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_7
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 1014
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dfb9e8f9b0146ae0800000000000000
+      internalID: -1557101180232286249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_8
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 1009
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbaa1acc7799870d0800000000000000
+      internalID: -3424818776801957188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_9
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 1006
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23589082c9bb6b5b0800000000000000
+      internalID: -5352884827722250958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_10
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 1016
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 974dea5d2cfa986c0800000000000000
+      internalID: -4140585131046939527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_11
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 1012
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd0f63eebde78bc10800000000000000
+      internalID: 2069543511836258523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_12
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 1007
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68577f11af61fe250800000000000000
+      internalID: 5976020493843002758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_13
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 928
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b8e2a593cbc66c0800000000000000
+      internalID: -4148734202202911909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_14
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 868
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afdfeb0722c109030800000000000000
+      internalID: 3499327844712906234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_15
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 723
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bee7240c1920cee80800000000000000
+      internalID: -8148134800800973077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_black_mountain_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 704
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8286e322c21ac80c0800000000000000
+      internalID: -4572102310762747864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_black_mountain_0: -3328932342692001282
+      faction_black_mountain_1: 3386025497631328636
+      faction_black_mountain_10: -4140585131046939527
+      faction_black_mountain_11: 2069543511836258523
+      faction_black_mountain_12: 5976020493843002758
+      faction_black_mountain_13: -4148734202202911909
+      faction_black_mountain_14: 3499327844712906234
+      faction_black_mountain_15: -8148134800800973077
+      faction_black_mountain_16: -4572102310762747864
+      faction_black_mountain_2: -4720676744111674839
+      faction_black_mountain_3: 3827972689378854014
+      faction_black_mountain_4: 4733251790445240384
+      faction_black_mountain_5: 6737312975070481198
+      faction_black_mountain_6: 6726096295372547097
+      faction_black_mountain_7: -1557101180232286249
+      faction_black_mountain_8: -3424818776801957188
+      faction_black_mountain_9: -5352884827722250958
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

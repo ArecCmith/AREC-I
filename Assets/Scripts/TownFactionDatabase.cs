@@ -21,6 +21,7 @@ public class TownFaction
     public float rad = 1f;        // 1 radiatsiya narxi
     public float transit = 8f;    // har 100 km narxi
     public readonly HashSet<string> neighbors = new HashSet<string>();
+    public readonly HashSet<string> seaNeighbors = new HashSet<string>();   // "~kod": dengiz orqali
     public readonly List<TownShopEntry> shop = new List<TownShopEntry>();
 }
 
@@ -73,7 +74,12 @@ public static class TownFactionDatabase
             f.rad = F(S(c, m, "rad"), f.rad);
             f.transit = F(S(c, m, "transit"), f.transit);
             foreach (var n in S(c, m, "neighbors").Split('|'))
-                if (n.Trim().Length > 0) f.neighbors.Add(n.Trim().ToUpperInvariant());
+            {
+                string k = n.Trim().ToUpperInvariant();
+                if (k.Length == 0) continue;
+                if (k.StartsWith("~")) f.seaNeighbors.Add(k.Substring(1));
+                else f.neighbors.Add(k);
+            }
             foreach (var part in S(c, m, "shop").Split(';'))
             {
                 var kv = part.Trim().Split(':');

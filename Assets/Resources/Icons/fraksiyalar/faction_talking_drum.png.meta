@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: b5e1773a44303a34abf9dfca4da349a9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7928129595957123303
+    second: faction_talking_drum_0
+  - first:
+      213: -35063459193359676
+    second: faction_talking_drum_1
+  - first:
+      213: -2933905039770559105
+    second: faction_talking_drum_2
+  - first:
+      213: 4274419602326805424
+    second: faction_talking_drum_3
+  - first:
+      213: 2570446164870811050
+    second: faction_talking_drum_4
+  - first:
+      213: -6953494872162407445
+    second: faction_talking_drum_5
+  - first:
+      213: -6660807272995415747
+    second: faction_talking_drum_6
+  - first:
+      213: -5972753324990488284
+    second: faction_talking_drum_7
+  - first:
+      213: 4721250423056743788
+    second: faction_talking_drum_8
+  - first:
+      213: -3155336458780410187
+    second: faction_talking_drum_9
+  - first:
+      213: 8969275379455215763
+    second: faction_talking_drum_10
+  - first:
+      213: 6341067986722272839
+    second: faction_talking_drum_11
+  - first:
+      213: -1400635896302122577
+    second: faction_talking_drum_12
+  - first:
+      213: 3176944210927322594
+    second: faction_talking_drum_13
+  - first:
+      213: 2831218862581737400
+    second: faction_talking_drum_14
+  - first:
+      213: -2431584503389063931
+    second: faction_talking_drum_15
+  - first:
+      213: 7133985937635399233
+    second: faction_talking_drum_16
+  - first:
+      213: -3340223123260382332
+    second: faction_talking_drum_17
+  - first:
+      213: 7292880608534917326
+    second: faction_talking_drum_18
+  - first:
+      213: 8351629055496737928
+    second: faction_talking_drum_19
+  - first:
+      213: 6493509146639997155
+    second: faction_talking_drum_20
+  - first:
+      213: -49421816512556819
+    second: faction_talking_drum_21
+  - first:
+      213: 6504186335266981503
+    second: faction_talking_drum_22
+  - first:
+      213: 6043425056987380928
+    second: faction_talking_drum_23
+  - first:
+      213: 6041635698301975922
+    second: faction_talking_drum_24
+  - first:
+      213: 7228528223151488630
+    second: faction_talking_drum_25
+  - first:
+      213: 2199822986771389805
+    second: faction_talking_drum_26
+  - first:
+      213: 693181051104394404
+    second: faction_talking_drum_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_talking_drum_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1023
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 917e6b33320a9f190800000000000000
+      internalID: -7928129595957123303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 594
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2fe2a38fd638ff0800000000000000
+      internalID: -35063459193359676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 574
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7d5fbb29eca847d0800000000000000
+      internalID: -2933905039770559105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_3
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 593
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bbd7a14bf9c15b30800000000000000
+      internalID: 4274419602326805424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 563
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aadc36b0b2f0ca320800000000000000
+      internalID: 2570446164870811050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_5
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 573
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb62454149308f90800000000000000
+      internalID: -6953494872162407445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_6
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 569
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3915cf531f0093a0800000000000000
+      internalID: -6660807272995415747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 563
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 421a8e4fe748c1da0800000000000000
+      internalID: -5972753324990488284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 537
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6db5f9de30458140800000000000000
+      internalID: 4721250423056743788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_9
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 563
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5befd8b553ef534d0800000000000000
+      internalID: -3155336458780410187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_10
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 514
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398c515bf64497c70800000000000000
+      internalID: 8969275379455215763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_11
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 516
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 746be2dccbffff750800000000000000
+      internalID: 6341067986722272839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 458
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9404db211ff8ce0800000000000000
+      internalID: -1400635896302122577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_13
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 462
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e58e8b7de5c61c20800000000000000
+      internalID: 3176944210927322594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_14
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 457
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b7e1991e828a4720800000000000000
+      internalID: 2831218862581737400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_15
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 101
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 505762af6c6414ed0800000000000000
+      internalID: -2431584503389063931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_16
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 56
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 146d36da962010360800000000000000
+      internalID: 7133985937635399233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_17
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 51
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 483e48344c425a1d0800000000000000
+      internalID: -3340223123260382332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_18
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 63
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec0fe0d2644853560800000000000000
+      internalID: 7292880608534917326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_19
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 63
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884d6bc8062f6e370800000000000000
+      internalID: 8351629055496737928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_20
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 48
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e81a3f2a249d1a50800000000000000
+      internalID: 6493509146639997155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_21
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 54
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de05d96ae1b605ff0800000000000000
+      internalID: -49421816512556819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_22
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 46
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f76c982e203834a50800000000000000
+      internalID: 6504186335266981503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 20
+        width: 41
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cc7d64e11f8ed350800000000000000
+      internalID: 6043425056987380928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_24
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 14
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27dbb9b58a338d350800000000000000
+      internalID: 6041635698301975922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_25
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 0
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67e74ddde14e05460800000000000000
+      internalID: 7228528223151488630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6d5f3fe957578e10800000000000000
+      internalID: 2199822986771389805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_talking_drum_27
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 7
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4acfb1c4e7cae9900800000000000000
+      internalID: 693181051104394404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_talking_drum_0: -7928129595957123303
+      faction_talking_drum_1: -35063459193359676
+      faction_talking_drum_10: 8969275379455215763
+      faction_talking_drum_11: 6341067986722272839
+      faction_talking_drum_12: -1400635896302122577
+      faction_talking_drum_13: 3176944210927322594
+      faction_talking_drum_14: 2831218862581737400
+      faction_talking_drum_15: -2431584503389063931
+      faction_talking_drum_16: 7133985937635399233
+      faction_talking_drum_17: -3340223123260382332
+      faction_talking_drum_18: 7292880608534917326
+      faction_talking_drum_19: 8351629055496737928
+      faction_talking_drum_2: -2933905039770559105
+      faction_talking_drum_20: 6493509146639997155
+      faction_talking_drum_21: -49421816512556819
+      faction_talking_drum_22: 6504186335266981503
+      faction_talking_drum_23: 6043425056987380928
+      faction_talking_drum_24: 6041635698301975922
+      faction_talking_drum_25: 7228528223151488630
+      faction_talking_drum_26: 2199822986771389805
+      faction_talking_drum_27: 693181051104394404
+      faction_talking_drum_3: 4274419602326805424
+      faction_talking_drum_4: 2570446164870811050
+      faction_talking_drum_5: -6953494872162407445
+      faction_talking_drum_6: -6660807272995415747
+      faction_talking_drum_7: -5972753324990488284
+      faction_talking_drum_8: 4721250423056743788
+      faction_talking_drum_9: -3155336458780410187
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,702 @@
+fileFormatVersion: 2
+guid: 7b58ccbd52fe4724b96d3723940ddfe6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5748791033662589965
+    second: faction_baobab_cape_0
+  - first:
+      213: 88823063986703217
+    second: faction_baobab_cape_1
+  - first:
+      213: 6064347321651563176
+    second: faction_baobab_cape_2
+  - first:
+      213: 2529946444077379431
+    second: faction_baobab_cape_3
+  - first:
+      213: -2336467087444413232
+    second: faction_baobab_cape_4
+  - first:
+      213: -2572068832797802837
+    second: faction_baobab_cape_5
+  - first:
+      213: -6975223723544439765
+    second: faction_baobab_cape_6
+  - first:
+      213: -836728614224438532
+    second: faction_baobab_cape_7
+  - first:
+      213: 951221886332143622
+    second: faction_baobab_cape_8
+  - first:
+      213: -4333517608551128305
+    second: faction_baobab_cape_9
+  - first:
+      213: 2662871460901680115
+    second: faction_baobab_cape_10
+  - first:
+      213: 1554023667153184258
+    second: faction_baobab_cape_11
+  - first:
+      213: 4447574201992915845
+    second: faction_baobab_cape_12
+  - first:
+      213: -9222201460085351033
+    second: faction_baobab_cape_13
+  - first:
+      213: -750086018156225915
+    second: faction_baobab_cape_14
+  - first:
+      213: 3429920638212711532
+    second: faction_baobab_cape_15
+  - first:
+      213: -8791777362888800290
+    second: faction_baobab_cape_16
+  - first:
+      213: -1027425841631946988
+    second: faction_baobab_cape_17
+  - first:
+      213: -2529083208333937996
+    second: faction_baobab_cape_18
+  - first:
+      213: 5125745914571307411
+    second: faction_baobab_cape_19
+  - first:
+      213: -2604459528885856894
+    second: faction_baobab_cape_20
+  - first:
+      213: 8873216939557798863
+    second: faction_baobab_cape_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_baobab_cape_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f3379663013830b0800000000000000
+      internalID: -5748791033662589965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_1
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 1001
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b0ac82b109b3100800000000000000
+      internalID: 88823063986703217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_2
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 998
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aa02ad32c3e82450800000000000000
+      internalID: 6064347321651563176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 562
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76faefbf2ec2c1320800000000000000
+      internalID: 2529946444077379431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 544
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d4fb772093339fd0800000000000000
+      internalID: -2336467087444413232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_5
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 550
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baebb33260d2e4cd0800000000000000
+      internalID: -2572068832797802837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 534
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b249141daf6033f90800000000000000
+      internalID: -6975223723544439765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 510
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfa5fbf22c75364f0800000000000000
+      internalID: -836728614224438532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_8
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 516
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 608876d044b633d00800000000000000
+      internalID: 951221886332143622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 503
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f03e86ae1b04cd3c0800000000000000
+      internalID: -4333517608551128305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_10
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 496
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f3f1953c7b64f420800000000000000
+      internalID: 2662871460901680115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_11
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 488
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 206273daa40019510800000000000000
+      internalID: 1554023667153184258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_12
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 484
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58baaf52c25f8bd30800000000000000
+      internalID: 4447574201992915845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 479
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78d168422a8240080800000000000000
+      internalID: -9222201460085351033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 474
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58a9fc89db82795f0800000000000000
+      internalID: -750086018156225915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 433
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c642370e5a6899f20800000000000000
+      internalID: 3429920638212711532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 424
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed741bcb1155df580800000000000000
+      internalID: -8791777362888800290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_17
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 429
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417987cf3a9ddb1f0800000000000000
+      internalID: -1027425841631946988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 415
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b2b9dfb834e6ecd0800000000000000
+      internalID: -2529083208333937996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_19
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 420
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 399beee70ce422740800000000000000
+      internalID: 5125745914571307411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_20
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 32
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28590e48bd91bdbd0800000000000000
+      internalID: -2604459528885856894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_baobab_cape_21
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 3
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc342515bcff32b70800000000000000
+      internalID: 8873216939557798863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_baobab_cape_0: -5748791033662589965
+      faction_baobab_cape_1: 88823063986703217
+      faction_baobab_cape_10: 2662871460901680115
+      faction_baobab_cape_11: 1554023667153184258
+      faction_baobab_cape_12: 4447574201992915845
+      faction_baobab_cape_13: -9222201460085351033
+      faction_baobab_cape_14: -750086018156225915
+      faction_baobab_cape_15: 3429920638212711532
+      faction_baobab_cape_16: -8791777362888800290
+      faction_baobab_cape_17: -1027425841631946988
+      faction_baobab_cape_18: -2529083208333937996
+      faction_baobab_cape_19: 5125745914571307411
+      faction_baobab_cape_2: 6064347321651563176
+      faction_baobab_cape_20: -2604459528885856894
+      faction_baobab_cape_21: 8873216939557798863
+      faction_baobab_cape_3: 2529946444077379431
+      faction_baobab_cape_4: -2336467087444413232
+      faction_baobab_cape_5: -2572068832797802837
+      faction_baobab_cape_6: -6975223723544439765
+      faction_baobab_cape_7: -836728614224438532
+      faction_baobab_cape_8: 951221886332143622
+      faction_baobab_cape_9: -4333517608551128305
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

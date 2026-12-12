@@ -1,0 +1,1560 @@
+fileFormatVersion: 2
+guid: 44270e08e909f554d82f40f82b076919
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2997284795454148525
+    second: faction_volcano_valley_0
+  - first:
+      213: 4324873219486622108
+    second: faction_volcano_valley_1
+  - first:
+      213: 1905576080143873894
+    second: faction_volcano_valley_2
+  - first:
+      213: -5035535976536301774
+    second: faction_volcano_valley_3
+  - first:
+      213: 5885073700713388915
+    second: faction_volcano_valley_4
+  - first:
+      213: -1440223976615286793
+    second: faction_volcano_valley_5
+  - first:
+      213: -7456081999670235562
+    second: faction_volcano_valley_6
+  - first:
+      213: 5919355414290427538
+    second: faction_volcano_valley_7
+  - first:
+      213: -7697878019936084011
+    second: faction_volcano_valley_8
+  - first:
+      213: -1629708350988726789
+    second: faction_volcano_valley_9
+  - first:
+      213: 6273705656889631167
+    second: faction_volcano_valley_10
+  - first:
+      213: -752407999619131509
+    second: faction_volcano_valley_11
+  - first:
+      213: -5824273200386464572
+    second: faction_volcano_valley_12
+  - first:
+      213: -2822854631810349629
+    second: faction_volcano_valley_13
+  - first:
+      213: -5433730628939871989
+    second: faction_volcano_valley_14
+  - first:
+      213: 1913517320599972620
+    second: faction_volcano_valley_15
+  - first:
+      213: 6192431494886427234
+    second: faction_volcano_valley_16
+  - first:
+      213: 2639365821430507344
+    second: faction_volcano_valley_17
+  - first:
+      213: -5568673884706825052
+    second: faction_volcano_valley_18
+  - first:
+      213: -2361246329931818980
+    second: faction_volcano_valley_19
+  - first:
+      213: -1983115267622978304
+    second: faction_volcano_valley_20
+  - first:
+      213: -3469996314414784474
+    second: faction_volcano_valley_21
+  - first:
+      213: 6355878526461466180
+    second: faction_volcano_valley_22
+  - first:
+      213: 2290495835053517519
+    second: faction_volcano_valley_23
+  - first:
+      213: 4505908358815041453
+    second: faction_volcano_valley_24
+  - first:
+      213: -4184445629198788923
+    second: faction_volcano_valley_25
+  - first:
+      213: 8877261418130066674
+    second: faction_volcano_valley_26
+  - first:
+      213: 3161728462239382446
+    second: faction_volcano_valley_27
+  - first:
+      213: -681576930369214740
+    second: faction_volcano_valley_28
+  - first:
+      213: 5760256297370880527
+    second: faction_volcano_valley_29
+  - first:
+      213: 2289692518652820374
+    second: faction_volcano_valley_30
+  - first:
+      213: 3421889357254071379
+    second: faction_volcano_valley_31
+  - first:
+      213: -3829608593588392693
+    second: faction_volcano_valley_32
+  - first:
+      213: -6592927762254909727
+    second: faction_volcano_valley_33
+  - first:
+      213: 3274642155407129480
+    second: faction_volcano_valley_34
+  - first:
+      213: -3895752476607840928
+    second: faction_volcano_valley_35
+  - first:
+      213: 7432263387228972435
+    second: faction_volcano_valley_36
+  - first:
+      213: 5923691279637401291
+    second: faction_volcano_valley_37
+  - first:
+      213: -7187182075577630617
+    second: faction_volcano_valley_38
+  - first:
+      213: -1230041928442903495
+    second: faction_volcano_valley_39
+  - first:
+      213: -6182509585645912016
+    second: faction_volcano_valley_40
+  - first:
+      213: 8816183452955803783
+    second: faction_volcano_valley_41
+  - first:
+      213: 1340744848125003507
+    second: faction_volcano_valley_42
+  - first:
+      213: -4064122963442598046
+    second: faction_volcano_valley_43
+  - first:
+      213: -2729271846931426263
+    second: faction_volcano_valley_44
+  - first:
+      213: -4864982582060842041
+    second: faction_volcano_valley_45
+  - first:
+      213: -1377341367576026307
+    second: faction_volcano_valley_46
+  - first:
+      213: -6273865272487337612
+    second: faction_volcano_valley_47
+  - first:
+      213: -3421594948426607669
+    second: faction_volcano_valley_48
+  - first:
+      213: -5937765329423326759
+    second: faction_volcano_valley_49
+  - first:
+      213: -9142040301851673478
+    second: faction_volcano_valley_50
+  - first:
+      213: 1026706630189282482
+    second: faction_volcano_valley_51
+  - first:
+      213: -7207470032886483106
+    second: faction_volcano_valley_52
+  - first:
+      213: -8499700110413795405
+    second: faction_volcano_valley_53
+  - first:
+      213: 363015512121285484
+    second: faction_volcano_valley_54
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_volcano_valley_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 957
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf49b324ae789920800000000000000
+      internalID: 2997284795454148525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_1
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 1008
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91a91a6749050c30800000000000000
+      internalID: 4324873219486622108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_2
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 1014
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 667f4754957f17a10800000000000000
+      internalID: 1905576080143873894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_3
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 1011
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23f9ad075be2e1ab0800000000000000
+      internalID: -5035535976536301774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_4
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 1008
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37bd300b95bfba150800000000000000
+      internalID: 5885073700713388915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_5
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 996
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f768d48ceb430ce0800000000000000
+      internalID: -1440223976615286793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 150
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65ea871ececa68890800000000000000
+      internalID: -7456081999670235562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_7
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 158
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29ee0102366c52250800000000000000
+      internalID: 5919355414290427538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_8
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 159
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5df1c69d9b4ab2590800000000000000
+      internalID: -7697878019936084011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_9
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 151
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd44dba3ec1269e0800000000000000
+      internalID: -1629708350988726789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 139
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb1e3403e0ea01750800000000000000
+      internalID: 6273705656889631167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_11
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 152
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b871a8829e8ee85f0800000000000000
+      internalID: -752407999619131509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 134
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c42320f1660c2fa0800000000000000
+      internalID: -5824273200386464572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_13
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 144
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c5c0622ba433d8d0800000000000000
+      internalID: -2822854631810349629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_14
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 142
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0901e838c28794b0800000000000000
+      internalID: -5433730628939871989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_15
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 137
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0b2be56ddd2e8a10800000000000000
+      internalID: 1913517320599972620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_16
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 126
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26a85acb2afefe550800000000000000
+      internalID: 6192431494886427234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_17
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 136
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0572caa0b39e0a420800000000000000
+      internalID: 2639365821430507344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 114
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ac1e002b9818b2b0800000000000000
+      internalID: -5568673884706825052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_19
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 113
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c18183d29fa2b3fd0800000000000000
+      internalID: -2361246329931818980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_20
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 122
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00dbdaccb2f8a74e0800000000000000
+      internalID: -1983115267622978304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_21
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 116
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6206463acb818dfc0800000000000000
+      internalID: -3469996314414784474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446d44d48dd943850800000000000000
+      internalID: 6355878526461466180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_23
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 108
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fca60ef83d979cf10800000000000000
+      internalID: 2290495835053517519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_24
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 101
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da742ad67c3388e30800000000000000
+      internalID: 4505908358815041453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_25
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 109
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c69ba1dedcdde5c0800000000000000
+      internalID: -4184445629198788923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_26
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 104
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fc4cedd93e523b70800000000000000
+      internalID: 8877261418130066674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_27
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 100
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab350ce847b0eb20800000000000000
+      internalID: 3161728462239382446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_28
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 94
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce6ed3a946d8a86f0800000000000000
+      internalID: -681576930369214740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_29
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 95
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a8ff3559a80ff40800000000000000
+      internalID: 5760256297370880527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_30
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 97
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69bbb23e63f96cf10800000000000000
+      internalID: 2289692518652820374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_31
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 94
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35491df8d3efc7f20800000000000000
+      internalID: 3421889357254071379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_32
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 89
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0d6166364f7adac0800000000000000
+      internalID: -3829608593588392693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_33
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 68
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee2cfc81273184a0800000000000000
+      internalID: -6592927762254909727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_34
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 75
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88bbf87c0bdd17d20800000000000000
+      internalID: 3274642155407129480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_35
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 68
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06df0fa53c18fe9c0800000000000000
+      internalID: -3895752476607840928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_36
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 69
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 395ace04c24b42760800000000000000
+      internalID: 7432263387228972435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_37
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 58
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcecdd175dd253250800000000000000
+      internalID: 5923691279637401291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_38
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 62
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76004294bfff14c90800000000000000
+      internalID: -7187182075577630617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_39
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 60
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 934035412630eeee0800000000000000
+      internalID: -1230041928442903495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_40
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 55
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 030c027c940533aa0800000000000000
+      internalID: -6182509585645912016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_41
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 60
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7808b1ce320695a70800000000000000
+      internalID: 8816183452955803783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_42
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 53
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f60de6f5584b9210800000000000000
+      internalID: 1340744848125003507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_43
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 59
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ffe7882b55997c0800000000000000
+      internalID: -4064122963442598046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_44
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 63
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9249d2c27bdaf1ad0800000000000000
+      internalID: -2729271846931426263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_45
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 51
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c30dcd0e1c1c7cb0800000000000000
+      internalID: -4864982582060842041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_46
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 42
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d332e2bd253b2ece0800000000000000
+      internalID: -1377341367576026307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_47
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 34
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 471abb866c0cee8a0800000000000000
+      internalID: -6273865272487337612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_48
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 42
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc3d2c5d58d0480d0800000000000000
+      internalID: -3421594948426607669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_49
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 37
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d1a71c74e1d89da0800000000000000
+      internalID: -5937765329423326759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_50
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 29
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c73d538c2f02180800000000000000
+      internalID: -9142040301851673478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_51
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 32
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b478fc8d389f3e00800000000000000
+      internalID: 1026706630189282482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_52
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 16
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e573780213ce9fb90800000000000000
+      internalID: -7207470032886483106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_53
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bfef6d68cffa0a80800000000000000
+      internalID: -8499700110413795405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_volcano_valley_54
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 4
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b12f75fa0b90500800000000000000
+      internalID: 363015512121285484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_volcano_valley_0: 2997284795454148525
+      faction_volcano_valley_1: 4324873219486622108
+      faction_volcano_valley_10: 6273705656889631167
+      faction_volcano_valley_11: -752407999619131509
+      faction_volcano_valley_12: -5824273200386464572
+      faction_volcano_valley_13: -2822854631810349629
+      faction_volcano_valley_14: -5433730628939871989
+      faction_volcano_valley_15: 1913517320599972620
+      faction_volcano_valley_16: 6192431494886427234
+      faction_volcano_valley_17: 2639365821430507344
+      faction_volcano_valley_18: -5568673884706825052
+      faction_volcano_valley_19: -2361246329931818980
+      faction_volcano_valley_2: 1905576080143873894
+      faction_volcano_valley_20: -1983115267622978304
+      faction_volcano_valley_21: -3469996314414784474
+      faction_volcano_valley_22: 6355878526461466180
+      faction_volcano_valley_23: 2290495835053517519
+      faction_volcano_valley_24: 4505908358815041453
+      faction_volcano_valley_25: -4184445629198788923
+      faction_volcano_valley_26: 8877261418130066674
+      faction_volcano_valley_27: 3161728462239382446
+      faction_volcano_valley_28: -681576930369214740
+      faction_volcano_valley_29: 5760256297370880527
+      faction_volcano_valley_3: -5035535976536301774
+      faction_volcano_valley_30: 2289692518652820374
+      faction_volcano_valley_31: 3421889357254071379
+      faction_volcano_valley_32: -3829608593588392693
+      faction_volcano_valley_33: -6592927762254909727
+      faction_volcano_valley_34: 3274642155407129480
+      faction_volcano_valley_35: -3895752476607840928
+      faction_volcano_valley_36: 7432263387228972435
+      faction_volcano_valley_37: 5923691279637401291
+      faction_volcano_valley_38: -7187182075577630617
+      faction_volcano_valley_39: -1230041928442903495
+      faction_volcano_valley_4: 5885073700713388915
+      faction_volcano_valley_40: -6182509585645912016
+      faction_volcano_valley_41: 8816183452955803783
+      faction_volcano_valley_42: 1340744848125003507
+      faction_volcano_valley_43: -4064122963442598046
+      faction_volcano_valley_44: -2729271846931426263
+      faction_volcano_valley_45: -4864982582060842041
+      faction_volcano_valley_46: -1377341367576026307
+      faction_volcano_valley_47: -6273865272487337612
+      faction_volcano_valley_48: -3421594948426607669
+      faction_volcano_valley_49: -5937765329423326759
+      faction_volcano_valley_5: -1440223976615286793
+      faction_volcano_valley_50: -9142040301851673478
+      faction_volcano_valley_51: 1026706630189282482
+      faction_volcano_valley_52: -7207470032886483106
+      faction_volcano_valley_53: -8499700110413795405
+      faction_volcano_valley_54: 363015512121285484
+      faction_volcano_valley_6: -7456081999670235562
+      faction_volcano_valley_7: 5919355414290427538
+      faction_volcano_valley_8: -7697878019936084011
+      faction_volcano_valley_9: -1629708350988726789
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

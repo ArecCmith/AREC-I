@@ -1,0 +1,1482 @@
+fileFormatVersion: 2
+guid: 20a75f0325b430748bc9c3079d927e52
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9182791996191142929
+    second: faction_emerald_docks_0
+  - first:
+      213: 7288776094253101355
+    second: faction_emerald_docks_1
+  - first:
+      213: -4277409060329981773
+    second: faction_emerald_docks_2
+  - first:
+      213: 7439499835602511929
+    second: faction_emerald_docks_3
+  - first:
+      213: -8283991294469100130
+    second: faction_emerald_docks_4
+  - first:
+      213: 839917119659875853
+    second: faction_emerald_docks_5
+  - first:
+      213: -8768512032846713070
+    second: faction_emerald_docks_6
+  - first:
+      213: 3707380244240048800
+    second: faction_emerald_docks_7
+  - first:
+      213: 70328608183360298
+    second: faction_emerald_docks_8
+  - first:
+      213: 7720716680362659592
+    second: faction_emerald_docks_9
+  - first:
+      213: -2105120099648645241
+    second: faction_emerald_docks_10
+  - first:
+      213: 7870993378238246790
+    second: faction_emerald_docks_11
+  - first:
+      213: 5565823869567214856
+    second: faction_emerald_docks_12
+  - first:
+      213: 3202182220176207611
+    second: faction_emerald_docks_13
+  - first:
+      213: -1258244973687962761
+    second: faction_emerald_docks_14
+  - first:
+      213: 2651062154684076881
+    second: faction_emerald_docks_15
+  - first:
+      213: 8468868804666694679
+    second: faction_emerald_docks_16
+  - first:
+      213: 1391618072216201139
+    second: faction_emerald_docks_17
+  - first:
+      213: -2247726934350528076
+    second: faction_emerald_docks_18
+  - first:
+      213: -4303613631010146335
+    second: faction_emerald_docks_19
+  - first:
+      213: -6510321256113425531
+    second: faction_emerald_docks_20
+  - first:
+      213: -610463123446150703
+    second: faction_emerald_docks_21
+  - first:
+      213: -6345827313419091656
+    second: faction_emerald_docks_22
+  - first:
+      213: -5239150866385210080
+    second: faction_emerald_docks_23
+  - first:
+      213: 3458855958348988276
+    second: faction_emerald_docks_24
+  - first:
+      213: 4855856119567892921
+    second: faction_emerald_docks_25
+  - first:
+      213: 8240178933256588580
+    second: faction_emerald_docks_26
+  - first:
+      213: -4507291617192637942
+    second: faction_emerald_docks_27
+  - first:
+      213: -7695571930536505252
+    second: faction_emerald_docks_28
+  - first:
+      213: -8328847756583779247
+    second: faction_emerald_docks_29
+  - first:
+      213: 8031580164770857437
+    second: faction_emerald_docks_30
+  - first:
+      213: 335988453167797275
+    second: faction_emerald_docks_31
+  - first:
+      213: 810154763278204013
+    second: faction_emerald_docks_32
+  - first:
+      213: -2364149888961865521
+    second: faction_emerald_docks_33
+  - first:
+      213: 6108264270840526869
+    second: faction_emerald_docks_34
+  - first:
+      213: -6571307791315770437
+    second: faction_emerald_docks_35
+  - first:
+      213: -1116469258847641471
+    second: faction_emerald_docks_36
+  - first:
+      213: -4602920705075671998
+    second: faction_emerald_docks_37
+  - first:
+      213: -6505971939251806502
+    second: faction_emerald_docks_38
+  - first:
+      213: -6719929565098471910
+    second: faction_emerald_docks_39
+  - first:
+      213: 5452228350171944613
+    second: faction_emerald_docks_40
+  - first:
+      213: 4568524604610680105
+    second: faction_emerald_docks_41
+  - first:
+      213: 3166111542207182967
+    second: faction_emerald_docks_42
+  - first:
+      213: -5258954667258911353
+    second: faction_emerald_docks_43
+  - first:
+      213: 6748507098075991446
+    second: faction_emerald_docks_44
+  - first:
+      213: -7073545938100415773
+    second: faction_emerald_docks_45
+  - first:
+      213: 2937581662284877516
+    second: faction_emerald_docks_46
+  - first:
+      213: -2802582705601430462
+    second: faction_emerald_docks_47
+  - first:
+      213: 7623541599799697074
+    second: faction_emerald_docks_48
+  - first:
+      213: 4781381176057077255
+    second: faction_emerald_docks_49
+  - first:
+      213: 1362464316766146192
+    second: faction_emerald_docks_50
+  - first:
+      213: 6400092149663589634
+    second: faction_emerald_docks_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_emerald_docks_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb0abcf45b209080800000000000000
+      internalID: -9182791996191142929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 932
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b21b0597d3fe62560800000000000000
+      internalID: 7288776094253101355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 194
+        width: 5
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b87eff4f1793a4c0800000000000000
+      internalID: -4277409060329981773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 179
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9382aaf2fa96e3760800000000000000
+      internalID: 7439499835602511929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_4
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 198
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9dadb2eec9590d80800000000000000
+      internalID: -8283991294469100130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_5
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 193
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0e98169b2cf7ab00800000000000000
+      internalID: 839917119659875853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 178
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21fee6183ccff4680800000000000000
+      internalID: -8768512032846713070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_7
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 180
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a2aa3980b2437330800000000000000
+      internalID: 3707380244240048800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_8
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 178
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b115c1f7bd9f000800000000000000
+      internalID: 70328608183360298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 103
+        width: 50
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80f03782aee752b60800000000000000
+      internalID: 7720716680362659592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_10
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 145
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78758ea3c6c19c2e0800000000000000
+      internalID: -2105120099648645241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_11
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 130
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68fa75376c26b3d60800000000000000
+      internalID: 7870993378238246790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_12
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 129
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805a1f30257cd3d40800000000000000
+      internalID: 5565823869567214856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_13
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 115
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfeacab63cf607c20800000000000000
+      internalID: 3202182220176207611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_14
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 106
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77388e6ecd0d98ee0800000000000000
+      internalID: -1258244973687962761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_15
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 114
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1531d67dbf67ac420800000000000000
+      internalID: 2651062154684076881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 81
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71c9b8fce47778570800000000000000
+      internalID: 8468868804666694679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_17
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 95
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b7e5797345005310800000000000000
+      internalID: 1391618072216201139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_18
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 92
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b185fd13487ec0e0800000000000000
+      internalID: -2247726934350528076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_19
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 95
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e77c11443e7644c0800000000000000
+      internalID: -4303613631010146335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_20
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 90
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5833fab8f41b6a5a0800000000000000
+      internalID: -6510321256113425531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_21
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 91
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d9448a06033787f0800000000000000
+      internalID: -610463123446150703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_22
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 96
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8310fa91ea71fe7a0800000000000000
+      internalID: -6345827313419091656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_23
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 79
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 025fd649b0cca47b0800000000000000
+      internalID: -5239150866385210080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_24
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 62
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47f72a61b23500030800000000000000
+      internalID: 3458855958348988276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_25
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 82
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1404fc967736340800000000000000
+      internalID: 4855856119567892921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_26
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 78
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42d8a6ad41ffa5270800000000000000
+      internalID: 8240178933256588580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_27
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0a0322a722e271c0800000000000000
+      internalID: -4507291617192637942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_28
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 83
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5097e02a16d33590800000000000000
+      internalID: -7695571930536505252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 62
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 154c380f71df96c80800000000000000
+      internalID: -8328847756583779247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_30
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 76
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd18d325b97e57f60800000000000000
+      internalID: 8031580164770857437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_31
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 71
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1413bfc7bba9a400800000000000000
+      internalID: 335988453167797275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_32
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 73
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6cb94ef67f3e3b00800000000000000
+      internalID: 810154763278204013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_33
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 66
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc816a8a33ad03fd0800000000000000
+      internalID: -2364149888961865521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_34
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 64
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 518f8a9cdf9e4c450800000000000000
+      internalID: 6108264270840526869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_35
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 67
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb3eddc41660ec4a0800000000000000
+      internalID: -6571307791315770437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_36
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 57
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1802eb7df118180f0800000000000000
+      internalID: -1116469258847641471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_37
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 52
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c8cac81042f10c0800000000000000
+      internalID: -4602920705075671998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_38
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 50
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ade9c3acdf426b5a0800000000000000
+      internalID: -6505971939251806502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_39
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 48
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1e09ac0aa30eb2a0800000000000000
+      internalID: -6719929565098471910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_40
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 48
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6105e1cc43aab40800000000000000
+      internalID: 5452228350171944613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_41
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 43
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 925937d3ce8a66f30800000000000000
+      internalID: 4568524604610680105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_42
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 45
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778f5804ca940fb20800000000000000
+      internalID: 3166111542207182967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_43
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 47
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7856620e7907407b0800000000000000
+      internalID: -5258954667258911353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_44
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 42
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d8509537387ad50800000000000000
+      internalID: 6748507098075991446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_45
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 47
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e21e115277b5dd90800000000000000
+      internalID: -7073545938100415773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_46
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 32
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cce013735f264c820800000000000000
+      internalID: 2937581662284877516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_47
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 39
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c39f2c0e93b19d0800000000000000
+      internalID: -2802582705601430462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_48
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 28
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2be597a91b24cc960800000000000000
+      internalID: 7623541599799697074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_49
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 34
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70e1f96c8d0ea5240800000000000000
+      internalID: 4781381176057077255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_50
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 3
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09ecdf3d31278e210800000000000000
+      internalID: 1362464316766146192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_emerald_docks_51
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 4
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 205e676a6e1b1d850800000000000000
+      internalID: 6400092149663589634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_emerald_docks_0: -9182791996191142929
+      faction_emerald_docks_1: 7288776094253101355
+      faction_emerald_docks_10: -2105120099648645241
+      faction_emerald_docks_11: 7870993378238246790
+      faction_emerald_docks_12: 5565823869567214856
+      faction_emerald_docks_13: 3202182220176207611
+      faction_emerald_docks_14: -1258244973687962761
+      faction_emerald_docks_15: 2651062154684076881
+      faction_emerald_docks_16: 8468868804666694679
+      faction_emerald_docks_17: 1391618072216201139
+      faction_emerald_docks_18: -2247726934350528076
+      faction_emerald_docks_19: -4303613631010146335
+      faction_emerald_docks_2: -4277409060329981773
+      faction_emerald_docks_20: -6510321256113425531
+      faction_emerald_docks_21: -610463123446150703
+      faction_emerald_docks_22: -6345827313419091656
+      faction_emerald_docks_23: -5239150866385210080
+      faction_emerald_docks_24: 3458855958348988276
+      faction_emerald_docks_25: 4855856119567892921
+      faction_emerald_docks_26: 8240178933256588580
+      faction_emerald_docks_27: -4507291617192637942
+      faction_emerald_docks_28: -7695571930536505252
+      faction_emerald_docks_29: -8328847756583779247
+      faction_emerald_docks_3: 7439499835602511929
+      faction_emerald_docks_30: 8031580164770857437
+      faction_emerald_docks_31: 335988453167797275
+      faction_emerald_docks_32: 810154763278204013
+      faction_emerald_docks_33: -2364149888961865521
+      faction_emerald_docks_34: 6108264270840526869
+      faction_emerald_docks_35: -6571307791315770437
+      faction_emerald_docks_36: -1116469258847641471
+      faction_emerald_docks_37: -4602920705075671998
+      faction_emerald_docks_38: -6505971939251806502
+      faction_emerald_docks_39: -6719929565098471910
+      faction_emerald_docks_4: -8283991294469100130
+      faction_emerald_docks_40: 5452228350171944613
+      faction_emerald_docks_41: 4568524604610680105
+      faction_emerald_docks_42: 3166111542207182967
+      faction_emerald_docks_43: -5258954667258911353
+      faction_emerald_docks_44: 6748507098075991446
+      faction_emerald_docks_45: -7073545938100415773
+      faction_emerald_docks_46: 2937581662284877516
+      faction_emerald_docks_47: -2802582705601430462
+      faction_emerald_docks_48: 7623541599799697074
+      faction_emerald_docks_49: 4781381176057077255
+      faction_emerald_docks_5: 839917119659875853
+      faction_emerald_docks_50: 1362464316766146192
+      faction_emerald_docks_51: 6400092149663589634
+      faction_emerald_docks_6: -8768512032846713070
+      faction_emerald_docks_7: 3707380244240048800
+      faction_emerald_docks_8: 70328608183360298
+      faction_emerald_docks_9: 7720716680362659592
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

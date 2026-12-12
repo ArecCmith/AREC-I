@@ -1,0 +1,520 @@
+fileFormatVersion: 2
+guid: 9520bc598832cba41b1cb7944896ba7b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3363479737593366449
+    second: faction_potomac_raccoons_0
+  - first:
+      213: -754666469258662179
+    second: faction_potomac_raccoons_1
+  - first:
+      213: -1622935455582779986
+    second: faction_potomac_raccoons_2
+  - first:
+      213: -3900621894818292543
+    second: faction_potomac_raccoons_3
+  - first:
+      213: 3333084128069366781
+    second: faction_potomac_raccoons_4
+  - first:
+      213: 3403226411092248968
+    second: faction_potomac_raccoons_5
+  - first:
+      213: 6565146025280637922
+    second: faction_potomac_raccoons_6
+  - first:
+      213: -6147379222767547954
+    second: faction_potomac_raccoons_7
+  - first:
+      213: 1336808620271913689
+    second: faction_potomac_raccoons_8
+  - first:
+      213: 9127932071831834422
+    second: faction_potomac_raccoons_9
+  - first:
+      213: -7769289687311308929
+    second: faction_potomac_raccoons_10
+  - first:
+      213: -5291877405885254738
+    second: faction_potomac_raccoons_11
+  - first:
+      213: -7635253950713722579
+    second: faction_potomac_raccoons_12
+  - first:
+      213: 4644322993440575994
+    second: faction_potomac_raccoons_13
+  - first:
+      213: -5897295410436528275
+    second: faction_potomac_raccoons_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 10
+        width: 1023
+        height: 1014
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f48f587cff48251d0800000000000000
+      internalID: -3363479737593366449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_1
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1006
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde60f738d2e685f0800000000000000
+      internalID: -754666469258662179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_2
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 1006
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea50a944dcc2a79e0800000000000000
+      internalID: -1622935455582779986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_3
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 1018
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cc9e349d053ed9c0800000000000000
+      internalID: -3900621894818292543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_4
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 1010
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df33114ea5e714e20800000000000000
+      internalID: 3333084128069366781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_5
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 1008
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889816bc360ba3f20800000000000000
+      internalID: 3403226411092248968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_6
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 1012
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eb8b6fb6851c1b50800000000000000
+      internalID: 6565146025280637922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_7
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 1017
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec9c257ca2f10baa0800000000000000
+      internalID: -6147379222767547954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_8
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 1013
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9daccff7b5c4d8210800000000000000
+      internalID: 1336808620271913689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_9
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 1007
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f8e638bddecae70800000000000000
+      internalID: 9127932071831834422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_10
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 1010
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7724be5130fd2490800000000000000
+      internalID: -7769289687311308929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_11
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 1009
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea33b4379897f86b0800000000000000
+      internalID: -5291877405885254738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 500
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d298fc13cf02a0690800000000000000
+      internalID: -7635253950713722579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 488
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af15436e723f37040800000000000000
+      internalID: 4644322993440575994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_potomac_raccoons_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 468
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d67a365c119982ea0800000000000000
+      internalID: -5897295410436528275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_potomac_raccoons_0: -3363479737593366449
+      faction_potomac_raccoons_1: -754666469258662179
+      faction_potomac_raccoons_10: -7769289687311308929
+      faction_potomac_raccoons_11: -5291877405885254738
+      faction_potomac_raccoons_12: -7635253950713722579
+      faction_potomac_raccoons_13: 4644322993440575994
+      faction_potomac_raccoons_14: -5897295410436528275
+      faction_potomac_raccoons_2: -1622935455582779986
+      faction_potomac_raccoons_3: -3900621894818292543
+      faction_potomac_raccoons_4: 3333084128069366781
+      faction_potomac_raccoons_5: 3403226411092248968
+      faction_potomac_raccoons_6: 6565146025280637922
+      faction_potomac_raccoons_7: -6147379222767547954
+      faction_potomac_raccoons_8: 1336808620271913689
+      faction_potomac_raccoons_9: 9127932071831834422
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

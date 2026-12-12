@@ -1,0 +1,1066 @@
+fileFormatVersion: 2
+guid: 3d8584eb8035f19408c95f4cb733008c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2891531141175769056
+    second: faction_giant_palace_0
+  - first:
+      213: 7014900120117045175
+    second: faction_giant_palace_1
+  - first:
+      213: -5165222009928877927
+    second: faction_giant_palace_2
+  - first:
+      213: -8301819826310506989
+    second: faction_giant_palace_3
+  - first:
+      213: 1570509339812918575
+    second: faction_giant_palace_4
+  - first:
+      213: -335646804941664025
+    second: faction_giant_palace_5
+  - first:
+      213: 4661572779629771378
+    second: faction_giant_palace_6
+  - first:
+      213: -5826587171420501987
+    second: faction_giant_palace_7
+  - first:
+      213: 6773055448005333215
+    second: faction_giant_palace_8
+  - first:
+      213: 4170954097690046454
+    second: faction_giant_palace_9
+  - first:
+      213: -5818820681154748437
+    second: faction_giant_palace_10
+  - first:
+      213: 7433991248494737278
+    second: faction_giant_palace_11
+  - first:
+      213: 1722765317878048615
+    second: faction_giant_palace_12
+  - first:
+      213: -917657934820369511
+    second: faction_giant_palace_13
+  - first:
+      213: 9054828050959638652
+    second: faction_giant_palace_14
+  - first:
+      213: -982300877742915491
+    second: faction_giant_palace_15
+  - first:
+      213: -8833639428134740473
+    second: faction_giant_palace_16
+  - first:
+      213: 4868177802367511276
+    second: faction_giant_palace_17
+  - first:
+      213: 5536604187568991722
+    second: faction_giant_palace_18
+  - first:
+      213: 7105925422342783011
+    second: faction_giant_palace_19
+  - first:
+      213: 5196247052742516477
+    second: faction_giant_palace_20
+  - first:
+      213: -1334706838450516114
+    second: faction_giant_palace_21
+  - first:
+      213: -355996438010246416
+    second: faction_giant_palace_22
+  - first:
+      213: -8745342799868901124
+    second: faction_giant_palace_23
+  - first:
+      213: -3491397255192437920
+    second: faction_giant_palace_24
+  - first:
+      213: -3042583172742580397
+    second: faction_giant_palace_25
+  - first:
+      213: 1957425798147476219
+    second: faction_giant_palace_26
+  - first:
+      213: 8635204186839678021
+    second: faction_giant_palace_27
+  - first:
+      213: -7243761035306047988
+    second: faction_giant_palace_28
+  - first:
+      213: -4845159337264349942
+    second: faction_giant_palace_29
+  - first:
+      213: 719618258479845778
+    second: faction_giant_palace_30
+  - first:
+      213: -8764128899098515786
+    second: faction_giant_palace_31
+  - first:
+      213: -5781816887528110960
+    second: faction_giant_palace_32
+  - first:
+      213: -8963098176356546079
+    second: faction_giant_palace_33
+  - first:
+      213: -4557732340273676308
+    second: faction_giant_palace_34
+  - first:
+      213: -5528931465179125981
+    second: faction_giant_palace_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_giant_palace_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0280d314fb73fd7d0800000000000000
+      internalID: -2891531141175769056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 542
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b7eb622e7ee95160800000000000000
+      internalID: 7014900120117045175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_2
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 545
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 998f820d2f17158b0800000000000000
+      internalID: -5165222009928877927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 535
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31697775ad20acc80800000000000000
+      internalID: -8301819826310506989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 518
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f257bf37ce19bc510800000000000000
+      internalID: 1570509339812918575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_5
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 524
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e0157d520b875bf0800000000000000
+      internalID: -335646804941664025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_6
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 514
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27a7678bebb31b040800000000000000
+      internalID: 4661572779629771378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 514
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1802a296ddc32fa0800000000000000
+      internalID: -5826587171420501987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_8
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 506
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd0d1667b0abefd50800000000000000
+      internalID: 6773055448005333215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 499
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff664737a432e930800000000000000
+      internalID: 4170954097690046454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_10
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 495
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bef13108b656f3fa0800000000000000
+      internalID: -5818820681154748437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 479
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7734ed47a7da2760800000000000000
+      internalID: 7433991248494737278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 486
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767eb73dded78e710800000000000000
+      internalID: 1722765317878048615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 459
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b96b168f2d343f0800000000000000
+      internalID: -917657934820369511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_14
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 456
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7021b7432639ad70800000000000000
+      internalID: 9054828050959638652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d50449f5e8a2e52f0800000000000000
+      internalID: -982300877742915491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_16
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 447
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ed4242ebb986580800000000000000
+      internalID: -8833639428134740473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_17
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 434
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceaae852bed3f8340800000000000000
+      internalID: 4868177802367511276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_18
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 32
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aed6df5ac28f5dc40800000000000000
+      internalID: 5536604187568991722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_19
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 21
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 320c827d5815d9260800000000000000
+      internalID: 7105925422342783011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 24
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe53efd927cc1840800000000000000
+      internalID: 5196247052742516477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 38
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6f4fd6b33b2a7de0800000000000000
+      internalID: -1334706838450516114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_22
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 9
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fa4813302f3f0bf0800000000000000
+      internalID: -355996438010246416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_23
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 2
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf84bceee0d42a680800000000000000
+      internalID: -8745342799868901124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_24
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 5
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b1b72d1b01c8fc0800000000000000
+      internalID: -3491397255192437920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_25
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 5
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 357f81589b296c5d0800000000000000
+      internalID: -3042583172742580397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_26
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 0
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfa04cc746c2a2b10800000000000000
+      internalID: 1957425798147476219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_27
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 0
+        width: 33
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54c7b87e47866d770800000000000000
+      internalID: 8635204186839678021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_28
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 8
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0664cca7bdf87b90800000000000000
+      internalID: -7243761035306047988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_29
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 8
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0df036e04982ccb0800000000000000
+      internalID: -4845159337264349942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_30
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 11
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 291939e4ef89cf900800000000000000
+      internalID: 719618258479845778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_31
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 0
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b66f7b533f8f5680800000000000000
+      internalID: -8764128899098515786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_32
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 2
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09448869c2cd2cfa0800000000000000
+      internalID: -5781816887528110960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_33
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 3
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e9015772bdac9380800000000000000
+      internalID: -8963098176356546079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_34
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 0
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cef7dac959eafb0c0800000000000000
+      internalID: -4557732340273676308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_giant_palace_35
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 0
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327a48e302a4543b0800000000000000
+      internalID: -5528931465179125981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_giant_palace_0: -2891531141175769056
+      faction_giant_palace_1: 7014900120117045175
+      faction_giant_palace_10: -5818820681154748437
+      faction_giant_palace_11: 7433991248494737278
+      faction_giant_palace_12: 1722765317878048615
+      faction_giant_palace_13: -917657934820369511
+      faction_giant_palace_14: 9054828050959638652
+      faction_giant_palace_15: -982300877742915491
+      faction_giant_palace_16: -8833639428134740473
+      faction_giant_palace_17: 4868177802367511276
+      faction_giant_palace_18: 5536604187568991722
+      faction_giant_palace_19: 7105925422342783011
+      faction_giant_palace_2: -5165222009928877927
+      faction_giant_palace_20: 5196247052742516477
+      faction_giant_palace_21: -1334706838450516114
+      faction_giant_palace_22: -355996438010246416
+      faction_giant_palace_23: -8745342799868901124
+      faction_giant_palace_24: -3491397255192437920
+      faction_giant_palace_25: -3042583172742580397
+      faction_giant_palace_26: 1957425798147476219
+      faction_giant_palace_27: 8635204186839678021
+      faction_giant_palace_28: -7243761035306047988
+      faction_giant_palace_29: -4845159337264349942
+      faction_giant_palace_3: -8301819826310506989
+      faction_giant_palace_30: 719618258479845778
+      faction_giant_palace_31: -8764128899098515786
+      faction_giant_palace_32: -5781816887528110960
+      faction_giant_palace_33: -8963098176356546079
+      faction_giant_palace_34: -4557732340273676308
+      faction_giant_palace_35: -5528931465179125981
+      faction_giant_palace_4: 1570509339812918575
+      faction_giant_palace_5: -335646804941664025
+      faction_giant_palace_6: 4661572779629771378
+      faction_giant_palace_7: -5826587171420501987
+      faction_giant_palace_8: 6773055448005333215
+      faction_giant_palace_9: 4170954097690046454
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

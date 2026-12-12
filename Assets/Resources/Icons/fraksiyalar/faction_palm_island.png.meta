@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: e1eb708ca56dc2c489ccbb953cfc9dd0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1561079443384292451
+    second: faction_palm_island_0
+  - first:
+      213: 4038579854151533049
+    second: faction_palm_island_1
+  - first:
+      213: 8532947363046766918
+    second: faction_palm_island_2
+  - first:
+      213: -5045236408560753871
+    second: faction_palm_island_3
+  - first:
+      213: 4630280024662849574
+    second: faction_palm_island_4
+  - first:
+      213: -3487696504045063924
+    second: faction_palm_island_5
+  - first:
+      213: 6305364412881561284
+    second: faction_palm_island_6
+  - first:
+      213: -142767587241991399
+    second: faction_palm_island_7
+  - first:
+      213: 7362273203259665442
+    second: faction_palm_island_8
+  - first:
+      213: -8199633233932428946
+    second: faction_palm_island_9
+  - first:
+      213: -8422303819366765599
+    second: faction_palm_island_10
+  - first:
+      213: 4863782857242736518
+    second: faction_palm_island_11
+  - first:
+      213: 2469427869975068199
+    second: faction_palm_island_12
+  - first:
+      213: -81226705175749246
+    second: faction_palm_island_13
+  - first:
+      213: 7129468220948175678
+    second: faction_palm_island_14
+  - first:
+      213: 8853195174939126670
+    second: faction_palm_island_15
+  - first:
+      213: 5788792786680835348
+    second: faction_palm_island_16
+  - first:
+      213: 6017053248448424644
+    second: faction_palm_island_17
+  - first:
+      213: -4357335542993543032
+    second: faction_palm_island_18
+  - first:
+      213: -4040383280970414441
+    second: faction_palm_island_19
+  - first:
+      213: 941795189967659280
+    second: faction_palm_island_20
+  - first:
+      213: -7490627365833541176
+    second: faction_palm_island_21
+  - first:
+      213: -266978110958866313
+    second: faction_palm_island_22
+  - first:
+      213: 3290502364592250022
+    second: faction_palm_island_23
+  - first:
+      213: 2199103282770872083
+    second: faction_palm_island_24
+  - first:
+      213: -8137839444469515141
+    second: faction_palm_island_25
+  - first:
+      213: -3829807886114391399
+    second: faction_palm_island_26
+  - first:
+      213: -5247391811717578972
+    second: faction_palm_island_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_palm_island_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 364d5199b711aa510800000000000000
+      internalID: 1561079443384292451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_1
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 1016
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f140c3eafaeb0830800000000000000
+      internalID: 4038579854151533049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_2
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 1018
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 649328dca6e1b6670800000000000000
+      internalID: 8532947363046766918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_3
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 1017
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1336edb9738bbf9b0800000000000000
+      internalID: -5045236408560753871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_4
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 1001
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 628bd90762f024040800000000000000
+      internalID: 4630280024662849574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_5
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 1005
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c01b5081286399fc0800000000000000
+      internalID: -3487696504045063924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_6
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1006
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c6e139b687218750800000000000000
+      internalID: 6305364412881561284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_7
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 1005
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9136005c2a9c40ef0800000000000000
+      internalID: -142767587241991399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_8
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 1011
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22c6baba87c0c2660800000000000000
+      internalID: 7362273203259665442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_9
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 1001
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6958fa640d053e80800000000000000
+      internalID: -8199633233932428946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_10
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 1000
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eb6a30bc47fd1b80800000000000000
+      internalID: -8422303819366765599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_11
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 523
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 687769e3db0af7340800000000000000
+      internalID: 4863782857242736518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_12
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 486
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e305c609b254220800000000000000
+      internalID: 2469427869975068199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_13
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 457
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d59b3fdbc6fdef0800000000000000
+      internalID: -81226705175749246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_14
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 460
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b5d0bc295f0f260800000000000000
+      internalID: 7129468220948175678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_15
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 448
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8be279fa1edcda70800000000000000
+      internalID: 8853195174939126670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_16
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 440
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d64708e5ce55050800000000000000
+      internalID: 5788792786680835348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_17
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 238
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cae06cbc0ed08350800000000000000
+      internalID: 6017053248448424644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_18
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 245
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 880afa8e862a783c0800000000000000
+      internalID: -4357335542993543032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_19
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 228
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796c45510dcade7c0800000000000000
+      internalID: -4040383280970414441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_20
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 229
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 011a1354cbde11d00800000000000000
+      internalID: 941795189967659280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 202
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c9fbaa0912fb0890800000000000000
+      internalID: -7490627365833541176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 193
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 770fd7592d08b4cf0800000000000000
+      internalID: -266978110958866313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_23
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 197
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac9a1e77763aad20800000000000000
+      internalID: 3290502364592250022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_24
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 191
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31704f9c8c8c48e10800000000000000
+      internalID: 2199103282770872083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_25
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 179
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c7b313426901f80800000000000000
+      internalID: -8137839444469515141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 163
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99a792ec40ac9dac0800000000000000
+      internalID: -3829807886114391399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_island_27
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 65
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42fb749f2f48d27b0800000000000000
+      internalID: -5247391811717578972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_palm_island_0: 1561079443384292451
+      faction_palm_island_1: 4038579854151533049
+      faction_palm_island_10: -8422303819366765599
+      faction_palm_island_11: 4863782857242736518
+      faction_palm_island_12: 2469427869975068199
+      faction_palm_island_13: -81226705175749246
+      faction_palm_island_14: 7129468220948175678
+      faction_palm_island_15: 8853195174939126670
+      faction_palm_island_16: 5788792786680835348
+      faction_palm_island_17: 6017053248448424644
+      faction_palm_island_18: -4357335542993543032
+      faction_palm_island_19: -4040383280970414441
+      faction_palm_island_2: 8532947363046766918
+      faction_palm_island_20: 941795189967659280
+      faction_palm_island_21: -7490627365833541176
+      faction_palm_island_22: -266978110958866313
+      faction_palm_island_23: 3290502364592250022
+      faction_palm_island_24: 2199103282770872083
+      faction_palm_island_25: -8137839444469515141
+      faction_palm_island_26: -3829807886114391399
+      faction_palm_island_27: -5247391811717578972
+      faction_palm_island_3: -5045236408560753871
+      faction_palm_island_4: 4630280024662849574
+      faction_palm_island_5: -3487696504045063924
+      faction_palm_island_6: 6305364412881561284
+      faction_palm_island_7: -142767587241991399
+      faction_palm_island_8: 7362273203259665442
+      faction_palm_island_9: -8199633233932428946
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -60,6 +60,7 @@ public class HudBuilder : MonoBehaviour
     Text healthText, foodText, waterText, energyText, dayText, regionText, msgText;
     GameObject bottomBar, quickBar, deadPanel, msgPanel, topBar, topRight, radPanel;
     BarBtn petBtn, profileBtn, invBtn, searchBtn, craftBtn, menuBtn, shopBtn;
+    Image houseMark;   // fraksiya hududida qidiruv tugmasi ustidagi uycha
     Text radText, radInfo;
     readonly BarBtn[] quickBtns = new BarBtn[QuickSlots.Max];
     readonly Text[] quickCounts = new Text[QuickSlots.Max];
@@ -435,6 +436,11 @@ public class HudBuilder : MonoBehaviour
         Flex(invBtn.frame, 1f);
         searchBtn = IconButton(row, "ui_icon_search", "Qidirish", OnSearch, z, z, bs);
         Flex(searchBtn.frame, 1f);
+        houseMark = NewImage("House", searchBtn.frame.transform, Color.white, IconDatabase.Load("Icons/ui/ui_icon_house"));
+        houseMark.raycastTarget = false;
+        houseMark.preserveAspect = true;
+        PlaceFixed(houseMark.rectTransform, Vector2.one, new Vector2(-14f, -14f), new Vector2(bs * 0.5f, bs * 0.5f));
+        houseMark.gameObject.SetActive(false);
         craftBtn = IconButton(row, "ui_icon_workshop", "Ustaxona", OnCraft, z, z, bs);
         Flex(craftBtn.frame, 1f);
     }
@@ -583,6 +589,11 @@ public class HudBuilder : MonoBehaviour
         SetLook(profileBtn, profile != null && profile.IsProfileOpen, false);
         SetLook(invBtn, inventory != null && inventory.IsOpen, false);
         SetLook(searchBtn, ground != null && ground.IsOpen, false);
+        if (houseMark != null)
+        {
+            bool atFac = FactionMapView.Instance != null && FactionMapView.Instance.FactionHere() != null;
+            if (houseMark.gameObject.activeSelf != atFac) houseMark.gameObject.SetActive(atFac);
+        }
         SetLook(craftBtn, crafting != null && crafting.IsOpen, false);
         SetLook(menuBtn, saveSystem != null && saveSystem.MenuOpen, false);
         profileBtn.badge.gameObject.SetActive(false);

@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 67902b6906b04cd4580e30433a8db13f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7291639204992553820
+    second: faction_pangolin_river_0
+  - first:
+      213: -1521508400058969490
+    second: faction_pangolin_river_1
+  - first:
+      213: 3864287859525212954
+    second: faction_pangolin_river_2
+  - first:
+      213: -3178057175456751867
+    second: faction_pangolin_river_3
+  - first:
+      213: -2706169824119704379
+    second: faction_pangolin_river_4
+  - first:
+      213: -4250906220376149106
+    second: faction_pangolin_river_5
+  - first:
+      213: 6803036015169454867
+    second: faction_pangolin_river_6
+  - first:
+      213: 6717096790636875953
+    second: faction_pangolin_river_7
+  - first:
+      213: 4655623295709570294
+    second: faction_pangolin_river_8
+  - first:
+      213: -2714791080776634068
+    second: faction_pangolin_river_9
+  - first:
+      213: -1393238535946614805
+    second: faction_pangolin_river_10
+  - first:
+      213: 4389983396071847987
+    second: faction_pangolin_river_11
+  - first:
+      213: 7896804371392309621
+    second: faction_pangolin_river_12
+  - first:
+      213: 48379353267851139
+    second: faction_pangolin_river_13
+  - first:
+      213: 751874646614088505
+    second: faction_pangolin_river_14
+  - first:
+      213: -2236577746927955358
+    second: faction_pangolin_river_15
+  - first:
+      213: 3227608586967411301
+    second: faction_pangolin_river_16
+  - first:
+      213: 2403610546693420899
+    second: faction_pangolin_river_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_pangolin_river_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1023
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5394e3693b113560800000000000000
+      internalID: 7291639204992553820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 579
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6256b3eb2482eae0800000000000000
+      internalID: -1521508400058969490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 525
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1bdad89555b0a530800000000000000
+      internalID: 3864287859525212954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 509
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50fd40546d545e3d0800000000000000
+      internalID: -3178057175456751867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 499
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c4b67302e0c17ad0800000000000000
+      internalID: -2706169824119704379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_5
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 500
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e833bf8905fb105c0800000000000000
+      internalID: -4250906220376149106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 485
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3134d56363d396e50800000000000000
+      internalID: 6803036015169454867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_7
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 493
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b0d3df31fbe73d50800000000000000
+      internalID: 6717096790636875953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 481
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f46dcc88b81c9040800000000000000
+      internalID: 4655623295709570294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_9
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 479
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c21f8e645ef135ad0800000000000000
+      internalID: -2714791080776634068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_10
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 479
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be74489eee83aace0800000000000000
+      internalID: -1393238535946614805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_11
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 484
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 338b9bcb3aa5cec30800000000000000
+      internalID: 4389983396071847987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 468
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57927999cb5179d60800000000000000
+      internalID: 7896804371392309621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f4ef5f3c0eba000800000000000000
+      internalID: 48379353267851139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_14
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 453
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b1e0be1023f6a00800000000000000
+      internalID: 751874646614088505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_15
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 448
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 262d0d9936416f0e0800000000000000
+      internalID: -2236577746927955358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 438
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56a6134c8e4cacc20800000000000000
+      internalID: 3227608586967411301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_pangolin_river_17
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 435
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3673b0eae075b5120800000000000000
+      internalID: 2403610546693420899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_pangolin_river_0: 7291639204992553820
+      faction_pangolin_river_1: -1521508400058969490
+      faction_pangolin_river_10: -1393238535946614805
+      faction_pangolin_river_11: 4389983396071847987
+      faction_pangolin_river_12: 7896804371392309621
+      faction_pangolin_river_13: 48379353267851139
+      faction_pangolin_river_14: 751874646614088505
+      faction_pangolin_river_15: -2236577746927955358
+      faction_pangolin_river_16: 3227608586967411301
+      faction_pangolin_river_17: 2403610546693420899
+      faction_pangolin_river_2: 3864287859525212954
+      faction_pangolin_river_3: -3178057175456751867
+      faction_pangolin_river_4: -2706169824119704379
+      faction_pangolin_river_5: -4250906220376149106
+      faction_pangolin_river_6: 6803036015169454867
+      faction_pangolin_river_7: 6717096790636875953
+      faction_pangolin_river_8: 4655623295709570294
+      faction_pangolin_river_9: -2714791080776634068
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

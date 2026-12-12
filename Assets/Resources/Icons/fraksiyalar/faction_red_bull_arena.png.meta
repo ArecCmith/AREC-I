@@ -1,0 +1,702 @@
+fileFormatVersion: 2
+guid: 6160907b783f00a4988f7240b7595dea
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 967908605808584883
+    second: faction_red_bull_arena_0
+  - first:
+      213: -4594499594199238160
+    second: faction_red_bull_arena_1
+  - first:
+      213: -8943410325181941700
+    second: faction_red_bull_arena_2
+  - first:
+      213: -1937225653720027801
+    second: faction_red_bull_arena_3
+  - first:
+      213: -43608314936071158
+    second: faction_red_bull_arena_4
+  - first:
+      213: -507235831654488852
+    second: faction_red_bull_arena_5
+  - first:
+      213: -3995838710133426343
+    second: faction_red_bull_arena_6
+  - first:
+      213: 4964511301019830872
+    second: faction_red_bull_arena_7
+  - first:
+      213: 7641844878159504440
+    second: faction_red_bull_arena_8
+  - first:
+      213: -4964370568261117515
+    second: faction_red_bull_arena_9
+  - first:
+      213: 1518851678758667075
+    second: faction_red_bull_arena_10
+  - first:
+      213: -4806435805513652197
+    second: faction_red_bull_arena_11
+  - first:
+      213: 830533591498727624
+    second: faction_red_bull_arena_12
+  - first:
+      213: -3516903026552462385
+    second: faction_red_bull_arena_13
+  - first:
+      213: 5998205244791193466
+    second: faction_red_bull_arena_14
+  - first:
+      213: -5699385504035030090
+    second: faction_red_bull_arena_15
+  - first:
+      213: 3321380425796025804
+    second: faction_red_bull_arena_16
+  - first:
+      213: 8568398856798961336
+    second: faction_red_bull_arena_17
+  - first:
+      213: 8369677887776670625
+    second: faction_red_bull_arena_18
+  - first:
+      213: 5341753569567511823
+    second: faction_red_bull_arena_19
+  - first:
+      213: 1940081454528326156
+    second: faction_red_bull_arena_20
+  - first:
+      213: 1993997164262107964
+    second: faction_red_bull_arena_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_red_bull_arena_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1023
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b8a340bfb3be6d00800000000000000
+      internalID: 967908605808584883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_1
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 1017
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f9f31736fe0d30c0800000000000000
+      internalID: -4594499594199238160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_2
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 1017
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3838f681bf92e380800000000000000
+      internalID: -8943410325181941700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_3
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 1013
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76d6e3428879d15e0800000000000000
+      internalID: -1937225653720027801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_4
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 1017
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c6bf6f772156ff0800000000000000
+      internalID: -43608314936071158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_5
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 1018
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce462e4d2bfe5f8f0800000000000000
+      internalID: -507235831654488852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_6
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 1015
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 957fdbe2dddeb88c0800000000000000
+      internalID: -3995838710133426343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_7
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 1014
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a03b4a9bc75e440800000000000000
+      internalID: 4964511301019830872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_8
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 1005
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 834e55fad694d0a60800000000000000
+      internalID: 7641844878159504440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_9
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 1018
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b9546145430b1bb0800000000000000
+      internalID: -4964370568261117515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_10
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1006
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3438aeafd8b041510800000000000000
+      internalID: 1518851678758667075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_11
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 1006
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b18e3a8b91c1c4db0800000000000000
+      internalID: -4806435805513652197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_12
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 1018
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c0af4fa6e5a68b00800000000000000
+      internalID: 830533591498727624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_13
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 1019
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc328d8a453713fc0800000000000000
+      internalID: -3516903026552462385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 533
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ff9a9e3e7ed3350800000000000000
+      internalID: 5998205244791193466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 482
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bb3bf9a417b7e0b0800000000000000
+      internalID: -5699385504035030090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_16
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 460
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccdf18b56e9e71e20800000000000000
+      internalID: 3321380425796025804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_17
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 459
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be7d59ec5119e670800000000000000
+      internalID: 8568398856798961336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_18
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 436
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a3ce59c1b1172470800000000000000
+      internalID: 8369677887776670625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 33
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f051fb7d198b12a40800000000000000
+      internalID: 5341753569567511823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 11
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0aeb7ccdcd8cea10800000000000000
+      internalID: 1940081454528326156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_red_bull_arena_21
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 0
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3baaf23bd91cab10800000000000000
+      internalID: 1993997164262107964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_red_bull_arena_0: 967908605808584883
+      faction_red_bull_arena_1: -4594499594199238160
+      faction_red_bull_arena_10: 1518851678758667075
+      faction_red_bull_arena_11: -4806435805513652197
+      faction_red_bull_arena_12: 830533591498727624
+      faction_red_bull_arena_13: -3516903026552462385
+      faction_red_bull_arena_14: 5998205244791193466
+      faction_red_bull_arena_15: -5699385504035030090
+      faction_red_bull_arena_16: 3321380425796025804
+      faction_red_bull_arena_17: 8568398856798961336
+      faction_red_bull_arena_18: 8369677887776670625
+      faction_red_bull_arena_19: 5341753569567511823
+      faction_red_bull_arena_2: -8943410325181941700
+      faction_red_bull_arena_20: 1940081454528326156
+      faction_red_bull_arena_21: 1993997164262107964
+      faction_red_bull_arena_3: -1937225653720027801
+      faction_red_bull_arena_4: -43608314936071158
+      faction_red_bull_arena_5: -507235831654488852
+      faction_red_bull_arena_6: -3995838710133426343
+      faction_red_bull_arena_7: 4964511301019830872
+      faction_red_bull_arena_8: 7641844878159504440
+      faction_red_bull_arena_9: -4964370568261117515
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

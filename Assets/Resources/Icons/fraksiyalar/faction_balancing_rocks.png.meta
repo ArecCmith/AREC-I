@@ -1,0 +1,806 @@
+fileFormatVersion: 2
+guid: 2e56ce236b10f764bb3d3410fdfcf370
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8361079233755096436
+    second: faction_balancing_rocks_0
+  - first:
+      213: -1796006533824467016
+    second: faction_balancing_rocks_1
+  - first:
+      213: 5351547737639029544
+    second: faction_balancing_rocks_2
+  - first:
+      213: -3482324330219365176
+    second: faction_balancing_rocks_3
+  - first:
+      213: 5075703160174912163
+    second: faction_balancing_rocks_4
+  - first:
+      213: 5496570229432758274
+    second: faction_balancing_rocks_5
+  - first:
+      213: -9139684347279206259
+    second: faction_balancing_rocks_6
+  - first:
+      213: -6093534052307636354
+    second: faction_balancing_rocks_7
+  - first:
+      213: -2075721308659088872
+    second: faction_balancing_rocks_8
+  - first:
+      213: -1979620763187293860
+    second: faction_balancing_rocks_9
+  - first:
+      213: 3628974343404387519
+    second: faction_balancing_rocks_10
+  - first:
+      213: -8106266763508893238
+    second: faction_balancing_rocks_11
+  - first:
+      213: -6658330805705934175
+    second: faction_balancing_rocks_12
+  - first:
+      213: -1621509014434439715
+    second: faction_balancing_rocks_13
+  - first:
+      213: -5669511835400243800
+    second: faction_balancing_rocks_14
+  - first:
+      213: 660753494482039838
+    second: faction_balancing_rocks_15
+  - first:
+      213: -1191262677886367
+    second: faction_balancing_rocks_16
+  - first:
+      213: 2022800065263162226
+    second: faction_balancing_rocks_17
+  - first:
+      213: -5585331758165241918
+    second: faction_balancing_rocks_18
+  - first:
+      213: -2377069526157566602
+    second: faction_balancing_rocks_19
+  - first:
+      213: 5398113852109089492
+    second: faction_balancing_rocks_20
+  - first:
+      213: 1907476035437981884
+    second: faction_balancing_rocks_21
+  - first:
+      213: -3589085937945684275
+    second: faction_balancing_rocks_22
+  - first:
+      213: 3677553661120125065
+    second: faction_balancing_rocks_23
+  - first:
+      213: 3250650607151944623
+    second: faction_balancing_rocks_24
+  - first:
+      213: -114043447679273406
+    second: faction_balancing_rocks_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_balancing_rocks_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1008
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4752ed2a345880470800000000000000
+      internalID: 8361079233755096436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_1
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 1013
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bfac19b29d4317e0800000000000000
+      internalID: -1796006533824467016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_2
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 1018
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b058c4054844a40800000000000000
+      internalID: 5351547737639029544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_3
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 1011
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc1398c87c4cafc0800000000000000
+      internalID: -3482324330219365176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_4
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 1018
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a2ad87c125807640800000000000000
+      internalID: 5075703160174912163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_5
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 1006
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 200b358608db74c40800000000000000
+      internalID: 5496570229432758274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_6
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 1017
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d889931a281592180800000000000000
+      internalID: -9139684347279206259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_7
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 1018
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7fe479701b6f6ba0800000000000000
+      internalID: -6093534052307636354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_8
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 1007
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8128aa8a77e8133e0800000000000000
+      internalID: -2075721308659088872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_9
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 1016
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c51db348769f684e0800000000000000
+      internalID: -1979620763187293860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_10
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 1019
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbcff9d20f4bc5230800000000000000
+      internalID: 3628974343404387519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_11
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 1007
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac93f72d351c08f80800000000000000
+      internalID: -8106266763508893238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_12
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 1007
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aa7bd8d86bd893a0800000000000000
+      internalID: -6658330805705934175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_13
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 1011
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd9a8a742e3f79e0800000000000000
+      internalID: -1621509014434439715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_14
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 1002
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a578192609d151b0800000000000000
+      internalID: -5669511835400243800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_15
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1000
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1433ba6dc77b2900800000000000000
+      internalID: 660753494482039838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 469
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16a104b8d84cbfff0800000000000000
+      internalID: -1191262677886367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 435
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273d5ad21fd621c10800000000000000
+      internalID: 2022800065263162226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_18
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 441
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf4ad9bb5aec72b0800000000000000
+      internalID: -5585331758165241918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 421
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67dd8f63cd3f20fd0800000000000000
+      internalID: -2377069526157566602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_20
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 425
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dae314b2f3f9ea40800000000000000
+      internalID: 5398113852109089492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 417
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb0f9d51957b87a10800000000000000
+      internalID: 1907476035437981884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_22
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 418
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6d560fa51013ec0800000000000000
+      internalID: -3589085937945684275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_23
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 69
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 988908df19b490330800000000000000
+      internalID: 3677553661120125065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 34
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa313382181ac1d20800000000000000
+      internalID: 3250650607151944623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_balancing_rocks_25
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 4
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 246bd1ca616da6ef0800000000000000
+      internalID: -114043447679273406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_balancing_rocks_0: 8361079233755096436
+      faction_balancing_rocks_1: -1796006533824467016
+      faction_balancing_rocks_10: 3628974343404387519
+      faction_balancing_rocks_11: -8106266763508893238
+      faction_balancing_rocks_12: -6658330805705934175
+      faction_balancing_rocks_13: -1621509014434439715
+      faction_balancing_rocks_14: -5669511835400243800
+      faction_balancing_rocks_15: 660753494482039838
+      faction_balancing_rocks_16: -1191262677886367
+      faction_balancing_rocks_17: 2022800065263162226
+      faction_balancing_rocks_18: -5585331758165241918
+      faction_balancing_rocks_19: -2377069526157566602
+      faction_balancing_rocks_2: 5351547737639029544
+      faction_balancing_rocks_20: 5398113852109089492
+      faction_balancing_rocks_21: 1907476035437981884
+      faction_balancing_rocks_22: -3589085937945684275
+      faction_balancing_rocks_23: 3677553661120125065
+      faction_balancing_rocks_24: 3250650607151944623
+      faction_balancing_rocks_25: -114043447679273406
+      faction_balancing_rocks_3: -3482324330219365176
+      faction_balancing_rocks_4: 5075703160174912163
+      faction_balancing_rocks_5: 5496570229432758274
+      faction_balancing_rocks_6: -9139684347279206259
+      faction_balancing_rocks_7: -6093534052307636354
+      faction_balancing_rocks_8: -2075721308659088872
+      faction_balancing_rocks_9: -1979620763187293860
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

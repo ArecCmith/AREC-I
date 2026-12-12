@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: bbaca89657f968c44b1cfdc1624d692e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8289435540952405353
+    second: faction_quetzal_volcano_0
+  - first:
+      213: 2856112666848972475
+    second: faction_quetzal_volcano_1
+  - first:
+      213: -8693292139998993021
+    second: faction_quetzal_volcano_2
+  - first:
+      213: -5321522832066488361
+    second: faction_quetzal_volcano_3
+  - first:
+      213: 5255541851555996602
+    second: faction_quetzal_volcano_4
+  - first:
+      213: 7840452563480406875
+    second: faction_quetzal_volcano_5
+  - first:
+      213: 407537108644606260
+    second: faction_quetzal_volcano_6
+  - first:
+      213: 7603125433535452900
+    second: faction_quetzal_volcano_7
+  - first:
+      213: -6593572714195793809
+    second: faction_quetzal_volcano_8
+  - first:
+      213: -8012966578124070331
+    second: faction_quetzal_volcano_9
+  - first:
+      213: 255412525369303316
+    second: faction_quetzal_volcano_10
+  - first:
+      213: -5591845098359884689
+    second: faction_quetzal_volcano_11
+  - first:
+      213: 5368129600997727247
+    second: faction_quetzal_volcano_12
+  - first:
+      213: 4186163020801511034
+    second: faction_quetzal_volcano_13
+  - first:
+      213: -260161028394877016
+    second: faction_quetzal_volcano_14
+  - first:
+      213: -948190517152860897
+    second: faction_quetzal_volcano_15
+  - first:
+      213: -8354283702217696562
+    second: faction_quetzal_volcano_16
+  - first:
+      213: -6191177505740499458
+    second: faction_quetzal_volcano_17
+  - first:
+      213: 6694539850899565142
+    second: faction_quetzal_volcano_18
+  - first:
+      213: -8144125225454972827
+    second: faction_quetzal_volcano_19
+  - first:
+      213: -6043005796847811944
+    second: faction_quetzal_volcano_20
+  - first:
+      213: -1273127208709684845
+    second: faction_quetzal_volcano_21
+  - first:
+      213: 5160623320451375083
+    second: faction_quetzal_volcano_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1023
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96557f684bdf90370800000000000000
+      internalID: 8289435540952405353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_1
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 963
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbec6029653f2a720800000000000000
+      internalID: 2856112666848972475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_2
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 556
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3852aa29bd83b5780800000000000000
+      internalID: -8693292139998993021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 447
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d7db8acd272626b0800000000000000
+      internalID: -5321522832066488361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_4
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 459
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab3a13c087f6fe840800000000000000
+      internalID: 5255541851555996602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_5
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 449
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5bec84e012eecc60800000000000000
+      internalID: 7840452563480406875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 186
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4313d8157dcd7a500800000000000000
+      internalID: 407537108644606260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 179
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e65e987c4ab38960800000000000000
+      internalID: 7603125433535452900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_8
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 177
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f68c6a9fc8cee74a0800000000000000
+      internalID: -6593572714195793809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_9
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 170
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54266d90a593cc090800000000000000
+      internalID: -8012966578124070331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 166
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 411a2dda6586b8300800000000000000
+      internalID: 255412525369303316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f64ff398286c562b0800000000000000
+      internalID: -5591845098359884689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_12
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 141
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0c9ab73e6d6f7a40800000000000000
+      internalID: 5368129600997727247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_13
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 127
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7e00c2961d381a30800000000000000
+      internalID: 4186163020801511034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 127
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af7f1e4ce8b36cf0800000000000000
+      internalID: -260161028394877016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 61
+        width: 38
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f15b5b59fb957d2f0800000000000000
+      internalID: -948190517152860897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eca9a785c3f9f0c80800000000000000
+      internalID: -8354283702217696562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_17
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 50
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef5d2fc5cd4841aa0800000000000000
+      internalID: -6191177505740499458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 41
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65aa0937688c7ec50800000000000000
+      internalID: 6694539850899565142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_19
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 39
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5605572c1414afe80800000000000000
+      internalID: -8144125225454972827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_20
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 48
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8928247be3ee22ca0800000000000000
+      internalID: -6043005796847811944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_21
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 16
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39189fa8c81f45ee0800000000000000
+      internalID: -1273127208709684845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_quetzal_volcano_22
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 26
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: befd91b51973e9740800000000000000
+      internalID: 5160623320451375083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_quetzal_volcano_0: 8289435540952405353
+      faction_quetzal_volcano_1: 2856112666848972475
+      faction_quetzal_volcano_10: 255412525369303316
+      faction_quetzal_volcano_11: -5591845098359884689
+      faction_quetzal_volcano_12: 5368129600997727247
+      faction_quetzal_volcano_13: 4186163020801511034
+      faction_quetzal_volcano_14: -260161028394877016
+      faction_quetzal_volcano_15: -948190517152860897
+      faction_quetzal_volcano_16: -8354283702217696562
+      faction_quetzal_volcano_17: -6191177505740499458
+      faction_quetzal_volcano_18: 6694539850899565142
+      faction_quetzal_volcano_19: -8144125225454972827
+      faction_quetzal_volcano_2: -8693292139998993021
+      faction_quetzal_volcano_20: -6043005796847811944
+      faction_quetzal_volcano_21: -1273127208709684845
+      faction_quetzal_volcano_22: 5160623320451375083
+      faction_quetzal_volcano_3: -5321522832066488361
+      faction_quetzal_volcano_4: 5255541851555996602
+      faction_quetzal_volcano_5: 7840452563480406875
+      faction_quetzal_volcano_6: 407537108644606260
+      faction_quetzal_volcano_7: 7603125433535452900
+      faction_quetzal_volcano_8: -6593572714195793809
+      faction_quetzal_volcano_9: -8012966578124070331
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

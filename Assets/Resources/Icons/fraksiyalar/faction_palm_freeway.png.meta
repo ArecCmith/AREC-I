@@ -1,0 +1,1066 @@
+fileFormatVersion: 2
+guid: 2e9e4aff3e23623428f24e5fe4b72b1f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6584245975378465552
+    second: faction_palm_freeway_0
+  - first:
+      213: -2105586840280502458
+    second: faction_palm_freeway_1
+  - first:
+      213: 6067486785582995957
+    second: faction_palm_freeway_2
+  - first:
+      213: -488551442742003326
+    second: faction_palm_freeway_3
+  - first:
+      213: -4084290133549639648
+    second: faction_palm_freeway_4
+  - first:
+      213: -2599289732678950369
+    second: faction_palm_freeway_5
+  - first:
+      213: -1520935091458211008
+    second: faction_palm_freeway_6
+  - first:
+      213: 6408781307983805988
+    second: faction_palm_freeway_7
+  - first:
+      213: -6955405586493089850
+    second: faction_palm_freeway_8
+  - first:
+      213: -9038730262251687154
+    second: faction_palm_freeway_9
+  - first:
+      213: 3772653340054891500
+    second: faction_palm_freeway_10
+  - first:
+      213: -2719757239973924214
+    second: faction_palm_freeway_11
+  - first:
+      213: -587264815207092172
+    second: faction_palm_freeway_12
+  - first:
+      213: -1784014788931238285
+    second: faction_palm_freeway_13
+  - first:
+      213: 5297611067202288247
+    second: faction_palm_freeway_14
+  - first:
+      213: -1682449623920444711
+    second: faction_palm_freeway_15
+  - first:
+      213: -164523065867403914
+    second: faction_palm_freeway_16
+  - first:
+      213: 1804983134531345110
+    second: faction_palm_freeway_17
+  - first:
+      213: 5853684988811087539
+    second: faction_palm_freeway_18
+  - first:
+      213: -6351283439983487730
+    second: faction_palm_freeway_19
+  - first:
+      213: -3059182828822129253
+    second: faction_palm_freeway_20
+  - first:
+      213: 6429079476278844813
+    second: faction_palm_freeway_21
+  - first:
+      213: -436403132894031156
+    second: faction_palm_freeway_22
+  - first:
+      213: 7783925967705309026
+    second: faction_palm_freeway_23
+  - first:
+      213: -3873987394357251072
+    second: faction_palm_freeway_24
+  - first:
+      213: -6911157629142336728
+    second: faction_palm_freeway_25
+  - first:
+      213: -7778369266637116667
+    second: faction_palm_freeway_26
+  - first:
+      213: 1751718831684740241
+    second: faction_palm_freeway_27
+  - first:
+      213: 3503617452048432575
+    second: faction_palm_freeway_28
+  - first:
+      213: 3934003053580690386
+    second: faction_palm_freeway_29
+  - first:
+      213: 8900669622346068382
+    second: faction_palm_freeway_30
+  - first:
+      213: 6364158364250783071
+    second: faction_palm_freeway_31
+  - first:
+      213: -6212794161248649675
+    second: faction_palm_freeway_32
+  - first:
+      213: 2229153065127959997
+    second: faction_palm_freeway_33
+  - first:
+      213: 2139934948290956185
+    second: faction_palm_freeway_34
+  - first:
+      213: 480529833194004208
+    second: faction_palm_freeway_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_palm_freeway_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1023
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0139a3c64d0ff5b50800000000000000
+      internalID: 6584245975378465552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_1
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 1014
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64fe755bce377c2e0800000000000000
+      internalID: -2105586840280502458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_2
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 1010
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f91d06a51b043450800000000000000
+      internalID: 6067486785582995957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_3
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 1014
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289bbd02d015839f0800000000000000
+      internalID: -488551442742003326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_4
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 1016
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 028142653cfa157c0800000000000000
+      internalID: -4084290133549639648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_5
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 1004
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f12e95f72c77debd0800000000000000
+      internalID: -2599289732678950369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_6
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 1016
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0430533b79d84eae0800000000000000
+      internalID: -1520935091458211008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_7
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 1007
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42eb989f4a090f850800000000000000
+      internalID: 6408781307983805988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_8
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 1016
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7df4c687f697f90800000000000000
+      internalID: -6955405586493089850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_9
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 1018
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e033ae937baff8280800000000000000
+      internalID: -9038730262251687154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_10
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 1015
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceba9a279382b5430800000000000000
+      internalID: 3772653340054891500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_11
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 1011
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a82be0c333b714ad0800000000000000
+      internalID: -2719757239973924214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_12
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 1007
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 430fe7413cd99d7f0800000000000000
+      internalID: -587264815207092172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_13
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 1008
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 376c5b76008ed37e0800000000000000
+      internalID: -1784014788931238285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_14
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 1007
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a35ca9235e48940800000000000000
+      internalID: 5297611067202288247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_15
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 975
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9da7bb52bfcb6a8e0800000000000000
+      internalID: -1682449623920444711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_16
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 971
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67d7d9da42f77bdf0800000000000000
+      internalID: -164523065867403914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_17
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 564
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dadf4ff8969c0910800000000000000
+      internalID: 1804983134531345110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 543
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be0f11bb777c3150800000000000000
+      internalID: 5853684988811087539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_19
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 548
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0596f3ac55bbd7a0800000000000000
+      internalID: -6351283439983487730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_20
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 543
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b951519ec699b85d0800000000000000
+      internalID: -3059182828822129253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 531
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8dda5098bda83950800000000000000
+      internalID: 6429079476278844813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_22
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 522
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc2dbfca9a591f9f0800000000000000
+      internalID: -436403132894031156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_23
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 517
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f73073d6f060c60800000000000000
+      internalID: 7783925967705309026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 502
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 004bef67df4dc3ac0800000000000000
+      internalID: -3873987394357251072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 486
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b7d30d0c2a610a0800000000000000
+      internalID: -6911157629142336728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_26
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 488
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50b67421d5ead0490800000000000000
+      internalID: -7778369266637116667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 479
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1946ee41ffa5f4810800000000000000
+      internalID: 1751718831684740241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_28
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 473
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbdb43a72895f9030800000000000000
+      internalID: 3503617452048432575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_29
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 469
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3aaf91fe2689630800000000000000
+      internalID: 3934003053580690386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_30
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 459
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e913c0f1dd7858b70800000000000000
+      internalID: 8900669622346068382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 445
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5dbf734058025850800000000000000
+      internalID: 6364158364250783071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 421
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53e372c80a8b7c9a0800000000000000
+      internalID: -6212794161248649675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 7
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbddce4f6ea8fee10800000000000000
+      internalID: 2229153065127959997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_34
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 9
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b83536f7392bd10800000000000000
+      internalID: 2139934948290956185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_palm_freeway_35
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 0
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe918b565f2ba600800000000000000
+      internalID: 480529833194004208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_palm_freeway_0: 6584245975378465552
+      faction_palm_freeway_1: -2105586840280502458
+      faction_palm_freeway_10: 3772653340054891500
+      faction_palm_freeway_11: -2719757239973924214
+      faction_palm_freeway_12: -587264815207092172
+      faction_palm_freeway_13: -1784014788931238285
+      faction_palm_freeway_14: 5297611067202288247
+      faction_palm_freeway_15: -1682449623920444711
+      faction_palm_freeway_16: -164523065867403914
+      faction_palm_freeway_17: 1804983134531345110
+      faction_palm_freeway_18: 5853684988811087539
+      faction_palm_freeway_19: -6351283439983487730
+      faction_palm_freeway_2: 6067486785582995957
+      faction_palm_freeway_20: -3059182828822129253
+      faction_palm_freeway_21: 6429079476278844813
+      faction_palm_freeway_22: -436403132894031156
+      faction_palm_freeway_23: 7783925967705309026
+      faction_palm_freeway_24: -3873987394357251072
+      faction_palm_freeway_25: -6911157629142336728
+      faction_palm_freeway_26: -7778369266637116667
+      faction_palm_freeway_27: 1751718831684740241
+      faction_palm_freeway_28: 3503617452048432575
+      faction_palm_freeway_29: 3934003053580690386
+      faction_palm_freeway_3: -488551442742003326
+      faction_palm_freeway_30: 8900669622346068382
+      faction_palm_freeway_31: 6364158364250783071
+      faction_palm_freeway_32: -6212794161248649675
+      faction_palm_freeway_33: 2229153065127959997
+      faction_palm_freeway_34: 2139934948290956185
+      faction_palm_freeway_35: 480529833194004208
+      faction_palm_freeway_4: -4084290133549639648
+      faction_palm_freeway_5: -2599289732678950369
+      faction_palm_freeway_6: -1520935091458211008
+      faction_palm_freeway_7: 6408781307983805988
+      faction_palm_freeway_8: -6955405586493089850
+      faction_palm_freeway_9: -9038730262251687154
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

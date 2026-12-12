@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: 4981f16f35424bc4f91783c4d23c06bc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1602492158356649046
+    second: faction_classic_cars_0
+  - first:
+      213: 441362443230104107
+    second: faction_classic_cars_1
+  - first:
+      213: -8972031131832388727
+    second: faction_classic_cars_2
+  - first:
+      213: 8036201830049291144
+    second: faction_classic_cars_3
+  - first:
+      213: 1318000072062099709
+    second: faction_classic_cars_4
+  - first:
+      213: 7004552422506536643
+    second: faction_classic_cars_5
+  - first:
+      213: -1765706276022156603
+    second: faction_classic_cars_6
+  - first:
+      213: 2611838955486492474
+    second: faction_classic_cars_7
+  - first:
+      213: 7677225496913499209
+    second: faction_classic_cars_8
+  - first:
+      213: -9078401742994386819
+    second: faction_classic_cars_9
+  - first:
+      213: 7968660941130795736
+    second: faction_classic_cars_10
+  - first:
+      213: 8700949145832793922
+    second: faction_classic_cars_11
+  - first:
+      213: -5596898909202961143
+    second: faction_classic_cars_12
+  - first:
+      213: 1490641139992263856
+    second: faction_classic_cars_13
+  - first:
+      213: 4104593569927359293
+    second: faction_classic_cars_14
+  - first:
+      213: 2796122304340178247
+    second: faction_classic_cars_15
+  - first:
+      213: -6789997567363473914
+    second: faction_classic_cars_16
+  - first:
+      213: -4174106565864092996
+    second: faction_classic_cars_17
+  - first:
+      213: 2075893775751642640
+    second: faction_classic_cars_18
+  - first:
+      213: 856451516953325495
+    second: faction_classic_cars_19
+  - first:
+      213: -231773934345462065
+    second: faction_classic_cars_20
+  - first:
+      213: 2103232252489710215
+    second: faction_classic_cars_21
+  - first:
+      213: 3786038128974292334
+    second: faction_classic_cars_22
+  - first:
+      213: 9161347326628626232
+    second: faction_classic_cars_23
+  - first:
+      213: -8713491778287140065
+    second: faction_classic_cars_24
+  - first:
+      213: -794118232604750916
+    second: faction_classic_cars_25
+  - first:
+      213: -5876259858609217347
+    second: faction_classic_cars_26
+  - first:
+      213: 6441463824867130641
+    second: faction_classic_cars_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_classic_cars_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 654723ea0223d3610800000000000000
+      internalID: 1602492158356649046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_1
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 1008
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2acdedbdc8002600800000000000000
+      internalID: 441362443230104107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_2
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 947
+        width: 39
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9837261b831fc7380800000000000000
+      internalID: -8972031131832388727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 185
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b9e6f9cf2568f60800000000000000
+      internalID: 8036201830049291144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 172
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df0633d151a7a4210800000000000000
+      internalID: 1318000072062099709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 178
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ce9a1a015b253160800000000000000
+      internalID: 7004552422506536643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_6
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 178
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c285004f73fe77e0800000000000000
+      internalID: -1765706276022156603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_7
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 170
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a37bc4021bd1f3420800000000000000
+      internalID: 2611838955486492474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_8
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 164
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 944d91ce9ebfa8a60800000000000000
+      internalID: 7677225496913499209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d705884d6b9030280800000000000000
+      internalID: -9078401742994386819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_10
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 161
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8da81abf7ee569e60800000000000000
+      internalID: 7968660941130795736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 137
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2472a16062bffb870800000000000000
+      internalID: 8700949145832793922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_12
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 144
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90daf218812d352b0800000000000000
+      internalID: -5596898909202961143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 130
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc72d41832dfa410800000000000000
+      internalID: 1490641139992263856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_14
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 130
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b6fd2da1276f830800000000000000
+      internalID: 4104593569927359293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_15
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 126
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7453ebadb62ddc620800000000000000
+      internalID: 2796122304340178247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_16
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 120
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60e988bff2515c1a0800000000000000
+      internalID: -6789997567363473914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_17
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 113
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cba8b0791389216c0800000000000000
+      internalID: -4174106565864092996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_18
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 122
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01efe17f36e0fcc10800000000000000
+      internalID: 2075893775751642640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 115
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bfe853fd1ab2eb00800000000000000
+      internalID: 856451516953325495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_20
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 103
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fced42fa5d298ccf0800000000000000
+      internalID: -231773934345462065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_21
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 114
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a3bc9179e203d10800000000000000
+      internalID: 2103232252489710215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 87
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e65e8977e95ba8430800000000000000
+      internalID: 3786038128974292334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_23
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 96
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83f7cabcad4a32f70800000000000000
+      internalID: 9161347326628626232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 79
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1388e9c465731780800000000000000
+      internalID: -8713491778287140065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_25
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 40
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbbcee3cca9baf4f0800000000000000
+      internalID: -794118232604750916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_26
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 31
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db0e5b7dac4537ea0800000000000000
+      internalID: -5876259858609217347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_classic_cars_27
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 32
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11dfbba683da46950800000000000000
+      internalID: 6441463824867130641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_classic_cars_0: 1602492158356649046
+      faction_classic_cars_1: 441362443230104107
+      faction_classic_cars_10: 7968660941130795736
+      faction_classic_cars_11: 8700949145832793922
+      faction_classic_cars_12: -5596898909202961143
+      faction_classic_cars_13: 1490641139992263856
+      faction_classic_cars_14: 4104593569927359293
+      faction_classic_cars_15: 2796122304340178247
+      faction_classic_cars_16: -6789997567363473914
+      faction_classic_cars_17: -4174106565864092996
+      faction_classic_cars_18: 2075893775751642640
+      faction_classic_cars_19: 856451516953325495
+      faction_classic_cars_2: -8972031131832388727
+      faction_classic_cars_20: -231773934345462065
+      faction_classic_cars_21: 2103232252489710215
+      faction_classic_cars_22: 3786038128974292334
+      faction_classic_cars_23: 9161347326628626232
+      faction_classic_cars_24: -8713491778287140065
+      faction_classic_cars_25: -794118232604750916
+      faction_classic_cars_26: -5876259858609217347
+      faction_classic_cars_27: 6441463824867130641
+      faction_classic_cars_3: 8036201830049291144
+      faction_classic_cars_4: 1318000072062099709
+      faction_classic_cars_5: 7004552422506536643
+      faction_classic_cars_6: -1765706276022156603
+      faction_classic_cars_7: 2611838955486492474
+      faction_classic_cars_8: 7677225496913499209
+      faction_classic_cars_9: -9078401742994386819
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

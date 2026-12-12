@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: 4dd57be8408cd754baf687a548d8e1c9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3856284219240155478
+    second: faction_cedar_coast_0
+  - first:
+      213: -2295779363051138672
+    second: faction_cedar_coast_1
+  - first:
+      213: 7623153910844887421
+    second: faction_cedar_coast_2
+  - first:
+      213: 7325906831753924644
+    second: faction_cedar_coast_3
+  - first:
+      213: 8190545045598688666
+    second: faction_cedar_coast_4
+  - first:
+      213: -6965456825064111444
+    second: faction_cedar_coast_5
+  - first:
+      213: 8970060465829425284
+    second: faction_cedar_coast_6
+  - first:
+      213: -9093657348182645617
+    second: faction_cedar_coast_7
+  - first:
+      213: 2911399373419934437
+    second: faction_cedar_coast_8
+  - first:
+      213: 2421708688551596553
+    second: faction_cedar_coast_9
+  - first:
+      213: 9079784308921938021
+    second: faction_cedar_coast_10
+  - first:
+      213: -8271007920191831040
+    second: faction_cedar_coast_11
+  - first:
+      213: -7247451335951004315
+    second: faction_cedar_coast_12
+  - first:
+      213: 2976910798012882507
+    second: faction_cedar_coast_13
+  - first:
+      213: 1253345095314966355
+    second: faction_cedar_coast_14
+  - first:
+      213: -1487748557487468203
+    second: faction_cedar_coast_15
+  - first:
+      213: -678957593668630288
+    second: faction_cedar_coast_16
+  - first:
+      213: 7714116959577818812
+    second: faction_cedar_coast_17
+  - first:
+      213: -1007394298533493760
+    second: faction_cedar_coast_18
+  - first:
+      213: 519568098441054690
+    second: faction_cedar_coast_19
+  - first:
+      213: 2596651821715183457
+    second: faction_cedar_coast_20
+  - first:
+      213: -4197766561755679610
+    second: faction_cedar_coast_21
+  - first:
+      213: -2191025603102614615
+    second: faction_cedar_coast_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_cedar_coast_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65901c0e016448530800000000000000
+      internalID: 3856284219240155478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_1
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 1004
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0911aa635d0c320e0800000000000000
+      internalID: -2295779363051138672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_2
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 1017
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d711a0cb712eac960800000000000000
+      internalID: 7623153910844887421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_3
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1003
+        width: 58
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 420dc4cf279daa560800000000000000
+      internalID: 7325906831753924644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_4
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1014
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a95deb7d259aaa170800000000000000
+      internalID: 8190545045598688666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_5
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 1017
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca2cbb31ce9b55f90800000000000000
+      internalID: -6965456825064111444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_6
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 1008
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 480b98fd77e0c7c70800000000000000
+      internalID: 8970060465829425284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_7
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 1006
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f84e37472d6dcc180800000000000000
+      internalID: -9093657348182645617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 579
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e27dfb0e4e576820800000000000000
+      internalID: 2911399373419934437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_9
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 575
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9025892b833ab9120800000000000000
+      internalID: 2421708688551596553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_10
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 578
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5603572e8bfd10e70800000000000000
+      internalID: 9079784308921938021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 127
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00406864e1a773d80800000000000000
+      internalID: -8271007920191831040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_12
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 26
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56dc5b99861eb6b90800000000000000
+      internalID: -7247451335951004315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_13
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 33
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e1593399c105920800000000000000
+      internalID: 2976910798012882507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_14
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 30
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3570a3349b6c46110800000000000000
+      internalID: 1253345095314966355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_15
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 18
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5511cd3c1947a5be0800000000000000
+      internalID: -1487748557487468203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_16
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 6
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f8c3d37aabd396f0800000000000000
+      internalID: -678957593668630288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_17
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 2
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6c37be08c0e0b60800000000000000
+      internalID: 7714116959577818812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_18
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 0
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 004482f09340502f0800000000000000
+      internalID: -1007394298533493760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_19
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 2
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e94438ce60e53700800000000000000
+      internalID: 519568098441054690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_20
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 8
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16754bef219290420800000000000000
+      internalID: 2596651821715183457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_21
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 2
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6843a848d898eb5c0800000000000000
+      internalID: -4197766561755679610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_cedar_coast_22
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 0
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ab584192d9e791e0800000000000000
+      internalID: -2191025603102614615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_cedar_coast_0: 3856284219240155478
+      faction_cedar_coast_1: -2295779363051138672
+      faction_cedar_coast_10: 9079784308921938021
+      faction_cedar_coast_11: -8271007920191831040
+      faction_cedar_coast_12: -7247451335951004315
+      faction_cedar_coast_13: 2976910798012882507
+      faction_cedar_coast_14: 1253345095314966355
+      faction_cedar_coast_15: -1487748557487468203
+      faction_cedar_coast_16: -678957593668630288
+      faction_cedar_coast_17: 7714116959577818812
+      faction_cedar_coast_18: -1007394298533493760
+      faction_cedar_coast_19: 519568098441054690
+      faction_cedar_coast_2: 7623153910844887421
+      faction_cedar_coast_20: 2596651821715183457
+      faction_cedar_coast_21: -4197766561755679610
+      faction_cedar_coast_22: -2191025603102614615
+      faction_cedar_coast_3: 7325906831753924644
+      faction_cedar_coast_4: 8190545045598688666
+      faction_cedar_coast_5: -6965456825064111444
+      faction_cedar_coast_6: 8970060465829425284
+      faction_cedar_coast_7: -9093657348182645617
+      faction_cedar_coast_8: 2911399373419934437
+      faction_cedar_coast_9: 2421708688551596553
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

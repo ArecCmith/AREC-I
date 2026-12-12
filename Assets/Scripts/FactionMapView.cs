@@ -20,7 +20,9 @@ public class FactionMapView : MonoBehaviour
     public float gapKm = 3f;             // belgi bilan shahar doirasi orasidagi eng kam bo'sh joy
     public float searchMaxKm = 400f;     // bo'sh joy shu masofagacha qidiriladi
     public float cityMatchDeg = 1f;      // fraksiya shu radiusdagi eng yirik shaharga bog'lanadi
-    public float nearKm = 120f;          // o'yinchi shuncha yaqin bo'lsa oyna ochiladi
+    public float nearKm = 120f;          // (endi ishlatilmaydi)
+    public float enterKm = 15f;          // o'yinchi belgidan shuncha km ichida bo'lsa fraksiya hududida
+    public static FactionMapView Instance { get; private set; }
 
     [Header("Ko'rinish")]
     public float emblemMinPx = 28f;      // uzoqlashganda belgi radiusi kamida shuncha piksel
@@ -50,6 +52,7 @@ public class FactionMapView : MonoBehaviour
 
     void Start()
     {
+        Instance = this;
         if (cam == null) cam = Camera.main;
         if (travel == null) travel = FindFirstObjectByType<TravelController>();
         if (mapView == null) mapView = FindFirstObjectByType<CityMapView>();
@@ -130,7 +133,7 @@ public class FactionMapView : MonoBehaviour
             float dy = c.lat - f.lat, dx = (c.lon - f.lon) * Mathf.Cos(f.lat * Mathf.Deg2Rad);
             float d = dx * dx + dy * dy;
             if (d > lim) continue;
-            float score = d - c.size * 10f - (c.curated ? 5f : 0f);
+            float score = d / (1f + c.size + (c.curated ? 1f : 0f));   // yaqinlik asosiy, kattalik biroz yordam beradi
             if (score < bestScore) { bestScore = score; best = c; }
         }
         return best;
@@ -218,22 +221,33 @@ public class FactionMapView : MonoBehaviour
         }
     }
 
+    // belgi ustida ham erkin yuriladi; oyna faqat qidiruv oynasidagi «Kirish» orqali ochiladi
     bool OnTap(Vector3 w)
     {
-        if (window != null && window.IsOpen) return true;
+        return window != null && window.IsOpen;
+    }
+
+    // o'yinchi turgan fraksiya (bo'lmasa null)
+    public TownFaction FactionHere()
+    {
+        if (travel == null) return null;
+        Vector2 mp = travel.MarkerPos;
+        float lim = enterKm * upk;
         foreach (var v in views)
-        {
-            if (((Vector2)(w - v.pos)).magnitude > v.r) continue;
-            if (travel.IsMoving || travel.locked) return false;
-            float dist = ((Vector2)(travel.MarkerPos - v.pos)).magnitude;
-            if (dist <= nearKm * upk + v.r)
+            if (((Vector2)v.pos - mp).magnitude <= lim) return v.f;
+        return null;
+    }
+
+    // tranzitda o'yinchi tushadigan joy: belgining pastki cheti
+    public bool ArrivalPos(TownFaction f, out Vector3 p)
+    {
+        foreach (var v in views)
+            if (v.f == f)
             {
-                window.Open(v.f);
+                p = v.pos + new Vector3(0f, -emblemKm * 0.7f * upk, 0f);
                 return true;
             }
-            Toast.Show(v.f.name + ": avval shu yerga yetib boring");
-            return false;   // oddiy yurish: o'yinchi o'sha tomonga boradi
-        }
+        p = Vector3.zero;
         return false;
     }
 }

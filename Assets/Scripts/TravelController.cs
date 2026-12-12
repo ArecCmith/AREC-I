@@ -128,8 +128,30 @@ public class TravelController : MonoBehaviour
         if (!ready) return;
         playerCell = FindLandCell(lat, lon);
         moving = false;
+        markerOverride = null;
         ClearPreview();
         marker.position = CellToWorld(playerCell);
+        cam.transform.position = new Vector3(marker.position.x, marker.position.y, cam.transform.position.z);
+    }
+
+    // aniq nuqtaga ko'chirish (tranzit: fraksiya belgisining yoniga)
+    public void TeleportWorld(Vector3 p, float lat, float lon)
+    {
+        if (!ready) return;
+        int cell;
+        if (WorldToCell(p, out cell) && land[cell])
+        {
+            playerCell = cell;
+            markerOverride = new Vector3(p.x, p.y, -1f);
+        }
+        else
+        {
+            playerCell = FindLandCell(lat, lon);
+            markerOverride = null;
+        }
+        moving = false;
+        ClearPreview();
+        marker.position = markerOverride.HasValue ? markerOverride.Value : CellToWorld(playerCell);
         cam.transform.position = new Vector3(marker.position.x, marker.position.y, cam.transform.position.z);
     }
     // --- saqlash va yuklash ---

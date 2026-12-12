@@ -1,0 +1,988 @@
+fileFormatVersion: 2
+guid: 0f26fa465800c134589c5e7772aa7d31
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1636092529529361605
+    second: faction_she_wolf_0
+  - first:
+      213: 2954117092903580662
+    second: faction_she_wolf_1
+  - first:
+      213: -3191443883642194851
+    second: faction_she_wolf_2
+  - first:
+      213: -5339838268820540901
+    second: faction_she_wolf_3
+  - first:
+      213: 1751714793448588475
+    second: faction_she_wolf_4
+  - first:
+      213: -334168943423873566
+    second: faction_she_wolf_5
+  - first:
+      213: -1013043094123690553
+    second: faction_she_wolf_6
+  - first:
+      213: 5808713109765480582
+    second: faction_she_wolf_7
+  - first:
+      213: -8449152852936009911
+    second: faction_she_wolf_8
+  - first:
+      213: -8759657724967166737
+    second: faction_she_wolf_9
+  - first:
+      213: 6944738491659635073
+    second: faction_she_wolf_10
+  - first:
+      213: -2918525559836680303
+    second: faction_she_wolf_11
+  - first:
+      213: -1176949017035449688
+    second: faction_she_wolf_12
+  - first:
+      213: 1903320301062576723
+    second: faction_she_wolf_13
+  - first:
+      213: 4790121247493982184
+    second: faction_she_wolf_14
+  - first:
+      213: -6914087394079124184
+    second: faction_she_wolf_15
+  - first:
+      213: 2626233356653306091
+    second: faction_she_wolf_16
+  - first:
+      213: 8440694286675474981
+    second: faction_she_wolf_17
+  - first:
+      213: 6253835622390761792
+    second: faction_she_wolf_18
+  - first:
+      213: 6097212477315979898
+    second: faction_she_wolf_19
+  - first:
+      213: -3882737224431817416
+    second: faction_she_wolf_20
+  - first:
+      213: -1487933370420518160
+    second: faction_she_wolf_21
+  - first:
+      213: -6987120311736202847
+    second: faction_she_wolf_22
+  - first:
+      213: -8678594934572085209
+    second: faction_she_wolf_23
+  - first:
+      213: -2642583346920289829
+    second: faction_she_wolf_24
+  - first:
+      213: -4487517935171399676
+    second: faction_she_wolf_25
+  - first:
+      213: 6492143871180356544
+    second: faction_she_wolf_26
+  - first:
+      213: -4745536371910131642
+    second: faction_she_wolf_27
+  - first:
+      213: 7509032257392232521
+    second: faction_she_wolf_28
+  - first:
+      213: 1941843866869925227
+    second: faction_she_wolf_29
+  - first:
+      213: 3236908132764899164
+    second: faction_she_wolf_30
+  - first:
+      213: -7561255796330470266
+    second: faction_she_wolf_31
+  - first:
+      213: 3503688286073007630
+    second: faction_she_wolf_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_she_wolf_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b6bb5438e6b49e0800000000000000
+      internalID: -1636092529529361605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_1
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 1010
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f37d6b28d12ff820800000000000000
+      internalID: 2954117092903580662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_2
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 1014
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54f9e262b6b5b3d0800000000000000
+      internalID: -3191443883642194851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_3
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 1014
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b123aecd26515e5b0800000000000000
+      internalID: -5339838268820540901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_4
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 1012
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb4cc4bd2575f4810800000000000000
+      internalID: 1751714793448588475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_5
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 1015
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed9040dd1bcc5bf0800000000000000
+      internalID: -334168943423873566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_6
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 1008
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c548985ca2f0f1f0800000000000000
+      internalID: -1013043094123690553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_7
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 1018
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680e9b52cc1bc9050800000000000000
+      internalID: 5808713109765480582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_8
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 1015
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94755cbee349eba80800000000000000
+      internalID: -8449152852936009911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_9
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 1008
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec5355b5b17f6680800000000000000
+      internalID: -8759657724967166737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_10
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 1014
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 189ca550ddaa06060800000000000000
+      internalID: 6944738491659635073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_11
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 1016
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f590267705f77d0800000000000000
+      internalID: -2918525559836680303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_12
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 1013
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aa5bd0da13aaafe0800000000000000
+      internalID: -1176949017035449688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_13
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 1016
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35adf96cab3f96a10800000000000000
+      internalID: 1903320301062576723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_14
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 1017
+        width: 18
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e70eeb35ede97240800000000000000
+      internalID: 4790121247493982184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_15
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 1006
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82558e1c52a3c00a0800000000000000
+      internalID: -6914087394079124184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_16
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 1004
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be02a90d251427420800000000000000
+      internalID: 2626233356653306091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_17
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 1008
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52af5f6abbe532570800000000000000
+      internalID: 8440694286675474981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_18
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1000
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04909444d561ac650800000000000000
+      internalID: 6253835622390761792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_19
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 1006
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7a9f769176ad9450800000000000000
+      internalID: 6097212477315979898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_20
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 1006
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83d2e85e01fbd1ac0800000000000000
+      internalID: -3882737224431817416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_21
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 1008
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f2a2a6ab7cc95be0800000000000000
+      internalID: -1487933370420518160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_22
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 1010
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a90c088813c80f90800000000000000
+      internalID: -6987120311736202847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_23
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 1002
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 720935f53ef6f8780800000000000000
+      internalID: -8678594934572085209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_24
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 1009
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd9047d6278a35bd0800000000000000
+      internalID: -2642583346920289829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_25
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 1000
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4001aeeb63229b1c0800000000000000
+      internalID: -4487517935171399676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_26
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 1001
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cb3f68347ab81a50800000000000000
+      internalID: 6492143871180356544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_27
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 481
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 640c99b00d7742eb0800000000000000
+      internalID: -4745536371910131642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 467
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94840d4bd01753860800000000000000
+      internalID: 7509032257392232521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 447
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b658d0665b0d2fa10800000000000000
+      internalID: 1941843866869925227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_30
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 51
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5756000ccecbec20800000000000000
+      internalID: 3236908132764899164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_31
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 684ebdb1ae5011790800000000000000
+      internalID: -7561255796330470266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_she_wolf_32
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 2
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e241fcee99f9030800000000000000
+      internalID: 3503688286073007630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_she_wolf_0: -1636092529529361605
+      faction_she_wolf_1: 2954117092903580662
+      faction_she_wolf_10: 6944738491659635073
+      faction_she_wolf_11: -2918525559836680303
+      faction_she_wolf_12: -1176949017035449688
+      faction_she_wolf_13: 1903320301062576723
+      faction_she_wolf_14: 4790121247493982184
+      faction_she_wolf_15: -6914087394079124184
+      faction_she_wolf_16: 2626233356653306091
+      faction_she_wolf_17: 8440694286675474981
+      faction_she_wolf_18: 6253835622390761792
+      faction_she_wolf_19: 6097212477315979898
+      faction_she_wolf_2: -3191443883642194851
+      faction_she_wolf_20: -3882737224431817416
+      faction_she_wolf_21: -1487933370420518160
+      faction_she_wolf_22: -6987120311736202847
+      faction_she_wolf_23: -8678594934572085209
+      faction_she_wolf_24: -2642583346920289829
+      faction_she_wolf_25: -4487517935171399676
+      faction_she_wolf_26: 6492143871180356544
+      faction_she_wolf_27: -4745536371910131642
+      faction_she_wolf_28: 7509032257392232521
+      faction_she_wolf_29: 1941843866869925227
+      faction_she_wolf_3: -5339838268820540901
+      faction_she_wolf_30: 3236908132764899164
+      faction_she_wolf_31: -7561255796330470266
+      faction_she_wolf_32: 3503688286073007630
+      faction_she_wolf_4: 1751714793448588475
+      faction_she_wolf_5: -334168943423873566
+      faction_she_wolf_6: -1013043094123690553
+      faction_she_wolf_7: 5808713109765480582
+      faction_she_wolf_8: -8449152852936009911
+      faction_she_wolf_9: -8759657724967166737
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

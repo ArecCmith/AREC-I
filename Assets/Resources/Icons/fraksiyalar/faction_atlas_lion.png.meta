@@ -1,0 +1,1040 @@
+fileFormatVersion: 2
+guid: f3426a3bbe95d0d4ea04a4b7893ba41b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2467429446561199351
+    second: faction_atlas_lion_0
+  - first:
+      213: 1272586612851806224
+    second: faction_atlas_lion_1
+  - first:
+      213: 742502111829936386
+    second: faction_atlas_lion_2
+  - first:
+      213: -7273744551841691425
+    second: faction_atlas_lion_3
+  - first:
+      213: 2213329721126785151
+    second: faction_atlas_lion_4
+  - first:
+      213: 8880315225389694945
+    second: faction_atlas_lion_5
+  - first:
+      213: -818020403720237251
+    second: faction_atlas_lion_6
+  - first:
+      213: 1829109632344357779
+    second: faction_atlas_lion_7
+  - first:
+      213: -4570511438852447460
+    second: faction_atlas_lion_8
+  - first:
+      213: -5945050110084644618
+    second: faction_atlas_lion_9
+  - first:
+      213: -6485222446603275195
+    second: faction_atlas_lion_10
+  - first:
+      213: -1463229894703021043
+    second: faction_atlas_lion_11
+  - first:
+      213: 4341286377448383749
+    second: faction_atlas_lion_12
+  - first:
+      213: -1927687578078920390
+    second: faction_atlas_lion_13
+  - first:
+      213: 116738123932661716
+    second: faction_atlas_lion_14
+  - first:
+      213: 2329248272985847579
+    second: faction_atlas_lion_15
+  - first:
+      213: 2347989978292459682
+    second: faction_atlas_lion_16
+  - first:
+      213: -3625336745820968678
+    second: faction_atlas_lion_17
+  - first:
+      213: 2463532097398638475
+    second: faction_atlas_lion_18
+  - first:
+      213: 4927312233911412470
+    second: faction_atlas_lion_19
+  - first:
+      213: -5058704784701157928
+    second: faction_atlas_lion_20
+  - first:
+      213: -6821292559674005658
+    second: faction_atlas_lion_21
+  - first:
+      213: 2002032015965041531
+    second: faction_atlas_lion_22
+  - first:
+      213: -7756700819854516503
+    second: faction_atlas_lion_23
+  - first:
+      213: 2455122136575487736
+    second: faction_atlas_lion_24
+  - first:
+      213: 8267072165058071194
+    second: faction_atlas_lion_25
+  - first:
+      213: 5103606981434293426
+    second: faction_atlas_lion_26
+  - first:
+      213: -1424239624621792678
+    second: faction_atlas_lion_27
+  - first:
+      213: 2023375642267812081
+    second: faction_atlas_lion_28
+  - first:
+      213: 7649084625912757468
+    second: faction_atlas_lion_29
+  - first:
+      213: -3870659176820435992
+    second: faction_atlas_lion_30
+  - first:
+      213: 3975004695104585040
+    second: faction_atlas_lion_31
+  - first:
+      213: 8641564179384079166
+    second: faction_atlas_lion_32
+  - first:
+      213: -4186794674727352768
+    second: faction_atlas_lion_33
+  - first:
+      213: 3685641472240337843
+    second: faction_atlas_lion_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_atlas_lion_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f47e9632021e3220800000000000000
+      internalID: 2467429446561199351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 1015
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01013fc28c229a110800000000000000
+      internalID: 1272586612851806224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_2
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 1013
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 209c99c9cb5ed4a00800000000000000
+      internalID: 742502111829936386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1008
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd80b883ed77e0b90800000000000000
+      internalID: -7273744551841691425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_4
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 1002
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f70939697a357be10800000000000000
+      internalID: 2213329721126785151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 909
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef78d6c5a73d3b70800000000000000
+      internalID: 8880315225389694945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 531
+        width: 24
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3fcb31e6cec5a4f0800000000000000
+      internalID: -818020403720237251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 525
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39b7123058d426910800000000000000
+      internalID: 1829109632344357779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 517
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13275ddf084290c0800000000000000
+      internalID: -4570511438852447460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 479
+        width: 22
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f002805c60fe7da0800000000000000
+      internalID: -5945050110084644618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_10
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 489
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54472d48b8cdff5a0800000000000000
+      internalID: -6485222446603275195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_11
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 427
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d048e7dc92091bbe0800000000000000
+      internalID: -1463229894703021043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_12
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 421
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 505ad0c85f85f3c30800000000000000
+      internalID: 4341286377448383749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_13
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 0
+        width: 65
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a314cae6c5a7f35e0800000000000000
+      internalID: -1927687578078920390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_14
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 33
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d770c884bcbe9100800000000000000
+      internalID: 116738123932661716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_15
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 37
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b177301a6f6235020800000000000000
+      internalID: 2329248272985847579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_16
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 28
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a89c40f17cb59020800000000000000
+      internalID: 2347989978292459682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_17
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 18
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a19ab22007730bdc0800000000000000
+      internalID: -3625336745820968678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_18
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 23
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b870836e369303220800000000000000
+      internalID: 2463532097398638475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_19
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 9
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f6e9b7ee54516440800000000000000
+      internalID: 4927312233911412470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_20
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 0
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd815ceccedbc9b0800000000000000
+      internalID: -5058704784701157928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_21
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 12
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 667ad97ce86e551a0800000000000000
+      internalID: -6821292559674005658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_22
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 11
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b733e84e285a8cb10800000000000000
+      internalID: 2002032015965041531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_23
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 11
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ee179b73b9aa5490800000000000000
+      internalID: -7756700819854516503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_24
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 16
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fea7ce4398521220800000000000000
+      internalID: 2455122136575487736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_25
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 0
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9a4ec2555a8ab270800000000000000
+      internalID: 8267072165058071194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_26
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 0
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bc38917287a3d640800000000000000
+      internalID: 5103606981434293426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_27
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 2
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a52e16b7b951c3ce0800000000000000
+      internalID: -1424239624621792678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_28
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 0
+        width: 19
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f00d842d69741c10800000000000000
+      internalID: 2023375642267812081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_29
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 3
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc7e60d0f1072a60800000000000000
+      internalID: 7649084625912757468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_30
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 2
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3130f7cf7a84ac0800000000000000
+      internalID: -3870659176820435992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_31
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 5
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05df730b5bd0a2730800000000000000
+      internalID: 3975004695104585040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_32
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 2
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e339def06d00de770800000000000000
+      internalID: 8641564179384079166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_33
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 4
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04601690d6485e5c0800000000000000
+      internalID: -4186794674727352768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_atlas_lion_34
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 5
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b345524467062330800000000000000
+      internalID: 3685641472240337843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_atlas_lion_0: 2467429446561199351
+      faction_atlas_lion_1: 1272586612851806224
+      faction_atlas_lion_10: -6485222446603275195
+      faction_atlas_lion_11: -1463229894703021043
+      faction_atlas_lion_12: 4341286377448383749
+      faction_atlas_lion_13: -1927687578078920390
+      faction_atlas_lion_14: 116738123932661716
+      faction_atlas_lion_15: 2329248272985847579
+      faction_atlas_lion_16: 2347989978292459682
+      faction_atlas_lion_17: -3625336745820968678
+      faction_atlas_lion_18: 2463532097398638475
+      faction_atlas_lion_19: 4927312233911412470
+      faction_atlas_lion_2: 742502111829936386
+      faction_atlas_lion_20: -5058704784701157928
+      faction_atlas_lion_21: -6821292559674005658
+      faction_atlas_lion_22: 2002032015965041531
+      faction_atlas_lion_23: -7756700819854516503
+      faction_atlas_lion_24: 2455122136575487736
+      faction_atlas_lion_25: 8267072165058071194
+      faction_atlas_lion_26: 5103606981434293426
+      faction_atlas_lion_27: -1424239624621792678
+      faction_atlas_lion_28: 2023375642267812081
+      faction_atlas_lion_29: 7649084625912757468
+      faction_atlas_lion_3: -7273744551841691425
+      faction_atlas_lion_30: -3870659176820435992
+      faction_atlas_lion_31: 3975004695104585040
+      faction_atlas_lion_32: 8641564179384079166
+      faction_atlas_lion_33: -4186794674727352768
+      faction_atlas_lion_34: 3685641472240337843
+      faction_atlas_lion_4: 2213329721126785151
+      faction_atlas_lion_5: 8880315225389694945
+      faction_atlas_lion_6: -818020403720237251
+      faction_atlas_lion_7: 1829109632344357779
+      faction_atlas_lion_8: -4570511438852447460
+      faction_atlas_lion_9: -5945050110084644618
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: a79f01110f67be9488720363be7c4c8f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6887174046201532482
+    second: faction_archipelago_0
+  - first:
+      213: -983528909547089809
+    second: faction_archipelago_1
+  - first:
+      213: 1421788952014618140
+    second: faction_archipelago_2
+  - first:
+      213: 8125284526501825654
+    second: faction_archipelago_3
+  - first:
+      213: 1799458941211263632
+    second: faction_archipelago_4
+  - first:
+      213: 2874257427558522771
+    second: faction_archipelago_5
+  - first:
+      213: -2175624944327921938
+    second: faction_archipelago_6
+  - first:
+      213: -5198326352668604541
+    second: faction_archipelago_7
+  - first:
+      213: 6236130071713903031
+    second: faction_archipelago_8
+  - first:
+      213: 5666731902143710894
+    second: faction_archipelago_9
+  - first:
+      213: -782016057392227756
+    second: faction_archipelago_10
+  - first:
+      213: -9026164407373832292
+    second: faction_archipelago_11
+  - first:
+      213: 5616687811090030731
+    second: faction_archipelago_12
+  - first:
+      213: 6782612755831478926
+    second: faction_archipelago_13
+  - first:
+      213: 5803727298583226961
+    second: faction_archipelago_14
+  - first:
+      213: 3785767392521318594
+    second: faction_archipelago_15
+  - first:
+      213: 8842070674851541342
+    second: faction_archipelago_16
+  - first:
+      213: -8984075447674785726
+    second: faction_archipelago_17
+  - first:
+      213: 4529892339008581603
+    second: faction_archipelago_18
+  - first:
+      213: -8430731984509270191
+    second: faction_archipelago_19
+  - first:
+      213: -3147450522572246327
+    second: faction_archipelago_20
+  - first:
+      213: -9219640310315810032
+    second: faction_archipelago_21
+  - first:
+      213: 2405444762773315293
+    second: faction_archipelago_22
+  - first:
+      213: 4028009567323891603
+    second: faction_archipelago_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_archipelago_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebf2eddd1b7db60a0800000000000000
+      internalID: -6887174046201532482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_1
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1005
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f605e10faadc952f0800000000000000
+      internalID: -983528909547089809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_2
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 1015
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1ef766d4853bb310800000000000000
+      internalID: 1421788952014618140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_3
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 1014
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c8e1d2a3fc2c070800000000000000
+      internalID: 8125284526501825654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_4
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 598
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0924cc28f56f8f810800000000000000
+      internalID: 1799458941211263632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_5
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 490
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39f57a2e6e963e720800000000000000
+      internalID: 2874257427558522771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 479
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeeeadcd3a0aec1e0800000000000000
+      internalID: -2175624944327921938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 467
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 387c2a269b5dbd7b0800000000000000
+      internalID: -5198326352668604541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_8
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 475
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b173a1824f2b8650800000000000000
+      internalID: 6236130071713903031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_9
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 469
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea646a034a644ae40800000000000000
+      internalID: 5666731902143710894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_10
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 456
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45a1c720a88b525f0800000000000000
+      internalID: -782016057392227756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_11
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 461
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9f553e4b4f9cb280800000000000000
+      internalID: -9026164407373832292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 447
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b80a9424ecb72fd40800000000000000
+      internalID: 5616687811090030731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_13
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 442
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8a5e589d5ea02e50800000000000000
+      internalID: 6782612755831478926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_14
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 448
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15a6a458a3bfa8050800000000000000
+      internalID: 5803727298583226961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 436
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c07d79b26fb98430800000000000000
+      internalID: 3785767392521318594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 425
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e51bc657e6855ba70800000000000000
+      internalID: 8842070674851541342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_17
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 0
+        width: 68
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2403902eaf6225380800000000000000
+      internalID: -8984075447674785726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_18
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 45
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3efae59f4196dde30800000000000000
+      internalID: 4529892339008581603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_19
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 0
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1570dc29de5000b80800000000000000
+      internalID: -8430731984509270191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_20
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 0
+        width: 37
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2b6f5fc620254d0800000000000000
+      internalID: -3147450522572246327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_21
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 5
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01301ca4cf14d0080800000000000000
+      internalID: -9219640310315810032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_22
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 7
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde5de3644bd16120800000000000000
+      internalID: 2405444762773315293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_archipelago_23
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 0
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39727343c5d56e730800000000000000
+      internalID: 4028009567323891603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_archipelago_0: -6887174046201532482
+      faction_archipelago_1: -983528909547089809
+      faction_archipelago_10: -782016057392227756
+      faction_archipelago_11: -9026164407373832292
+      faction_archipelago_12: 5616687811090030731
+      faction_archipelago_13: 6782612755831478926
+      faction_archipelago_14: 5803727298583226961
+      faction_archipelago_15: 3785767392521318594
+      faction_archipelago_16: 8842070674851541342
+      faction_archipelago_17: -8984075447674785726
+      faction_archipelago_18: 4529892339008581603
+      faction_archipelago_19: -8430731984509270191
+      faction_archipelago_2: 1421788952014618140
+      faction_archipelago_20: -3147450522572246327
+      faction_archipelago_21: -9219640310315810032
+      faction_archipelago_22: 2405444762773315293
+      faction_archipelago_23: 4028009567323891603
+      faction_archipelago_3: 8125284526501825654
+      faction_archipelago_4: 1799458941211263632
+      faction_archipelago_5: 2874257427558522771
+      faction_archipelago_6: -2175624944327921938
+      faction_archipelago_7: -5198326352668604541
+      faction_archipelago_8: 6236130071713903031
+      faction_archipelago_9: 5666731902143710894
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

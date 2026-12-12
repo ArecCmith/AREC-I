@@ -1,0 +1,1014 @@
+fileFormatVersion: 2
+guid: 82b1cf7ceacb8c24ba7e63c5361dbad2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5994539416271814567
+    second: faction_hindukush_guard_0
+  - first:
+      213: -864398548702975348
+    second: faction_hindukush_guard_1
+  - first:
+      213: -6724829205366509992
+    second: faction_hindukush_guard_2
+  - first:
+      213: 246975982574831923
+    second: faction_hindukush_guard_3
+  - first:
+      213: 7297342648144244014
+    second: faction_hindukush_guard_4
+  - first:
+      213: -4005883658007126713
+    second: faction_hindukush_guard_5
+  - first:
+      213: 5149664440397426166
+    second: faction_hindukush_guard_6
+  - first:
+      213: 6486916073964157442
+    second: faction_hindukush_guard_7
+  - first:
+      213: -6543907711759516533
+    second: faction_hindukush_guard_8
+  - first:
+      213: -5239174651505705064
+    second: faction_hindukush_guard_9
+  - first:
+      213: -8077730297528160009
+    second: faction_hindukush_guard_10
+  - first:
+      213: 5873825342713526436
+    second: faction_hindukush_guard_11
+  - first:
+      213: -651090309334809041
+    second: faction_hindukush_guard_12
+  - first:
+      213: -8362045692096529038
+    second: faction_hindukush_guard_13
+  - first:
+      213: -5698100826974968602
+    second: faction_hindukush_guard_14
+  - first:
+      213: 7906911405043700146
+    second: faction_hindukush_guard_15
+  - first:
+      213: -7494838623856518915
+    second: faction_hindukush_guard_16
+  - first:
+      213: 7122920812148201208
+    second: faction_hindukush_guard_17
+  - first:
+      213: 4565055888063890497
+    second: faction_hindukush_guard_18
+  - first:
+      213: 7452077935671570157
+    second: faction_hindukush_guard_19
+  - first:
+      213: 4330775027309678290
+    second: faction_hindukush_guard_20
+  - first:
+      213: 1505798203290388671
+    second: faction_hindukush_guard_21
+  - first:
+      213: 1375368239458483248
+    second: faction_hindukush_guard_22
+  - first:
+      213: 4118876347841119259
+    second: faction_hindukush_guard_23
+  - first:
+      213: 7269973561990443082
+    second: faction_hindukush_guard_24
+  - first:
+      213: -6726101707201731838
+    second: faction_hindukush_guard_25
+  - first:
+      213: 1639774150702836524
+    second: faction_hindukush_guard_26
+  - first:
+      213: -7075499572253230073
+    second: faction_hindukush_guard_27
+  - first:
+      213: 8510456177175379339
+    second: faction_hindukush_guard_28
+  - first:
+      213: 97557336631809045
+    second: faction_hindukush_guard_29
+  - first:
+      213: -9204071593514227960
+    second: faction_hindukush_guard_30
+  - first:
+      213: 8818715369583447643
+    second: faction_hindukush_guard_31
+  - first:
+      213: 5344147973932477733
+    second: faction_hindukush_guard_32
+  - first:
+      213: 4696257274399340439
+    second: faction_hindukush_guard_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: faction_hindukush_guard_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9508a0d492e1fcca0800000000000000
+      internalID: -5994539416271814567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_1
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 1009
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a2238891a0104f0800000000000000
+      internalID: -864398548702975348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_2
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1012
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ee4f6a77b9ca2a0800000000000000
+      internalID: -6724829205366509992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_3
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 1010
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3390d6df85f6d6300800000000000000
+      internalID: 246975982574831923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_4
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 1010
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d22fab97e554560800000000000000
+      internalID: 7297342648144244014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_5
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 1008
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74d51f0890e3868c0800000000000000
+      internalID: -4005883658007126713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_6
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 1009
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fd69524688477740800000000000000
+      internalID: 5149664440397426166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_7
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 1014
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20ab764dcc7260a50800000000000000
+      internalID: 6486916073964157442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_8
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 1013
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c72a57b9e5f25a0800000000000000
+      internalID: -6543907711759516533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_9
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 1005
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89f75cca966ba47b0800000000000000
+      internalID: -5239174651505705064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_10
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 1003
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f07c60971326ef80800000000000000
+      internalID: -8077730297528160009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_11
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 1014
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a870214705048150800000000000000
+      internalID: 5873825342713526436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_12
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 1016
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f26466330dcd6f6f0800000000000000
+      internalID: -651090309334809041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_13
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 1007
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27d300f3fbb04fb80800000000000000
+      internalID: -8362045692096529038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_14
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 1016
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e42cc9dc774ce0b0800000000000000
+      internalID: -5698100826974968602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_15
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 1007
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b15d10c70efabd60800000000000000
+      internalID: 7906911405043700146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_16
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 1009
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df897202bfbfcf790800000000000000
+      internalID: -7494838623856518915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_17
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 547
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f694536db2b9d260800000000000000
+      internalID: 7122920812148201208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_18
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 549
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1448adbb4265a5f30800000000000000
+      internalID: 4565055888063890497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 516
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deeea3256691b6760800000000000000
+      internalID: 7452077935671570157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_20
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 528
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2de0de021f00a1c30800000000000000
+      internalID: 4330775027309678290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_21
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 514
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb88b82ec7ba5e410800000000000000
+      internalID: 1505798203290388671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 491
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03cf644702a461310800000000000000
+      internalID: 1375368239458483248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 485
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1404d23730392930800000000000000
+      internalID: 4118876347841119259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_24
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 491
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a40fbe8cf6224e460800000000000000
+      internalID: 7269973561990443082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 478
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 203a71b322618a2a0800000000000000
+      internalID: -6726101707201731838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 468
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ba284f6e5a1c610800000000000000
+      internalID: 1639774150702836524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 458
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70cfa6b60a6cecd90800000000000000
+      internalID: -7075499572253230073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_28
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 456
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d31158dc63b1670800000000000000
+      internalID: 8510456177175379339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_29
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 459
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5141c2b71e79a5100800000000000000
+      internalID: 97557336631809045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8072255a6a1944080800000000000000
+      internalID: -9204071593514227960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_31
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 448
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5e8c43b7ee526a70800000000000000
+      internalID: 8818715369583447643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_32
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 441
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52d6e5d844a3a2a40800000000000000
+      internalID: 5344147973932477733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: faction_hindukush_guard_33
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 435
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 797ba66fb157c2140800000000000000
+      internalID: 4696257274399340439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      faction_hindukush_guard_0: -5994539416271814567
+      faction_hindukush_guard_1: -864398548702975348
+      faction_hindukush_guard_10: -8077730297528160009
+      faction_hindukush_guard_11: 5873825342713526436
+      faction_hindukush_guard_12: -651090309334809041
+      faction_hindukush_guard_13: -8362045692096529038
+      faction_hindukush_guard_14: -5698100826974968602
+      faction_hindukush_guard_15: 7906911405043700146
+      faction_hindukush_guard_16: -7494838623856518915
+      faction_hindukush_guard_17: 7122920812148201208
+      faction_hindukush_guard_18: 4565055888063890497
+      faction_hindukush_guard_19: 7452077935671570157
+      faction_hindukush_guard_2: -6724829205366509992
+      faction_hindukush_guard_20: 4330775027309678290
+      faction_hindukush_guard_21: 1505798203290388671
+      faction_hindukush_guard_22: 1375368239458483248
+      faction_hindukush_guard_23: 4118876347841119259
+      faction_hindukush_guard_24: 7269973561990443082
+      faction_hindukush_guard_25: -6726101707201731838
+      faction_hindukush_guard_26: 1639774150702836524
+      faction_hindukush_guard_27: -7075499572253230073
+      faction_hindukush_guard_28: 8510456177175379339
+      faction_hindukush_guard_29: 97557336631809045
+      faction_hindukush_guard_3: 246975982574831923
+      faction_hindukush_guard_30: -9204071593514227960
+      faction_hindukush_guard_31: 8818715369583447643
+      faction_hindukush_guard_32: 5344147973932477733
+      faction_hindukush_guard_33: 4696257274399340439
+      faction_hindukush_guard_4: 7297342648144244014
+      faction_hindukush_guard_5: -4005883658007126713
+      faction_hindukush_guard_6: 5149664440397426166
+      faction_hindukush_guard_7: 6486916073964157442
+      faction_hindukush_guard_8: -6543907711759516533
+      faction_hindukush_guard_9: -5239174651505705064
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

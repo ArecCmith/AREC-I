@@ -17,6 +17,8 @@ public class FactionWindow : MonoBehaviour
     public string currency = "rifle_ammo";
     public float clinicHours = 2f;            // davolanish vaqti
     public float transitKmPerDay = 400f;      // tranzit tezligi
+    public float seaKmPerDay = 250f;          // dengiz yo'li sekinroq
+    public float seaPriceKm = 1500f;          // dengiz yo'li narxi shu masofadan oshmaydi
     public bool sameCountryTransit = true;    // hozircha o'z davlatidagi fraksiyalarga ham olib boradi
 
     [Header("Ramka maydonlari (x, y, eni, bo'yi)")]
@@ -454,17 +456,22 @@ public class FactionWindow : MonoBehaviour
         foreach (var f in TownFactionDatabase.All)
         {
             if (f == cur) continue;
-            bool ok = cur.neighbors.Contains(f.country) || (sameCountryTransit && f.country == cur.country);
-            if (!ok) continue;
+            bool land = cur.neighbors.Contains(f.country) || (sameCountryTransit && f.country == cur.country);
+            bool sea = !land && cur.seaNeighbors.Contains(f.country);
+            if (!land && !sea) continue;
             var dest = f;
             float km = TownFactionDatabase.DistanceKm(cur.lat, cur.lon, f.lat, f.lon);
-            int price = Mathf.Max(1, Mathf.CeilToInt(km / 100f * cur.transit));
-            float days = km / Mathf.Max(1f, transitKmPerDay);
+            float priceKm = sea ? Mathf.Min(km, seaPriceKm) : km;   // dengiz yo'li qimmatlashmaydi
+            int price = Mathf.Max(1, Mathf.CeilToInt(priceKm / 100f * cur.transit));
+            float days = km / Mathf.Max(1f, sea ? seaKmPerDay : transitKmPerDay);
             string time = days < 1f ? Mathf.Max(1, Mathf.RoundToInt(days * 24f)) + " soat" : days.ToString("0.#") + " kun";
-            Row(IconDatabase.Load("Icons/" + f.banner), f.name, Mathf.RoundToInt(km) + " km, yo'lda " + time, "Borish", price, () =>
+            Row(IconDatabase.Load("Icons/" + f.banner), f.name, (sea ? "Dengiz yo'li: " : "") + Mathf.RoundToInt(km) + " km, yo'lda " + time, "Borish", price, () =>
             {
                 if (!Pay(price)) { Refresh(); return; }
-                travel.Teleport(dest.lat, dest.lon);
+                Vector3 arrive;
+                var fmv = FactionMapView.Instance;
+                if (fmv != null && fmv.ArrivalPos(dest, out arrive)) travel.TeleportWorld(arrive, dest.lat, dest.lon);
+                else travel.Teleport(dest.lat, dest.lon);
                 travel.AddDaysQuiet(days);   // karvonda: vaqt o'tadi, resurs va radiatsiya o'zgarmaydi
                 travel.SetMessage(dest.name + " hududiga yetib keldingiz");
                 Toast.Show(dest.name + " hududiga yetib keldingiz");
