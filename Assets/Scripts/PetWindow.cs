@@ -51,9 +51,9 @@ public class PetWindow : MonoBehaviour
         root.SetActive(false);
     }
 
-    Sprite Portrait()
+    Sprite Portrait(PetSystem.Pet p)
     {
-        return IconDatabase.Load("Icons/pet_bear_cub") ?? IconDatabase.Load("Icons/ui_icon_pet");
+        return pet != null ? pet.Portrait(p) : IconDatabase.Load("Icons/ui_icon_pet");
     }
 
     // ---------- yordamchilar ----------
@@ -197,14 +197,33 @@ public class PetWindow : MonoBehaviour
         // chap uya: hamrohlar ro'yxati
         var list = Paper("List", win.transform);
         listRt = list.rectTransform;
-        listRow = UiKit.NewRect("Row", list.transform);
-        UiKit.Place(listRow, Vector2.zero, Vector2.one, new Vector2(14f, 14f), new Vector2(-14f, -14f));
+        // aylantiriladigan ro'yxat: hamrohlar tagma-tag, sig'masa scroll
+        var view = UiKit.NewRect("View", list.transform);
+        UiKit.Place(view, Vector2.zero, Vector2.one, new Vector2(14f, 14f), new Vector2(-14f, -14f));
+        var vimg = view.gameObject.AddComponent<Image>();
+        vimg.color = new Color(0f, 0f, 0f, 0f);
+        view.gameObject.AddComponent<RectMask2D>();
+        var scroll = view.gameObject.AddComponent<ScrollRect>();
+        scroll.horizontal = false;
+        scroll.vertical = true;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 30f;
+        listRow = UiKit.NewRect("Row", view);
+        listRow.anchorMin = new Vector2(0f, 1f);
+        listRow.anchorMax = new Vector2(1f, 1f);
+        listRow.pivot = new Vector2(0.5f, 1f);
+        listRow.offsetMin = Vector2.zero;
+        listRow.offsetMax = Vector2.zero;
         var vl = listRow.gameObject.AddComponent<VerticalLayoutGroup>();
         vl.spacing = 10f;
         vl.childControlWidth = true;
         vl.childControlHeight = true;
         vl.childForceExpandWidth = true;
         vl.childForceExpandHeight = false;
+        var csf = listRow.gameObject.AddComponent<ContentSizeFitter>();
+        csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        scroll.viewport = view;
+        scroll.content = listRow;
 
         BuildInfo(win.transform);
 
@@ -308,17 +327,35 @@ public class PetWindow : MonoBehaviour
         listItems.Clear();
 
         bool has = pet != null && pet.HasPet;
-        var portrait = Portrait();
+        var cur = has ? pet.Selected : null;
+        var portrait = Portrait(cur);
 
         if (has)
         {
-            var item = Card("Pet", listRow);
-            item.color = new Color(1f, 0.92f, 0.6f);
-            listItems.Add(item.gameObject.AddComponent<LayoutElement>());
-            var img = UiKit.NewImage("Img", item.transform, Color.white, portrait);
-            img.preserveAspect = true;
-            img.raycastTarget = false;
-            Rel(img.rectTransform, 0.06f, 0.06f, 0.94f, 0.94f);
+            var swords = IconDatabase.Load("Icons/ui_icon_swords");
+            for (int i = 0; i < pet.Pets.Count; i++)
+            {
+                var p = pet.Pets[i];
+                int idx = i;
+                var item = Card("Pet" + i, listRow);
+                item.color = i == pet.SelectedIndex ? new Color(1f, 0.92f, 0.6f) : Color.white;
+                listItems.Add(item.gameObject.AddComponent<LayoutElement>());
+                var ib = item.gameObject.AddComponent<Button>();
+                ib.targetGraphic = item;
+                ib.onClick.AddListener(() => { pet.Select(idx); note = ""; lastSig = null; });
+                var img = UiKit.NewImage("Img", item.transform, Color.white, Portrait(p));
+                img.preserveAspect = true;
+                img.raycastTarget = false;
+                Rel(img.rectTransform, 0.06f, 0.06f, 0.94f, 0.94f);
+
+                // qilich belgisi: jangga olib chiqish (bosilsa yoqiladi/o'chadi)
+                var fb = UiKit.NewImage("Fight", item.transform, p.fight ? Color.white : new Color(1f, 1f, 1f, 0.3f), swords != null ? swords : UiKit.Circle);
+                fb.preserveAspect = true;
+                Rel(fb.rectTransform, 0.6f, 0.6f, 0.98f, 0.98f);
+                var fbb = fb.gameObject.AddComponent<Button>();
+                fbb.targetGraphic = fb;
+                fbb.onClick.AddListener(() => { note = pet.ToggleFight(p); lastSig = null; });
+            }
         }
 
         for (int i = 0; i < abilitySlots; i++)
@@ -336,7 +373,7 @@ public class PetWindow : MonoBehaviour
             xpFill.anchorMax = new Vector2(0f, 1f);
             hpText.text = "";
             dmgText.text = "";
-            SetStatus(0, "Barcha ayiq titullarini to'plang", Ink);
+            SetStatus(0, "Ayiq bosslarini yoki itlar yo'lboshchisini yenging", Ink);
             SetStatus(1, "", Ink);
             SetStatus(2, "", Ink);
             noteText.text = "";
@@ -367,9 +404,10 @@ public class PetWindow : MonoBehaviour
 
         string s = pet.StatusText();
         if (!string.IsNullOrEmpty(s)) s = char.ToUpper(s[0]) + s.Substring(1);
-        SetStatus(2, s, Good);
+        SetStatus(2, s, cur != null && cur.fight && cur.CanFight ? Good : Warn);
 
-        noteText.text = note.Length > 0 ? note : "Boqish: " + pet.FeedCost() + " ta go'sht (sizda " + pet.MeatCount() + " ta)";
+        noteText.text = note.Length > 0 ? note
+            : "Boqish: " + pet.FeedCost() + " ta go'sht (sizda " + pet.MeatCount() + " ta)\nJangga: " + pet.BattlePets().Count + " / " + pet.Slots + " (qilich belgisini bosing)";
     }
 
     void SetStatus(int i, string text, Color c)

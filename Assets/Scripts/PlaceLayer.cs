@@ -263,8 +263,10 @@ public class PlaceLayer : MonoBehaviour
         string m = found.Count > 0 ? "Topildi: " + string.Join(", ", found) : "Hech narsa topilmadi";
         if (encounters != null && Random.value < citySearchDanger)
         {
-            if (encounters.StartEncounterById(cityDangerEncounter, null))
-                m += "\nQaroqchilar sizni payqab qoldi!";
+            var opts = cityDangerEncounter.Split('|');
+            string pick = opts[Random.Range(0, opts.Length)].Trim();
+            if (encounters.StartEncounterById(pick, null))
+                m += pick.Contains("dog") ? "\nItlar to'dasi hujum qildi!" : "\nQaroqchilar sizni payqab qoldi!";
         }
         travel.SetMessage(m);
         return m;

@@ -150,12 +150,46 @@ public class GridBattle : MonoBehaviour
 
     // --- hayvoncha ---
     public PetSystem pet;
-    bool petIn, petPhase, petMoved, petAttacked;
-    int petX, petY;
-    float petHp;
-    Transform petTr, petHpBg, petHpFill;
+    class BPet
+    {
+        public PetSystem.Pet p;
+        public int x, y;
+        public float hp;
+        public Transform tr, hpBg, hpFill;
+        public bool moved, attacked;
+    }
+    readonly List<BPet> pets = new List<BPet>();
+    BPet cur;                  // hozir navbatdagi hayvoncha
+    bool petPhase;
     int[] petReach, petPrev;
     public bool PetPhase { get { return petPhase; } }
+
+    BPet PetAt(int x, int y)
+    {
+        foreach (var b in pets) if (b.hp > 0f && b.x == x && b.y == y) return b;
+        return null;
+    }
+
+    // keyingi tirik hayvoncha (after = null bo'lsa birinchisi)
+    BPet NextPet(BPet after)
+    {
+        int start = after == null ? 0 : pets.IndexOf(after) + 1;
+        for (int i = start; i < pets.Count; i++) if (pets[i].hp > 0f) return pets[i];
+        return null;
+    }
+
+    BPet NearestPet(int x, int y)
+    {
+        BPet best = null;
+        int bd = int.MaxValue;
+        foreach (var b in pets)
+        {
+            if (b.hp <= 0f) continue;
+            int d = Cheb(x, y, b.x, b.y);
+            if (d < bd) { bd = d; best = b; }
+        }
+        return best;
+    }
 
     GameObject root;
     Transform playerTr;
@@ -264,8 +298,9 @@ public class GridBattle : MonoBehaviour
         units.Clear();
         RestoreCamera();
         UiBlocker.Clear("battle_panel");
-        if (pet != null && petIn) pet.EndBattle(petHp);
-        petIn = false;
+        if (pet != null) foreach (var b in pets) pet.EndBattle(b.p, b.hp);
+        pets.Clear();
+        cur = null;
         petPhase = false;
         if (Inv != null)
         {
@@ -400,7 +435,7 @@ public class GridBattle : MonoBehaviour
         if (blocked[y * W + x]) return false;
         if (unitsBlock && UnitAt(x, y) != null) return false;
         if (unitsBlock && x == plX && y == plY) return false;
-        if (unitsBlock && petIn && petHp > 0f && x == petX && y == petY) return false;
+        if (unitsBlock && PetAt(x, y) != null) return false;
         return true;
     }
 
@@ -576,7 +611,7 @@ public class GridBattle : MonoBehaviour
                 int nx = x + dx, ny = y + dy;
                 if (dx == 0 && dy == 0) continue;
                 if (!Passable(nx, ny, true)) continue;
-                if (petIn && petHp > 0f && nx == petX && ny == petY) continue;
+                if (PetAt(nx, ny) != null) continue;
                 if (nx == exitX && ny == exitY) continue;
                 res.Add(ny * W + nx);
             }
@@ -886,17 +921,33 @@ public class GridBattle : MonoBehaviour
                                  Color.white, new Color(0.9f, 0.24f, 0.2f), 1f);
         }
 
-        if (petIn)
+        foreach (var b in pets)
         {
-            petTr = MakeToken("Pet", CellPos(petX, petY), new Color(0.85f, 0.65f, 0.3f), new Color(0.45f, 0.3f, 0.15f), 0.9f);
-            Vector3 bp = CellPos(petX, petY) + new Vector3(0f, 0.46f * cellSize, 0f);
-            var pbg = MakeSprite("hpBg", squareSprite, new Color(0f, 0f, 0f, 0.8f), bp, 1f, 26, petTr);
+            var sp = pet != null ? pet.Portrait(b.p) : null;
+            if (sp != null)
+            {
+                var holder = new GameObject("Pet_" + b.p.def.type);
+                holder.transform.SetParent(root.transform, false);
+                holder.transform.position = CellPos(b.x, b.y);
+                var img = new GameObject("img");
+                img.transform.SetParent(holder.transform, false);
+                img.transform.position = CellPos(b.x, b.y);
+                var isr = img.AddComponent<SpriteRenderer>();
+                isr.sprite = sp;
+                isr.sortingOrder = 25;
+                var sb = sp.bounds.size;
+                img.transform.localScale = Vector3.one * (0.95f * cellSize / Mathf.Max(sb.x, sb.y, 1e-4f));
+                b.tr = holder.transform;
+            }
+            else b.tr = MakeToken("Pet", CellPos(b.x, b.y), new Color(0.85f, 0.65f, 0.3f), new Color(0.45f, 0.3f, 0.15f), 0.9f);
+            Vector3 bp = CellPos(b.x, b.y) + new Vector3(0f, 0.46f * cellSize, 0f);
+            var pbg = MakeSprite("hpBg", squareSprite, new Color(0f, 0f, 0f, 0.8f), bp, 1f, 26, b.tr);
             pbg.transform.localScale = new Vector3(0.8f * cellSize, 0.11f * cellSize, 1f);
-            var pf = MakeSprite("hpFill", squareSprite, new Color(0.35f, 0.8f, 0.35f, 1f), bp, 1f, 27, petTr);
+            var pf = MakeSprite("hpFill", squareSprite, new Color(0.35f, 0.8f, 0.35f, 1f), bp, 1f, 27, b.tr);
             pf.transform.localScale = new Vector3(0.76f * cellSize, 0.07f * cellSize, 1f);
-            petHpBg = pbg.transform;
-            petHpFill = pf.transform;
-            UpdatePetBar();
+            b.hpBg = pbg.transform;
+            b.hpFill = pf.transform;
+            UpdatePetBar(b);
         }
 
         foreach (var u in units) BuildUnitVisual(u);
@@ -1088,8 +1139,8 @@ public class GridBattle : MonoBehaviour
         freeMoveUsed = false;
         playerTurn = true;
         petPhase = false;
-        petMoved = false;
-        petAttacked = false;
+        cur = null;
+        foreach (var b in pets) { b.moved = false; b.attacked = false; }
         RefreshReach();
     }
 
@@ -1102,16 +1153,20 @@ public class GridBattle : MonoBehaviour
     public void EndTurn()
     {
         if (busy || !playerTurn) return;
-        if (!petPhase && petIn && petHp > 0f)
+        // o'yinchidan keyin har bir hayvoncha navbat bilan yuradi
+        var next = NextPet(petPhase ? cur : null);
+        if (next != null)
         {
             petPhase = true;
-            petMoved = false;
-            petAttacked = false;
+            cur = next;
+            cur.moved = false;
+            cur.attacked = false;
             RefreshPetReach();
-            msg = pet.PetName + " navbati: bir marta yuring va yonidagi dushmanga bir marta hujum qiling";
+            msg = cur.p.Name + " navbati: bir marta yuring va yonidagi dushmanga bir marta hujum qiling";
             return;
         }
         petPhase = false;
+        cur = null;
         playerTurn = false;
         HideReach();
         StartCoroutine(EnemyTurn());
@@ -1133,7 +1188,6 @@ public class GridBattle : MonoBehaviour
         float totalDamage = 0f;
         int[] dummy;
         int[] distP = Bfs(plX, plY, false, out dummy);
-        int[] distPet = petIn && petHp > 0f ? Bfs(petX, petY, false, out dummy) : null;
         var claimed = new HashSet<int>();   // o'rab oluvchilar egallagan kataklar
 
         var order = new List<BUnit>();
@@ -1217,9 +1271,10 @@ public class GridBattle : MonoBehaviour
             }
 
             // eng yaqin nishon: o'yinchi yoki hayvoncha
-            bool toPet = distPet != null && petHp > 0f && Cheb(u.x, u.y, petX, petY) < Cheb(u.x, u.y, plX, plY);
-            int tx = toPet ? petX : plX, ty = toPet ? petY : plY;
-            int[] dist = toPet ? distPet : distP;
+            var tp = NearestPet(u.x, u.y);
+            bool toPet = tp != null && Cheb(u.x, u.y, tp.x, tp.y) < Cheb(u.x, u.y, plX, plY);
+            int tx = toPet ? tp.x : plX, ty = toPet ? tp.y : plY;
+            int[] dist = toPet ? Bfs(tp.x, tp.y, false, out dummy) : distP;
 
             int steps = Mathf.Max(0, u.def.move);
             if (u.def.kite && !u.def.flying)
@@ -1241,7 +1296,7 @@ public class GridBattle : MonoBehaviour
                             for (int fx = -1; fx <= 1; fx++)
                             {
                                 int ax = u.x + fx, ay = u.y + fy;
-                                if (!In(ax, ay) || (ax == plX && ay == plY) || (petIn && ax == petX && ay == petY) || UnitAt(ax, ay) != null) continue;
+                                if (!In(ax, ay) || (ax == plX && ay == plY) || PetAt(ax, ay) != null || UnitAt(ax, ay) != null) continue;
                                 int ad = Cheb(ax, ay, tx, ty);
                                 if (ad < bd) { bd = ad; bx = ax; by = ay; }
                             }
@@ -1280,16 +1335,16 @@ public class GridBattle : MonoBehaviour
 
             if (toPet)
             {
-                yield return Lunge(u.tr, petTr.position);
+                yield return Lunge(u.tr, tp.tr.position);
                 float pd = EnemyDamage(u);
-                petHp -= pd;
-                UpdatePetBar();
-                msg = string.Format("{0} {1} ga {2:0} zarar berdi", u.def.name, pet.PetName, pd);
-                if (petHp <= 0f)
+                tp.hp -= pd;
+                UpdatePetBar(tp);
+                msg = string.Format("{0} {1} ga {2:0} zarar berdi", u.def.name, tp.p.Name, pd);
+                if (tp.hp <= 0f)
                 {
-                    petHp = 0f;
-                    petTr.gameObject.SetActive(false);
-                    msg += ". " + pet.PetName + " yiqildi!";
+                    tp.hp = 0f;
+                    tp.tr.gameObject.SetActive(false);
+                    msg += ". " + tp.p.Name + " yiqildi!";
                 }
             }
             else
@@ -1516,33 +1571,37 @@ public class GridBattle : MonoBehaviour
     }
     // ---------- hayvoncha ----------
 
+    // jangga chiqadigan hamrohlar o'yinchi yoniga qo'yiladi
     void PlacePet()
     {
-        petIn = false;
+        pets.Clear();
+        cur = null;
         petPhase = false;
-        if (pet == null || !pet.CanFight) return;
-        int[,] offs = { { 1, 0 }, { -1, 0 }, { 1, 1 }, { -1, 1 }, { 0, 1 } };
-        for (int i = 0; i < offs.GetLength(0); i++)
+        if (pet == null) return;
+        int[,] offs = { { 1, 0 }, { -1, 0 }, { 1, 1 }, { -1, 1 }, { 0, 1 }, { 2, 0 }, { -2, 0 }, { 2, 1 }, { -2, 1 }, { 0, 2 } };
+        int k = 0;
+        foreach (var p in pet.BattlePets())
         {
-            int x = plX + offs[i, 0], y = plY + offs[i, 1];
-            if (!In(x, y) || blocked[y * W + x] || UnitAt(x, y) != null || (x == exitX && y == exitY)) continue;
-            petX = x;
-            petY = y;
-            petIn = true;
-            petHp = pet.Hp;
-            pet.BeginBattle();
-            return;
+            for (; k < offs.GetLength(0); k++)
+            {
+                int x = plX + offs[k, 0], y = plY + offs[k, 1];
+                if (!In(x, y) || blocked[y * W + x] || UnitAt(x, y) != null || PetAt(x, y) != null || (x == exitX && y == exitY)) continue;
+                pets.Add(new BPet { p = p, x = x, y = y, hp = p.hp });
+                pet.BeginBattle(p);
+                k++;
+                break;
+            }
         }
     }
 
-    void UpdatePetBar()
+    void UpdatePetBar(BPet b)
     {
-        if (petHpFill == null || petHpBg == null || pet == null) return;
-        float f = pet.MaxHp > 0f ? Mathf.Clamp01(petHp / pet.MaxHp) : 0f;
-        var s = petHpFill.localScale;
+        if (b == null || b.hpFill == null || b.hpBg == null) return;
+        float f = b.p.MaxHp > 0f ? Mathf.Clamp01(b.hp / b.p.MaxHp) : 0f;
+        var s = b.hpFill.localScale;
         s.x = 0.76f * cellSize * f;
-        petHpFill.localScale = s;
-        petHpFill.position = petHpBg.position + Vector3.left * (0.38f * cellSize * (1f - f));
+        b.hpFill.localScale = s;
+        b.hpFill.position = b.hpBg.position + Vector3.left * (0.38f * cellSize * (1f - f));
     }
 
     bool CanHitAt(BUnit u, int tx, int ty)
@@ -1556,22 +1615,23 @@ public class GridBattle : MonoBehaviour
 
     void RefreshPetReach()
     {
-        petReach = Bfs(petX, petY, true, out petPrev);
+        if (cur == null) return;
+        petReach = Bfs(cur.x, cur.y, true, out petPrev);
         ShowReach();
     }
 
     void ShowPetReach()
     {
         int idx = 0;
-        if (!busy)
+        if (!busy && cur != null && petReach != null)
         {
-            if (!petMoved)
+            if (!cur.moved)
                 for (int c = 0; c < W * H; c++)
-                    if (petReach[c] > 0 && petReach[c] <= pet.moveRange)
+                    if (petReach[c] > 0 && petReach[c] <= cur.p.MoveRange)
                         PlaceHighlight(idx++, CellPos(c % W, c / W), MoveColor);
-            if (!petAttacked)
+            if (!cur.attacked)
                 foreach (var u in units)
-                    if (u.hp > 0f && !u.def.flying && Cheb(petX, petY, u.x, u.y) <= 1)
+                    if (u.hp > 0f && !u.def.flying && Cheb(cur.x, cur.y, u.x, u.y) <= 1)
                         PlaceHighlight(idx++, CellPos(u.x, u.y), HitColor);
         }
         for (int i = idx; i < highlights.Count; i++) highlights[i].SetActive(false);
@@ -1579,22 +1639,23 @@ public class GridBattle : MonoBehaviour
 
     void OnPetTap(int cx, int cy)
     {
+        if (cur == null) return;
         var target = UnitAt(cx, cy);
         if (target != null)
         {
-            if (petAttacked) { msg = pet.PetName + " bu navbatda hujum qilib bo'ldi"; return; }
-            if (target.def.flying) { msg = pet.PetName + " uchayotgan nishonga yeta olmaydi"; return; }
-            if (Cheb(petX, petY, cx, cy) > 1) { msg = pet.PetName + " faqat yonidagi dushmanga hujum qila oladi"; return; }
+            if (cur.attacked) { msg = cur.p.Name + " bu navbatda hujum qilib bo'ldi"; return; }
+            if (target.def.flying) { msg = cur.p.Name + " uchayotgan nishonga yeta olmaydi"; return; }
+            if (Cheb(cur.x, cur.y, cx, cy) > 1) { msg = cur.p.Name + " faqat yonidagi dushmanga hujum qila oladi"; return; }
             PetAttack(target);
             return;
         }
-        if (petMoved) { msg = pet.PetName + " bu navbatda yurib bo'ldi"; return; }
+        if (cur.moved) { msg = cur.p.Name + " bu navbatda yurib bo'ldi"; return; }
         int c = cy * W + cx;
         int d = petReach[c];
-        if (d <= 0 || d > pet.moveRange) { msg = pet.PetName + " u yerga yeta olmaydi (" + pet.moveRange + " katakkacha)"; return; }
+        if (d <= 0 || d > cur.p.MoveRange) { msg = cur.p.Name + " u yerga yeta olmaydi (" + cur.p.MoveRange + " katakkacha)"; return; }
 
         var path = new List<int>();
-        int start = petY * W + petX;
+        int start = cur.y * W + cur.x;
         for (int k = c; k != start && k >= 0; k = petPrev[k]) path.Add(k);
         path.Reverse();
         StartCoroutine(MovePet(path));
@@ -1606,26 +1667,26 @@ public class GridBattle : MonoBehaviour
         HideReach();
         foreach (int c in path)
         {
-            petX = c % W;
-            petY = c / W;
-            yield return MoveTo(petTr, CellPos(petX, petY));
+            cur.x = c % W;
+            cur.y = c / W;
+            yield return MoveTo(cur.tr, CellPos(cur.x, cur.y));
         }
         busy = false;
-        petMoved = true;
-        if (petAttacked) { EndTurn(); yield break; }
+        cur.moved = true;
+        if (cur.attacked) { EndTurn(); yield break; }
         RefreshPetReach();
-        msg = pet.PetName + " yurdi. Yonidagi dushmanga hujum qiling yoki navbatni tugating";
+        msg = cur.p.Name + " yurdi. Yonidagi dushmanga hujum qiling yoki navbatni tugating";
     }
 
     void PetAttack(BUnit u)
     {
-        float raw = Random.Range(pet.DmgMin, pet.DmgMax);
+        float raw = Random.Range(cur.p.DmgMin, cur.p.DmgMax);
         bool weak = u.def.armored;
         if (weak) raw *= armorFactor;
         float dmg = u.def.antiArmorOnly ? 0f : Mathf.Max(1f, raw - u.def.defense);
         HitUnit(u, dmg);
-        petAttacked = true;
-        msg = string.Format("{0}: {1} ga {2:0} zarar", pet.PetName, u.def.name, dmg) + (weak ? " (zirh!)" : "");
+        cur.attacked = true;
+        msg = string.Format("{0}: {1} ga {2:0} zarar", cur.p.Name, u.def.name, dmg) + (weak ? " (zirh!)" : "");
         if (u.hp <= 0f)
         {
             u.hp = 0f;
@@ -1634,7 +1695,7 @@ public class GridBattle : MonoBehaviour
             if (owner != null) owner.ReportKill(u.def);
         }
         if (AliveCount() == 0) { Victory(); return; }
-        if (petMoved) { EndTurn(); return; }
+        if (cur.moved) { EndTurn(); return; }
         RefreshPetReach();
     }
 

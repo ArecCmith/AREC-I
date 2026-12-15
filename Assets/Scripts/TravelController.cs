@@ -376,14 +376,14 @@ public class TravelController : MonoBehaviour
         if (flight)
         {
             var fv = FlyVehicle();
-            float vs = fv != null ? Inventory.Num(fv, "speed") : 0f;
+            float vs = fv != null ? Inventory.Num(fv, "speed") * (1f + AbilityBonus.Get("vehicle_speed") / 100f) : 0f;
             if (vs > 0f) return EdgeKm(a, b) / (vs * 24f);
         }
         float sp = 0.5f * (SpeedOf(a) + SpeedOf(b));
         if (driving)
         {
             var dv = DriveVehicle();
-            float ds = dv != null ? Inventory.Num(dv, "speed") : 0f;
+            float ds = dv != null ? Inventory.Num(dv, "speed") * (1f + AbilityBonus.Get("vehicle_speed") / 100f) : 0f;
             if (ds > 0f) return EdgeKm(a, b) / (ds * 24f * sp);   // km/soat, biom va yo'l ta'siri bilan
         }
         return EdgeKm(a, b) / (kmPerDay * sp);

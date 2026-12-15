@@ -813,7 +813,7 @@ MonoBehaviour:
   citySearchDays: 0.5
   searchRegenDays: 10
   citySearchDanger: 0.2
-  cityDangerEncounter: city_bandits
+  cityDangerEncounter: city_bandits|stray_dogs|dog_pack
   supplyDays: 7
 --- !u!114 &1142506505
 MonoBehaviour:
@@ -1214,18 +1214,11 @@ MonoBehaviour:
   inventory: {fileID: 1142506497}
   encounters: {fileID: 1142506496}
   progression: {fileID: 1142506507}
-  petFamily: bear
-  petName: Ayiq bolasi
-  baseHp: 50
-  hpPerLevel: 5
-  dmgMin1: 10
-  dmgMax1: 15
-  dmgMin100: 250
-  dmgMax100: 300
-  moveRange: 3
+  profile: {fileID: 0}
   hungerPerBattle: 25
   xpKillFactor: 0.5
   debugGivePet: 1
+  debugGiveDog: 1
 --- !u!114 &1142506519
 MonoBehaviour:
   m_ObjectHideFlags: 0
