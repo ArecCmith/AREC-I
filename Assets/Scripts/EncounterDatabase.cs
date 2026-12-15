@@ -17,6 +17,10 @@ public class EnemyDef
     public int freeze;              // o'yinchining yurish masofasini kamaytiradi
     public bool antiArmorOnly;      // faqat zirhteshar qurol zarar beradi
     public bool ghost;              // arvoh: bir navbatdan keyin g'oyib bo'ladi
+    public bool pierce;             // zirhteshar: o'yinchida zirh bo'lsa +100%
+    public bool vehicle;            // BTR: faqat avtomat, miltiq, pulemyot va portlovchi o'tadi
+    public bool tankArmor;          // tank: faqat portlovchi o'tadi
+    public bool explosive;          // granata otadi: to'siq ortidan ham yetadi
     public List<KeyValuePair<string, float>> loot = new List<KeyValuePair<string, float>>();
 }
 
@@ -231,6 +235,10 @@ public static class EncounterDatabase
             d.shell = F(c, m, "shell", "enemies.csv", line);
             d.antiArmorOnly = traits.Contains("antiarmor_only");
             d.ghost = traits.Contains("ghost");
+            d.pierce = traits.Contains("pierce");
+            d.vehicle = traits.Contains("vehicle");
+            d.tankArmor = traits.Contains("tank_armor");
+            d.explosive = traits.Contains("explosive");
             foreach (var tpart in traits.Split(';'))
             {
                 string[] kv = tpart.Trim().Split('=');

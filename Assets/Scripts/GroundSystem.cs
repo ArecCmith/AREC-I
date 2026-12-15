@@ -198,7 +198,8 @@ public class GroundSystem : MonoBehaviour
 
     public static bool IsBuilding(ItemDef d)
     {
-        return d != null && (d.type == "building" || HasTag(d, "house") || HasTag(d, "structure"));
+        return d != null && (d.type == "building" || HasTag(d, "house") || HasTag(d, "structure") ||
+                     HasTag(d, "wreck") || TagValue(d, "contents") != null);
     }
 
     static int Tier(ItemDef d)
@@ -541,6 +542,60 @@ public class GroundSystem : MonoBehaviour
         var parts = new List<string>();
         foreach (var y in list) parts.Add(ItemDatabase.Get(y.id).name + " x" + y.n);
         return parts.Count > 0 ? string.Join(", ", parts) : "hech narsa";
+    }
+
+    string ContentsText(ItemDef d)
+    {
+        var parts = new List<string>();
+        string s = TagValue(d, "contents");
+        if (s != null)
+            foreach (var e in s.Split('|'))
+            {
+                var kv = e.Split(':');
+                var it = ItemDatabase.Get(kv[0].Trim());
+                if (it != null) parts.Add(it.name + (kv.Length > 1 ? " " + kv[1].Trim() : ""));
+            }
+        return parts.Count > 0 ? string.Join(", ", parts) : "-";
+    }
+
+    // odam jasadi: qidirilsa narsalari yerga tushadi, jasad yo'qoladi
+    void SearchBody(string id)
+    {
+        int cell = travel.PlayerCell;
+        var c = CellItems(cell, false);
+        int n;
+        if (c == null || !c.TryGetValue(id, out n) || n <= 0) return;
+        var d = ItemDatabase.Get(id);
+        if (n == 1) { c.Remove(id); selectedBuilding = null; }
+        else c[id] = n - 1;
+        var got = new List<string>();
+        string s = TagValue(d, "contents");
+        if (s != null)
+            foreach (var e in s.Split('|'))
+            {
+                var kv = e.Split(':');
+                string iid = kv[0].Trim();
+                var it = ItemDatabase.Get(iid);
+                if (it == null) continue;
+                int k = kv.Length > 1 ? RollRange(kv[1]) : 1;
+                if (k <= 0) continue;
+                AddToGround(cell, iid, k);
+                got.Add(it.name + " x" + k);
+            }
+        travel.AddDays(butcherDays);
+        note = d.name + " qidirildi: " + (got.Count > 0 ? string.Join(", ", got) : "hech narsa");
+        UpdateMarker(cell);
+        lastSig = null;
+    }
+
+    static int RollRange(string s)
+    {
+        s = s.Trim();
+        int a, b;
+        int dash = s.IndexOf('-');
+        if (dash > 0 && int.TryParse(s.Substring(0, dash), out a) && int.TryParse(s.Substring(dash + 1), out b))
+            return Random.Range(a, b + 1);
+        return int.TryParse(s, out a) ? a : 0;
     }
 
     void ButcherOnGround(string id)
@@ -898,6 +953,11 @@ public class GroundSystem : MonoBehaviour
                     return n + "\n\nMaydalasangiz:\n" + YieldText(d) +
                            "\nVaqt: " + Mathf.RoundToInt(butcherDays * 24f) + " soat" + back;
                 }
+                if (HasTag(d, "wreck"))
+                    return n + "\n\nBuzilgan texnika.\nMaydalasangiz: " + YieldText(d) +
+                           "\nVaqt: " + Mathf.RoundToInt(butcherDays * 24f) + " soat" + back;
+                if (TagValue(d, "contents") != null)
+                    return n + "\n\nQidirsangiz topilishi mumkin:\n" + ContentsText(d) + back;
                 if (IsCorpse(d))
                 {
                     float day;
@@ -936,6 +996,8 @@ public class GroundSystem : MonoBehaviour
                 {
                     var d = ItemDatabase.Get(id);
                     if (IsCorpse(d)) return "Maydalash";
+                    if (HasTag(d, "wreck")) return "Maydalash";
+                    if (TagValue(d, "contents") != null) return "Qidirish";
                     if (HasTag(d, "car"))
                         return TagValue(d, "empty") != null ? "Yoqilg'i olish"
                              : TagValue(d, "searched") != null ? "Qidirish" : "Maydalash";
@@ -985,6 +1047,16 @@ public class GroundSystem : MonoBehaviour
             if (TagValue(cd, "empty") != null) TakeFuel(cd);
             else if (TagValue(cd, "searched") != null) SearchVehicle(cd);
             else { ButcherOnGround(selectedBuilding); return; }
+        }
+        else if (HasTag(ItemDatabase.Get(selectedBuilding), "wreck"))
+        {
+            ButcherOnGround(selectedBuilding);
+            return;
+        }
+        else if (TagValue(ItemDatabase.Get(selectedBuilding), "contents") != null)
+        {
+            SearchBody(selectedBuilding);
+            return;
         }
         else if (IsCorpse(ItemDatabase.Get(selectedBuilding)))
         {
@@ -1787,13 +1859,16 @@ public class GroundSystem : MonoBehaviour
         UiKit.Place(lb.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(8f, -1f), new Vector2(-8f, 1f));
 
         IconDatabase.AddRankBadge(bg.transform, IconDatabase.Rank(d));
-        var sprite = IconDatabase.Item(d.id);
+        string bodyKey = TagValue(d, "body");
+        bool wreck = HasTag(d, "wreck");
+        var sprite = bodyKey != null ? IconDatabase.Load("Icons/enemy_" + bodyKey) : IconDatabase.Item(d.id);
         if (sprite != null)
         {
             var img = UiKit.NewImage("Icon", bg.transform, Color.white, sprite);
             img.raycastTarget = false;
             img.preserveAspect = true;
             UiKit.Place(img.rectTransform, Vector2.zero, Vector2.one, new Vector2(12f, 12f), new Vector2(-12f, -32f));
+            if (bodyKey != null) img.color = wreck ? new Color(0.45f, 0.42f, 0.4f, 1f) : new Color(0.65f, 0.65f, 0.65f, 1f);
         }
         var cnt = InkText("Count", bg.transform, 24, TextAnchor.UpperRight);
         cnt.fontStyle = FontStyle.Bold;
@@ -1801,7 +1876,7 @@ public class GroundSystem : MonoBehaviour
         float left = spoilage != null ? spoilage.GroundLeft(travel.PlayerCell, d.id) : -1f;
         cnt.text = d.id == "fire"
             ? Mathf.CeilToInt(FireHoursLeft(travel.PlayerCell)) + " soat"
-            : (building ? "bino  " : "") + (left >= 0f ? left.ToString("0.0") + "k  " : "") + "x" + n;
+                        : (wreck ? "buzilgan  " : bodyKey != null ? "jasad  " : building ? "bino  " : "") + (left >= 0f ? left.ToString("0.0") + "k  " : "") + "x" + n;
         var name = InkText("Name", bg.transform, 22, TextAnchor.MiddleCenter);
         UiKit.Place(name.rectTransform, Vector2.zero, Vector2.one, new Vector2(8f, 6f), new Vector2(-8f, -30f));
         name.text = sprite != null ? "" : d.name;

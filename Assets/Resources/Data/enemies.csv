@@ -24,9 +24,9 @@ sand_chief,Bo'ron sardori,200,19,6,3,1,25,25,water_bottle:2;medkit:0.4,Qilich,fl
 legion_soldier,Legion askari,50,13,5,2,4,6,5,rifle_ammo:0.6;canned_meat:0.3;akm:0.1,Avtomat,kite,,human,,,
 legion_sniper,Legion merganchisi,35,18,2,1,6,4,4,rifle_ammo:0.8,Snayper miltig'i,kite,,human,,,
 legion_captain,Legion kapitani,140,18,8,2,4,15,10,rpg7:0.3;rocket:1;simple_armor:0.3;medkit:0.5,Avtomat,kite,,human,,,
-legion_btr,BTR,160,16,8,3,4,0,0,rocket:0.4;rifle_ammo:1,Pulemyot,armored,,,,,
-legion_tank,Tank,300,28,10,1,5,0,0,rocket:1;rifle_ammo:1,To'p,armored,,,,,
-legion_heli,Vertolyot,120,20,4,4,5,0,0,rocket:0.6,Raketalar,flying,,,,,
+legion_btr,BTR,160,16,8,3,4,0,0,rocket:0.4;rifle_ammo:1,Pulemyot,armored,btr_wreck,,,,
+legion_tank,Tank,300,28,10,1,5,0,0,rocket:1;rifle_ammo:1,To'p,armored,tank_wreck,,,,
+legion_heli,Vertolyot,120,20,4,4,5,0,0,rocket:0.6,Raketalar,flying,heli_wreck,,,,
 cultist,Kult a'zosi,35,10,2,3,1,4,4,bandage:0.3,Tayoq,flank,,human,,,
 cult_zealot,Kult mutaassibi,55,14,3,3,1,6,4,axe:0.2,Bolta,flank,,human,,,
 cult_leader,Kult sardori,130,17,6,2,3,15,10,medkit:0.6,To'pponcha,kite,,human,,,
@@ -101,8 +101,8 @@ mil_sniper,Snayper,100,60,0,3,7,0,0,,SVD,pierce,mil_sniper_body,,50,70,100
 mil_gunner,Pulemyotchi,100,125,0,3,5,0,0,,RPK,,mil_gunner_body,,100,150,500
 mil_grenadier,Granatachi,100,85,0,4,5,0,0,,Granata,explosive,mil_grenadier_body,,70,100,500
 mil_commander,Komandir,100,125,0,5,5,0,0,,AEK,,mil_commander_body,,100,150,1000
-mil_btr,BTR,1,350,0,5,5,0,0,,Pulemyot,vehicle,mil_btr_wreck,legion_btr,200,500,2000
-mil_tank,Tank,1,500,0,2,8,0,0,,To'p,tank_armor,mil_tank_wreck,legion_tank,500,500,5000
+mil_btr,BTR,1,350,0,5,5,0,0,,Pulemyot,vehicle,btr_wreck,legion_btr,200,500,2000
+mil_tank,Tank,1,500,0,2,8,0,0,,To'p,tank_armor,tank_wreck,legion_tank,500,500,5000
 mil_colonel,Polkovnik,100,600,0,4,5,0,0,,AN-94,summon=mil_gunner:2:1,mil_colonel_body,,500,700,50000
 # --- keyinchalik qo'shiladigan raqiblar (hozircha o'yin o'qimaydi) ---
 #cockroach,Tarakan,15,12,0,2,1,0,0,,,,,,10,15,0

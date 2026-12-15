@@ -624,6 +624,7 @@ MonoBehaviour:
   burnRounds: 2
   maxSummoned: 8
   pet: {fileID: 1142506518}
+  bigObstacleScale: 0.7
   sideFrac: 0.24
   viewRect:
     serializedVersion: 2
@@ -1610,43 +1611,63 @@ MonoBehaviour:
   dimColor: {r: 0.12, g: 0.12, b: 0.12, a: 0.62}
   labelFont: 24
   labelColor: {r: 1, g: 0.75, b: 0.55, a: 1}
-  hqEncounter: mil_hq
+  hqEncounter: r_rocket|r_poison_ammo
   parts:
   - id: bunker
     name: Bunker
     encounter: mil_bunker
     fromDeg: 331
     toDeg: 27
+    loot: 
+    unlock: r_svd|r_grenade|r_flash_grenade|r_military_armor|r_aek
   - id: motorpool
     name: Avto turargoh
     encounter: mil_motorpool
     fromDeg: 27
     toDeg: 90
+    loot: btr_parts:10;tank_parts:10;mil_truck:1
+    unlock: 
   - id: workshop
     name: Ustaxona
     encounter: mil_workshop
     fromDeg: 90
     toDeg: 132
+    loot: tools:50-100;weapon_parts:50-100;screws:50-100;nails:50-100;wire_coil:50-100;spring:50-100;duct_tape:50-100;electrode:50-100;gasoline:1000000;diesel:1000000
+    unlock: 
   - id: warehouse
     name: Omborxona
     encounter: mil_warehouse
     fromDeg: 132
     toDeg: 180
+    loot: apple:50;apple_juice:50;cheese:25;canned_meat:25;condensed_milk:25;chocolate:25;dried_fish:25;dried_meat:25;pickles:25;stew:25
+    unlock: 
   - id: hospital
     name: Shifoxona
     encounter: mil_hospital
     fromDeg: 180
     toDeg: 224
+    loot: bandage:50;antirad:25;water_bottle:50;antibiotics:25;medkit:15;gas_filter:10;gas_mask:5;activated_charcoal:100;med_spirit:25
+    unlock: 
   - id: barracks
     name: Kazarma
     encounter: mil_barracks
     fromDeg: 224
     toDeg: 270
+    loot: rag:1000;soda:100;sugar:100;alcohol:100;ak74:5
+    unlock: 
   - id: range
     name: O'quv maydoni
     encounter: mil_range
     fromDeg: 270
     toDeg: 331
+    loot: ak74:5;svd:5;rpk:5;grenade:50;auto_ammo:500;rifle_ammo:500;rocket:25;flash_grenade:25;military_armor:5;shotgun_ammo:100
+    unlock: 
+  hqLoot: an94:1
+  hqUnlock: r_rocket
+  encounters: {fileID: 0}
+  crafting: {fileID: 0}
+  ground: {fileID: 0}
+  stats: {fileID: 0}
 --- !u!4 &1417282223
 Transform:
   m_ObjectHideFlags: 0
@@ -2040,7 +2061,7 @@ Transform:
   m_GameObject: {fileID: 1876660662}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.647, y: -0.161, z: 0}
+  m_LocalPosition: {x: -44.95, y: -40.67, z: 0}
   m_LocalScale: {x: 120, y: 60, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
