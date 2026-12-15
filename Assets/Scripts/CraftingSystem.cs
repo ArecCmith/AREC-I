@@ -100,7 +100,7 @@ public class CraftingSystem : MonoBehaviour
     string LockReason(RecipeDef r)
     {
         if (string.IsNullOrEmpty(r.unlock)) return r.unlockLevel + "-darajada ochiladi";
-        if (r.unlock == "shop") return "Aholi punktidagi savdogardan sotib olinadi";
+         
         if (r.unlock.StartsWith("boss:"))
         {
             var e = EncounterDatabase.GetEnemy(r.unlock.Substring(5));

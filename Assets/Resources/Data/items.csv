@@ -226,8 +226,8 @@ pistol_ammo,To'pponcha o'qi,ammo,0,0,0,0,0,0,0,,0,0.02,0.1,0.2,0.2,0.2,0.1,1,,
 shotgun_ammo,Drobovik o'qi,ammo,0,0,0,0,0,0,0,,0,0.04,0.1,0.3,0.3,0.2,0.1,0.8,,
 auto_ammo,Avtomat o'qi,ammo,0,0,0,0,0,0,0,,0,0.03,0,0.1,0.1,0.1,0,0.5,,
 homemade_rocket,Qo'lbola raketa,ammo,0,0,0,0,0,0,0,,0,1.5,0,0,0,0,0,0.05,,
-gasoline,Benzin,misc,0,0,0,0,0,0,0,,0,1.0,0,0.1,0,0.1,0,0.5,,
-diesel,Dizel,misc,0,0,0,0,0,0,0,,0,1.0,0,0.1,0,0.1,0,0.4,,
+gasoline,Benzin,misc,0,0,0,0,0,0,0,,0,0.001,0,0.1,0,0.1,0,0.5,,
+diesel,Dizel,misc,0,0,0,0,0,0,0,,0,0.001,0,0.1,0,0.1,0,0.4,,
 crossbow,Arbalet,weapon,0,0,0,20,30,3,1,arrow,0,2.0,0,0.05,0.05,0.05,0,0.1,,dur=25;repair=@adhesive:1|nails:2
 heavy_crossbow,Og'ir arbalet,weapon,0,0,0,45,65,3,1,arrow,0,4.0,0,0,0,0,0,0.04,,
 homemade_pistol,Qo'lbola to'pponcha,weapon,0,0,0,25,35,3,1,homemade_ammo,0,1.0,0,0.05,0.05,0.05,0,0.15,,class=pistol
@@ -357,3 +357,23 @@ bicycle,Velosiped,armor,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0.05,,slot=vehicle;carry=40
 motor_cart,Motorli arava,armor,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,slot=vehicle;carry=150;speed=40;fuel=gasoline;fuel100=4;dur=1500;repair=bike_parts:2|@adhesive:1|oil:50
 basement,Podval,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,structure;storage=5
 purification_station,Tozalash stansiyasi,building,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,structure
+ak74,AK-74,weapon,0,0,0,150,200,4,2,auto_ammo,0,3.3,0,0,0,0,0,0,,class=auto;military,,
+rpk,RPK,weapon,0,0,0,500,600,5,2,auto_ammo,0,5,0,0,0,0,0,0,,class=mg;military,,
+aek,AEK,weapon,0,0,0,250,300,4,2,auto_ammo,0,3.5,0,0,0,0,0,0,,class=auto;military,,
+an94,AN-94,weapon,0,0,0,300,350,5,2,auto_ammo,0,3.8,0,0,0,0,0,0,,class=auto;military,,
+ak74_broken,AK-74 (buzilgan),weapon,0,0,0,75,100,4,2,auto_ammo,0,3.3,0,0,0,0,0,0,,class=auto;icon=ak74;broken,,
+rpk_broken,RPK (buzilgan),weapon,0,0,0,250,300,5,2,auto_ammo,0,5,0,0,0,0,0,0,,class=mg;icon=rpk;broken,,
+aek_broken,AEK (buzilgan),weapon,0,0,0,125,150,4,2,auto_ammo,0,3.5,0,0,0,0,0,0,,class=auto;icon=aek;broken,,
+an94_broken,AN-94 (buzilgan),weapon,0,0,0,150,175,5,2,auto_ammo,0,3.8,0,0,0,0,0,0,,class=auto;icon=an94;broken,,
+svd_broken,SVD (buzilgan),weapon,0,0,0,50,75,6,3,rifle_ammo,0,4.5,0,0,0,0,0,0,,class=sniper;icon=svd;broken,,
+btr_parts,BTR ehtiyot qismlari,misc,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,icon=car_parts,,
+tank_parts,Tank ehtiyot qismlari,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,icon=car_parts,,
+mil_soldier_body,Askar jasadi,misc,0,0,0,0,0,0,0,,0,70,0,0,0,0,0,0,,body=mil_soldier;contents=ak74_broken:1|auto_ammo:10-30|bandage:0-2|cloth:1-3|bone:1-2,,
+mil_sniper_body,Snayper jasadi,misc,0,0,0,0,0,0,0,,0,70,0,0,0,0,0,0,,body=mil_sniper;contents=svd_broken:1|rifle_ammo:5-15|bandage:0-2|cloth:1-3|bone:1-2,,
+mil_gunner_body,Pulemyotchi jasadi,misc,0,0,0,0,0,0,0,,0,70,0,0,0,0,0,0,,body=mil_gunner;contents=rpk_broken:1|auto_ammo:20-50|bandage:0-2|cloth:1-3|bone:1-2,,
+mil_grenadier_body,Granatachi jasadi,misc,0,0,0,0,0,0,0,,0,70,0,0,0,0,0,0,,body=mil_grenadier;contents=grenade:1-3|bandage:0-2|cloth:1-3|bone:1-2,,
+mil_commander_body,Komandir jasadi,misc,0,0,0,0,0,0,0,,0,70,0,0,0,0,0,0,,body=mil_commander;contents=aek_broken:1|auto_ammo:20-40|bandage:1-3|cloth:1-3|bone:1-2,,
+mil_colonel_body,Polkovnik jasadi,misc,0,0,0,0,0,0,0,,0,70,0,0,0,0,0,0,,body=mil_colonel;contents=an94_broken:1|auto_ammo:30-60|medkit:1-2|cloth:1-3|bone:1-2,,
+mil_btr_wreck,BTR qoldig'i,misc,0,0,0,0,0,0,0,,0,500,0,0,0,0,0,0,,body=legion_btr;contents=btr_parts:2-4|scrap_metal:10-20,,
+mil_tank_wreck,Tank qoldig'i,misc,0,0,0,0,0,0,0,,0,900,0,0,0,0,0,0,,body=legion_tank;contents=tank_parts:2-4|scrap_metal:20-40,,
+mil_truck,Harbiy yuk mashinasi,armor,0,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,,slot=vehicle;carry=3000;speed=60;fuel=diesel;fuel100=30;dur=3000;repair=car_parts:2|oil:50;icon=car_army_truck

@@ -102,3 +102,7 @@ r_machine_gun,machine_gun,1,steel_ingot:15;weapon_parts:12;spring:8;screws:20,2,
 r_rpg7,rpg7,1,iron_pipe:2;steel_ingot:8;weapon_parts:6;electronics:3,2,1,faction,toolkit|welder
 r_grenade,grenade,2,gunpowder:100;steel_ingot:1;spring:1,0.3,1,faction,toolkit
 r_filter_water,water_bottle,1,dirty_water:1,0.02,1,,water_filter
+r_svd,svd,1,steel_ingot:8;weapon_parts:6;spring:3;screws:12,1.5,1,military,toolkit|welder
+r_aek,aek,1,steel_ingot:8;weapon_parts:8;spring:4;screws:15,1.5,1,military,toolkit|welder
+r_flash_grenade,flash_grenade,2,gunpowder:50;aluminum_ingot:1;spring:1,0.3,1,military,toolkit
+r_military_armor,military_armor,1,steel_ingot:10;titanium_ingot:2;cloth:10;screws:10,2,1,military,toolkit|welder

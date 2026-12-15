@@ -206,6 +206,8 @@ MonoBehaviour:
   currency: rifle_ammo
   clinicHours: 2
   transitKmPerDay: 400
+  seaKmPerDay: 250
+  seaPriceKm: 1500
   sameCountryTransit: 0
   emblemArea:
     serializedVersion: 2
@@ -288,6 +290,7 @@ MonoBehaviour:
   searchMaxKm: 400
   cityMatchDeg: 1
   nearKm: 120
+  enterKm: 15
   emblemMinPx: 28
   labelFont: 22
   sortingOrder: 6
@@ -619,6 +622,7 @@ MonoBehaviour:
   tapMaxMove: 15
   tapMaxTime: 0.35
   burnRounds: 2
+  maxSummoned: 8
   pet: {fileID: 1142506518}
   sideFrac: 0.24
   viewRect:
@@ -1068,6 +1072,10 @@ MonoBehaviour:
   fishDays: 0.25
   fishChance: 0.7
   fishItem: fish
+  rodItems:
+  - fishing_rod
+  - homemade_fishing_rod
+  baitTag: bait
   campfireHours: 6
   stoveFireHours: 24
   wellDays: 0.05
@@ -1557,6 +1565,103 @@ MonoBehaviour:
   villageFont: 20
   coverOrder: 4
   ringOrder: 5
+--- !u!1 &1417282221
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1417282223}
+  - component: {fileID: 1417282222}
+  m_Layer: 0
+  m_Name: MilitaryBase
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1417282222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417282221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38ab1e1de6f721c4197bdef861b3514b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MilitaryBaseSystem
+  travel: {fileID: 0}
+  mapView: {fileID: 0}
+  places: {fileID: 0}
+  cam: {fileID: 0}
+  baseName: Sharqiy qo'mondonlik
+  image: Icons/harbiy_baza_sharq
+  lat: 49.1
+  lon: 135.75
+  radiusKm: 50
+  hqFrac: 0.32
+  outerFrac: 0.96
+  minPx: 40
+  sortingOrder: 5
+  dimColor: {r: 0.12, g: 0.12, b: 0.12, a: 0.62}
+  labelFont: 24
+  labelColor: {r: 1, g: 0.75, b: 0.55, a: 1}
+  hqEncounter: mil_hq
+  parts:
+  - id: bunker
+    name: Bunker
+    encounter: mil_bunker
+    fromDeg: 331
+    toDeg: 27
+  - id: motorpool
+    name: Avto turargoh
+    encounter: mil_motorpool
+    fromDeg: 27
+    toDeg: 90
+  - id: workshop
+    name: Ustaxona
+    encounter: mil_workshop
+    fromDeg: 90
+    toDeg: 132
+  - id: warehouse
+    name: Omborxona
+    encounter: mil_warehouse
+    fromDeg: 132
+    toDeg: 180
+  - id: hospital
+    name: Shifoxona
+    encounter: mil_hospital
+    fromDeg: 180
+    toDeg: 224
+  - id: barracks
+    name: Kazarma
+    encounter: mil_barracks
+    fromDeg: 224
+    toDeg: 270
+  - id: range
+    name: O'quv maydoni
+    encounter: mil_range
+    fromDeg: 270
+    toDeg: 331
+--- !u!4 &1417282223
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417282221}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -28.22401, y: -19.65193, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1519820418
 GameObject:
   m_ObjectHideFlags: 0
@@ -1951,3 +2056,4 @@ SceneRoots:
   - {fileID: 251246506}
   - {fileID: 1142506494}
   - {fileID: 829048522}
+  - {fileID: 1417282223}

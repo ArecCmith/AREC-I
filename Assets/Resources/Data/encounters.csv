@@ -35,7 +35,7 @@ mut_snake,Mutant ilon,snake_mutant*1,7,7,0,3,1,0.5,0,0,,1
 mut_boar,Mutant to'ng'iz,boar_mutant*1,9,9,0,0,1,3,0,0,,1
 mut_lynx,Mutant silovsin,lynx_mutant*1,7,7,0,0,1,2,1,0,siberia,1
 mut_macaques,Mutant makakalar,macaque_mutant*3,7,7,0,0,1,2,1,0,japan,1
-ghouls,Nurlangan sargardonlar,ghoul*3,9,9,0,1,1,1,1,0.5,,1
+ghouls,Arvoh,ghoul*1,9,9,0,0.02,0.02,0.02,0.02,0.02,,1
 black_ants,Qora chumolilar,black_ant_worker*3,7,7,0,1,1.2,1.2,0.6,0,,0,ants
 black_ant_raid,Qora chumolilar reydi,black_ant_warrior*1;black_ant_soldier*1;black_ant_worker*2,9,9,0,0.4,0.5,0.5,0.2,0,,0,ants
 red_ants,Qizil chumolilar,red_ant_worker*3,7,7,0,0.6,0.8,0.8,0.3,0,,0,ants
@@ -49,9 +49,9 @@ yellowjacket_raid,Sariq ari jangchilari,yellowjacket_warrior*2;yellowjacket_work
 hornet_raid,Mutant shershenlar,hornet_warrior*2;hornet_worker*2,9,9,0,0.05,0.25,0.35,0.05,0,,1,bees
 black_bee,Qora ari,black_bee_female*1,7,7,0,0.1,0.3,0.3,0.1,0,,1,black_bee
 black_bee_male,Qora ari erkagi,black_bee_male*1,9,9,1,0.02,0.06,0.06,0.02,0,,1,black_bee
-black_widow,Qoraqurt,black_widow*1,7,7,0,0.8,0.8,0,0.4,0,,0,widow
-black_widow_mutants,Mutant qoraqurtlar,black_widow_mutant*2,7,7,0,0.4,0.4,0,0.2,0,,1,widow
-black_widow_mother,Qoraqurt onasi,black_widow_boss*1;black_widow_mutant*2;black_widow*3,11,11,1,0.03,0.03,0,0.01,0,,1,widow
+black_widow,O'rgimchak,black_widow*1,7,7,0,0.8,0.8,0,0.4,0,,0,widow
+black_widow_mutants,Mutant o'rgimchaklar,black_widow_mutant*2,7,7,0,0.4,0.4,0,0.2,0,,1,widow
+black_widow_mother,O'rgimchaklar onasi,black_widow_boss*1;black_widow_mutant*2;black_widow*3,11,11,1,0.03,0.03,0,0.01,0,,1,widow
 tarantula,Tarantul,tarantula*1,7,7,0,0.8,1,0,0,0,,0,tarantula
 tarantula_mutant,Mutant tarantul,tarantula_mutant*1,7,7,0,0.4,0.5,0,0,0,,1,tarantula
 tarantula_king,Tarantullar qiroli,tarantula_boss*1,13,13,1,0.02,0.02,0,0,0,,1,tarantula
@@ -82,3 +82,11 @@ red_fox_old,Qari qizil tulki,red_fox_boss*1;red_fox*2,11,11,1,0.03,0.04,0.03,0.0
 white_foxes,Oq tulkilar,white_fox*2,7,7,0,0,1,1,2,2,,0,fox_white
 white_fox_mutants,Mutant oq tulkilar,white_fox_mutant*2,7,7,0,0,0.7,0.7,1.5,1.5,,1,fox_white
 white_fox_old,Qari oq tulki,white_fox_boss*1;white_fox*2,11,11,1,0,0.02,0.02,0.04,0.04,,0,fox_white
+mil_hospital,Shifoxona,mil_soldier*8;mil_sniper*1;mil_gunner*1,15,15,0,0,0,0,0,0,,0,
+mil_warehouse,Omborxona,mil_soldier*5;mil_sniper*2;mil_gunner*2;mil_grenadier*1;mil_commander*1,15,15,0,0,0,0,0,0,,0,
+mil_barracks,Kazarma,mil_soldier*10;mil_sniper*5;mil_gunner*5;mil_grenadier*5;mil_commander*3,15,15,0,0,0,0,0,0,,0,
+mil_range,O'quv maydoni,mil_soldier*10;mil_sniper*10;mil_gunner*10;mil_grenadier*5;mil_commander*1;mil_btr*1,15,15,0,0,0,0,0,0,,0,
+mil_motorpool,Avto turargoh,mil_commander*5;mil_tank*1;mil_btr*1,15,15,0,0,0,0,0,0,,0,
+mil_workshop,Ustaxona,mil_soldier*5;mil_sniper*5;mil_gunner*5;mil_grenadier*1;mil_commander*1,15,15,0,0,0,0,0,0,,0,
+mil_bunker,Bunker,mil_gunner*10;mil_grenadier*5;mil_commander*5;mil_tank*4;mil_btr*4,15,15,0,0,0,0,0,0,,0,
+mil_hq,Shtab,mil_colonel*1;mil_commander*10;mil_tank*1;mil_btr*1,15,15,1,0,0,0,0,0,,0,

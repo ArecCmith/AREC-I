@@ -333,8 +333,10 @@ public class BattleHud : MonoBehaviour
             ui.def = StatRow(body, 0.36f, 0.34f, 1f, 0.66f, "ui_icon_shield", DefColor, 28);
             ui.dmg = StatRow(body, 0.36f, 0.02f, 1f, 0.34f, "ui_icon_swords", Cream, 24);
             string traits = (def.armored ? "  zirhli" : "") + (def.flying ? "  uchadi" : "");
-            ui.def.text = Mathf.RoundToInt(def.defense).ToString();
-            ui.dmg.text = Mathf.RoundToInt(def.attack) + "   masofa " + Mathf.Max(1, def.range) + traits;
+            ui.def.text = Mathf.CeilToInt(battle.EnemyShell(i)).ToString();
+            string dmgTxt = def.dmgMax > 0f ? Mathf.RoundToInt(def.dmgMin) + "-" + Mathf.RoundToInt(def.dmgMax)
+                                            : Mathf.RoundToInt(def.attack).ToString();
+            ui.dmg.text = dmgTxt + "   masofa " + Mathf.Max(1, def.range) + traits;
             enemyUis.Add(ui);
         }
         builtEnemyCount = battle.EnemyCount;
@@ -403,6 +405,7 @@ public class BattleHud : MonoBehaviour
             battle.GetEnemy(i, out d, out hp, out boss);
             var ui = enemyUis[i];
             ui.hp.text = hp > 0f ? Mathf.CeilToInt(hp).ToString() : "o'ldi";
+            ui.def.text = Mathf.CeilToInt(battle.EnemyShell(i)).ToString();
             ui.group.alpha = hp > 0f ? 1f : 0.35f;
         }
 

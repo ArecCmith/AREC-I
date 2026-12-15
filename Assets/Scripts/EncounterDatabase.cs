@@ -10,6 +10,13 @@ public class EnemyDef
     public int move, range;
     public bool armored, flying;
     public bool flee, kite, flank;   // aql: qochadi, masofa saqlaydi, o'rab oladi
+    public float dmgMin, dmgMax, shell;                // zarar oralig'i va qobiq (himoya)
+    public float poisonDmg; public int poisonRounds;   // zaharlash
+    public float ragePct; public int rageRounds;       // g'azab: har raund zarar % ga oshadi
+    public string summonId; public int summonEvery, summonCount;   // yordamchi chaqirish
+    public int freeze;              // o'yinchining yurish masofasini kamaytiradi
+    public bool antiArmorOnly;      // faqat zirhteshar qurol zarar beradi
+    public bool ghost;              // arvoh: bir navbatdan keyin g'oyib bo'ladi
     public List<KeyValuePair<string, float>> loot = new List<KeyValuePair<string, float>>();
 }
 
@@ -158,6 +165,12 @@ public static class EncounterDatabase
         return m.TryGetValue(key, out i) && i < c.Length ? c[i].Trim() : "";
     }
 
+    static float Num(string[] p, int i, float def = 0f)
+    {
+        float v;
+        return i < p.Length && float.TryParse(p[i].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out v) ? v : def;
+    }
+
     static float F(string[] c, Dictionary<string, int> m, string key, string file, int line, float def = 0f)
     {
         string s = S(c, m, key);
@@ -213,6 +226,24 @@ public static class EncounterDatabase
             d.flee = traits.Contains("flee");
             d.kite = traits.Contains("kite");
             d.flank = traits.Contains("flank");
+            d.dmgMin = F(c, m, "dmgMin", "enemies.csv", line);
+            d.dmgMax = F(c, m, "dmgMax", "enemies.csv", line);
+            d.shell = F(c, m, "shell", "enemies.csv", line);
+            d.antiArmorOnly = traits.Contains("antiarmor_only");
+            d.ghost = traits.Contains("ghost");
+            foreach (var tpart in traits.Split(';'))
+            {
+                string[] kv = tpart.Trim().Split('=');
+                if (kv.Length < 2) continue;
+                string[] p = kv[1].Split(':');
+                switch (kv[0].Trim())
+                {
+                    case "poison": d.poisonDmg = Num(p, 0); d.poisonRounds = (int)Num(p, 1, 2f); break;
+                    case "rage": d.ragePct = Num(p, 0); d.rageRounds = (int)Num(p, 1, 5f); break;
+                    case "summon": d.summonId = p[0].Trim(); d.summonEvery = (int)Num(p, 1, 2f); d.summonCount = (int)Num(p, 2, 1f); break;
+                    case "freeze": d.freeze = (int)Num(p, 0, 1f); break;
+                }
+            }
 
             string loot = S(c, m, "loot");
             if (loot.Length > 0)

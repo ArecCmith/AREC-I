@@ -27,9 +27,12 @@ Icons/binolar/bld_warehouse_a
 Icons/binolar/bld_warehouse_b
 Icons/buyumlar/item_acid_gland
 Icons/buyumlar/item_activated_charcoal
+Icons/buyumlar/item_aek
+Icons/buyumlar/item_ak74
 Icons/buyumlar/item_akm
 Icons/buyumlar/item_alcohol
 Icons/buyumlar/item_aluminum_ingot
+Icons/buyumlar/item_an94
 Icons/buyumlar/item_antibiotics
 Icons/buyumlar/item_antirad
 Icons/buyumlar/item_antirad_suit
@@ -220,6 +223,7 @@ Icons/buyumlar/item_rope
 Icons/buyumlar/item_rotten_food
 Icons/buyumlar/item_royal_jelly
 Icons/buyumlar/item_rpg
+Icons/buyumlar/item_rpk
 Icons/buyumlar/item_rubber
 Icons/buyumlar/item_salt
 Icons/buyumlar/item_saltpeter
@@ -431,6 +435,7 @@ Icons/fraksiyalar/faction_wine_cellars
 Icons/fraksiyalar/faction_winged_horse
 Icons/fraksiyalar/faction_world_end
 Icons/fraksiyalar/faction_yellow_tram
+Icons/harbiy_baza_sharq
 Icons/majmualar/cmp_bank
 Icons/majmualar/cmp_factory
 Icons/majmualar/cmp_fire_station
@@ -538,6 +543,12 @@ Icons/raqiblar/enemy_lynx
 Icons/raqiblar/enemy_lynx_mutant
 Icons/raqiblar/enemy_macaque
 Icons/raqiblar/enemy_macaque_mutant
+Icons/raqiblar/enemy_mil_colonel
+Icons/raqiblar/enemy_mil_commander
+Icons/raqiblar/enemy_mil_grenadier
+Icons/raqiblar/enemy_mil_gunner
+Icons/raqiblar/enemy_mil_sniper
+Icons/raqiblar/enemy_mil_soldier
 Icons/raqiblar/enemy_polar_bear
 Icons/raqiblar/enemy_polar_bear_big
 Icons/raqiblar/enemy_polar_bear_boss

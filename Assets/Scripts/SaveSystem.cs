@@ -44,6 +44,7 @@ public class SaveData
     public string trophies = "";
     public string equip = "";
     public string wear = "";
+    public string milbase = "";
 }
 
 public class SaveSystem : MonoBehaviour
@@ -136,6 +137,7 @@ public class SaveSystem : MonoBehaviour
         if (death != null) death.GetSave(out d.bagCell, out d.bagItems, out d.bagDay, out d.tokens, out d.deathDone);
         if (progression != null) { d.level = progression.Level; d.xp = progression.Xp; }
         if (crafting != null) d.recipes = crafting.SaveString();
+        if (MilitaryBaseSystem.Instance != null) d.milbase = MilitaryBaseSystem.Instance.SaveString();
         if (groundSystem != null) d.ground = groundSystem.SaveString();
         if (groundSystem != null) d.fires = groundSystem.FireString();
         if (groundSystem != null) d.corpses = groundSystem.CorpseString();
@@ -206,6 +208,7 @@ public class SaveSystem : MonoBehaviour
         inventory.LoadWear(d.wear);
         if (death != null) death.LoadSave(d.bagCell, d.bagItems, d.bagDay, d.tokens, d.deathDone);
         if (crafting != null) crafting.LoadSave(d.recipes);
+        if (MilitaryBaseSystem.Instance != null) MilitaryBaseSystem.Instance.LoadSave(d.milbase);
         if (groundSystem != null) groundSystem.LoadSave(d.ground);
         if (groundSystem != null) groundSystem.LoadFire(d.fires);
         if (groundSystem != null) groundSystem.LoadCorpses(d.corpses);
