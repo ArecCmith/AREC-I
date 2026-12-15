@@ -1,0 +1,1144 @@
+fileFormatVersion: 2
+guid: a199bad23e013ce4b8b53b39690336dc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3735330654961418524
+    second: in_brown_bear_0
+  - first:
+      213: 4892632483405552551
+    second: in_brown_bear_1
+  - first:
+      213: -3990522832338545734
+    second: in_brown_bear_2
+  - first:
+      213: -2408227364310825002
+    second: in_brown_bear_3
+  - first:
+      213: 3236307538731237729
+    second: in_brown_bear_4
+  - first:
+      213: 4650275106931630662
+    second: in_brown_bear_5
+  - first:
+      213: 7373701674758771015
+    second: in_brown_bear_6
+  - first:
+      213: 4003272507098244214
+    second: in_brown_bear_7
+  - first:
+      213: -3819849484666714528
+    second: in_brown_bear_8
+  - first:
+      213: 217010027888986716
+    second: in_brown_bear_9
+  - first:
+      213: -1500213426147677561
+    second: in_brown_bear_10
+  - first:
+      213: 2683673457945266770
+    second: in_brown_bear_11
+  - first:
+      213: -9123639949077009806
+    second: in_brown_bear_12
+  - first:
+      213: 6681601092343182629
+    second: in_brown_bear_13
+  - first:
+      213: -9160031925939273570
+    second: in_brown_bear_14
+  - first:
+      213: -7576354323604027890
+    second: in_brown_bear_15
+  - first:
+      213: -7488195753903417129
+    second: in_brown_bear_16
+  - first:
+      213: 5103247101639114565
+    second: in_brown_bear_17
+  - first:
+      213: 1345128253288875045
+    second: in_brown_bear_18
+  - first:
+      213: -3193028854813351217
+    second: in_brown_bear_19
+  - first:
+      213: 5162259368020748318
+    second: in_brown_bear_20
+  - first:
+      213: -3745583874874947448
+    second: in_brown_bear_21
+  - first:
+      213: 7353350155938071166
+    second: in_brown_bear_22
+  - first:
+      213: -6605243248901317578
+    second: in_brown_bear_23
+  - first:
+      213: -5988886690995490688
+    second: in_brown_bear_24
+  - first:
+      213: -321799377505217886
+    second: in_brown_bear_25
+  - first:
+      213: -6623948161036259316
+    second: in_brown_bear_26
+  - first:
+      213: 3180371957946816571
+    second: in_brown_bear_27
+  - first:
+      213: -8696264605675443791
+    second: in_brown_bear_28
+  - first:
+      213: -306857153918922329
+    second: in_brown_bear_29
+  - first:
+      213: 2445168446324894836
+    second: in_brown_bear_30
+  - first:
+      213: -1829861139901787237
+    second: in_brown_bear_31
+  - first:
+      213: -2554725875341009055
+    second: in_brown_bear_32
+  - first:
+      213: 5157339091655774920
+    second: in_brown_bear_33
+  - first:
+      213: 7973940439829163657
+    second: in_brown_bear_34
+  - first:
+      213: -8501427469318763036
+    second: in_brown_bear_35
+  - first:
+      213: -9219953285235867566
+    second: in_brown_bear_36
+  - first:
+      213: -504692254911686709
+    second: in_brown_bear_37
+  - first:
+      213: -3594698316231376879
+    second: in_brown_bear_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: in_brown_bear_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eeb5685f80792cc0800000000000000
+      internalID: -3735330654961418524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_1
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 996
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7abdce5425f16e340800000000000000
+      internalID: 4892632483405552551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_2
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 993
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab3106e60a0de98c0800000000000000
+      internalID: -3990522832338545734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_3
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 996
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7c0e3b8f1449ed0800000000000000
+      internalID: -2408227364310825002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_4
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 96
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1618efd4f8ca9ec20800000000000000
+      internalID: 3236307538731237729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_5
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 64
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64260805298198040800000000000000
+      internalID: 4650275106931630662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_6
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 54
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74113bb0b96a45660800000000000000
+      internalID: 7373701674758771015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_7
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 56
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 674adac822b7e8730800000000000000
+      internalID: 4003272507098244214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_8
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 26
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0664bf2d12b2dfac0800000000000000
+      internalID: -3819849484666714528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_9
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 14
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a45097879f20300800000000000000
+      internalID: 217010027888986716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_10
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 31
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a223f56db2e2be0800000000000000
+      internalID: -1500213426147677561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_11
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 22
+        width: 31
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25ac8f19ac25e3520800000000000000
+      internalID: 2683673457945266770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_12
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 30
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27aa3b03ec1526180800000000000000
+      internalID: -9123639949077009806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_13
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 11
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5253af7fac0d9bc50800000000000000
+      internalID: 6681601092343182629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_14
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 15
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90072bce7701e080800000000000000
+      internalID: -9160031925939273570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_15
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 16
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e06461942e16bd690800000000000000
+      internalID: -7576354323604027890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_16
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 12
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d89fffc2a5941890800000000000000
+      internalID: -7488195753903417129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_17
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 15
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54fbd36633062d640800000000000000
+      internalID: 5103247101639114565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_18
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 20
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52400a2050bdaa210800000000000000
+      internalID: 1345128253288875045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_19
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 0
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc227478c2510b3d0800000000000000
+      internalID: -3193028854813351217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_20
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 17
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e182f4d5b8704a740800000000000000
+      internalID: 5162259368020748318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_21
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 14
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 888c5ad8f43050cc0800000000000000
+      internalID: -3745583874874947448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_22
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7280c1d1095c0660800000000000000
+      internalID: 7353350155938071166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_23
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 4
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c903ed2467554a0800000000000000
+      internalID: -6605243248901317578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_24
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 3
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0803627f84333eca0800000000000000
+      internalID: -5988886690995490688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_25
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 2
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a21cdecb2db88bf0800000000000000
+      internalID: -321799377505217886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_26
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 0
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c00f4d22e320314a0800000000000000
+      internalID: -6623948161036259316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_27
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 2
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3898070273f22c20800000000000000
+      internalID: 3180371957946816571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_28
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9a9e97a69a05780800000000000000
+      internalID: -8696264605675443791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_29
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 4
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a110e75b03ddbbf0800000000000000
+      internalID: -306857153918922329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_30
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 7
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47c60333fbbfee120800000000000000
+      internalID: 2445168446324894836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_31
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 0
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b93dcdffcf60b96e0800000000000000
+      internalID: -1829861139901787237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_32
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 11
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16fdcc51a5acb8cd0800000000000000
+      internalID: -2554725875341009055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_33
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 9
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c2d060449c829740800000000000000
+      internalID: 5157339091655774920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_34
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 4
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ea320159029ae60800000000000000
+      internalID: 7973940439829163657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_35
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 0
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4edc18752ccd40a80800000000000000
+      internalID: -8501427469318763036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_36
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 0
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25002d326552c0080800000000000000
+      internalID: -9219953285235867566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_37
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 0
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc719117119fef8f0800000000000000
+      internalID: -504692254911686709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_brown_bear_38
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 3
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 110855a4de01d1ec0800000000000000
+      internalID: -3594698316231376879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      in_brown_bear_0: -3735330654961418524
+      in_brown_bear_1: 4892632483405552551
+      in_brown_bear_10: -1500213426147677561
+      in_brown_bear_11: 2683673457945266770
+      in_brown_bear_12: -9123639949077009806
+      in_brown_bear_13: 6681601092343182629
+      in_brown_bear_14: -9160031925939273570
+      in_brown_bear_15: -7576354323604027890
+      in_brown_bear_16: -7488195753903417129
+      in_brown_bear_17: 5103247101639114565
+      in_brown_bear_18: 1345128253288875045
+      in_brown_bear_19: -3193028854813351217
+      in_brown_bear_2: -3990522832338545734
+      in_brown_bear_20: 5162259368020748318
+      in_brown_bear_21: -3745583874874947448
+      in_brown_bear_22: 7353350155938071166
+      in_brown_bear_23: -6605243248901317578
+      in_brown_bear_24: -5988886690995490688
+      in_brown_bear_25: -321799377505217886
+      in_brown_bear_26: -6623948161036259316
+      in_brown_bear_27: 3180371957946816571
+      in_brown_bear_28: -8696264605675443791
+      in_brown_bear_29: -306857153918922329
+      in_brown_bear_3: -2408227364310825002
+      in_brown_bear_30: 2445168446324894836
+      in_brown_bear_31: -1829861139901787237
+      in_brown_bear_32: -2554725875341009055
+      in_brown_bear_33: 5157339091655774920
+      in_brown_bear_34: 7973940439829163657
+      in_brown_bear_35: -8501427469318763036
+      in_brown_bear_36: -9219953285235867566
+      in_brown_bear_37: -504692254911686709
+      in_brown_bear_38: -3594698316231376879
+      in_brown_bear_4: 3236307538731237729
+      in_brown_bear_5: 4650275106931630662
+      in_brown_bear_6: 7373701674758771015
+      in_brown_bear_7: 4003272507098244214
+      in_brown_bear_8: -3819849484666714528
+      in_brown_bear_9: 217010027888986716
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

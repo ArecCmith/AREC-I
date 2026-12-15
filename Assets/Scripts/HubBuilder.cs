@@ -607,7 +607,7 @@ public class HudBuilder : MonoBehaviour
         }
         SetLook(craftBtn, crafting != null && crafting.IsOpen, false);
         SetLook(menuBtn, saveSystem != null && saveSystem.MenuOpen, false);
-        profileBtn.badge.gameObject.SetActive(false);
+        
         petBtn.badge.gameObject.SetActive(pet != null && pet.HasPet && !pet.CanFight);
 
         bottomBar.SetActive(!dead && !inBattle);

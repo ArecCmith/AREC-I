@@ -1,0 +1,1144 @@
+fileFormatVersion: 2
+guid: 84f158c20ae6d1240a147a5403eaa205
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3550611610471571253
+    second: in_white_fox_0
+  - first:
+      213: -1560937368744343124
+    second: in_white_fox_1
+  - first:
+      213: -8040398972019980482
+    second: in_white_fox_2
+  - first:
+      213: -3667091774238611068
+    second: in_white_fox_3
+  - first:
+      213: -2135421211621204368
+    second: in_white_fox_4
+  - first:
+      213: -8456108538687747555
+    second: in_white_fox_5
+  - first:
+      213: -2707761461704492746
+    second: in_white_fox_6
+  - first:
+      213: -2722665050262042045
+    second: in_white_fox_7
+  - first:
+      213: -8478065741845628390
+    second: in_white_fox_8
+  - first:
+      213: 8639485379243020313
+    second: in_white_fox_9
+  - first:
+      213: -4932101444224568950
+    second: in_white_fox_10
+  - first:
+      213: -579450402592385563
+    second: in_white_fox_11
+  - first:
+      213: 1439199189296923943
+    second: in_white_fox_12
+  - first:
+      213: 6751642669764630211
+    second: in_white_fox_13
+  - first:
+      213: -6039405567433107821
+    second: in_white_fox_14
+  - first:
+      213: -70208966723523795
+    second: in_white_fox_15
+  - first:
+      213: 825716111437850572
+    second: in_white_fox_16
+  - first:
+      213: -6299236075910257125
+    second: in_white_fox_17
+  - first:
+      213: 4936099882742042604
+    second: in_white_fox_18
+  - first:
+      213: -1007918520063707834
+    second: in_white_fox_19
+  - first:
+      213: 1076545154617296866
+    second: in_white_fox_20
+  - first:
+      213: -8680751662413169498
+    second: in_white_fox_21
+  - first:
+      213: -3447114837119162366
+    second: in_white_fox_22
+  - first:
+      213: -4375737218880634163
+    second: in_white_fox_23
+  - first:
+      213: 2618281432207571715
+    second: in_white_fox_24
+  - first:
+      213: 950401834629837908
+    second: in_white_fox_25
+  - first:
+      213: 5445294525556274978
+    second: in_white_fox_26
+  - first:
+      213: 4260244231567630074
+    second: in_white_fox_27
+  - first:
+      213: -7185019805302015684
+    second: in_white_fox_28
+  - first:
+      213: -8314301030342288407
+    second: in_white_fox_29
+  - first:
+      213: 5503504261507307468
+    second: in_white_fox_30
+  - first:
+      213: 173748423470953400
+    second: in_white_fox_31
+  - first:
+      213: 8921924487024473730
+    second: in_white_fox_32
+  - first:
+      213: -9185019129470617006
+    second: in_white_fox_33
+  - first:
+      213: -3361470673591918662
+    second: in_white_fox_34
+  - first:
+      213: 5269904445069534685
+    second: in_white_fox_35
+  - first:
+      213: 5629352207978942719
+    second: in_white_fox_36
+  - first:
+      213: -6167543906756647268
+    second: in_white_fox_37
+  - first:
+      213: -1754407028927073212
+    second: in_white_fox_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: in_white_fox_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1023
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc0e67e5d81b9bec0800000000000000
+      internalID: -3550611610471571253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_1
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 1006
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca94c5bbbbf665ae0800000000000000
+      internalID: -1560937368744343124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_2
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 1014
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e37455c1cb3ca6090800000000000000
+      internalID: -8040398972019980482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_3
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 1016
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48920cdd57fdb1dc0800000000000000
+      internalID: -3667091774238611068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_4
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 1000
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07edb73d8b57d52e0800000000000000
+      internalID: -2135421211621204368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_5
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 1001
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1a8e51261ed5aa80800000000000000
+      internalID: -8456108538687747555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_6
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 1001
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6397c920c491c6ad0800000000000000
+      internalID: -2707761461704492746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_7
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 1000
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a82c4ef86273ad0800000000000000
+      internalID: -2722665050262042045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_8
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 998
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1af1e2602cd75a80800000000000000
+      internalID: -8478065741845628390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_9
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1002
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91016ffad2e95e770800000000000000
+      internalID: 8639485379243020313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 564
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a81bdcc2ed7ad8bb0800000000000000
+      internalID: -4932101444224568950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_11
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 565
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e5168ccde065f7f0800000000000000
+      internalID: -579450402592385563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 544
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725c217990019f310800000000000000
+      internalID: 1439199189296923943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_13
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 550
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c6d0b58c37a2bd50800000000000000
+      internalID: 6751642669764630211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_14
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 543
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39612a272a8bf2ca0800000000000000
+      internalID: -6039405567433107821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_15
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 536
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2ba5661151960ff0800000000000000
+      internalID: -70208966723523795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_16
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 532
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7e193bd68857b00800000000000000
+      internalID: 825716111437850572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_17
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 495
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b162b0be92e9498a0800000000000000
+      internalID: -6299236075910257125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 468
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cefcfa6d0bc808440800000000000000
+      internalID: 4936099882742042604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 440
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 645b01932772302f0800000000000000
+      internalID: -1007918520063707834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_20
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 436
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e7c1a54d18a0fe00800000000000000
+      internalID: 1076545154617296866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 143
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac3b7a0b56c78780800000000000000
+      internalID: -8680751662413169498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_22
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 144
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208a889b1536920d0800000000000000
+      internalID: -3447114837119162366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 129
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc20a2ede224643c0800000000000000
+      internalID: -4375737218880634163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 109
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30bbbb02711065420800000000000000
+      internalID: 2618281432207571715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 71
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 454bdf2ee61803d00800000000000000
+      internalID: 950401834629837908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_26
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 98
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22739254582919b40800000000000000
+      internalID: 5445294525556274978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 65
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afedefe8e8d6f1b30800000000000000
+      internalID: 4260244231567630074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 13
+        width: 22
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39b3d01e8ea94c90800000000000000
+      internalID: -7185019805302015684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_29
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 5
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eb98c2934bad9c80800000000000000
+      internalID: -8314301030342288407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_30
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 0
+        width: 11
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7ddfe87ff506c40800000000000000
+      internalID: 5503504261507307468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_31
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 0
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b335454547496200800000000000000
+      internalID: 173748423470953400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_32
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 0
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 286f3f1fc0b01db70800000000000000
+      internalID: 8921924487024473730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_33
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 4
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25a7cbc14c1488080800000000000000
+      internalID: -9185019129470617006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_34
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 5
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abf19a17b38a951d0800000000000000
+      internalID: -3361470673591918662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_35
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 0
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd52f90fb26722940800000000000000
+      internalID: 5269904445069534685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_36
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 5
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff05520f10a7f1e40800000000000000
+      internalID: 5629352207978942719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_37
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 0
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c96252d6e7b786aa0800000000000000
+      internalID: -6167543906756647268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: in_white_fox_38
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 0
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4447a593a1817a7e0800000000000000
+      internalID: -1754407028927073212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      in_white_fox_0: -3550611610471571253
+      in_white_fox_1: -1560937368744343124
+      in_white_fox_10: -4932101444224568950
+      in_white_fox_11: -579450402592385563
+      in_white_fox_12: 1439199189296923943
+      in_white_fox_13: 6751642669764630211
+      in_white_fox_14: -6039405567433107821
+      in_white_fox_15: -70208966723523795
+      in_white_fox_16: 825716111437850572
+      in_white_fox_17: -6299236075910257125
+      in_white_fox_18: 4936099882742042604
+      in_white_fox_19: -1007918520063707834
+      in_white_fox_2: -8040398972019980482
+      in_white_fox_20: 1076545154617296866
+      in_white_fox_21: -8680751662413169498
+      in_white_fox_22: -3447114837119162366
+      in_white_fox_23: -4375737218880634163
+      in_white_fox_24: 2618281432207571715
+      in_white_fox_25: 950401834629837908
+      in_white_fox_26: 5445294525556274978
+      in_white_fox_27: 4260244231567630074
+      in_white_fox_28: -7185019805302015684
+      in_white_fox_29: -8314301030342288407
+      in_white_fox_3: -3667091774238611068
+      in_white_fox_30: 5503504261507307468
+      in_white_fox_31: 173748423470953400
+      in_white_fox_32: 8921924487024473730
+      in_white_fox_33: -9185019129470617006
+      in_white_fox_34: -3361470673591918662
+      in_white_fox_35: 5269904445069534685
+      in_white_fox_36: 5629352207978942719
+      in_white_fox_37: -6167543906756647268
+      in_white_fox_38: -1754407028927073212
+      in_white_fox_4: -2135421211621204368
+      in_white_fox_5: -8456108538687747555
+      in_white_fox_6: -2707761461704492746
+      in_white_fox_7: -2722665050262042045
+      in_white_fox_8: -8478065741845628390
+      in_white_fox_9: 8639485379243020313
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
