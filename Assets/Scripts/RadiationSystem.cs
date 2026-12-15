@@ -6,6 +6,8 @@ public class RadiationSystem : MonoBehaviour
     public TravelController travel;
     public SurvivalStats stats;
     public ProgressionSystem progression;
+    public int activeFromLevel = 100;   // radiatsiya shu darajadan keyin ishlaydi
+    public bool Active { get { return progression == null || progression.Level >= activeFromLevel; } }
     public GroundSystem ground;
     public GridBattle battle;
     public Inventory inventory;
@@ -80,7 +82,7 @@ public class RadiationSystem : MonoBehaviour
     // Shu katakdagi radiatsiya (soatiga)
     public float ZoneRate(int cell)
     {
-        if (travel == null || !travel.IsLandCell(cell)) return 0f;
+        if (!Active || travel == null || !travel.IsLandCell(cell)) return 0f;
         int cx = cell % 360, cy = cell / 360;
         float lat = cy + 0.5f - 90f, lon = cx + 0.5f - 180f;
 
@@ -94,7 +96,7 @@ public class RadiationSystem : MonoBehaviour
     // xaritadagi radioaktiv zona (o'yinchi aholi punkti ichida bo'lsa, uning joyiga qarab)
     public float MapRate(int cell)
     {
-        if (idPx == null || mapQuad == null || travel == null) return 0f;
+        if (!Active || idPx == null || mapQuad == null || travel == null) return 0f;
         Vector3 w;
         if (CitySystem.Instance != null && CitySystem.Instance.HasLocal && cell == travel.PlayerCell) w = CitySystem.Instance.LocalPos;
         else w = travel.CellWorldPos(cell);
@@ -112,7 +114,7 @@ public class RadiationSystem : MonoBehaviour
     // 0: ta'sir yo'q; 1: doza 100; 2: 150; 4: 200; 8: 250 ...
     public float Factor()
     {
-        if (stats == null || stats.radiation < startDose) return 0f;
+        if (!Active || stats == null || stats.radiation < startDose) return 0f;
         int k = 1 + Mathf.FloorToInt((stats.radiation - startDose) / stepDose);
         return Mathf.Pow(2f, k - 1);
     }
@@ -124,7 +126,7 @@ public class RadiationSystem : MonoBehaviour
 
     void OnTimePassed(float days, int biome)
     {
-        if (stats == null || stats.IsDead) return;
+        if (!Active || stats == null || stats.IsDead) return;
         float hours = days * 24f;
         int cell = travel.PlayerCell;
         if (!Protected(cell))
@@ -167,7 +169,7 @@ public class RadiationSystem : MonoBehaviour
     void UpdateUi()
     {
         if (badge == null || travel == null) return;
-        bool hide = travel.locked && !stats.IsDead;
+        bool hide = (travel.locked && !stats.IsDead) || !Active;
         if (badge.gameObject.activeSelf == hide) badge.gameObject.SetActive(!hide);
 
         int cell = travel.PlayerCell;

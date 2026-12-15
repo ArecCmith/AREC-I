@@ -36,6 +36,16 @@ public class SurvivalStats : MonoBehaviour
     public float waterPerDay = 10f;
     public float starveDamagePerDay = 15f;
     public float regenPerDay = 5f;
+
+    [Header("Past darajalar uchun yengillik")]
+    public int fullDrainLevel = 100;                          // shu darajagacha sarf sekinroq
+    [Range(0.1f, 1f)] public float lowLevelDrainMul = 0.5f;   // 0.5 = 2 barobar sekin
+    ProgressionSystem progRef;
+    float LevelMul()
+    {
+        if (progRef == null) progRef = FindFirstObjectByType<ProgressionSystem>();
+        return progRef != null && progRef.Level < fullDrainLevel ? lowLevelDrainMul : 1f;
+    }
     public float lowLevel = 15f;   // shundan past bo'lsa, yo'l to'xtaydi
 
     // biomlar: 0 cho'l, 1 dasht, 2 o'rmon, 3 tundra, 4 muz
@@ -90,7 +100,7 @@ public class SurvivalStats : MonoBehaviour
     {
         if (dead) return;
 
-        float mul = resting ? (restInHouse ? restFoodMulHouse : restFoodMulOutside) : 1f;
+        float mul = (resting ? (restInHouse ? restFoodMulHouse : restFoodMulOutside) : 1f) * LevelMul();
         food = Mathf.Max(0f, food - foodPerDay * Pick(foodUse, biome) * mul * days);
         water = Mathf.Max(0f, water - waterPerDay * Pick(waterUse, biome) * mul * days);
 
@@ -98,7 +108,7 @@ public class SurvivalStats : MonoBehaviour
         if (resting)
             energy = Mathf.Min(maxEnergy, energy + (restInHouse ? restEnergyPerHourHouse : restEnergyPerHourOutside) * hours);
         else
-            energy = Mathf.Max(0f, energy - energyPerDay * days);
+            energy = Mathf.Max(0f, energy - energyPerDay * LevelMul() * days);
 
         if (food <= 0f || water <= 0f)
         {
@@ -117,7 +127,7 @@ public class SurvivalStats : MonoBehaviour
     public void RestPreview(float days, int biome, bool house,
                             out float dFood, out float dWater, out float dEnergy, out float dHealth)
     {
-        float mul = house ? restFoodMulHouse : restFoodMulOutside;
+        float mul = (house ? restFoodMulHouse : restFoodMulOutside) * LevelMul();
         float hours = days * 24f;
         dFood = Mathf.Min(food, foodPerDay * Pick(foodUse, biome) * mul * days);
         dWater = Mathf.Min(water, waterPerDay * Pick(waterUse, biome) * mul * days);

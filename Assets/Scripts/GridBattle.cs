@@ -80,6 +80,7 @@ public class GridBattle : MonoBehaviour
     int ap;
     int blindRounds;            // raqiblar ko'r (yorug'lik granatasi)
     readonly HashSet<string> usedWeapons = new HashSet<string>();   // jangda ishlatilgan qurollar
+    readonly List<EnemyDef> pendingKills = new List<EnemyDef>();    // faqat g'alabada hisobga olinadi
     public int burnRounds = 2;  // yonish davomiyligi
     public int maxSummoned = 8;      // maydonda bir vaqtda chaqirilganlar chegarasi
     public float poisonShotDmg = 250f;   // zaharli o'q: har raund
@@ -252,6 +253,7 @@ public class GridBattle : MonoBehaviour
         firstTurn = true;
         blindRounds = 0;
         usedWeapons.Clear();
+        pendingKills.Clear();
         poisonRounds = 0;
         poisonDmg = 0f;
         frozen = 0;
@@ -319,6 +321,8 @@ public class GridBattle : MonoBehaviour
     {
         var defs = new List<EnemyDef>();
         foreach (var u in units) if (!u.escaped && !u.summoned) defs.Add(u.def);
+        if (owner != null) foreach (var k in pendingKills) owner.ReportKill(k);
+        pendingKills.Clear();
         string m = owner != null ? owner.GrantLoot(defs) : "G'alaba!";
         End(m);
     }
@@ -336,6 +340,8 @@ public class GridBattle : MonoBehaviour
         plY = 0;
         exitX = 0;
         exitY = H / 2;
+        // in va yirik bazalarda chiqish o'yinchiga yaqin
+        if (enc.boss || enc.id.StartsWith("mil_")) { exitX = Mathf.Max(0, plX - 3); exitY = 0; }
 
         for (int y = 0; y < H; y++)
         {
@@ -722,7 +728,7 @@ public class GridBattle : MonoBehaviour
                 t.hp = 0f;
                 if (t.tr != null) t.tr.gameObject.SetActive(false);
                 killed++;
-                if (owner != null) owner.ReportKill(t.def);
+                pendingKills.Add(t.def);
             }
         }
         if (WTag(w, "flash")) blindRounds = Mathf.Max(blindRounds, Mathf.RoundToInt(WNum(w, "flash")));
@@ -1206,7 +1212,7 @@ public class GridBattle : MonoBehaviour
                 {
                     u.hp = 0f;
                     if (u.tr != null) u.tr.gameObject.SetActive(false);
-                    if (owner != null) owner.ReportKill(u.def);
+                    pendingKills.Add(u.def);
                     continue;
                 }
                 yield return new WaitForSeconds(0.25f);
@@ -1220,7 +1226,7 @@ public class GridBattle : MonoBehaviour
                 {
                     u.hp = 0f;
                     if (u.tr != null) u.tr.gameObject.SetActive(false);
-                    if (owner != null) owner.ReportKill(u.def);
+                    pendingKills.Add(u.def);
                     continue;
                 }
                 yield return new WaitForSeconds(0.25f);
@@ -1234,7 +1240,7 @@ public class GridBattle : MonoBehaviour
                 {
                     u.hp = 0f;
                     if (u.tr != null) u.tr.gameObject.SetActive(false);
-                    if (owner != null) owner.ReportKill(u.def);
+                    pendingKills.Add(u.def);
                     continue;
                 }
                 yield return new WaitForSeconds(0.25f);
@@ -1541,7 +1547,7 @@ public class GridBattle : MonoBehaviour
 
         if (plX == exitX && plY == exitY)
         {
-            End("Qochib qutuldingiz");
+            End("Qochib qutuldingiz. Bu jang hisobga olinmadi");
             yield break;
         }
         RefreshReach();
@@ -1692,7 +1698,7 @@ public class GridBattle : MonoBehaviour
             u.hp = 0f;
             if (u.tr != null) u.tr.gameObject.SetActive(false);
             msg += ". " + u.def.name + " o'ldi";
-            if (owner != null) owner.ReportKill(u.def);
+            pendingKills.Add(u.def);
         }
         if (AliveCount() == 0) { Victory(); return; }
         if (cur.moved) { EndTurn(); return; }

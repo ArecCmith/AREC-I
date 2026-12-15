@@ -458,6 +458,8 @@ MonoBehaviour:
   waterPerDay: 10
   starveDamagePerDay: 15
   regenPerDay: 5
+  fullDrainLevel: 100
+  lowLevelDrainMul: 0.5
   lowLevel: 15
   foodUse:
   - 1
@@ -515,6 +517,8 @@ MonoBehaviour:
   roadDangerMul: 0.8
   roadHumanChance: 0.7
   mutantChance: 0.1
+  huntStrongLevel: 50
+  huntEasyPower: 600
   radMutantChance: 0.9
   roadEncounters: '*=bandits;road_robbers|uzbekistan=road_robbers;bandits;sandwolf_patrol;legion_patrol|west_europe=road_robbers;bandits;cult_patrol|sahara=sandwolf_patrol;road_robbers|siberia=legion_patrol;legion_armor;frost_patrol;road_robbers|japan=cult_patrol;road_robbers|north_america=road_robbers;bandits|arctic=frost_patrol'
   playerAttack: 10
@@ -1110,6 +1114,7 @@ MonoBehaviour:
   travel: {fileID: 1142506493}
   stats: {fileID: 1142506495}
   progression: {fileID: 1142506507}
+  activeFromLevel: 100
   ground: {fileID: 1142506511}
   battle: {fileID: 1142506498}
   inventory: {fileID: 1142506497}
@@ -1465,46 +1470,46 @@ MonoBehaviour:
   abilitySlots: 10
   titleArea:
     serializedVersion: 2
-    x: 0.068
-    y: 0.832
-    width: 0.732
-    height: 0.103
+    x: 0.047
+    y: 0.816
+    width: 0.815
+    height: 0.109
   closeArea:
     serializedVersion: 2
-    x: 0.845
-    y: 0.828
-    width: 0.072
-    height: 0.111
+    x: 0.882
+    y: 0.816
+    width: 0.07
+    height: 0.109
   listArea:
     serializedVersion: 2
-    x: 0.089
-    y: 0.329
-    width: 0.115
-    height: 0.387
+    x: 0.047
+    y: 0.07
+    width: 0.169
+    height: 0.714
   infoArea:
     serializedVersion: 2
-    x: 0.289
-    y: 0.333
-    width: 0.617
-    height: 0.379
+    x: 0.235
+    y: 0.212
+    width: 0.717
+    height: 0.572
   btn1Area:
     serializedVersion: 2
-    x: 0.089
-    y: 0.11
-    width: 0.232
-    height: 0.129
+    x: 0.235
+    y: 0.07
+    width: 0.226
+    height: 0.109
   btn2Area:
     serializedVersion: 2
-    x: 0.385
-    y: 0.11
-    width: 0.23
-    height: 0.129
+    x: 0.481
+    y: 0.07
+    width: 0.226
+    height: 0.109
   btn3Area:
     serializedVersion: 2
-    x: 0.679
-    y: 0.11
-    width: 0.232
-    height: 0.129
+    x: 0.726
+    y: 0.07
+    width: 0.226
+    height: 0.109
 --- !u!114 &1142506529
 MonoBehaviour:
   m_ObjectHideFlags: 0

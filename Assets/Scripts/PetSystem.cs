@@ -149,8 +149,11 @@ public class PetSystem : MonoBehaviour
 
     void Update()
     {
+#if UNITY_EDITOR
+        // sinov tugmalari faqat Unity muharririda ishlaydi, telefondagi o'yinda yo'q
         if (debugGivePet) { debugGivePet = false; Grant(Defs[0]); }
         if (debugGiveDog) { debugGiveDog = false; Grant(Defs[1]); }
+#endif
 
         bool busy = travel != null && travel.locked;
         if (!busy)

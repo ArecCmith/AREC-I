@@ -24,6 +24,22 @@ public class EncounterSystem : MonoBehaviour
                                                          // mintaqa=id1;id2|mintaqa=... ; * = boshqa hamma mintaqalar
     [Header("Mutantlar")]
     [Range(0f, 1f)] public float mutantChance = 0.1f;      // oddiy hududda
+    public int huntStrongLevel = 50;     // shu darajadan keyin ovda kuchli raqiblar ham chiqadi
+    public float huntEasyPower = 600f;   // undan past: to'daning jami joni+zirhi shundan oshmaydi
+
+    ProgressionSystem progRef;
+    int HunterLevel()
+    {
+        if (progRef == null) progRef = FindFirstObjectByType<ProgressionSystem>();
+        return progRef != null ? progRef.Level : 1;
+    }
+
+    static float Power(EncounterDef e)
+    {
+        float p = 0f;
+        foreach (var m in e.members) if (m.enemy != null) p += m.count * (m.enemy.hp + m.enemy.shell);
+        return p;
+    }
     [Range(0f, 1f)] public float radMutantChance = 0.9f;   // radioaktiv hududda
     public string roadEncounters =
         "*=bandits;road_robbers|uzbekistan=road_robbers;bandits;sandwolf_patrol;legion_patrol|" +
@@ -160,9 +176,17 @@ public class EncounterSystem : MonoBehaviour
         float snowNow = SeasonSystem.SnowAt(plat, bid == 1 ? 2500f : 300f, bid, SeasonSystem.DayOfYear);
         EncounterDatabase.SetContext(bid, inRad, snowNow);
         string rid = reg != null ? reg.id : null;
-        bool wantMutant = Random.value < (inRad ? radMutantChance : mutantChance);
-        var e = EncounterDatabase.RandomEncounter(travel.CurrentBiome, rid, wantMutant ? 1 : 0);
-        if (e == null) e = EncounterDatabase.RandomEncounter(travel.CurrentBiome, rid, -1);
+        bool strong = HunterLevel() >= huntStrongLevel;
+        bool wantMutant = strong && Random.value < (inRad ? radMutantChance : mutantChance);
+        EncounterDef e = null;
+        for (int i = 0; i < 12; i++)
+        {
+            var x = EncounterDatabase.RandomEncounter(travel.CurrentBiome, rid, wantMutant ? 1 : 0)
+                    ?? EncounterDatabase.RandomEncounter(travel.CurrentBiome, rid, strong ? -1 : 0);
+            if (x == null) break;
+            if (strong || Power(x) <= huntEasyPower) { e = x; break; }
+            if (e == null || Power(x) < Power(e)) e = x;   // yengili topilmasa, eng kuchsizi
+        }
         return e;
     }
     Dictionary<string, string[]> roadByRegion;

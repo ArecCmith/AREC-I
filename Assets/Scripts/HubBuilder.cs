@@ -615,7 +615,7 @@ public class HudBuilder : MonoBehaviour
         topRight.SetActive(!inBattle);
         quickBar.SetActive(!dead && !inBattle);
         deadPanel.SetActive(dead);
-        if (dead || inBattle) radPanel.SetActive(false);
+        if (dead || inBattle || (RadiationSystem.Instance != null && !RadiationSystem.Instance.Active)) radPanel.SetActive(false);
     }
 
     float CurrentRate(out bool safe)

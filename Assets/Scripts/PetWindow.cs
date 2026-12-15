@@ -13,13 +13,13 @@ public class PetWindow : MonoBehaviour
     public int abilitySlots = 10;
 
     [Header("Uyalar (oyna rasmiga nisbatan, 0..1)")]
-    public Rect titleArea = new Rect(0.068f, 0.832f, 0.732f, 0.103f);
-    public Rect closeArea = new Rect(0.845f, 0.828f, 0.072f, 0.111f);
-    public Rect listArea = new Rect(0.089f, 0.329f, 0.115f, 0.387f);
-    public Rect infoArea = new Rect(0.289f, 0.333f, 0.617f, 0.379f);
-    public Rect btn1Area = new Rect(0.089f, 0.110f, 0.232f, 0.129f);
-    public Rect btn2Area = new Rect(0.385f, 0.110f, 0.230f, 0.129f);
-    public Rect btn3Area = new Rect(0.679f, 0.110f, 0.232f, 0.129f);
+    public Rect titleArea = new Rect(0.047f, 0.816f, 0.815f, 0.109f);
+    public Rect closeArea = new Rect(0.882f, 0.816f, 0.070f, 0.109f);
+    public Rect listArea = new Rect(0.047f, 0.070f, 0.169f, 0.714f);
+    public Rect infoArea = new Rect(0.235f, 0.212f, 0.717f, 0.572f);
+    public Rect btn1Area = new Rect(0.235f, 0.070f, 0.226f, 0.109f);
+    public Rect btn2Area = new Rect(0.481f, 0.070f, 0.226f, 0.109f);
+    public Rect btn3Area = new Rect(0.726f, 0.070f, 0.226f, 0.109f);
 
     static readonly Color Ink = new Color(0.22f, 0.16f, 0.10f, 1f);
     static readonly Color Cream = new Color(0.95f, 0.9f, 0.8f, 1f);
@@ -47,6 +47,8 @@ public class PetWindow : MonoBehaviour
 
     void Start()
     {
+        if (pet == null) pet = FindFirstObjectByType<PetSystem>();
+        if (travel == null) travel = FindFirstObjectByType<TravelController>();
         Build();
         root.SetActive(false);
     }
@@ -167,7 +169,7 @@ public class PetWindow : MonoBehaviour
         var title = UiKit.NewImage("Title", win.transform, new Color(0.12f, 0.09f, 0.07f, 0.95f), null);
         title.raycastTarget = false;
         titleRt = title.rectTransform;
-        var tt = UiKit.NewText("Text", title.transform, 40, TextAnchor.MiddleCenter);
+        var tt = UiKit.NewText("Text", title.transform, 32, TextAnchor.MiddleCenter);
         tt.fontStyle = FontStyle.Bold;
         tt.color = Cream;
         UiKit.Place(tt.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
@@ -255,8 +257,8 @@ public class PetWindow : MonoBehaviour
         // chap ustun: portret, nom, daraja, tajriba, sog'liq, zarar
         var pc = Card("Portrait", p);
         var prt = pc.rectTransform;
-        prt.anchorMin = new Vector2(0.03f, 0.42f);
-        prt.anchorMax = new Vector2(0.03f, 0.94f);
+        prt.anchorMin = new Vector2(0.03f, 0.64f);
+        prt.anchorMax = new Vector2(0.03f, 0.96f);
         prt.pivot = new Vector2(0f, 0.5f);
         prt.anchoredPosition = Vector2.zero;
         prt.sizeDelta = Vector2.zero;
@@ -269,13 +271,13 @@ public class PetWindow : MonoBehaviour
         Rel(bigPortrait.rectTransform, 0.06f, 0.06f, 0.94f, 0.94f);
 
         nameText = InkText("Name", p, 34, TextAnchor.MiddleLeft, true);
-        Rel(nameText.rectTransform, 0.24f, 0.8f, 0.5f, 0.94f);
+        Rel(nameText.rectTransform, 0.2f, 0.86f, 0.5f, 0.96f);
         levelText = InkText("Level", p, 28, TextAnchor.MiddleLeft, true);
-        Rel(levelText.rectTransform, 0.24f, 0.66f, 0.5f, 0.8f);
+        Rel(levelText.rectTransform, 0.2f, 0.76f, 0.5f, 0.86f);
 
         var barBg = UiKit.NewImage("XpBar", p, new Color(0.18f, 0.14f, 0.1f, 0.9f), null);
         barBg.raycastTarget = false;
-        Rel(barBg.rectTransform, 0.24f, 0.44f, 0.49f, 0.6f);
+        Rel(barBg.rectTransform, 0.2f, 0.66f, 0.49f, 0.74f);
         var fillSp = Resources.Load<Sprite>("Icons/ui_bar_fill");
         var fill = UiKit.NewImage("Fill", barBg.transform, fillSp != null ? new Color(0.75f, 0.85f, 0.35f) : new Color(0.55f, 0.7f, 0.25f), fillSp);
         if (fillSp != null && fillSp.border != Vector4.zero) fill.type = Image.Type.Sliced;
@@ -286,11 +288,11 @@ public class PetWindow : MonoBehaviour
         xpText.fontStyle = FontStyle.Bold;
         Rel(xpText.rectTransform, 0f, 0f, 1f, 1f);
 
-        hpText = IconRow(p, "ui_icon_health", new Color(0.45f, 0.8f, 0.35f), 0.03f, 0.24f, 0.25f, 0.38f, 30);
-        dmgText = IconRow(p, "ui_icon_swords", Ink, 0.26f, 0.24f, 0.49f, 0.38f, 30);
+        hpText = IconRow(p, "ui_icon_health", new Color(0.45f, 0.8f, 0.35f), 0.03f, 0.48f, 0.25f, 0.58f, 30);
+        dmgText = IconRow(p, "ui_icon_swords", Ink, 0.26f, 0.48f, 0.49f, 0.58f, 30);
         noteText = InkText("Note", p, 22, TextAnchor.MiddleLeft, true);
         noteText.horizontalOverflow = HorizontalWrapMode.Wrap;
-        Rel(noteText.rectTransform, 0.03f, 0.04f, 0.49f, 0.22f);
+        Rel(noteText.rectTransform, 0.03f, 0.04f, 0.49f, 0.44f);
 
         // ajratuvchi chiziq
         var sep = UiKit.NewImage("Sep", p, new Color(0.35f, 0.25f, 0.15f, 0.45f), null);
@@ -299,19 +301,19 @@ public class PetWindow : MonoBehaviour
 
         // o'ng ustun: holati va qobiliyatlar
         var st = InkText("StatusTitle", p, 28, TextAnchor.MiddleLeft, true);
-        Rel(st.rectTransform, 0.53f, 0.82f, 0.97f, 0.95f);
+        Rel(st.rectTransform, 0.53f, 0.86f, 0.97f, 0.96f);
         st.text = "Holati:";
         string[] icons = { "ui_icon_health", "ui_icon_food", "ui_icon_clock" };
         for (int i = 0; i < 3; i++)
         {
-            float y1 = 0.81f - i * 0.12f;
-            statusTexts[i] = IconRow(p, icons[i], Ink, 0.55f, y1 - 0.11f, 0.97f, y1, 26);
+            float y1 = 0.85f - i * 0.1f;
+            statusTexts[i] = IconRow(p, icons[i], Ink, 0.55f, y1 - 0.09f, 0.97f, y1, 26);
         }
         var at = InkText("AbTitle", p, 28, TextAnchor.MiddleLeft, true);
-        Rel(at.rectTransform, 0.53f, 0.33f, 0.97f, 0.45f);
+        Rel(at.rectTransform, 0.53f, 0.43f, 0.97f, 0.53f);
         at.text = "Qobiliyatlar:";
         abilityRow = UiKit.NewRect("Abilities", p);
-        Rel(abilityRow, 0.53f, 0.04f, 0.97f, 0.32f);
+        Rel(abilityRow, 0.53f, 0.04f, 0.97f, 0.42f);
         abilityGrid = abilityRow.gameObject.AddComponent<GridLayoutGroup>();
         abilityGrid.spacing = new Vector2(6f, 6f);
         abilityGrid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
