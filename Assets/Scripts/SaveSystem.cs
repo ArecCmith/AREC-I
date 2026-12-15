@@ -58,7 +58,7 @@ public class SaveSystem : MonoBehaviour
     public CraftingSystem crafting;
     public GroundSystem groundSystem;
     public SpoilageSystem spoilage;
-    public LairSystem lairSystem;
+    
     public CitySystem citySystem;
     public PetSystem petSystem;
     public QuickSlots quickSlots;
@@ -143,7 +143,7 @@ public class SaveSystem : MonoBehaviour
         if (groundSystem != null) d.corpses = groundSystem.CorpseString();
         if (groundSystem != null) d.plantings = groundSystem.PlantString();
         if (spoilage != null) d.spoil = spoilage.SaveString();
-        if (lairSystem != null) d.lairs = lairSystem.SaveString();
+        
         if (citySystem != null) d.cities = citySystem.SaveString();
         if (petSystem != null) d.pet = petSystem.SaveString();
         if (quickSlots != null) d.quick = quickSlots.SaveString();
@@ -214,7 +214,7 @@ public class SaveSystem : MonoBehaviour
         if (groundSystem != null) groundSystem.LoadCorpses(d.corpses);
         if (groundSystem != null) groundSystem.LoadPlantings(d.plantings);
         if (spoilage != null) spoilage.LoadSave(d.spoil);
-        if (lairSystem != null) lairSystem.LoadSave(d.lairs);
+        
         if (citySystem != null) citySystem.LoadSave(d.cities);
         if (petSystem != null) petSystem.LoadSave(d.pet);
         if (quickSlots != null) quickSlots.LoadSave(d.quick);

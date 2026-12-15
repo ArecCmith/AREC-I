@@ -8,7 +8,7 @@ public class WorldMapSystem : MonoBehaviour
 {
     public TravelController travel;
     public SurvivalStats stats;
-    public LairSystem lairs;
+    
     public Camera cam;
     public MapCameraController camCtrl;
     public Transform mapQuad;        // BiomeGround (Quad)
@@ -102,7 +102,7 @@ public class WorldMapSystem : MonoBehaviour
         camCtrl.maxSize = worldMaxSize;
         camCtrl.topLat = travel.mysteryLat;   // sirli orol dunyo xaritasida ko'rinmaydi
         cam.orthographicSize = Mathf.Min(worldMaxSize, playMax * 8f);
-        if (lairs != null) lairs.MarkMapsSeen();
+        
         mapUi.SetActive(true);
     }
 
@@ -187,7 +187,7 @@ public class WorldMapSystem : MonoBehaviour
         bool dead = stats != null && stats.IsDead;
         bool showGlobe = !open && !travel.locked && !dead;
         if (globeBtn.activeSelf != showGlobe) globeBtn.SetActive(showGlobe);
-        bool newMaps = lairs != null && lairs.NewMaps > 0;
+        bool newMaps = false;
         if (badge.gameObject.activeSelf != newMaps) badge.gameObject.SetActive(newMaps);
 
         if (wpMarker != null) wpMarker.localScale = Vector3.one * cam.orthographicSize * 0.06f;
@@ -196,7 +196,7 @@ public class WorldMapSystem : MonoBehaviour
         {
             if (dead) { Close(); return; }
             HandleMapTap();
-            UpdateLairLabels();
+            
             arrowGo.SetActive(false);
             return;
         }
@@ -210,31 +210,7 @@ public class WorldMapSystem : MonoBehaviour
         return local;
     }
 
-    void UpdateLairLabels()
-    {
-        if (lairs == null) return;
-        foreach (var l in lairs.Lairs)
-        {
-            Text t;
-            bool known = lairs.State(l.id).discovered;
-            if (!lairLabels.TryGetValue(l.id, out t))
-            {
-                if (!known) continue;
-                t = UiKit.NewText("Lair_" + l.id, canvasRt, 26, TextAnchor.MiddleCenter);
-                t.rectTransform.sizeDelta = new Vector2(320f, 40f);
-                t.color = new Color(1f, 0.45f, 0.35f);
-                t.text = l.name;
-                var sh = t.gameObject.AddComponent<Shadow>();
-                sh.effectColor = new Color(0f, 0f, 0f, 0.9f);
-                sh.effectDistance = new Vector2(2f, -2f);
-                lairLabels[l.id] = t;
-            }
-            Vector3 sp = cam.WorldToScreenPoint(LatLonToWorld(l.lat, l.lon));
-            bool on = known && sp.z > 0f && sp.x > 0f && sp.x < Screen.width && sp.y > 0f && sp.y < Screen.height;
-            t.gameObject.SetActive(on);
-            if (on) t.rectTransform.anchoredPosition = ScreenToCanvas(sp) + new Vector2(0f, 34f);
-        }
-    }
+    
 
     void UpdateArrow()
     {

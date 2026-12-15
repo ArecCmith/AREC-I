@@ -7,7 +7,7 @@ public class PetSystem : MonoBehaviour
     public Inventory inventory;
     public EncounterSystem encounters;
     public ProgressionSystem progression;
-    public LairSystem lairs;
+
 
     [Header("Hayvoncha")]
     public string petFamily = "bear";
@@ -76,7 +76,7 @@ public class PetSystem : MonoBehaviour
 
     void Update()
     {
-        if (!hasPet && (debugGivePet || (lairs != null && lairs.PetUnlocked(petFamily)))) Grant();
+        if (!hasPet && debugGivePet) Grant();   // in tizimi olib tashlandi: hozircha faqat sinov uchun
         if (pendingMsg.Length > 0 && travel != null && !travel.locked)
         {
             travel.SetMessage(travel.Message + "\n" + pendingMsg);

@@ -38,6 +38,7 @@ public class DeathSystem : MonoBehaviour
     public float cityGapKm = 1f;        // shahar doirasidan va bir-biridan eng kam masofa
     public float hideHalfKm = 200f;     // ekran yarmi shundan katta bo'lsa yashiriladi
     public int tokenOrder = 7, bagOrder = 8;
+    public float nearExtraKm = 2f;      // jeton/qop rasmi chetidan shuncha km ichida bo'lsa "ustida"
 
     static readonly string[] Countable = { "food", "drink", "med", "ammo", "misc" };
 
@@ -58,6 +59,7 @@ public class DeathSystem : MonoBehaviour
     bool pickupArmed;
     string lastLossNote = "";
     Transform bagMarker;
+    GroundSystem groundRef;
     readonly List<Token> tokens = new List<Token>();
     readonly Dictionary<Texture, Material> mats = new Dictionary<Texture, Material>();
     bool shown = true;
@@ -108,8 +110,12 @@ public class DeathSystem : MonoBehaviour
             travel.SetMessage("O'lja qopingiz yo'qoldi: juda uzoq qolib ketdi");
             return;
         }
-        if (!pickupArmed && travel.PlayerCell != bagCell) pickupArmed = true;
-        if (pickupArmed && !travel.IsMoving && !travel.locked && travel.PlayerCell == bagCell) PickUp();
+        if (BagOpened)
+        {
+            if (groundRef == null) groundRef = FindFirstObjectByType<GroundSystem>();
+            if (groundRef != null && !BagLeftOnGround(groundRef)) RemoveBag();   // hammasi olindi
+        }
+
     }
 
     void ApplyDeath()
@@ -195,6 +201,60 @@ public class DeathSystem : MonoBehaviour
     }
     // ---------- qop ----------
 
+    // o'yinchi qop ustidami (qidiruv tugmasidagi belgi uchun)
+    public bool BagHere()
+    {
+        if (!hasBag || travel == null || travel.mapQuad == null) return false;
+        Vector3 mp = travel.MarkerPos;
+        return ((Vector2)(mp - bagPos)).magnitude <= (bagKm * 0.5f + nearExtraKm) * Upk;
+    }
+
+    bool BagOpened { get { return bagItems.StartsWith("!"); } }
+
+    // qidiruv oynasi birinchi ochilganda: qopdagi narsalar "Shu joyda" ga tushadi, qop esa qoladi
+    public void EmptyBagTo(GroundSystem g)
+    {
+        if (!hasBag || g == null || BagOpened) return;
+        foreach (var part in bagItems.Split(';'))
+        {
+            string[] kv = part.Split(':');
+            if (kv.Length < 2) continue;
+            int n;
+            if (!int.TryParse(kv[1], out n) || n <= 0) continue;
+            g.AddToGround(travel.PlayerCell, kv[0].Trim(), n);
+        }
+        bagCell = travel.PlayerCell;
+        bagItems = "!" + bagItems;     // ochilgan: ikkinchi marta tushmaydi
+    }
+
+    // ochilgan qopdagi narsalardan birortasi yerda qoldimi
+    bool BagLeftOnGround(GroundSystem g)
+    {
+        foreach (var part in bagItems.TrimStart('!').Split(';'))
+        {
+            string[] kv = part.Split(':');
+            if (kv.Length >= 2 && g.HasOnGround(bagCell, kv[0].Trim())) return true;
+        }
+        return false;
+    }
+
+    int TokenIndexHere()
+    {
+        if (travel == null || travel.mapQuad == null) return -1;
+        Vector3 mp = travel.MarkerPos;
+        float r = (tokenKm * 0.5f + nearExtraKm) * Upk;
+        for (int i = tokens.Count - 1; i >= 0; i--)
+            if (((Vector2)(mp - tokens[i].pos)).magnitude <= r) return i;
+        return -1;
+    }
+
+    public bool TokenHere() { return TokenIndexHere() >= 0; }
+
+    public void OpenTokenHere()
+    {
+        int i = TokenIndexHere();
+        if (i >= 0 && window != null) window.Show(tokens[i].entries);
+    }
     void PickUp()
     {
         var found = new List<string>();
@@ -350,21 +410,10 @@ public class DeathSystem : MonoBehaviour
         return t;
     }
 
+    // jeton ustida ham erkin yuriladi; oyna faqat qidiruv oynasidagi «Jeton» tugmasi orqali ochiladi
     bool TryTapToken(Vector3 w)
     {
-        if (window != null && window.IsOpen) return true;
-        float r = tokenKm * 0.6f * Upk;
-        for (int i = tokens.Count - 1; i >= 0; i--)
-        {
-            var t = tokens[i];
-            if (t.marker == null || !t.marker.gameObject.activeSelf) continue;
-            if (((Vector2)(w - t.pos)).magnitude <= r)
-            {
-                if (window != null) window.Show(t.entries);
-                return true;
-            }
-        }
-        return false;
+        return window != null && window.IsOpen;
     }
 
     // ---------- saqlash ----------

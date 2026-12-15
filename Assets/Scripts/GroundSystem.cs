@@ -82,6 +82,7 @@ public class GroundSystem : MonoBehaviour
     [Header("Jasadlar")]
     public float corpseRotDays = 3f;
     public float butcherDays = 0.1f;
+    public bool showGroundDots = false;   // yerdagi oddiy narsalar uchun xaritada doira chizilsinmi
 
     [Header("Mashinalar")]
     [Range(0f, 1f)] public float fuelChance = 0.7f;
@@ -146,6 +147,9 @@ public class GroundSystem : MonoBehaviour
     GameObject searchGo, huntGo;    // «Qidirish» va «Ovlash» tugmalari
     Image facImage;                 // o'ng tomonda fraksiya rasmi
     GameObject facBtn;              // «Kirish»
+    GameObject tokenBtn;            // halok bo'lgan joy: «Jeton»
+    DeathSystem deathRef;
+    DeathSystem Death { get { if (deathRef == null) deathRef = FindFirstObjectByType<DeathSystem>(); return deathRef; } }
 
     public bool IsOpen { get { return open; } }
     public Dictionary<int, Dictionary<string, int>> AllGround { get { return ground; } }
@@ -327,6 +331,13 @@ public class GroundSystem : MonoBehaviour
             ground[cell] = c;
         }
         return c;
+    }
+
+    public bool HasOnGround(int cell, string id)
+    {
+        var c = CellItems(cell, false);
+        int n;
+        return c != null && c.TryGetValue(id, out n) && n > 0;
     }
 
     public void AddToGround(int cell, string id, int n)
@@ -1096,6 +1107,15 @@ public class GroundSystem : MonoBehaviour
         }
 
         var house = BestHouse(cell);
+        if (house == null && !showGroundDots)
+        {
+            // oddiy narsalar: belgi chizilmaydi (Qidiruv oynasida baribir ko'rinadi)
+            if (exists && m != null) Destroy(m.gameObject);
+            markers.Remove(cell);
+            markerKind.Remove(cell);
+            markerSize.Remove(cell);
+            return;
+        }
         string key = house != null ? house.id : "ground";
         string oldKey;
         if (exists && markerKind.TryGetValue(cell, out oldKey) && oldKey == key) return;
@@ -1537,6 +1557,11 @@ public class GroundSystem : MonoBehaviour
         var wb = Btn(right.transform, "Daraxt kesish", DoChop, 30, btnLightSp, out t4);
         UiKit.Place(wb.rectTransform, new Vector2(0f, 0.17f), new Vector2(1f, 0.28f), new Vector2(36f, 0f), new Vector2(-36f, -4f));
         woodBtn = wb.gameObject;
+        Text tA;
+        var tkb = Btn(right.transform, "Jeton", OpenToken, 30, btnLightSp, out tA);
+        UiKit.Place(tkb.rectTransform, new Vector2(0f, 0.17f), new Vector2(1f, 0.28f), new Vector2(36f, 0f), new Vector2(-36f, -4f));
+        tokenBtn = tkb.gameObject;
+        tokenBtn.SetActive(false);
         var sb = Btn(right.transform, "Qidirish", DoSearch, 32, btnLightSp, out t2);
         UiKit.Place(sb.rectTransform, Vector2.zero, new Vector2(0.5f, 0.16f), new Vector2(36f, 36f), new Vector2(-6f, 0f));
         var hb = Btn(right.transform, "Ovlash", OpenHunt, 32, btnGreenSp, out t3);
@@ -2031,6 +2056,13 @@ public class GroundSystem : MonoBehaviour
         huntGo.SetActive(true);
     }
 
+    void OpenToken()
+    {
+        if (Death == null) return;
+        open = false;              // qidiruv oynasi yopiladi, jeton oynasi ochiladi
+        Death.OpenTokenHere();
+    }
+
     void EnterFaction()
     {
         var fmv = FactionMapView.Instance;
@@ -2076,7 +2108,12 @@ public class GroundSystem : MonoBehaviour
         if (huntPopup.activeSelf) ApplyHunt();
 
         facHere = FactionMapView.Instance != null ? FactionMapView.Instance.FactionHere() : null;
-        bool fishOn = facHere == null && travel.NearWater(travel.PlayerCell), woodOn = facHere == null && CanChopHere();
+        // qop: qidiruv oynasi ochilganda ichidagilar chap tomonga ("Shu joyda") tushadi
+        if (open && Death != null && Death.BagHere()) Death.EmptyBagTo(this);
+        bool tokOn = facHere == null && Death != null && Death.TokenHere();
+        bool fishOn = facHere == null && !tokOn && travel.NearWater(travel.PlayerCell);
+        bool woodOn = facHere == null && !tokOn && CanChopHere();
+        if (tokenBtn.activeSelf != tokOn) tokenBtn.SetActive(tokOn);
         fishBtn.SetActive(fishOn);
         woodBtn.SetActive(woodOn);
         bool both = fishOn && woodOn;

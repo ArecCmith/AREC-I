@@ -17,7 +17,7 @@ public class HudBuilder : MonoBehaviour
     [Header("Yangi interfeys")]
     public ProfilePanel profile;
     public PetSystem pet;
-    public LairSystem lairs;
+    
     public RadiationSystem radiation;
     public QuickSlots quick;
     public PetWindow petWindow;
@@ -60,7 +60,9 @@ public class HudBuilder : MonoBehaviour
     Text healthText, foodText, waterText, energyText, dayText, regionText, msgText;
     GameObject bottomBar, quickBar, deadPanel, msgPanel, topBar, topRight, radPanel;
     BarBtn petBtn, profileBtn, invBtn, searchBtn, craftBtn, menuBtn, shopBtn;
-    Image houseMark;   // fraksiya hududida qidiruv tugmasi ustidagi uycha
+    Image houseMark;   // qidiruv tugmasi ustidagi belgi: qop, jeton yoki uycha
+    DeathSystem deathSys;
+    Sprite bagIcon, tokenIcon, houseIcon;
     Text radText, radInfo;
     readonly BarBtn[] quickBtns = new BarBtn[QuickSlots.Max];
     readonly Text[] quickCounts = new Text[QuickSlots.Max];
@@ -591,8 +593,17 @@ public class HudBuilder : MonoBehaviour
         SetLook(searchBtn, ground != null && ground.IsOpen, false);
         if (houseMark != null)
         {
-            bool atFac = FactionMapView.Instance != null && FactionMapView.Instance.FactionHere() != null;
-            if (houseMark.gameObject.activeSelf != atFac) houseMark.gameObject.SetActive(atFac);
+            if (deathSys == null) deathSys = FindFirstObjectByType<DeathSystem>();
+            Sprite badge = null;
+            if (deathSys != null && deathSys.BagHere())
+                badge = bagIcon != null ? bagIcon : (bagIcon = IconDatabase.Load("Icons/death_bag"));
+            else if (deathSys != null && deathSys.TokenHere())
+                badge = tokenIcon != null ? tokenIcon : (tokenIcon = IconDatabase.Load("Icons/death_token"));
+            else if (FactionMapView.Instance != null && FactionMapView.Instance.FactionHere() != null)
+                badge = houseIcon != null ? houseIcon : (houseIcon = IconDatabase.Load("Icons/ui/ui_icon_house"));
+            bool on = badge != null;
+            if (on && houseMark.sprite != badge) houseMark.sprite = badge;
+            if (houseMark.gameObject.activeSelf != on) houseMark.gameObject.SetActive(on);
         }
         SetLook(craftBtn, crafting != null && crafting.IsOpen, false);
         SetLook(menuBtn, saveSystem != null && saveSystem.MenuOpen, false);

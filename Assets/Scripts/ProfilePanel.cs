@@ -9,7 +9,7 @@ public class ProfilePanel : MonoBehaviour
     public TravelController travel;
     public SurvivalStats stats;
     public Inventory inventory;
-    public LairSystem lairs;
+    
     public CitySystem city;
     public PetSystem pet;
     public EncounterSystem encounters;   // bosslar o'ldirilganini bilish uchun
@@ -247,11 +247,7 @@ public class ProfilePanel : MonoBehaviour
 
     string WhereText(string id)
     {
-        if (lairs != null)
-            foreach (var l in lairs.Lairs)
-                if (l.boss == id)
-                    return "Maxsus inda: " + l.name +
-                           (lairs.State(l.id).discovered ? "" : "\n(in xaritasi unga 100 km yaqinlashganda ochiladi)");
+   
 
         var biomes = new List<string>();
         bool any = false;
@@ -674,7 +670,7 @@ public class ProfilePanel : MonoBehaviour
         foreach (var p in papers) if (p != null && p.color != paperTint) p.color = paperTint;
 
         string sig = petMode + "|" + tab + "|" + selected + "|" + SaveString() + "|" +
-                     (lairs != null ? lairs.SaveString() : "") + "|" +
+                     
                      (city != null ? city.SaveString() : "") + "|" +
                      (pet != null ? pet.StateSig() + "|" + pet.MeatCount() : "") + "|" + petNote + "|" +
                      Mathf.FloorToInt(travel.Days) + "|" + (inventory != null ? inventory.ArmorId : "");

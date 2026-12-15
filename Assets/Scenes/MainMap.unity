@@ -623,8 +623,9 @@ MonoBehaviour:
   tapMaxTime: 0.35
   burnRounds: 2
   maxSummoned: 8
+  poisonShotDmg: 250
+  poisonShotRounds: 2
   pet: {fileID: 1142506518}
-  bigObstacleScale: 0.7
   sideFrac: 0.24
   viewRect:
     serializedVersion: 2
@@ -907,7 +908,7 @@ MonoBehaviour:
   respawnHealthPart: 0.5
   respawnFood: 40
   respawnWater: 40
-  lossLevel1: 50
+  lossLevel1: 1
   loss1: 0.1
   drop1: 0.1
   lossLevel2: 100
@@ -916,11 +917,12 @@ MonoBehaviour:
   bagLifeDays: 30
   tokenKm: 20
   bagKm: 20
-  mergeKm: 25
+  mergeKm: 50
   cityGapKm: 1
   hideHalfKm: 200
   tokenOrder: 7
   bagOrder: 8
+  nearExtraKm: 2
 --- !u!114 &1142506509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1088,6 +1090,7 @@ MonoBehaviour:
   stationHours: 1
   corpseRotDays: 3
   butcherDays: 0.1
+  showGroundDots: 0
   fuelChance: 0.7
   fuelDays: 0.05
   greenhouseDays: 90
