@@ -1249,7 +1249,7 @@ MonoBehaviour:
   columns: 9
   paperTint: {r: 0.88, g: 0.78, b: 0.6, a: 1}
   gridLine: {r: 0.35, g: 0.25, b: 0.15, a: 0.45}
-  debugAllAbilities: 1
+  debugAllAbilities: 0
 --- !u!114 &1142506520
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1557,12 +1557,12 @@ MonoBehaviour:
   progression: {fileID: 0}
   travel: {fileID: 0}
   stats: {fileID: 0}
-  firstLevel: 26
+  firstLevel: 1
   goldEvery: 5
   offerCount: 5
   disabledEffects:
   - fish
-  debugAllMedals: 1
+  debugAllMedals: 0
   titleArea:
     serializedVersion: 2
     x: 0.327

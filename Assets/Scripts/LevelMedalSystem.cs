@@ -432,7 +432,7 @@ public class LevelMedalSystem : MonoBehaviour
         title.color = cream;
         title.verticalOverflow = VerticalWrapMode.Overflow;
         UiKit.Place(title.rectTransform, new Vector2(0.27f, 0.62f + dy), new Vector2(0.97f, 0.92f + dy), Vector2.zero, Vector2.zero);
-        title.text = m.name + "  (" + TierName(m.tier) + ")";
+        title.text = m.name;
 
         var desc = UiKit.NewText("Desc", bg.transform, 26, TextAnchor.UpperLeft);
         desc.color = cream;

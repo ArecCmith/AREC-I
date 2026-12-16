@@ -1,0 +1,572 @@
+fileFormatVersion: 2
+guid: 159c2a7f26b551f40a41f76c779fda89
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1402485720012375794
+    second: medal_lvl_carry_0
+  - first:
+      213: 2538155023402374455
+    second: medal_lvl_carry_1
+  - first:
+      213: 1087201354395945790
+    second: medal_lvl_carry_2
+  - first:
+      213: 5511429761586730966
+    second: medal_lvl_carry_3
+  - first:
+      213: 7855596792449455714
+    second: medal_lvl_carry_4
+  - first:
+      213: -8296994266994143137
+    second: medal_lvl_carry_5
+  - first:
+      213: -1934563118625538089
+    second: medal_lvl_carry_6
+  - first:
+      213: -4843721647527303136
+    second: medal_lvl_carry_7
+  - first:
+      213: 4302780680939315293
+    second: medal_lvl_carry_8
+  - first:
+      213: -1415288713545071546
+    second: medal_lvl_carry_9
+  - first:
+      213: -3145983421468294059
+    second: medal_lvl_carry_10
+  - first:
+      213: 4571973340778816708
+    second: medal_lvl_carry_11
+  - first:
+      213: 8684687063739274601
+    second: medal_lvl_carry_12
+  - first:
+      213: -8059052481572564524
+    second: medal_lvl_carry_13
+  - first:
+      213: -2324202974587269208
+    second: medal_lvl_carry_14
+  - first:
+      213: -8001388831018526707
+    second: medal_lvl_carry_15
+  - first:
+      213: -2674212495535302168
+    second: medal_lvl_carry_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: medal_lvl_carry_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 6
+        width: 968
+        height: 1018
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e09ba181bae598ce0800000000000000
+      internalID: -1402485720012375794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_1
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 978
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73595cacb86593320800000000000000
+      internalID: 2538155023402374455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_2
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 986
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b08102fd3861f00800000000000000
+      internalID: 1087201354395945790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_3
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 980
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d794e7da288c7c40800000000000000
+      internalID: 5511429761586730966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_4
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 981
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 266d5a879afa40d60800000000000000
+      internalID: 7855596792449455714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_5
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 985
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f509c5c6ca72bdc80800000000000000
+      internalID: -8296994266994143137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_6
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 984
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dfb0c6e71d0725e0800000000000000
+      internalID: -1934563118625538089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_7
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 981
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 028e34023d4a7ccb0800000000000000
+      internalID: -4843721647527303136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_8
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 982
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d502dc17b3c86bb30800000000000000
+      internalID: 4302780680939315293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_9
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 979
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 644c68ed962eb5ce0800000000000000
+      internalID: -1415288713545071546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_10
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 977
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5544d1e0fb83754d0800000000000000
+      internalID: -3145983421468294059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_11
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 972
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c46da3b789e27f30800000000000000
+      internalID: 4571973340778816708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_12
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 37
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9651c9bfed4368870800000000000000
+      internalID: 8684687063739274601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_13
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 33
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d113a9777e782090800000000000000
+      internalID: -8059052481572564524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_14
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 31
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8afc1d175b5cebfd0800000000000000
+      internalID: -2324202974587269208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_15
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 36
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d08dc59504b55f090800000000000000
+      internalID: -8001388831018526707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_carry_16
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 38
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e915b567e943ead0800000000000000
+      internalID: -2674212495535302168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      medal_lvl_carry_0: -1402485720012375794
+      medal_lvl_carry_1: 2538155023402374455
+      medal_lvl_carry_10: -3145983421468294059
+      medal_lvl_carry_11: 4571973340778816708
+      medal_lvl_carry_12: 8684687063739274601
+      medal_lvl_carry_13: -8059052481572564524
+      medal_lvl_carry_14: -2324202974587269208
+      medal_lvl_carry_15: -8001388831018526707
+      medal_lvl_carry_16: -2674212495535302168
+      medal_lvl_carry_2: 1087201354395945790
+      medal_lvl_carry_3: 5511429761586730966
+      medal_lvl_carry_4: 7855596792449455714
+      medal_lvl_carry_5: -8296994266994143137
+      medal_lvl_carry_6: -1934563118625538089
+      medal_lvl_carry_7: -4843721647527303136
+      medal_lvl_carry_8: 4302780680939315293
+      medal_lvl_carry_9: -1415288713545071546
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

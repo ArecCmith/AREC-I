@@ -1,0 +1,3146 @@
+fileFormatVersion: 2
+guid: 8505e536642d6c849abf4588893449b1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6294945400326511041
+    second: medal_lvl_luck_0
+  - first:
+      213: 4564228989195146872
+    second: medal_lvl_luck_1
+  - first:
+      213: -7036611764712679597
+    second: medal_lvl_luck_2
+  - first:
+      213: 617505179314824664
+    second: medal_lvl_luck_3
+  - first:
+      213: -4458714851333294005
+    second: medal_lvl_luck_4
+  - first:
+      213: -7848793695796544149
+    second: medal_lvl_luck_5
+  - first:
+      213: 2804598629894510886
+    second: medal_lvl_luck_6
+  - first:
+      213: 8719712293188963306
+    second: medal_lvl_luck_7
+  - first:
+      213: -96809592307470015
+    second: medal_lvl_luck_8
+  - first:
+      213: 4429643666629367200
+    second: medal_lvl_luck_9
+  - first:
+      213: 7894928751781906279
+    second: medal_lvl_luck_10
+  - first:
+      213: 6448897176016005327
+    second: medal_lvl_luck_11
+  - first:
+      213: 7806988253212714662
+    second: medal_lvl_luck_12
+  - first:
+      213: 8991011026086643386
+    second: medal_lvl_luck_13
+  - first:
+      213: 121370709226315811
+    second: medal_lvl_luck_14
+  - first:
+      213: -2005640783764612801
+    second: medal_lvl_luck_15
+  - first:
+      213: -8544932071760883228
+    second: medal_lvl_luck_16
+  - first:
+      213: 4641718576373248832
+    second: medal_lvl_luck_17
+  - first:
+      213: 2388223427517849741
+    second: medal_lvl_luck_18
+  - first:
+      213: -2957752633936481601
+    second: medal_lvl_luck_19
+  - first:
+      213: -4827901917801044131
+    second: medal_lvl_luck_20
+  - first:
+      213: -8201591004031883186
+    second: medal_lvl_luck_21
+  - first:
+      213: 1251975317736750828
+    second: medal_lvl_luck_22
+  - first:
+      213: -6236759979389020158
+    second: medal_lvl_luck_23
+  - first:
+      213: 5590385473352205429
+    second: medal_lvl_luck_24
+  - first:
+      213: 2221938704199804327
+    second: medal_lvl_luck_25
+  - first:
+      213: 3618007353580836922
+    second: medal_lvl_luck_26
+  - first:
+      213: 7801105946356983215
+    second: medal_lvl_luck_27
+  - first:
+      213: -537223983120266230
+    second: medal_lvl_luck_28
+  - first:
+      213: 7665352509674834532
+    second: medal_lvl_luck_29
+  - first:
+      213: -8387618012279002427
+    second: medal_lvl_luck_30
+  - first:
+      213: 1240561541419253752
+    second: medal_lvl_luck_31
+  - first:
+      213: -43583312414833127
+    second: medal_lvl_luck_32
+  - first:
+      213: -182914100143128843
+    second: medal_lvl_luck_33
+  - first:
+      213: 4459262871995620343
+    second: medal_lvl_luck_34
+  - first:
+      213: 1962910287951695121
+    second: medal_lvl_luck_35
+  - first:
+      213: -7834252738427674422
+    second: medal_lvl_luck_36
+  - first:
+      213: -8114214012704819869
+    second: medal_lvl_luck_37
+  - first:
+      213: 4117797970777315910
+    second: medal_lvl_luck_38
+  - first:
+      213: 3842930843223803802
+    second: medal_lvl_luck_39
+  - first:
+      213: 8294816936846356243
+    second: medal_lvl_luck_40
+  - first:
+      213: 2334240558487120645
+    second: medal_lvl_luck_41
+  - first:
+      213: -3759472992127668689
+    second: medal_lvl_luck_42
+  - first:
+      213: -1440875846279663619
+    second: medal_lvl_luck_43
+  - first:
+      213: -6238050060232646350
+    second: medal_lvl_luck_44
+  - first:
+      213: -8423391639800069106
+    second: medal_lvl_luck_45
+  - first:
+      213: 994027850736300121
+    second: medal_lvl_luck_46
+  - first:
+      213: -6357754964058655950
+    second: medal_lvl_luck_47
+  - first:
+      213: -8771874386552752959
+    second: medal_lvl_luck_48
+  - first:
+      213: -8447082765179113313
+    second: medal_lvl_luck_49
+  - first:
+      213: 1853437697245512032
+    second: medal_lvl_luck_50
+  - first:
+      213: 1933771682744900212
+    second: medal_lvl_luck_51
+  - first:
+      213: -3438471315794742294
+    second: medal_lvl_luck_52
+  - first:
+      213: -7016829885322807412
+    second: medal_lvl_luck_53
+  - first:
+      213: -8215392730028236754
+    second: medal_lvl_luck_54
+  - first:
+      213: 8430818136709810888
+    second: medal_lvl_luck_55
+  - first:
+      213: 4997321754653608117
+    second: medal_lvl_luck_56
+  - first:
+      213: -7006630529492722944
+    second: medal_lvl_luck_57
+  - first:
+      213: 2194314007863663137
+    second: medal_lvl_luck_58
+  - first:
+      213: 2917630492564172517
+    second: medal_lvl_luck_59
+  - first:
+      213: 6203424365657961983
+    second: medal_lvl_luck_60
+  - first:
+      213: -147869248795735332
+    second: medal_lvl_luck_61
+  - first:
+      213: -5473025770909359772
+    second: medal_lvl_luck_62
+  - first:
+      213: -7133851549378880162
+    second: medal_lvl_luck_63
+  - first:
+      213: -3678807089598948199
+    second: medal_lvl_luck_64
+  - first:
+      213: 2679006234294689130
+    second: medal_lvl_luck_65
+  - first:
+      213: -6915060084949174154
+    second: medal_lvl_luck_66
+  - first:
+      213: 56850637267993076
+    second: medal_lvl_luck_67
+  - first:
+      213: 1199076362951094210
+    second: medal_lvl_luck_68
+  - first:
+      213: -5679853427160491799
+    second: medal_lvl_luck_69
+  - first:
+      213: 2264914626319011216
+    second: medal_lvl_luck_70
+  - first:
+      213: -6910582693489525397
+    second: medal_lvl_luck_71
+  - first:
+      213: 4009212628123405338
+    second: medal_lvl_luck_72
+  - first:
+      213: 8564953302490071492
+    second: medal_lvl_luck_73
+  - first:
+      213: 126022616653425266
+    second: medal_lvl_luck_74
+  - first:
+      213: 8315503710286454017
+    second: medal_lvl_luck_75
+  - first:
+      213: 5170312988553036014
+    second: medal_lvl_luck_76
+  - first:
+      213: -5793399211297481143
+    second: medal_lvl_luck_77
+  - first:
+      213: -7575650721010910006
+    second: medal_lvl_luck_78
+  - first:
+      213: 153218609689692750
+    second: medal_lvl_luck_79
+  - first:
+      213: 2156395853324424102
+    second: medal_lvl_luck_80
+  - first:
+      213: -6380938137817822935
+    second: medal_lvl_luck_81
+  - first:
+      213: -1068566980293802405
+    second: medal_lvl_luck_82
+  - first:
+      213: -5117477145260294756
+    second: medal_lvl_luck_83
+  - first:
+      213: 8861138003674695684
+    second: medal_lvl_luck_84
+  - first:
+      213: 2817912734453260522
+    second: medal_lvl_luck_85
+  - first:
+      213: 4003587698258159896
+    second: medal_lvl_luck_86
+  - first:
+      213: 4131440752735134238
+    second: medal_lvl_luck_87
+  - first:
+      213: 4018601091729026793
+    second: medal_lvl_luck_88
+  - first:
+      213: -2099375237792167924
+    second: medal_lvl_luck_89
+  - first:
+      213: 1144695719603698222
+    second: medal_lvl_luck_90
+  - first:
+      213: 6124285811972536269
+    second: medal_lvl_luck_91
+  - first:
+      213: 1662178885129118466
+    second: medal_lvl_luck_92
+  - first:
+      213: -3032271199571528721
+    second: medal_lvl_luck_93
+  - first:
+      213: 6533847585838154891
+    second: medal_lvl_luck_94
+  - first:
+      213: -217308541352280481
+    second: medal_lvl_luck_95
+  - first:
+      213: -6133021380355802009
+    second: medal_lvl_luck_96
+  - first:
+      213: -3270070235038755765
+    second: medal_lvl_luck_97
+  - first:
+      213: -3832824226215370125
+    second: medal_lvl_luck_98
+  - first:
+      213: 2878594563694260808
+    second: medal_lvl_luck_99
+  - first:
+      213: -6663392834436631366
+    second: medal_lvl_luck_100
+  - first:
+      213: 1807949964601922296
+    second: medal_lvl_luck_101
+  - first:
+      213: 7614197250046422243
+    second: medal_lvl_luck_102
+  - first:
+      213: 4082261040043394451
+    second: medal_lvl_luck_103
+  - first:
+      213: 2691495324713237026
+    second: medal_lvl_luck_104
+  - first:
+      213: -8567852803795143153
+    second: medal_lvl_luck_105
+  - first:
+      213: -544497038269553091
+    second: medal_lvl_luck_106
+  - first:
+      213: 6644896260381147779
+    second: medal_lvl_luck_107
+  - first:
+      213: 5851928411112580538
+    second: medal_lvl_luck_108
+  - first:
+      213: -8888538558720641725
+    second: medal_lvl_luck_109
+  - first:
+      213: 3221267648506852000
+    second: medal_lvl_luck_110
+  - first:
+      213: 270057838691094479
+    second: medal_lvl_luck_111
+  - first:
+      213: -391252351235120765
+    second: medal_lvl_luck_112
+  - first:
+      213: -3947210837558111712
+    second: medal_lvl_luck_113
+  - first:
+      213: -4325052914185586842
+    second: medal_lvl_luck_114
+  - first:
+      213: -3922541518987896579
+    second: medal_lvl_luck_115
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: medal_lvl_luck_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f362f0da28cd3a8a0800000000000000
+      internalID: -6294945400326511041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_1
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 1016
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87654865516675f30800000000000000
+      internalID: 4564228989195146872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_2
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 1011
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35757fda1eee85e90800000000000000
+      internalID: -7036611764712679597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_3
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 1014
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d5260c50b1d19800800000000000000
+      internalID: 617505179314824664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_4
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 1018
+        width: 19
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b48358b47767f12c0800000000000000
+      internalID: -4458714851333294005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_5
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 1011
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6db8b6e7bb731390800000000000000
+      internalID: -7848793695796544149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_6
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 1006
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 629d860389febe620800000000000000
+      internalID: 2804598629894510886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_7
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 1015
+        width: 24
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb8223b124a20970800000000000000
+      internalID: 8719712293188963306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_8
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 1007
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 141b9af403018aef0800000000000000
+      internalID: -96809592307470015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_9
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 1002
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a5900f0271497d30800000000000000
+      internalID: 4429643666629367200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_10
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 1002
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7678af0eedb609d60800000000000000
+      internalID: 7894928751781906279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_11
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 1015
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc8247950d51f7950800000000000000
+      internalID: 6448897176016005327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_12
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 892
+        width: 37
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a6246ef37ef75c60800000000000000
+      internalID: 7806988253212714662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_13
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 1011
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6c38d44ec76cc70800000000000000
+      internalID: 8991011026086643386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_14
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 1008
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 320629954023fa100800000000000000
+      internalID: 121370709226315811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_15
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 1018
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f399ca065588a24e0800000000000000
+      internalID: -2005640783764612801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_16
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 1011
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e199d0cd8d4a6980800000000000000
+      internalID: -8544932071760883228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_17
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 1007
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0433f0cc372ba6040800000000000000
+      internalID: 4641718576373248832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_18
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1000
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d80a771dd8ca42120800000000000000
+      internalID: 2388223427517849741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_19
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 1007
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb27db876a3f3f6d0800000000000000
+      internalID: -2957752633936481601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_20
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 1001
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d57aa0bf8c8dffcb0800000000000000
+      internalID: -4827901917801044131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_21
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 1004
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e48e3ab8f681e2e80800000000000000
+      internalID: -8201591004031883186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_22
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 990
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee71411be8ef5110800000000000000
+      internalID: 1251975317736750828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_23
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 997
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208152fa7d39279a0800000000000000
+      internalID: -6236759979389020158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_24
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 1000
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57489a808f9059d40800000000000000
+      internalID: 5590385473352205429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_25
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 999
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a56588aa79e5de10800000000000000
+      internalID: 2221938704199804327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_26
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 996
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a38dfe0e48eb53230800000000000000
+      internalID: 3618007353580836922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_27
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 999
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa5abc3b688134c60800000000000000
+      internalID: 7801105946356983215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_28
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 991
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ccb4932a56b88f0800000000000000
+      internalID: -537223983120266230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_29
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 996
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46a4159ae7dc06a60800000000000000
+      internalID: 7665352509674834532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_30
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 994
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ca217a7bd1399b80800000000000000
+      internalID: -8387618012279002427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_31
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 991
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ff3e4e262c573110800000000000000
+      internalID: 1240561541419253752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_32
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 998
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91601615539256ff0800000000000000
+      internalID: -43583312414833127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_33
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 992
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fefe845898267df0800000000000000
+      internalID: -182914100143128843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_34
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 988
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb1365b4fb72ed30800000000000000
+      internalID: 4459262871995620343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_35
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 982
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d0257c188ad3b10800000000000000
+      internalID: 1962910287951695121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_36
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 991
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac0236d54a4274390800000000000000
+      internalID: -7834252738427674422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_37
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 992
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3657b3da855846f80800000000000000
+      internalID: -8114214012704819869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_38
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 991
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64a9109ff6b552930800000000000000
+      internalID: 4117797970777315910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_39
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 986
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a974fbebd35d45530800000000000000
+      internalID: 3842930843223803802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_40
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 982
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31fee956e0c1d1370800000000000000
+      internalID: 8294816936846356243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_41
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 992
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50b2fecab63e46020800000000000000
+      internalID: 2334240558487120645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_42
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 985
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e2e817b3ba3dbc0800000000000000
+      internalID: -3759472992127668689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_43
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 984
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dff6f094d0bf00ce0800000000000000
+      internalID: -1440875846279663619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_44
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 965
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 231aab4558efd69a0800000000000000
+      internalID: -6238050060232646350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_45
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 965
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e04c8b1cee91a1b80800000000000000
+      internalID: -8423391639800069106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_46
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 949
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9507bfb401f7bcd00800000000000000
+      internalID: 994027850736300121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_47
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 938
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233be468b87b4c7a0800000000000000
+      internalID: -6357754964058655950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_48
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 939
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c4fc2788ba044680800000000000000
+      internalID: -8771874386552752959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_49
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 930
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f90bc29cafee5ca80800000000000000
+      internalID: -8447082765179113313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_50
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 940
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06103a504cbb8b910800000000000000
+      internalID: 1853437697245512032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_51
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 920
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47a18b2991326da10800000000000000
+      internalID: 1933771682744900212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_52
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 923
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae33fab5e881840d0800000000000000
+      internalID: -3438471315794742294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_53
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 917
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c873df365663f9e90800000000000000
+      internalID: -7016829885322807412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_54
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 926
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e20275cc6df0dfd80800000000000000
+      internalID: -8215392730028236754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_55
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 918
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ca428c4d68400570800000000000000
+      internalID: 8430818136709810888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 909
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b8c57ea8ad0a5540800000000000000
+      internalID: 4997321754653608117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_57
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 913
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00bdd29f7a273ce90800000000000000
+      internalID: -7006630529492722944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_58
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 914
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12a9064d6f4c37e10800000000000000
+      internalID: 2194314007863663137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_59
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 908
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eea22789718d7820800000000000000
+      internalID: 2917630492564172517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_60
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 913
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff5bb0ae79df61650800000000000000
+      internalID: 6203424365657961983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_61
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 905
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cda8350a3b9a2fdf0800000000000000
+      internalID: -147869248795735332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_62
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 898
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 461a3660f08eb04b0800000000000000
+      internalID: -5473025770909359772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_63
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 898
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5dd6e600d77ffc90800000000000000
+      internalID: -7133851549378880162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_64
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 905
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99c1443717042fcc0800000000000000
+      internalID: -3678807089598948199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_65
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 902
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d1132e9fdbd2520800000000000000
+      internalID: 2679006234294689130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_66
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 898
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6783f148d75c800a0800000000000000
+      internalID: -6915060084949174154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_67
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 894
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f10d977a59f9c000800000000000000
+      internalID: 56850637267993076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_68
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 888
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf64406999f3a010800000000000000
+      internalID: 1199076362951094210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_69
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 882
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e850d1b66b1d21b0800000000000000
+      internalID: -5679853427160491799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_70
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 883
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09dc4544ad79e6f10800000000000000
+      internalID: 2264914626319011216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_71
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 880
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6d389377ada810a0800000000000000
+      internalID: -6910582693489525397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_72
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 869
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c4e40c4a593a730800000000000000
+      internalID: 4009212628123405338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_73
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 867
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c1cab846a3dcd670800000000000000
+      internalID: 8564953302490071492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_74
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 857
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27aea43f6e8bfb100800000000000000
+      internalID: 126022616653425266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_75
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 128
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10d111c219a966370800000000000000
+      internalID: 8315503710286454017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_76
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 98
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0ca440544a0c740800000000000000
+      internalID: 5170312988553036014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_77
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 102
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ed590bc16b99fa0800000000000000
+      internalID: -5793399211297481143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_78
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 89
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acc76b78ec1edd690800000000000000
+      internalID: -7575650721010910006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_79
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 86
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a88838387502200800000000000000
+      internalID: 153218609689692750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_80
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 64
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a317808a9e0ded10800000000000000
+      internalID: 2156395853324424102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_81
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 80
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92940a1429a5277a0800000000000000
+      internalID: -6380938137817822935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_82
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 76
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5640e03effab21f0800000000000000
+      internalID: -1068566980293802405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_83
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 65
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d749266a11bf8b0800000000000000
+      internalID: -5117477145260294756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_84
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 62
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4088eb6e01619fa70800000000000000
+      internalID: 8861138003674695684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_85
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 71
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0e229b3bc3b1720800000000000000
+      internalID: 2817912734453260522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_86
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 45
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8192dc5bcc99f8730800000000000000
+      internalID: 4003587698258159896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_87
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 48
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e12a95da973d55930800000000000000
+      internalID: 4131440752735134238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_88
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 0
+        width: 102
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ee6186c660f4c730800000000000000
+      internalID: 4018601091729026793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_89
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 44
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c08852d18558dd2e0800000000000000
+      internalID: -2099375237792167924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_90
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 46
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2a73ee21b6c2ef00800000000000000
+      internalID: 1144695719603698222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_91
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 50
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc776958f75ddf450800000000000000
+      internalID: 6124285811972536269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_92
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 55
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 203a641b3ee311710800000000000000
+      internalID: 1662178885129118466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_93
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 47
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe334eed8653be5d0800000000000000
+      internalID: -3032271199571528721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_94
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 54
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b844d62f2c3ecaa50800000000000000
+      internalID: 6533847585838154891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_95
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 38
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ef9027807fbfcf0800000000000000
+      internalID: -217308541352280481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_96
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 43
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c34087c8123eaa0800000000000000
+      internalID: -6133021380355802009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_97
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 43
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44dfe162706e92d0800000000000000
+      internalID: -3270070235038755765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_98
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 47
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 372ebe56ca21fcac0800000000000000
+      internalID: -3832824226215370125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_99
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 46
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 842fd551182d2f720800000000000000
+      internalID: 2878594563694260808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_100
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 41
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab47580758fd683a0800000000000000
+      internalID: -6663392834436631366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_101
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 38
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f217c3f9e0271910800000000000000
+      internalID: 1807949964601922296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_102
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 14
+        width: 29
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ece5c2ae001ba960800000000000000
+      internalID: 7614197250046422243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_103
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 35
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 395043489ca17a830800000000000000
+      internalID: 4082261040043394451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_104
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 36
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a3828dcbc1a5520800000000000000
+      internalID: 2691495324713237026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_105
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 30
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f06b4f5f44fd81980800000000000000
+      internalID: -8567852803795143153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_106
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 31
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d36e0bc14de8178f0800000000000000
+      internalID: -544497038269553091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_107
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 31
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 382075151f9673c50800000000000000
+      internalID: 6644896260381147779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_108
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 15
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5a16392e9363150800000000000000
+      internalID: 5851928411112580538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_109
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 20
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 345f71b364195a480800000000000000
+      internalID: -8888538558720641725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_110
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 15
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a275bbfbdd34bc20800000000000000
+      internalID: 3221267648506852000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_111
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 16
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcf0ef76c207fb300800000000000000
+      internalID: 270057838691094479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_112
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 3
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381281b3f0ef19af0800000000000000
+      internalID: -391252351235120765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_113
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 2
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 022d6cd08a0b839c0800000000000000
+      internalID: -3947210837558111712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_114
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 0
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66733372a435af3c0800000000000000
+      internalID: -4325052914185586842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medal_lvl_luck_115
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df8510065455099c0800000000000000
+      internalID: -3922541518987896579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      medal_lvl_luck_0: -6294945400326511041
+      medal_lvl_luck_1: 4564228989195146872
+      medal_lvl_luck_10: 7894928751781906279
+      medal_lvl_luck_100: -6663392834436631366
+      medal_lvl_luck_101: 1807949964601922296
+      medal_lvl_luck_102: 7614197250046422243
+      medal_lvl_luck_103: 4082261040043394451
+      medal_lvl_luck_104: 2691495324713237026
+      medal_lvl_luck_105: -8567852803795143153
+      medal_lvl_luck_106: -544497038269553091
+      medal_lvl_luck_107: 6644896260381147779
+      medal_lvl_luck_108: 5851928411112580538
+      medal_lvl_luck_109: -8888538558720641725
+      medal_lvl_luck_11: 6448897176016005327
+      medal_lvl_luck_110: 3221267648506852000
+      medal_lvl_luck_111: 270057838691094479
+      medal_lvl_luck_112: -391252351235120765
+      medal_lvl_luck_113: -3947210837558111712
+      medal_lvl_luck_114: -4325052914185586842
+      medal_lvl_luck_115: -3922541518987896579
+      medal_lvl_luck_12: 7806988253212714662
+      medal_lvl_luck_13: 8991011026086643386
+      medal_lvl_luck_14: 121370709226315811
+      medal_lvl_luck_15: -2005640783764612801
+      medal_lvl_luck_16: -8544932071760883228
+      medal_lvl_luck_17: 4641718576373248832
+      medal_lvl_luck_18: 2388223427517849741
+      medal_lvl_luck_19: -2957752633936481601
+      medal_lvl_luck_2: -7036611764712679597
+      medal_lvl_luck_20: -4827901917801044131
+      medal_lvl_luck_21: -8201591004031883186
+      medal_lvl_luck_22: 1251975317736750828
+      medal_lvl_luck_23: -6236759979389020158
+      medal_lvl_luck_24: 5590385473352205429
+      medal_lvl_luck_25: 2221938704199804327
+      medal_lvl_luck_26: 3618007353580836922
+      medal_lvl_luck_27: 7801105946356983215
+      medal_lvl_luck_28: -537223983120266230
+      medal_lvl_luck_29: 7665352509674834532
+      medal_lvl_luck_3: 617505179314824664
+      medal_lvl_luck_30: -8387618012279002427
+      medal_lvl_luck_31: 1240561541419253752
+      medal_lvl_luck_32: -43583312414833127
+      medal_lvl_luck_33: -182914100143128843
+      medal_lvl_luck_34: 4459262871995620343
+      medal_lvl_luck_35: 1962910287951695121
+      medal_lvl_luck_36: -7834252738427674422
+      medal_lvl_luck_37: -8114214012704819869
+      medal_lvl_luck_38: 4117797970777315910
+      medal_lvl_luck_39: 3842930843223803802
+      medal_lvl_luck_4: -4458714851333294005
+      medal_lvl_luck_40: 8294816936846356243
+      medal_lvl_luck_41: 2334240558487120645
+      medal_lvl_luck_42: -3759472992127668689
+      medal_lvl_luck_43: -1440875846279663619
+      medal_lvl_luck_44: -6238050060232646350
+      medal_lvl_luck_45: -8423391639800069106
+      medal_lvl_luck_46: 994027850736300121
+      medal_lvl_luck_47: -6357754964058655950
+      medal_lvl_luck_48: -8771874386552752959
+      medal_lvl_luck_49: -8447082765179113313
+      medal_lvl_luck_5: -7848793695796544149
+      medal_lvl_luck_50: 1853437697245512032
+      medal_lvl_luck_51: 1933771682744900212
+      medal_lvl_luck_52: -3438471315794742294
+      medal_lvl_luck_53: -7016829885322807412
+      medal_lvl_luck_54: -8215392730028236754
+      medal_lvl_luck_55: 8430818136709810888
+      medal_lvl_luck_56: 4997321754653608117
+      medal_lvl_luck_57: -7006630529492722944
+      medal_lvl_luck_58: 2194314007863663137
+      medal_lvl_luck_59: 2917630492564172517
+      medal_lvl_luck_6: 2804598629894510886
+      medal_lvl_luck_60: 6203424365657961983
+      medal_lvl_luck_61: -147869248795735332
+      medal_lvl_luck_62: -5473025770909359772
+      medal_lvl_luck_63: -7133851549378880162
+      medal_lvl_luck_64: -3678807089598948199
+      medal_lvl_luck_65: 2679006234294689130
+      medal_lvl_luck_66: -6915060084949174154
+      medal_lvl_luck_67: 56850637267993076
+      medal_lvl_luck_68: 1199076362951094210
+      medal_lvl_luck_69: -5679853427160491799
+      medal_lvl_luck_7: 8719712293188963306
+      medal_lvl_luck_70: 2264914626319011216
+      medal_lvl_luck_71: -6910582693489525397
+      medal_lvl_luck_72: 4009212628123405338
+      medal_lvl_luck_73: 8564953302490071492
+      medal_lvl_luck_74: 126022616653425266
+      medal_lvl_luck_75: 8315503710286454017
+      medal_lvl_luck_76: 5170312988553036014
+      medal_lvl_luck_77: -5793399211297481143
+      medal_lvl_luck_78: -7575650721010910006
+      medal_lvl_luck_79: 153218609689692750
+      medal_lvl_luck_8: -96809592307470015
+      medal_lvl_luck_80: 2156395853324424102
+      medal_lvl_luck_81: -6380938137817822935
+      medal_lvl_luck_82: -1068566980293802405
+      medal_lvl_luck_83: -5117477145260294756
+      medal_lvl_luck_84: 8861138003674695684
+      medal_lvl_luck_85: 2817912734453260522
+      medal_lvl_luck_86: 4003587698258159896
+      medal_lvl_luck_87: 4131440752735134238
+      medal_lvl_luck_88: 4018601091729026793
+      medal_lvl_luck_89: -2099375237792167924
+      medal_lvl_luck_9: 4429643666629367200
+      medal_lvl_luck_90: 1144695719603698222
+      medal_lvl_luck_91: 6124285811972536269
+      medal_lvl_luck_92: 1662178885129118466
+      medal_lvl_luck_93: -3032271199571528721
+      medal_lvl_luck_94: 6533847585838154891
+      medal_lvl_luck_95: -217308541352280481
+      medal_lvl_luck_96: -6133021380355802009
+      medal_lvl_luck_97: -3270070235038755765
+      medal_lvl_luck_98: -3832824226215370125
+      medal_lvl_luck_99: 2878594563694260808
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
