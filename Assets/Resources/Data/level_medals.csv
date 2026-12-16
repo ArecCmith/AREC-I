@@ -1,0 +1,98 @@
+# daraja medallari: effects = effekt=qiymat;effekt=qiymat. requires = oldingi medal id. Zanjirda yangisi eskisining o'rnini oladi
+id,name,tier,requires,effects,icon,desc
+carry_1,Yuk ko'tarish I,bronze,,carry=5,lvl_carry,Maksimal yuk: +5 kg
+carry_2,Yuk ko'tarish II,bronze,carry_1,carry=10,lvl_carry,Maksimal yuk: +10 kg
+carry_3,Yuk ko'tarish III,bronze,carry_2,carry=15,lvl_carry,Maksimal yuk: +15 kg
+dodge_1,Bo'yin tovlash I,gold,,dodge=5,lvl_dodge,Zarbadan bo'yin tovlash: +5%
+dodge_2,Bo'yin tovlash II,gold,dodge_1,dodge=10,lvl_dodge,Zarbadan bo'yin tovlash: +10%
+dodge_3,Bo'yin tovlash III,gold,dodge_2,dodge=15,lvl_dodge,Zarbadan bo'yin tovlash: +15%
+dodge_4,Bo'yin tovlash IV,gold,dodge_3,dodge=20,lvl_dodge,Zarbadan bo'yin tovlash: +20%
+dodge_5,Bo'yin tovlash V,gold,dodge_4,dodge=25,lvl_dodge,Zarbadan bo'yin tovlash: +25%
+revenge,Qasos,gold,,revenge=1,lvl_pistol,Sizga zarba bergan raqibga to'pponchadan avtomatik javob (raundda 1 marta)
+cowboy,Kavboy,gold,,cowboy=1,lvl_pistol,Ikki bir xil to'pponchani qo'shaloq to'pponchaga birlashtirish
+prep_1,Tayyorgarlik I,gold,,ap_start=3,lvl_ap,Jang boshida ochko: +3
+prep_2,Tayyorgarlik II,gold,prep_1,ap_start=4,lvl_ap,Jang boshida ochko: +4
+prep_3,Tayyorgarlik III,gold,prep_2,ap_start=5,lvl_ap,Jang boshida ochko: +5
+leadskin_1,Qo'rg'oshinli teri I,gold,,rad_ignore=1,lvl_rad,Soatiga 1 gacha radiatsiya beradigan hududlar zararsiz
+leadskin_2,Qo'rg'oshinli teri II,gold,leadskin_1,rad_ignore=2,lvl_rad,Soatiga 2 gacha radiatsiya beradigan hududlar zararsiz
+leadskin_3,Qo'rg'oshinli teri III,gold,leadskin_2,rad_ignore=3,lvl_rad,Soatiga 3 gacha radiatsiya beradigan hududlar zararsiz
+leadskin_4,Qo'rg'oshinli teri IV,gold,leadskin_3,rad_ignore=4,lvl_rad,Soatiga 4 gacha radiatsiya beradigan hududlar zararsiz
+leadskin_5,Qo'rg'oshinli teri V,gold,leadskin_4,rad_ignore=5,lvl_rad,Soatiga 5 gacha radiatsiya beradigan hududlar zararsiz
+overwatch,Shoshmay tur,gold,,overwatch=1,lvl_sniper,Raund oxirida birinchi qimirlagan raqibga snayperdan avtomatik o'q
+energy_1,Energiya I,bronze,,max_energy=20,lvl_energy,Maksimal energiya: +20
+energy_2,Energiya II,bronze,energy_1,max_energy=35,lvl_energy,Maksimal energiya: +35
+energy_3,Energiya III,bronze,energy_2,max_energy=50,lvl_energy,Maksimal energiya: +50
+energy_4,Energiya IV,bronze,energy_3,max_energy=75,lvl_energy,Maksimal energiya: +75
+energy_5,Energiya V,gold,energy_4,max_energy=100,lvl_energy,Maksimal energiya: +100
+food_1,To'qlik I,bronze,,max_food=15,lvl_food,Maksimal ozuqa: +15
+food_2,To'qlik II,bronze,food_1,max_food=30,lvl_food,Maksimal ozuqa: +30
+food_3,To'qlik III,bronze,food_2,max_food=50,lvl_food,Maksimal ozuqa: +50
+food_4,To'qlik IV,bronze,food_3,max_food=70,lvl_food,Maksimal ozuqa: +70
+food_5,To'qlik V,bronze,food_4,max_food=100,lvl_food,Maksimal ozuqa: +100
+tactic_1,Taktika I,gold,,ap_regen=1,lvl_ap,Har raundda tiklanadigan ochko: +1
+tactic_2,Taktika II,gold,tactic_1,ap_regen=2,lvl_ap,Har raundda tiklanadigan ochko: +2
+tactic_3,Taktika III,gold,tactic_2,ap_regen=3,lvl_ap,Har raundda tiklanadigan ochko: +3
+ours,Bizniki bu bizniki,gold,,friendly_safe=1,lvl_grenade,Portlovchi qurollar o'zingizga va hayvonchangizga zarar bermaydi
+strategy_1,Strategiya I,gold,,ap_max=1,lvl_ap,Ochko uyalari: +1
+strategy_2,Strategiya II,gold,strategy_1,ap_max=2,lvl_ap,Ochko uyalari: +2
+strategy_3,Strategiya III,gold,strategy_2,ap_max=3,lvl_ap,Ochko uyalari: +3
+strategy_4,Strategiya IV,gold,strategy_3,ap_max=4,lvl_ap,Ochko uyalari: +4
+strategy_5,Strategiya V,gold,strategy_4,ap_max=5,lvl_ap,Ochko uyalari: +5
+lucky,Omadli,gold,,lucky=1,lvl_luck,Jangda bir marta: o'ldiradigan zarbadan keyin 1 sog'lik qoladi
+thirst_1,Chanqoqqa chidamlilik I,gold,,drink_bonus=5,lvl_water,Har bir ichimlik chanqoqni +5 ko'proq qondiradi
+thirst_2,Chanqoqqa chidamlilik II,gold,thirst_1,drink_bonus=10,lvl_water,Har bir ichimlik chanqoqni +10 ko'proq qondiradi
+thirst_3,Chanqoqqa chidamlilik III,gold,thirst_2,drink_bonus=15,lvl_water,Har bir ichimlik chanqoqni +15 ko'proq qondiradi
+sharp_eye,O'tkir ko'z,silver,,accuracy=25,lvl_eye,Raqibning bo'yin tovlashi 25% kamayadi
+rain_1,O'q yomg'iri I,silver,,ammo_mul_mg=50;dmg_mg=100,lvl_mg,Pulemyotlar: o'q sarfi +50%, zarar +100%
+rain_2,O'q yomg'iri II,silver,rain_1,ammo_mul_mg=125;dmg_mg=300,lvl_mg,Pulemyotlar: o'q sarfi +125%, zarar +300%
+rain_3,O'q yomg'iri III,gold,rain_2,ammo_mul_mg=237.5;dmg_mg=700,lvl_mg,Pulemyotlar: o'q sarfi +238%, zarar +700%
+pistol_master,Mohir to'pponchachi,silver,,range_pistol=1,lvl_pistol,To'pponchalar masofasi: +1 katak
+sausage_fan,Kolbasa ishqibozi,silver,,food_sausage=25,lvl_food,Kolbasa beradigan ozuqa: +25
+hauler_1,Yuk tashuvchi I,silver,,vehicle_carry=5,lvl_vehicle,Transport yuk sig'imi: +5%
+hauler_2,Yuk tashuvchi II,silver,hauler_1,vehicle_carry=10,lvl_vehicle,Transport yuk sig'imi: +10%
+hauler_3,Yuk tashuvchi III,silver,hauler_2,vehicle_carry=15,lvl_vehicle,Transport yuk sig'imi: +15%
+hauler_4,Yuk tashuvchi IV,silver,hauler_3,vehicle_carry=20,lvl_vehicle,Transport yuk sig'imi: +20%
+hauler_5,Yuk tashuvchi V,silver,hauler_4,vehicle_carry=25,lvl_vehicle,Transport yuk sig'imi: +25%
+support_1,Qo'llab-quvvatlash I,silver,,ammo_auto=1;dmg_auto=7,lvl_auto,Avtomatlar: o'q sarfi +1, zarar +7%
+support_2,Qo'llab-quvvatlash II,silver,support_1,ammo_auto=1;dmg_auto=10,lvl_auto,Avtomatlar: o'q sarfi +1, zarar +10%
+support_3,Qo'llab-quvvatlash III,silver,support_2,ammo_auto=1;dmg_auto=15,lvl_auto,Avtomatlar: o'q sarfi +1, zarar +15%
+support_4,Qo'llab-quvvatlash IV,silver,support_3,ammo_auto=1;dmg_auto=20,lvl_auto,Avtomatlar: o'q sarfi +1, zarar +20%
+support_5,Qo'llab-quvvatlash V,gold,support_4,ammo_auto=1;dmg_auto=25,lvl_auto,Avtomatlar: o'q sarfi +1, zarar +25%
+sniper_1,Snayper I,silver,,ammo_sniper=1;dmg_sniper=7,lvl_sniper,Snayperlar: o'q sarfi +1, zarar +7%
+sniper_2,Snayper II,silver,sniper_1,ammo_sniper=1;dmg_sniper=10,lvl_sniper,Snayperlar: o'q sarfi +1, zarar +10%
+sniper_3,Snayper III,silver,sniper_2,ammo_sniper=1;dmg_sniper=15,lvl_sniper,Snayperlar: o'q sarfi +1, zarar +15%
+sniper_4,Snayper IV,silver,sniper_3,ammo_sniper=1;dmg_sniper=20,lvl_sniper,Snayperlar: o'q sarfi +1, zarar +20%
+sniper_5,Snayper V,gold,sniper_4,ammo_sniper=1;dmg_sniper=25,lvl_sniper,Snayperlar: o'q sarfi +1, zarar +25%
+butcher_1,Qassob I,silver,,meat_bonus=10,lvl_butcher,Jasaddan go'sht: +10%
+butcher_2,Qassob II,silver,butcher_1,meat_bonus=25,lvl_butcher,Jasaddan go'sht: +25%
+butcher_3,Qassob III,silver,butcher_2,meat_bonus=50,lvl_butcher,Jasaddan go'sht: +50%
+butcher_4,Qassob IV,silver,butcher_3,meat_bonus=75,lvl_butcher,Jasaddan go'sht: +75%
+butcher_5,Qassob V,gold,butcher_4,meat_bonus=100,lvl_butcher,Jasaddan go'sht: +100%
+grenadier,Granatachi,silver,,range_grenade=1,lvl_grenade,Granatalar otish masofasi: +1 katak
+fast_move_1,Tez yurish I,silver,,move_range=1,lvl_move,Jangda bir yurishda: +1 katak
+fast_move_2,Tez yurish II,silver,fast_move_1,move_range=2,lvl_move,Jangda bir yurishda: +2 katak
+fast_move_3,Tez yurish III,gold,fast_move_2,move_range=3,lvl_move,Jangda bir yurishda: +3 katak
+crossbow_range,Arbalet masofasi,silver,,range_crossbow=1,lvl_crossbow,Arbaletlar masofasi: +1 katak
+speed_1,Tezlikka chanqoqlik I,bronze,,vehicle_speed=10,lvl_vehicle,Transport tezligi: +10%
+speed_2,Tezlikka chanqoqlik II,bronze,speed_1,vehicle_speed=20,lvl_vehicle,Transport tezligi: +20%
+speed_3,Tezlikka chanqoqlik III,bronze,speed_2,vehicle_speed=30,lvl_vehicle,Transport tezligi: +30%
+lumber_1,O'rmonchi I,bronze,,woodcut=10,lvl_wood,Soatiga kesiladigan yog'och: +10%
+lumber_2,O'rmonchi II,bronze,lumber_1,woodcut=20,lvl_wood,Soatiga kesiladigan yog'och: +20%
+lumber_3,O'rmonchi III,bronze,lumber_2,woodcut=30,lvl_wood,Soatiga kesiladigan yog'och: +30%
+sniperman_1,Snayperchi I,bronze,,dmg_sniper=10,lvl_sniper,Snayperlar zarari: +10%
+sniperman_2,Snayperchi II,bronze,sniperman_1,dmg_sniper=20,lvl_sniper,Snayperlar zarari: +20%
+sniperman_3,Snayperchi III,bronze,sniperman_2,dmg_sniper=30,lvl_sniper,Snayperlar zarari: +30%
+forager_1,O'tloq I,bronze,,search_loot=50,lvl_search,Biomlarda qidiruvda topiladigan narsalar: +50%
+forager_2,O'tloq II,bronze,forager_1,search_loot=100,lvl_search,Biomlarda qidiruvda topiladigan narsalar: +100%
+forager_3,O'tloq III,bronze,forager_2,search_loot=200,lvl_search,Biomlarda qidiruvda topiladigan narsalar: +200%
+mg_1,Pulemyotchi I,bronze,,dmg_mg=10,lvl_mg,Pulemyotlar zarari: +10%
+mg_2,Pulemyotchi II,bronze,mg_1,dmg_mg=20,lvl_mg,Pulemyotlar zarari: +20%
+mg_3,Pulemyotchi III,bronze,mg_2,dmg_mg=30,lvl_mg,Pulemyotlar zarari: +30%
+fisher_1,Baliqchi I,bronze,,fish=50,lvl_fish,Tutiladigan baliq: +50%
+fisher_2,Baliqchi II,bronze,fisher_1,fish=100,lvl_fish,Tutiladigan baliq: +100%
+fisher_3,Baliqchi III,bronze,fisher_2,fish=200,lvl_fish,Tutiladigan baliq: +200%
+automan_1,Avtomat mutaxassisi I,bronze,,dmg_auto=10,lvl_auto,Avtomatlar zarari: +10%
+automan_2,Avtomat mutaxassisi II,bronze,automan_1,dmg_auto=20,lvl_auto,Avtomatlar zarari: +20%
+automan_3,Avtomat mutaxassisi III,bronze,automan_2,dmg_auto=30,lvl_auto,Avtomatlar zarari: +30%
+pet_1,Hayvon I,gold,,pet_slots=1,lvl_pet,Jangga olib tushiladigan hayvonchalar: +1
+pet_2,Hayvon II,gold,pet_1,pet_slots=2,lvl_pet,Jangga olib tushiladigan hayvonchalar: +2

@@ -731,6 +731,7 @@ Icons/ui/ui_icon_swords
 Icons/ui/ui_icon_water
 Icons/ui/ui_icon_waypoint
 Icons/ui/ui_icon_workshop
+Icons/ui/ui_medal_window
 Icons/ui/ui_panel_bg
 Icons/ui/ui_parchment
 Icons/ui/ui_pet_window

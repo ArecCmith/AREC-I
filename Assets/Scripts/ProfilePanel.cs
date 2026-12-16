@@ -33,7 +33,7 @@ public class ProfilePanel : MonoBehaviour
         "warden", "raider_chief", "sand_chief", "legion_captain", "cult_leader", "sandwolf_chief", "frost_chief"
     };
 
-    static readonly string[] TabNames = { "Kolleksiya", "Raqamlar", "Qobiliyatlar" };
+    static readonly string[] TabNames = { "Kolleksiya", "Raqamlar", "Qobiliyatlar", "Medallar" };
     static readonly string[] BiomeNames = { "cho'l", "dasht", "o'rmon", "tundra", "muzlik" };
     static readonly Color Ink = new Color(0.22f, 0.16f, 0.10f, 1f);
     static readonly Color Cream = new Color(0.95f, 0.9f, 0.8f, 1f);
@@ -55,6 +55,8 @@ public class ProfilePanel : MonoBehaviour
     Image portrait, infoIcon;
     GameObject infoBox;
     GameObject rightPanel;
+    GameObject medalAlertBtn;   // "X" yonidagi "!" tugmasi
+    Text medalTabBadge;         // "Medallar" bo'limi ustidagi "!"
     readonly List<Image> tabBgs = new List<Image>();
     readonly List<Image> papers = new List<Image>();
     Sprite parchSp, plaqueSp, btnGreenSp, btnLightSp, btnFrameSp, cardSp;
@@ -62,7 +64,11 @@ public class ProfilePanel : MonoBehaviour
     public bool IsProfileOpen { get { return open && !petMode; } }
     public bool IsPetOpen { get { return open && petMode; } }
 
-    public void OpenProfile() { open = true; petMode = false; lastSig = null; }
+    public void OpenProfile()
+    {
+        open = true; petMode = false; lastSig = null;
+        if (LevelMedalSystem.Instance != null) LevelMedalSystem.Instance.MarkSeen();
+    }
     public void OpenPet() { open = true; petMode = true; petNote = ""; lastSig = null; }
     public void Close() { open = false; }
 
@@ -122,6 +128,7 @@ public class ProfilePanel : MonoBehaviour
         LoadAbilities();
         AbilityBonus.Clear();
         foreach (var a in abilities) if (AbilityOn(a)) AbilityBonus.Add(a.effect, a.value);
+        LevelMedalSystem.AddBonuses();
 
         if (inventory != null) inventory.bonusCarry = AbilityBonus.Get("carry");
         Inventory.SlotCount = Mathf.Clamp(3 + Mathf.RoundToInt(AbilityBonus.Get("weapon_slot")), 1, Inventory.MaxSlots);
@@ -183,6 +190,44 @@ public class ProfilePanel : MonoBehaviour
                         (unlocked ? "" : "\nOchiladi: " + (boss != null ? boss.name : a.boss) + " yengilganda");
         }
         countText.text = "Qobiliyatlar: " + on + " / " + abilities.Count;
+    }
+
+    void BuildLevelMedals()
+    {
+        var lm = LevelMedalSystem.Instance;
+        var cream = new Color(0.95f, 0.9f, 0.8f, 1f);
+        if (lm != null)
+            foreach (var m in lm.ActiveMedals())
+            {
+                var cardSp = IconDatabase.Load("Icons/ui_medal_card_" + m.tier) ?? IconDatabase.Load("Icons/ui_medal_card");
+                var bg = UiKit.NewImage(m.id, gridContent, cardSp != null ? Color.white : new Color(0.45f, 0.12f, 0.1f, 1f), cardSp);
+                bg.gameObject.AddComponent<LayoutElement>().preferredHeight = 200f;
+                var md = UiKit.NewImage("Medal", bg.transform, Color.white, LevelMedalSystem.Icon(m) ?? UiKit.Circle);
+                md.preserveAspect = true;
+                md.raycastTarget = false;
+                var mrt = md.rectTransform;
+                mrt.anchorMin = new Vector2(0.03f, 0.08f);
+                mrt.anchorMax = new Vector2(0.03f, 0.92f);
+                mrt.pivot = new Vector2(0f, 0.5f);
+                mrt.sizeDelta = Vector2.zero;
+                mrt.anchoredPosition = Vector2.zero;
+                var mf = md.gameObject.AddComponent<AspectRatioFitter>();
+                mf.aspectMode = AspectRatioFitter.AspectMode.HeightControlsWidth;
+                mf.aspectRatio = 1f;
+
+                float dy = m.tier == "gold" ? -0.08f : 0f;
+                var title = UiKit.NewText("Title", bg.transform, 32, TextAnchor.MiddleLeft);
+                title.fontStyle = FontStyle.Bold;
+                title.color = cream;
+                UiKit.Place(title.rectTransform, new Vector2(0.27f, 0.62f + dy), new Vector2(0.97f, 0.92f + dy), Vector2.zero, Vector2.zero);
+                title.text = m.name + "  (" + TierName(m.tier) + ")";
+                var desc = UiKit.NewText("Desc", bg.transform, 26, TextAnchor.UpperLeft);
+                desc.color = cream;
+                UiKit.Place(desc.rectTransform, new Vector2(0.27f, 0.08f + dy), new Vector2(0.97f, 0.56f + dy), Vector2.zero, Vector2.zero);
+                desc.text = m.desc;
+            }
+        countText.text = "Daraja medallari: " + (lm != null ? lm.OwnedCount : 0) + " / " + LevelMedalSystem.All.Count +
+                         (lm != null && lm.PendingCount > 0 ? "   (tanlov: " + lm.PendingCount + ")" : "");
     }
     public int Kills(string id)
     {
@@ -383,13 +428,13 @@ public class ProfilePanel : MonoBehaviour
         for (int i = 0; i < TabNames.Length; i++)
         {
             int idx = i;
-            var tb = Btn(left.transform, TabNames[i], () => { tab = idx; selected = null; lastSig = null; }, 30, btnLightSp);
-            UiKit.Place(tb.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(Pad + i * 270f, -110f), new Vector2(Pad + i * 270f + 255f, -30f));
+            var tb = Btn(left.transform, TabNames[i], () => { tab = idx; selected = null; lastSig = null; }, 26, btnLightSp);
+            UiKit.Place(tb.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(Pad + i * 230f, -110f), new Vector2(Pad + i * 230f + 215f, -30f));
             tabBgs.Add(tb);
         }
         countText = InkText("Count", left.transform, 28, TextAnchor.MiddleRight);
         countText.fontStyle = FontStyle.Bold;
-        UiKit.Place(countText.rectTransform, new Vector2(0.5f, 1f), Vector2.one, new Vector2(0f, -110f), new Vector2(-150f, -30f));
+        UiKit.Place(countText.rectTransform, new Vector2(0.5f, 1f), Vector2.one, new Vector2(0f, -110f), new Vector2(-250f, -30f));
         var sep = UiKit.NewImage("Sep", left.transform, gridLine, null);
         sep.raycastTarget = false;
         UiKit.Place(sep.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(Pad, -124f), new Vector2(-Pad, -122f));
@@ -439,6 +484,37 @@ public class ProfilePanel : MonoBehaviour
             UiKit.Place(x.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         }
 
+        // daraja medali: "X" yonidagi "!" tugmasi va "Medallar" bo'limi ustidagi belgi
+        var mAlert = UiKit.NewImage("MedalAlert", left.transform, btnFrameSp != null ? Color.white : UiKit.ButtonColor, btnFrameSp);
+        if (btnFrameSp != null && btnFrameSp.border != Vector4.zero) mAlert.type = Image.Type.Sliced;
+        UiKit.PlaceFixed(mAlert.rectTransform, Vector2.one, new Vector2(-185f, -70f), new Vector2(92f, 92f));
+        var mAlertB = mAlert.gameObject.AddComponent<Button>();
+        mAlertB.targetGraphic = mAlert;
+        mAlertB.onClick.AddListener(() => { if (LevelMedalSystem.Instance != null) LevelMedalSystem.Instance.OpenChoice(); });
+        var mEx = UiKit.NewText("Mark", mAlert.transform, 60, TextAnchor.MiddleCenter);
+        mEx.verticalOverflow = VerticalWrapMode.Overflow;
+        mEx.horizontalOverflow = HorizontalWrapMode.Overflow;
+        mEx.fontStyle = FontStyle.Bold;
+        mEx.color = new Color(1f, 0.55f, 0.1f);
+        mEx.gameObject.AddComponent<Shadow>().effectColor = new Color(0f, 0f, 0f, 0.8f);
+        UiKit.Place(mEx.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        mEx.text = "!";
+        medalAlertBtn = mAlert.gameObject;
+        medalAlertBtn.SetActive(false);
+
+        if (tabBgs.Count > 3)
+        {
+            medalTabBadge = UiKit.NewText("Badge", tabBgs[3].transform, 52, TextAnchor.MiddleCenter);
+            medalTabBadge.horizontalOverflow = HorizontalWrapMode.Overflow;
+            medalTabBadge.verticalOverflow = VerticalWrapMode.Overflow;   // sig'masa ham chizilsin
+            medalTabBadge.fontStyle = FontStyle.Bold;
+            medalTabBadge.color = new Color(1f, 0.55f, 0.1f);
+            medalTabBadge.gameObject.AddComponent<Shadow>().effectColor = new Color(0f, 0f, 0f, 0.8f);
+            UiKit.PlaceFixed(medalTabBadge.rectTransform, Vector2.one, new Vector2(-14f, -10f), new Vector2(56f, 56f));
+            medalTabBadge.text = "!";
+            medalTabBadge.gameObject.SetActive(false);
+        }
+
         portrait = UiKit.NewImage("Portrait", right.transform, Color.white, null);
         portrait.preserveAspect = true;
         portrait.raycastTarget = false;
@@ -470,7 +546,7 @@ public class ProfilePanel : MonoBehaviour
     {
         if (grid == null || viewport == null) return;
         float vw = viewport.rect.width;
-        if (!petMode && tab == 2)   // qobiliyatlar: bir qatorda ikkita kartochka
+        if (!petMode && tab >= 2)   // qobiliyatlar va medallar: bir qatorda ikkita kartochka
         {
             var cs = new Vector2(Mathf.Floor((vw - 12f) / 2f), 200f);
             if (grid.cellSize != cs || grid.constraintCount != 2)
@@ -561,7 +637,7 @@ public class ProfilePanel : MonoBehaviour
         }
 
         bool collection = !petMode && tab == 0;
-        bool useGrid = !petMode && (tab == 0 || tab == 2);
+        bool useGrid = !petMode && (tab == 0 || tab >= 2);
         gridContent.gameObject.SetActive(useGrid);
         listContent.gameObject.SetActive(!useGrid);
         scroll.content = useGrid ? gridContent : listContent;
@@ -573,7 +649,8 @@ public class ProfilePanel : MonoBehaviour
         if (petMode) BuildPet();
         else if (tab == 0) foreach (var id in Bosses) MakePlaque(id);
         else if (tab == 1) BuildPlates();
-        else BuildAbilities();
+        else if (tab == 2) BuildAbilities();
+        else BuildLevelMedals();
 
         UpdateRight();
     }
@@ -667,11 +744,19 @@ public class ProfilePanel : MonoBehaviour
 
         ApplyPanel();
         FitGrid();
+        var lmSys = LevelMedalSystem.Instance;
+        bool medalPending = !petMode && lmSys != null && lmSys.PendingCount > 0;
+        if (medalPending) lmSys.MarkSeen();
+        if (medalTabBadge != null && medalTabBadge.gameObject.activeSelf != (medalPending && tab != 3))
+            medalTabBadge.gameObject.SetActive(medalPending && tab != 3);
+        if (medalAlertBtn != null && medalAlertBtn.activeSelf != (medalPending && tab == 3))
+            medalAlertBtn.SetActive(medalPending && tab == 3);
         foreach (var p in papers) if (p != null && p.color != paperTint) p.color = paperTint;
 
         string sig = petMode + "|" + tab + "|" + selected + "|" + SaveString() + "|" +
-                     
-                     (city != null ? city.SaveString() : "") + "|" +
+             (LevelMedalSystem.Instance != null ? LevelMedalSystem.Instance.SaveString() : "") + "|" +
+
+             (city != null ? city.SaveString() : "") + "|" +
                      (pet != null ? pet.StateSig() + "|" + pet.MeatCount() : "") + "|" + petNote + "|" +
                      Mathf.FloorToInt(travel.Days) + "|" + (inventory != null ? inventory.ArmorId : "");
         if (sig != lastSig)

@@ -183,8 +183,11 @@ public class HudBuilder : MonoBehaviour
             Place(bb.label.rectTransform, Vector2.zero, Vector2.one, new Vector2(4f, 4f), new Vector2(-4f, -4f));
             bb.label.text = fallback;
         }
-        bb.badge = NewText("Badge", img.transform, 40, TextAnchor.MiddleCenter);
-        PlaceFixed(bb.badge.rectTransform, Vector2.one, new Vector2(-12f, -12f), new Vector2(40f, 40f));
+        bb.badge = NewText("Badge", img.transform, 52, TextAnchor.MiddleCenter);
+        PlaceFixed(bb.badge.rectTransform, Vector2.one, new Vector2(-16f, -16f), new Vector2(56f, 56f));
+        bb.badge.horizontalOverflow = HorizontalWrapMode.Overflow;
+        bb.badge.verticalOverflow = VerticalWrapMode.Overflow;   // sig'masa ham chizilsin
+        bb.badge.fontStyle = FontStyle.Bold;
         bb.badge.color = warnColor;
         bb.badge.text = "!";
         AddShadow(bb.badge);
@@ -607,8 +610,11 @@ public class HudBuilder : MonoBehaviour
         }
         SetLook(craftBtn, crafting != null && crafting.IsOpen, false);
         SetLook(menuBtn, saveSystem != null && saveSystem.MenuOpen, false);
-        
+
         petBtn.badge.gameObject.SetActive(pet != null && pet.HasPet && !pet.CanFight);
+        if (profileBtn != null && profileBtn.badge != null)
+            profileBtn.badge.gameObject.SetActive(LevelMedalSystem.Instance != null && LevelMedalSystem.Instance.PendingCount > 0 &&
+                                      !(profile != null && profile.IsProfileOpen));
 
         bottomBar.SetActive(!dead && !inBattle);
         topBar.SetActive(!inBattle);

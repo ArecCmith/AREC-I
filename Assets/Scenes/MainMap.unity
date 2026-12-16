@@ -353,6 +353,7 @@ GameObject:
   - component: {fileID: 1142506527}
   - component: {fileID: 1142506528}
   - component: {fileID: 1142506529}
+  - component: {fileID: 1142506530}
   m_Layer: 0
   m_Name: Travel
   m_TagString: Untagged
@@ -1539,6 +1540,58 @@ MonoBehaviour:
   villageFont: 20
   coverOrder: 4
   ringOrder: 5
+--- !u!114 &1142506530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142506492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0630443fc5097e84bad0261b305fb0fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelMedalSystem
+  progression: {fileID: 0}
+  travel: {fileID: 0}
+  stats: {fileID: 0}
+  firstLevel: 2
+  goldEvery: 5
+  offerCount: 5
+  disabledEffects:
+  - fish
+  titleArea:
+    serializedVersion: 2
+    x: 0.327
+    y: 0.831
+    width: 0.361
+    height: 0.084
+  hintArea:
+    serializedVersion: 2
+    x: 0.141
+    y: 0.7
+    width: 0.723
+    height: 0.035
+  cardsArea:
+    serializedVersion: 2
+    x: 0.141
+    y: 0.26
+    width: 0.723
+    height: 0.434
+  laterBtnArea:
+    serializedVersion: 2
+    x: 0.245
+    y: 0.119
+    width: 0.222
+    height: 0.06
+  chooseBtnArea:
+    serializedVersion: 2
+    x: 0.533
+    y: 0.119
+    width: 0.225
+    height: 0.06
+  windowHeight: 0.98
+  cardGap: 12
 --- !u!1 &1282684220
 GameObject:
   m_ObjectHideFlags: 0

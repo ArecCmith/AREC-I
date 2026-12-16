@@ -46,6 +46,7 @@ public class SaveData
     public string wear = "";
     public string milbase = "";
     public string bossLairs = "";
+    public string levelMedals = "";
 }
 
 public class SaveSystem : MonoBehaviour
@@ -151,6 +152,7 @@ public class SaveSystem : MonoBehaviour
         if (quickSlots != null) d.quick = quickSlots.SaveString();
         if (worldMap != null) d.waypoint = worldMap.SaveString();
         if (profile != null) d.trophies = profile.SaveString();
+        if (LevelMedalSystem.Instance != null) d.levelMedals = LevelMedalSystem.Instance.SaveString();
         d.savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
 
         try
@@ -223,6 +225,7 @@ public class SaveSystem : MonoBehaviour
         if (quickSlots != null) quickSlots.LoadSave(d.quick);
         if (worldMap != null) worldMap.LoadSave(d.waypoint);
         if (profile != null) profile.LoadSave(d.trophies);
+        if (LevelMedalSystem.Instance != null) LevelMedalSystem.Instance.LoadSave(d.levelMedals);
         if (placeLayer != null) placeLayer.LoadFromSave(d.places);
         Debug.Log("O'yin yuklandi (" + d.savedAt + ")");
     }
@@ -242,7 +245,7 @@ public class SaveSystem : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
-    void OnDestroy()
+    void OnDestroy() 
     {
         UiBlocker.Clear("save_button");
         UiBlocker.Clear("save_panel");
