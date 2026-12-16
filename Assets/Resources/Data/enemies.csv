@@ -89,12 +89,12 @@ black_wolf_boss,Qora bo'rilar yo'lboshchisi,5000,250,0,3,1,0,0,,Kuchli jag',flan
 white_wolf,Oq bo'ri,400,125,0,3,1,0,0,,Tishlar,flank,white_wolf_carcass,,100,150,0
 white_wolf_mutant,Mutant oq bo'ri,600,175,0,3,1,0,0,,Mutant jag',flank,white_wolf_mutant_carcass,,150,200,0
 white_wolf_boss,Oq bo'rilar yo'lboshchisi,8000,250,0,3,1,0,0,,Kuchli jag',flank;summon=white_wolf_mutant:2:1,white_wolf_boss_carcass,,200,300,0
-red_fox,Qizil tulki,100,55,0,4,1,0,0,,Tishlar,flee,red_fox_carcass,,50,60,0
-red_fox_mutant,Mutant qizil tulki,200,75,0,4,1,0,0,,Mutant tishlar,flee,red_fox_mutant_carcass,,70,80,0
-red_fox_boss,Qari qizil tulki,2500,150,0,4,1,0,0,,Suyak niqob,flee;summon=red_fox_mutant:1:1,red_fox_boss_carcass,,100,200,0
-white_fox,Oq tulki,250,90,0,4,1,0,0,,Tishlar,flee,white_fox_carcass,,80,100,0
-white_fox_mutant,Mutant oq tulki,500,125,0,4,1,0,0,,Mutant tishlar,flee,white_fox_mutant_carcass,,100,150,0
-white_fox_boss,Qari oq tulki,5000,175,0,4,1,0,0,,Ikki jag',flee;summon=white_fox_mutant:1:1,white_fox_boss_carcass,,150,200,0
+red_fox,Qizil tulki,100,55,0,4,1,0,0,,Tishlar,flee;dodge=50,red_fox_carcass,,50,60,0
+red_fox_mutant,Mutant qizil tulki,200,75,0,4,1,0,0,,Mutant tishlar,flee;dodge=50,red_fox_mutant_carcass,,70,80,0
+red_fox_boss,Qari qizil tulki,2500,150,0,4,1,0,0,,Suyak niqob,flee;summon=red_fox_mutant:1:1;dodge=50,red_fox_boss_carcass,,100,200,0
+white_fox,Oq tulki,250,90,0,4,1,0,0,,Tishlar,flee;dodge=50,white_fox_carcass,,80,100,0
+white_fox_mutant,Mutant oq tulki,500,125,0,4,1,0,0,,Mutant tishlar,flee;dodge=50,white_fox_mutant_carcass,,100,150,0
+white_fox_boss,Qari oq tulki,5000,175,0,4,1,0,0,,Ikki jag',flee;summon=white_fox_mutant:1:1;dodge=50,white_fox_boss_carcass,,150,200,0
 # --- Sharqiy qo'mondonlik ---
 mil_soldier,Oddiy askar,100,55,0,3,4,0,0,,AK-74,,mil_soldier_body,,50,60,100
 mil_sniper,Snayper,100,60,0,3,7,0,0,,SVD,pierce,mil_sniper_body,,50,70,100

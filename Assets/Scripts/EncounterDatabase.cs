@@ -14,7 +14,8 @@ public class EnemyDef
     public float poisonDmg; public int poisonRounds;   // zaharlash
     public float ragePct; public int rageRounds;       // g'azab: har raund zarar % ga oshadi
     public string summonId; public int summonEvery, summonCount;   // yordamchi chaqirish
-    public int freeze;              // o'yinchining yurish masofasini kamaytiradi
+    public int freeze;
+    public float dodge;             // zarbadan bo'yin tovlash, % (dodge=50)
     public bool antiArmorOnly;      // faqat zirhteshar qurol zarar beradi
     public bool ghost;              // arvoh: bir navbatdan keyin g'oyib bo'ladi
     public bool pierce;             // zirhteshar: o'yinchida zirh bo'lsa +100%
@@ -250,6 +251,7 @@ public static class EncounterDatabase
                     case "rage": d.ragePct = Num(p, 0); d.rageRounds = (int)Num(p, 1, 5f); break;
                     case "summon": d.summonId = p[0].Trim(); d.summonEvery = (int)Num(p, 1, 2f); d.summonCount = (int)Num(p, 2, 1f); break;
                     case "freeze": d.freeze = (int)Num(p, 0, 1f); break;
+                    case "dodge": d.dodge = Num(p, 0); break;
                 }
             }
 

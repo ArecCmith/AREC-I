@@ -13,7 +13,8 @@ public class GridBattle : MonoBehaviour
     [Header("Maydon")]
     public Vector2 origin = new Vector2(1000f, 0f);
     public float cellSize = 1f;
-    public int playerAP = 6;       // boshlang'ich ochko uyalari
+    public int playerAP = 7;       // ochko uyalari (maksimal)
+    public int startAP = 4;        // jang boshida beriladigan ochko
     public int apRegen = 2;        // har raundda tiklanadigan ochko
     bool firstTurn;
     public int MaxAP { get { return playerAP + Mathf.RoundToInt(AbilityBonus.Get("ap_max")); } }
@@ -81,6 +82,9 @@ public class GridBattle : MonoBehaviour
     int blindRounds;            // raqiblar ko'r (yorug'lik granatasi)
     readonly HashSet<string> usedWeapons = new HashSet<string>();   // jangda ishlatilgan qurollar
     readonly List<EnemyDef> pendingKills = new List<EnemyDef>();    // faqat g'alabada hisobga olinadi
+    bool luckyUsed;        // "Omadli": jangda bir marta
+    bool revengeUsed;      // "Qasos": raundda bir marta
+    bool overwatchUsed;    // "Shoshmay tur": raundda bir marta
     public int burnRounds = 2;  // yonish davomiyligi
     public int maxSummoned = 8;      // maydonda bir vaqtda chaqirilganlar chegarasi
     public float poisonShotDmg = 250f;   // zaharli o'q: har raund
@@ -254,6 +258,7 @@ public class GridBattle : MonoBehaviour
         blindRounds = 0;
         usedWeapons.Clear();
         pendingKills.Clear();
+        luckyUsed = false;
         poisonRounds = 0;
         poisonDmg = 0f;
         frozen = 0;
@@ -526,6 +531,119 @@ public class GridBattle : MonoBehaviour
         rng += Mathf.RoundToInt(AbilityBonus.Get("range_" + cls));
     }
 
+    // bir otishda sarflanadigan o'q: qurolning ammoPer=N tegi (bo'lmasa 1) + medallar.
+    // Kasr yuqoriga yaxlitlanadi: 1.5 -> 2, 2.25 -> 3
+    public static int AmmoPerShot(ItemDef w)
+    {
+        if (w == null) return 1;
+        float n = 1f;
+        string cls = null;
+        if (!string.IsNullOrEmpty(w.tags))
+            foreach (var t in w.tags.Split(';'))
+            {
+                string s = t.Trim();
+                if (s.StartsWith("ammoPer="))
+                    float.TryParse(s.Substring(8), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out n);
+                else if (s.StartsWith("class=")) cls = s.Substring(6);
+            }
+        if (cls != null)
+        {
+            n += AbilityBonus.Get("ammo_" + cls);
+            n *= 1f + AbilityBonus.Get("ammo_mul_" + cls) / 100f;
+        }
+        return Mathf.Max(1, Mathf.CeilToInt(n - 0.001f));
+    }
+
+    static string WClass(ItemDef w)
+    {
+        if (w == null || string.IsNullOrEmpty(w.tags)) return null;
+        foreach (var t in w.tags.Split(';'))
+        {
+            string s = t.Trim();
+            if (s.StartsWith("class=")) return s.Substring(6);
+        }
+        return null;
+    }
+
+    // raqib zarbadan bo'yin tovladimi ("O'tkir ko'z" kamaytiradi)
+    static bool EnemyDodges(BUnit t)
+    {
+        float ch = t.def.dodge - AbilityBonus.Get("accuracy");
+        return ch > 0f && Random.value * 100f < ch;
+    }
+
+    // "Omadli": joni 2 dan ko'p bo'lsa, o'ldiradigan zarbadan keyin 1 jon qoladi (jangda bir marta)
+    float LuckyClamp(float toHp, ref string note)
+    {
+        var st = Stats;
+        if (st == null || luckyUsed || AbilityBonus.Get("lucky") <= 0f) return toHp;
+        if (st.health >= 2f && toHp >= st.health)
+        {
+            luckyUsed = true;
+            note += ". Omad kulib boqdi: 1 jon bilan qoldingiz!";
+            return st.health - 1f;
+        }
+        return toHp;
+    }
+
+    // qurol uyalaridan shu turdagi, o'qi yetarli qurol (avtomatik o'qlar uchun)
+    ItemDef SlotWeaponOfClass(string cls)
+    {
+        var inv = Inv;
+        if (inv == null) return null;
+        for (int i = 0; i < Inventory.SlotCount; i++)
+        {
+            var w = inv.SlotItem(i);
+            if (w == null || WClass(w) != cls) continue;
+            if (!string.IsNullOrEmpty(w.ammo) && inv.Count(w.ammo) < AmmoPerShot(w)) continue;
+            return w;
+        }
+        return null;
+    }
+
+    bool AutoShotReach(ItemDef w, BUnit t)
+    {
+        if (w == null || t == null || t.hp <= 0f) return false;
+        float mn = w.dmgMin, mx = w.dmgMax;
+        int rng = Mathf.Max(1, w.range);
+        ApplyWeaponBonus(w, ref mn, ref mx, ref rng);
+        int d = Cheb(plX, plY, t.x, t.y);
+        if (d > rng) return false;
+        if (t.def.flying) return rng > 1;
+        return d <= 1 || LineOfSight(plX, plY, t.x, t.y);
+    }
+
+    // "Qasos" va "Shoshmay tur": ochko sarflamaydigan avtomatik o'q (o'q sarflanadi)
+    IEnumerator AutoShot(ItemDef w, BUnit t, string medal)
+    {
+        if (!string.IsNullOrEmpty(w.ammo) && Inv != null) Inv.Remove(w.ammo, AmmoPerShot(w));
+        usedWeapons.Add(w.id);
+        float mn = w.dmgMin, mx = w.dmgMax;
+        int rng = Mathf.Max(1, w.range);
+        ApplyWeaponBonus(w, ref mn, ref mx, ref rng);
+        yield return Lunge(playerTr, t.tr.position);
+        if (EnemyDodges(t))
+        {
+            msg = medal + ": " + t.def.name + " o'qdan bo'yin tovladi";
+            yield return new WaitForSeconds(0.3f);
+            yield break;
+        }
+        float raw = Random.Range(mn, mx);
+        if (t.def.armored && !w.antiArmor) raw *= armorFactor;
+        bool immune = (t.def.antiArmorOnly && !w.antiArmor) || !CanHurt(t, w, w.ammo, false);
+        float dmg = immune ? 0f : Mathf.Max(1f, raw - t.def.defense);
+        HitUnit(t, dmg);
+        msg = string.Format("{0}: {1} {2} ga {3:0} zarar", medal, w.name, t.def.name, dmg);
+        if (t.hp <= 0f)
+        {
+            t.hp = 0f;
+            if (t.tr != null) t.tr.gameObject.SetActive(false);
+            pendingKills.Add(t.def);
+            msg += ". O'ldi";
+        }
+        yield return new WaitForSeconds(0.35f);
+    }
+
     // ---------- qurol ----------
 
     void GetWeapon(out string name, out float mn, out float mx, out int rng, out int cost, out string ammo)
@@ -534,7 +652,7 @@ public class GridBattle : MonoBehaviour
         if (inv != null)
         {
             inv.GetSlotWeapon(selectedSlot, out name, out mn, out mx, out rng, out cost, out ammo);
-            if (ammo == null || inv.Count(ammo) > 0) { ApplyWeaponBonus(inv.SlotItem(selectedSlot), ref mn, ref mx, ref rng); return; }
+            if (ammo == null || inv.Count(ammo) >= AmmoPerShot(inv.SlotItem(selectedSlot))) { ApplyWeaponBonus(inv.SlotItem(selectedSlot), ref mn, ref mx, ref rng); return; }
             name = "Musht (o'q yo'q)";
         }
         else
@@ -681,7 +799,8 @@ public class GridBattle : MonoBehaviour
         float mn, mx;
         int rng, cost;
         GetWeapon(out wName, out mn, out mx, out rng, out cost, out ammo);
-        var w = ammo != null && Inv != null && Inv.Count(ammo) > 0 ? SlotDef() : (ammo == null ? SlotDef() : null);
+        var w = ammo != null && Inv != null && Inv.Count(ammo) >= AmmoPerShot(SlotDef()) ? SlotDef() : (ammo == null ? SlotDef() : null);
+        int shotAmmo = AmmoPerShot(w);
         bool grenade = WTag(w, "grenade");
 
         int d = Cheb(plX, plY, u.x, u.y);
@@ -690,9 +809,9 @@ public class GridBattle : MonoBehaviour
         if (d > 1 && !u.def.flying && !grenade && !LineOfSight(plX, plY, u.x, u.y)) { msg = "To'siq o'qni to'sib turibdi"; return; }
         if (ap < cost) { msg = string.Format("Ochko yetmaydi: zarba uchun {0} kerak", cost); return; }
 
-        if (ammo != null && (Inv == null || !Inv.Remove(ammo, 1)))
+        if (ammo != null && (Inv == null || Inv.Count(ammo) < shotAmmo || !Inv.Remove(ammo, shotAmmo)))
         {
-            msg = "O'q tugadi";
+            msg = shotAmmo > 1 ? string.Format("O'q yetmaydi: bir otishga {0} ta kerak", shotAmmo) : "O'q tugadi";
             return;
         }
         ap -= cost;
@@ -710,8 +829,10 @@ public class GridBattle : MonoBehaviour
         float bleed = WNum(w, "bleed");
         float total = 0f;
         int killed = 0;
+        int dodged = 0;
         foreach (var t in targets)
         {
+            if (!grenade && EnemyDodges(t)) { dodged++; continue; }
             float raw = Random.Range(mn, mx);
             if (anti && (t.shell > 0f || t.def.armored)) raw *= 2f;   // zirhteshar: zirh bor paytda +100%
             else if (t.def.armored) raw *= armorFactor;
@@ -745,6 +866,31 @@ public class GridBattle : MonoBehaviour
         if (bleed > 0f) msg += ", qon ketmoqda";
         if (blindRounds > 0 && WTag(w, "flash")) msg += ", raqiblar ko'r bo'ldi";
         if (killed > 0) msg += ". O'ldi: " + killed;
+        if (dodged > 0) msg = wName + ": " + u.def.name + " bo'yin tovladi, o'q tegmadi";
+
+        // portlash o'zingizga va hayvonchalarga ham tegadi ("Bizniki bu bizniki" bo'lmasa)
+        if (grenade && AbilityBonus.Get("friendly_safe") <= 0f)
+        {
+            foreach (var bp in pets)
+            {
+                if (bp.hp <= 0f || Cheb(bp.x, bp.y, u.x, u.y) > 1) continue;
+                float pd = Random.Range(mn, mx);
+                bp.hp -= pd;
+                UpdatePetBar(bp);
+                msg += ". " + bp.p.Name + " ham jarohatlandi: -" + Mathf.RoundToInt(pd);
+                if (bp.hp <= 0f) { bp.hp = 0f; bp.tr.gameObject.SetActive(false); msg += ", yiqildi"; }
+            }
+            if (Cheb(plX, plY, u.x, u.y) <= 1)
+            {
+                float sd = Random.Range(mn, mx);
+                string note = "";
+                float toHp = LuckyClamp(AbsorbShield(sd), ref note);
+                var sst = Stats;
+                if (sst != null && toHp > 0f) { sst.lastDamageSource = wName; sst.Damage(toHp); }
+                msg += ". Portlash sizga ham tegdi: -" + Mathf.RoundToInt(sd) + note;
+                if (sst != null && sst.IsDead) { End("Siz halok bo'ldingiz"); return; }
+            }
+        }
 
         if (AliveCount() == 0)
         {
@@ -1140,8 +1286,12 @@ public class GridBattle : MonoBehaviour
 
     void StartPlayerTurn()
     {
-        ap = firstTurn ? MaxAP : Mathf.Min(MaxAP, ap + ApRegen);
+        // jang boshida startAP (+ "Tayyorgarlik"), keyin har raundda tiklanadi; maksimaldan oshgani olib tashlanadi
+        ap = firstTurn ? Mathf.Min(MaxAP, startAP + Mathf.RoundToInt(AbilityBonus.Get("ap_start")))
+                       : Mathf.Min(MaxAP, ap + ApRegen);
         firstTurn = false;
+        revengeUsed = false;
+        overwatchUsed = false;
         freeMoveUsed = false;
         playerTurn = true;
         petPhase = false;
@@ -1276,6 +1426,8 @@ public class GridBattle : MonoBehaviour
                 if (u.escaped) continue;
             }
 
+            int sx = u.x, sy = u.y;   // "Shoshmay tur" uchun: qimirladimi
+
             // eng yaqin nishon: o'yinchi yoki hayvoncha
             var tp = NearestPet(u.x, u.y);
             bool toPet = tp != null && Cheb(u.x, u.y, tp.x, tp.y) < Cheb(u.x, u.y, plX, plY);
@@ -1337,6 +1489,18 @@ public class GridBattle : MonoBehaviour
                 }
             }
 
+            // "Shoshmay tur": raundda birinchi qimirlagan raqibga snayperdan o'q
+            if (!overwatchUsed && (u.x != sx || u.y != sy) && AbilityBonus.Get("overwatch") > 0f)
+            {
+                var sw = SlotWeaponOfClass("sniper");
+                if (sw != null && AutoShotReach(sw, u))
+                {
+                    overwatchUsed = true;
+                    yield return AutoShot(sw, u, "Shoshmay tur");
+                    if (u.hp <= 0f) { if (AliveCount() == 0) break; continue; }
+                }
+            }
+
             if (!CanHitAt(u, tx, ty)) continue;
 
             if (toPet)
@@ -1369,10 +1533,11 @@ public class GridBattle : MonoBehaviour
                 float dmg = EnemyDamage(u);
                 if (u.def.pierce && armorShield + suitShield > 0f) dmg *= 2f;   // zirhteshar: zirh bor paytda +100%
                 totalDamage += dmg;
-                float toHp = AbsorbShield(dmg);
+                string luckNote = "";
+                float toHp = LuckyClamp(AbsorbShield(dmg), ref luckNote);
                 var st = Stats;
                 if (st != null && toHp > 0f) { st.lastDamageSource = u.def.name; st.Damage(toHp); }
-                msg = string.Format("{0} sizga {1:0} zarar berdi", u.def.name, dmg);
+                msg = string.Format("{0} sizga {1:0} zarar berdi", u.def.name, dmg) + luckNote;
                 if (u.def.poisonDmg > 0f)
                 {
                     poisonRounds = Mathf.Max(poisonRounds, u.def.poisonRounds);
@@ -1392,6 +1557,18 @@ public class GridBattle : MonoBehaviour
                     End("Siz halok bo'ldingiz");
                     yield break;
                 }
+
+                // "Qasos": zarba bergan raqibga to'pponchadan javob (raundda bir marta)
+                if (!revengeUsed && AbilityBonus.Get("revenge") > 0f)
+                {
+                    var pw = SlotWeaponOfClass("pistol");
+                    if (pw != null && AutoShotReach(pw, u))
+                    {
+                        revengeUsed = true;
+                        yield return new WaitForSeconds(0.3f);
+                        yield return AutoShot(pw, u, "Qasos");
+                    }
+                }
             }
         }
 
@@ -1400,10 +1577,11 @@ public class GridBattle : MonoBehaviour
         {
             poisonRounds--;
             totalDamage += poisonDmg;
-            float pHp = AbsorbShield(poisonDmg);
+            string pNote = "";
+            float pHp = LuckyClamp(AbsorbShield(poisonDmg), ref pNote);
             var pst = Stats;
             if (pst != null && pHp > 0f) { pst.lastDamageSource = poisonSource; pst.Damage(pHp); }
-            msg = "Zahar: -" + Mathf.RoundToInt(poisonDmg);
+            msg = "Zahar: -" + Mathf.RoundToInt(poisonDmg) + pNote;
             if (poisonRounds == 0) poisonDmg = 0f;
             if (pst != null && pst.IsDead)
             {
@@ -1798,7 +1976,8 @@ public class GridBattle : MonoBehaviour
         float mn, mx;
         int rng, cost;
         GetWeapon(out wn, out mn, out mx, out rng, out cost, out am);
-        string ammoInfo = (am != null && Inv != null) ? ", o'q: " + Inv.Count(am) : "";
+        int perShot = AmmoPerShot(Inv != null ? SlotDef() : null);
+        string ammoInfo = (am != null && Inv != null) ? ", o'q: " + Inv.Count(am) + (perShot > 1 ? " (otishda " + perShot + ")" : "") : "";
         var st = Stats;
 
         var label = new GUIStyle(GUI.skin.label) { fontSize = 15, wordWrap = true };
@@ -1810,7 +1989,7 @@ public class GridBattle : MonoBehaviour
 
         GUILayout.BeginArea(new Rect(panel.x + 8, panel.y + 8, panel.width - 16, panel.height - 16));
         GUILayout.Label(string.Format("{0}{1}   Ochko: {2}/{3}   Sog'liq: {4:0}",
-            enc.name, enc.boss ? " (BOSS)" : "", ap, playerAP, st != null ? st.health : 0f), label);
+                        enc.name, enc.boss ? " (BOSS)" : "", ap, MaxAP, st != null ? st.health : 0f), label);
         GUILayout.Label(string.Format("Qurol: {0} ({1:0}-{2:0}, masofa {3}, {4} ochko{5})",
             wn, mn, mx, rng, cost, ammoInfo), label);
         GUILayout.Label(msg, label);

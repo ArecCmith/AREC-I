@@ -56,6 +56,8 @@ public class InventoryPanel : MonoBehaviour
     RectTransform infoBox;
     Image repairBg;
     Button repairButton;
+    Image mergeBg;     // "Kavboy": to'pponchalarni birlashtirish / ajratish
+    Text mergeText;
     Image avatarImg;
     static readonly string[] EquipNames = { "Kostyum", "Zirh", "Sumka", "Niqob", "Chiroq", "Transport" };
     readonly Image[] eqIcons = new Image[Inventory.EquipSlots.Length];
@@ -399,6 +401,9 @@ public class InventoryPanel : MonoBehaviour
         UiKit.Place(repairBg.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(Pad, 222f), new Vector2(-Pad, 300f));
         repairButton = repairBg.GetComponent<Button>();
         repairBg.gameObject.SetActive(false);
+        mergeText = Btn(detail.transform, "Birlashtirish", OnMerge, 30, btnGreenSp, out mergeBg);
+        UiKit.Place(mergeBg.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(Pad, 222f), new Vector2(-Pad, 300f));
+        mergeBg.gameObject.SetActive(false);
         // narsa tanlanmaganda: qahramon va uning jihozlari (faqat ko'rish uchun)
         var eq = UiKit.NewRect("Equipment", detail.transform);
         equipBox = eq.gameObject;
@@ -613,7 +618,13 @@ public class InventoryPanel : MonoBehaviour
         detailIcon.sprite = sprite;
         detailIconBg.gameObject.SetActive(sprite != null);
         bool canRepair = inventory.CanRepair(d);
-        infoBox.offsetMin = new Vector2(sprite != null ? Pad + 190f : Pad, canRepair ? 310f : 290f);
+        string dualTo = TagVal(d, "dual"), dualOf = TagVal(d, "dual_of");
+        bool canMerge = AbilityBonus.Get("cowboy") > 0f && dualTo != null && ItemDatabase.Get(dualTo) != null && inventory.Count(d.id) >= 2;
+        bool canSplit = dualOf != null && ItemDatabase.Get(dualOf) != null;   // ajratish medalsiz ham mumkin
+        bool showMerge = !canRepair && (canMerge || canSplit);
+        mergeBg.gameObject.SetActive(showMerge);
+        if (showMerge) mergeText.text = canSplit ? "Ikkiga ajratish" : "Birlashtirish";
+        infoBox.offsetMin = new Vector2(sprite != null ? Pad + 190f : Pad, canRepair || showMerge ? 310f : 290f);
         repairBg.gameObject.SetActive(canRepair);
         if (canRepair) repairButton.interactable = inventory.WearFraction(d) > 0.001f;
 
@@ -628,6 +639,8 @@ public class InventoryPanel : MonoBehaviour
         else if (canSeed) info += "\n\nUrug' olinsa: " + ground.SeedPreview(d);
         else if (canSalvage) info += "\n\nAjratilsa: " + crafting.SalvagePreview(d);
         if (canRepair) info += "\n\nTa'mir: " + inventory.RepairPreview(d);
+        if (showMerge && canSplit) info += "\n\nAjratilsa: " + ItemDatabase.Get(dualOf).name + " x2";
+        else if (showMerge) info += "\n\nIkkitasi birlashsa: " + ItemDatabase.Get(dualTo).name;
         detailInfo.text = info;
 
         actionBg.gameObject.SetActive(act.Length > 0);
@@ -643,6 +656,42 @@ public class InventoryPanel : MonoBehaviour
         srt.anchorMin = new Vector2(act.Length > 0 ? 0.5f : 0f, 0f);
         srt.offsetMin = new Vector2(act.Length > 0 ? 6f : Pad, 30f);
         dropBg.gameObject.SetActive(ground != null);
+    }
+
+    static string TagVal(ItemDef d, string key)
+    {
+        if (d == null || string.IsNullOrEmpty(d.tags)) return null;
+        foreach (var t in d.tags.Split(';'))
+        {
+            var kv = t.Trim().Split('=');
+            if (kv.Length == 2 && kv[0].Trim() == key) return kv[1].Trim();
+        }
+        return null;
+    }
+
+    // "Kavboy": ikki bir xil to'pponcha -> qo'shaloq; qo'shaloq -> ikkita oddiy
+    void OnMerge()
+    {
+        var d = ItemDatabase.Get(selectedId);
+        if (d == null) return;
+        string dualOf = TagVal(d, "dual_of"), dualTo = TagVal(d, "dual");
+        if (dualOf != null && ItemDatabase.Get(dualOf) != null)
+        {
+            if (inventory.Remove(d.id, 1))
+            {
+                inventory.Add(dualOf, 2);
+                inventory.SetNote(d.name + " ikkiga ajratildi");
+                selectedId = dualOf;
+            }
+        }
+        else if (dualTo != null && ItemDatabase.Get(dualTo) != null && AbilityBonus.Get("cowboy") > 0f &&
+                 inventory.Count(d.id) >= 2 && inventory.Remove(d.id, 2))
+        {
+            inventory.Add(dualTo, 1);
+            inventory.SetNote("Ikki " + d.name + " birlashtirildi: " + ItemDatabase.Get(dualTo).name);
+            selectedId = dualTo;
+        }
+        lastSig = null;
     }
 
     void OnRepair()

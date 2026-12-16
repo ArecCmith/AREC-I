@@ -1194,6 +1194,8 @@ public class GroundSystem : MonoBehaviour
             {
                 int n = Random.value < doubleChance ? 2 : 1;
                 if (zone > 0f) n *= 2;   // radioaktiv hududda ikki baravar ko'p
+                float fn = n * (1f + AbilityBonus.Get("search_loot") / 100f);   // "O'tloq": faqat biomlarda
+                n = Mathf.FloorToInt(fn) + (Random.value < fn - Mathf.Floor(fn) ? 1 : 0);
                 for (int i = 0; i < n; i++)
                 {
                     string id = BiomeLoot.Roll(bid, road);

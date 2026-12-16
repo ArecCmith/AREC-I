@@ -55,7 +55,18 @@ public class Inventory : MonoBehaviour
     }
 
     [HideInInspector] public float bonusCarry;   // qobiliyatlardan
-    public float MaxWeight { get { return maxWeight + EquipTagFloat("carry") + bonusCarry; } }
+    public float MaxWeight { get { return maxWeight + EquipTagFloat("carry") + bonusCarry + VehicleCarryBonus(); } }
+
+    // "Yuk tashuvchi": transport sig'imi +%
+    float VehicleCarryBonus()
+    {
+        string v;
+        if (!equip.TryGetValue("vehicle", out v)) return 0f;
+        string s = TagValue(ItemDatabase.Get(v), "carry");
+        float c;
+        return s != null && float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out c)
+            ? c * AbilityBonus.Get("vehicle_carry") / 100f : 0f;
+    }
     public float RadProtection { get { return EquipTagFloat("radprot"); } }   // soatiga birlik
 
     float EquipTagFloat(string key)
@@ -284,7 +295,9 @@ public class Inventory : MonoBehaviour
                     note = d.name + " ochildi: " + string.Join(", ", got);
                     break;
                 }
-                stats.Loot(d.food, d.water);
+                float drinkBonus = d.water > 0f ? AbilityBonus.Get("drink_bonus") : 0f;         // "Chanqoqqa chidamlilik"
+                float sausageBonus = d.id == "sausage" ? AbilityBonus.Get("food_sausage") : 0f;  // "Kolbasa ishqibozi"
+                stats.Loot(d.food + sausageBonus, d.water + drinkBonus);
                 float en = TagNum(d, "energy");
                 if (en > 0f) stats.energy = Mathf.Min(stats.maxEnergy, stats.energy + en);
                 stats.radiation = Mathf.Max(0f, stats.radiation + d.rad);

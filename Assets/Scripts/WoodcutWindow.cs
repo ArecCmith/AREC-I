@@ -79,7 +79,11 @@ public class WoodcutWindow : MonoBehaviour
 
     ItemDef Tool { get { return toolIndex < tools.Count ? ItemDatabase.Get(tools[toolIndex]) : null; } }
 
-    int PerHour(ItemDef t) { return t == null ? handPerHour : Mathf.RoundToInt(Inventory.Num(t, "woodhour")); }
+    int PerHour(ItemDef t)
+    {
+        float b = t == null ? handPerHour : Inventory.Num(t, "woodhour");
+        return Mathf.RoundToInt(b * (1f + AbilityBonus.Get("woodcut") / 100f));   // "O'rmonchi"
+    }
     string Fuel(ItemDef t) { return t != null ? Inventory.Str(t, "fuel") : null; }
     int FuelPerHour(ItemDef t) { return t != null ? Mathf.RoundToInt(Inventory.Num(t, "fuelhour")) : 0; }
 

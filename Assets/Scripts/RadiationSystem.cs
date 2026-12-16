@@ -28,7 +28,7 @@ public class RadiationSystem : MonoBehaviour
     {
         float r = ZoneRate(cell) * radScale;
         if (r <= 0f) return 0f;
-        float prot = AbilityBonus.Get("radprot") + (inventory != null ? inventory.RadProtection : 0f);
+        float prot = AbilityBonus.Get("radprot") + AbilityBonus.Get("rad_ignore") + (inventory != null ? inventory.RadProtection : 0f);
         return Mathf.Max(0f, r - prot);
     }
     public int seed = 7;

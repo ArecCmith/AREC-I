@@ -19,6 +19,10 @@ public class LevelMedalSystem : MonoBehaviour
     public int goldEvery = 5;        // har 5-darajada bitta oltin
     public int offerCount = 5;
     public string[] disabledEffects = { "fish" };   // hali o'yinda yo'q tizimlar
+#if UNITY_EDITOR
+    [Header("Test")]
+    public bool debugAllMedals = false;   // belgilansa: barcha medallar (har zanjirning eng yuqorisi ishlaydi)
+#endif
 
     public class MedalDef
     {
@@ -235,6 +239,15 @@ public class LevelMedalSystem : MonoBehaviour
     void Update()
     {
         Grant();
+#if UNITY_EDITOR
+        if (debugAllMedals)
+        {
+            bool added = false;
+            foreach (var m in All)
+                if (!Disabled(m) && owned.Add(m.id)) added = true;
+            if (added) { pending.Clear(); lastSig = null; }
+        }
+#endif
         bool hide = travel == null || travel.locked || (stats != null && stats.IsDead);
         if (hide) open = false;
 

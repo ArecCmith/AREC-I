@@ -121,7 +121,13 @@ public class ProfilePanel : MonoBehaviour
         }
     }
 
+#if UNITY_EDITOR
+    [Header("Test")]
+    public bool debugAllAbilities = false;   // belgilansa: barcha boss qobiliyatlari yoqiladi
+    bool AbilityOn(AbilityDef a) { return debugAllAbilities || Kills(a.boss) > 0; }
+#else
     bool AbilityOn(AbilityDef a) { return Kills(a.boss) > 0; }
+#endif
 
     void ApplyAbilities()
     {

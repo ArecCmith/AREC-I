@@ -605,7 +605,8 @@ MonoBehaviour:
   spriteMaterial: {fileID: 2100000, guid: ebf243bbfcb47cd458baa80bef606083, type: 2}
   origin: {x: 1000, y: 0}
   cellSize: 1
-  playerAP: 6
+  playerAP: 7
+  startAP: 4
   apRegen: 2
   moveRange: 3
   groundTint: {r: 0.93, g: 0.84, b: 0.68, a: 1}
@@ -1248,6 +1249,7 @@ MonoBehaviour:
   columns: 9
   paperTint: {r: 0.88, g: 0.78, b: 0.6, a: 1}
   gridLine: {r: 0.35, g: 0.25, b: 0.15, a: 0.45}
+  debugAllAbilities: 1
 --- !u!114 &1142506520
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1555,11 +1557,12 @@ MonoBehaviour:
   progression: {fileID: 0}
   travel: {fileID: 0}
   stats: {fileID: 0}
-  firstLevel: 2
+  firstLevel: 26
   goldEvery: 5
   offerCount: 5
   disabledEffects:
   - fish
+  debugAllMedals: 1
   titleArea:
     serializedVersion: 2
     x: 0.327
