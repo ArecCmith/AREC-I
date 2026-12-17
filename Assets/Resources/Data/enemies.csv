@@ -105,9 +105,9 @@ mil_btr,BTR,1,350,0,5,5,0,0,,Pulemyot,vehicle,btr_wreck,legion_btr,200,500,2000
 mil_tank,Tank,1,500,0,2,8,0,0,,To'p,tank_armor,tank_wreck,legion_tank,500,500,5000
 mil_colonel,Polkovnik,100,600,0,4,5,0,0,,AN-94,summon=mil_gunner:2:1,mil_colonel_body,,500,700,50000
 # --- keyinchalik qo'shiladigan raqiblar (hozircha o'yin o'qimaydi) ---
-#cockroach,Tarakan,15,12,0,2,1,0,0,,,,,,10,15,0
-#cockroach_mutant,Mutant tarakan,30,25,0,2,1,0,0,,,,,,20,30,0
-#cockroach_boss,Tarakanlar qiroli,1000,65,0,2,1,0,0,,,summon=cockroach_mutant:1:1,,,50,80,0
-#dog,It,30,20,0,3,1,0,0,,,,,,15,25,0
-#dog_mutant,Mutant it,50,38,0,3,1,0,0,,,,,,25,50,0
-#dog_boss,Itlar yo'lboshchisi,2000,75,0,3,1,0,0,,,summon=dog_mutant:1:1,,,50,100,0
+cockroach,Tarakan,15,12,0,2,1,0,0,,Jag'lar,,cockroach_carcass,,10,15,0
+cockroach_mutant,Mutant tarakan,30,25,0,2,1,0,0,,Mutant jag'lar,,cockroach_mutant_carcass,,20,30,0
+cockroach_boss,Tarakanlar qiroli,1000,65,0,2,1,0,0,,Qirol jag'lari,summon=cockroach_mutant:1:1,cockroach_boss_carcass,,50,80,0
+dog,It,30,20,0,3,1,0,0,,Tishlar,flank,dog_carcass,,15,25,0
+dog_mutant,Mutant it,50,38,0,3,1,0,0,,Mutant jag',flank,dog_mutant_carcass,,25,50,0
+dog_boss,Itlar yo'lboshchisi,2000,75,0,3,1,0,0,,Kuchli jag',flank;summon=dog_mutant:1:1,dog_boss_carcass,,50,100,0

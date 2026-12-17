@@ -20,3 +20,5 @@ desert_butcher,Sahro qassobi,silver,camel_spider_boss,meat_bonus,50,Jasaddan go'
 scorpion_feast,Chayon to'qligi,bronze,yellow_scorpion_boss,max_food,20,Maksimal ozuqa: +{0}
 black_death_aim,Qora o'lim nishoni,gold,black_scorpion_boss,dmg_sniper,30,Snayperlar zarari: +{0}%
 scorpion_god,Chayonlar xudosi qudrati,gold,blue_scorpion_boss,ap_regen,2,Har raundda ochko: +{0}
+dog_loyalty,It sadoqati,bronze,dog_boss,vehicle_speed,2,Transport tezligi: +{0}%
+cockroach_vitality,Tarakan tirikligi,bronze,cockroach_boss,max_health,2,Maksimal sog'liq: +{0}

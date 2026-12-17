@@ -44,7 +44,7 @@ public class ProgressionSystem : MonoBehaviour
     public float MaxHealthFor(int l)
     {
         l = Mathf.Max(1, l);
-        return baseHealth + (l - 1) + l / 5 + bonusHealthLairs + bonusHealthPlates;
+        return baseHealth + (l - 1) + l / 5 + bonusHealthLairs + bonusHealthPlates + AbilityBonus.Get("max_health");
     }
 
     void Start()

@@ -96,3 +96,10 @@ termite_lair,Termitlar qo'rg'oni,termite_queen*1;termite_warrior*2;termite_soldi
 honeybee_lair,Asal arilar uyasi,honeybee_queen*1;honeybee_guard*3;honeybee_worker*4,15,15,1,0,0,0,0,0,,0,
 yellowjacket_lair,Sariq arilar uyasi,yellowjacket_queen*1;yellowjacket_warrior*3;yellowjacket_worker*4,15,15,1,0,0,0,0,0,,0,
 hornet_lair,Shershenlar uyasi,hornet_queen*1;hornet_warrior*3;hornet_worker*4,15,15,1,0,0,0,0,0,,0,
+stray_dogs,Daydi itlar,dog*3,7,7,0,0,2,2,0,0,,0,dogs
+dog_pack,It to'dasi,dog*4;dog_mutant*1,9,9,0,0,1,1,0,0,,0,dogs
+dog_mutants,Mutant itlar,dog_mutant*3,9,9,0,0,1,1,0,0,,1,dogs
+dog_lair,Itlar ini,dog_boss*1;dog_mutant*2;dog*4,15,15,1,0,0,0,0,0,,0,dogs
+cockroaches,Tarakanlar,cockroach*6,7,7,0,2,2,0,0,0,,0,cockroaches
+cockroach_mutants,Mutant tarakanlar,cockroach_mutant*3,7,7,0,1,1,0,0,0,,1,cockroaches
+cockroach_lair,Tarakanlar ini,cockroach_boss*1;cockroach_mutant*3;cockroach*6,13,13,1,0,0,0,0,0,,0,cockroaches

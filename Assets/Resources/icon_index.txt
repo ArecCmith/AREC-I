@@ -446,6 +446,7 @@ Icons/in_black_wolf
 Icons/in_blue_scorpion
 Icons/in_brown_bear
 Icons/in_camel_spider
+Icons/in_cockroach
 Icons/in_dog
 Icons/in_grizzly
 Icons/in_honeybee
@@ -476,6 +477,7 @@ Icons/medal/medal_bee_wings
 Icons/medal/medal_black_bee_heart
 Icons/medal/medal_black_death_aim
 Icons/medal/medal_desert_butcher
+Icons/medal/medal_dog_loyalty
 Icons/medal/medal_fox_dodge
 Icons/medal/medal_fox_hunger
 Icons/medal/medal_grizzly_step
@@ -512,7 +514,7 @@ Icons/medal/medal_wasp_sting
 Icons/medal/medal_white_wolf_breath
 Icons/medal/medal_widow_bite
 Icons/medal/medal_wolf_back
-Icons/medal/trophy_dog_boss
+Icons/medal/trophy_cockroach_boss
 Icons/medal/ui_medal_card
 Icons/medal/ui_medal_card_gold
 Icons/medal/ui_medal_card_silver
@@ -572,6 +574,9 @@ Icons/raqiblar/enemy_brown_bear_mutant
 Icons/raqiblar/enemy_camel_spider
 Icons/raqiblar/enemy_camel_spider_boss
 Icons/raqiblar/enemy_camel_spider_mutant
+Icons/raqiblar/enemy_cockroach
+Icons/raqiblar/enemy_cockroach_boss
+Icons/raqiblar/enemy_cockroach_mutant
 Icons/raqiblar/enemy_dog
 Icons/raqiblar/enemy_dog_boss
 Icons/raqiblar/enemy_dog_mutant
@@ -681,6 +686,7 @@ Icons/trophy/trophy_black_wolf_boss
 Icons/trophy/trophy_blue_scorpion_boss
 Icons/trophy/trophy_brown_bear_boss
 Icons/trophy/trophy_camel_spider_boss
+Icons/trophy/trophy_cockroach_boss
 Icons/trophy/trophy_dog_boss
 Icons/trophy/trophy_frost_chief
 Icons/trophy/trophy_grizzly_boss

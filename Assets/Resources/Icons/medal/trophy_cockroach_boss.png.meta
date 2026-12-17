@@ -1,0 +1,3484 @@
+fileFormatVersion: 2
+guid: e8e9e00d6090e1b42afb7ad4c3dfd49b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2649416552398470214
+    second: trophy_cockroach_boss_0
+  - first:
+      213: 8926533985885806332
+    second: trophy_cockroach_boss_1
+  - first:
+      213: -8620912469367821541
+    second: trophy_cockroach_boss_2
+  - first:
+      213: 6329306797018038764
+    second: trophy_cockroach_boss_3
+  - first:
+      213: -5913846189017152880
+    second: trophy_cockroach_boss_4
+  - first:
+      213: -9003509082409961248
+    second: trophy_cockroach_boss_5
+  - first:
+      213: -7573277490482619252
+    second: trophy_cockroach_boss_6
+  - first:
+      213: 4161155750553666673
+    second: trophy_cockroach_boss_7
+  - first:
+      213: 8421254855746314652
+    second: trophy_cockroach_boss_8
+  - first:
+      213: -6581119085354978539
+    second: trophy_cockroach_boss_9
+  - first:
+      213: 2899762437646027166
+    second: trophy_cockroach_boss_10
+  - first:
+      213: -3507653588355586418
+    second: trophy_cockroach_boss_11
+  - first:
+      213: 5531940384658980496
+    second: trophy_cockroach_boss_12
+  - first:
+      213: -1422556436109393871
+    second: trophy_cockroach_boss_13
+  - first:
+      213: -6880278483617852293
+    second: trophy_cockroach_boss_14
+  - first:
+      213: -4482474545332119085
+    second: trophy_cockroach_boss_15
+  - first:
+      213: 5170175053329330949
+    second: trophy_cockroach_boss_16
+  - first:
+      213: 3011885960999310868
+    second: trophy_cockroach_boss_17
+  - first:
+      213: -7747121472611767117
+    second: trophy_cockroach_boss_18
+  - first:
+      213: 952504574582484489
+    second: trophy_cockroach_boss_19
+  - first:
+      213: 6533963174720359950
+    second: trophy_cockroach_boss_20
+  - first:
+      213: -3296016636422619416
+    second: trophy_cockroach_boss_21
+  - first:
+      213: 8393310740999498025
+    second: trophy_cockroach_boss_22
+  - first:
+      213: 350653018397612548
+    second: trophy_cockroach_boss_23
+  - first:
+      213: 1578218995998389789
+    second: trophy_cockroach_boss_24
+  - first:
+      213: 3869349252490395295
+    second: trophy_cockroach_boss_25
+  - first:
+      213: 6765443529790235421
+    second: trophy_cockroach_boss_26
+  - first:
+      213: 8075158771739024845
+    second: trophy_cockroach_boss_27
+  - first:
+      213: 6584619652531621013
+    second: trophy_cockroach_boss_28
+  - first:
+      213: -6563605692899279219
+    second: trophy_cockroach_boss_29
+  - first:
+      213: -1182881524979330674
+    second: trophy_cockroach_boss_30
+  - first:
+      213: -4464551273965432407
+    second: trophy_cockroach_boss_31
+  - first:
+      213: 9192758752793914545
+    second: trophy_cockroach_boss_32
+  - first:
+      213: 812577557716420126
+    second: trophy_cockroach_boss_33
+  - first:
+      213: -8228330309343265097
+    second: trophy_cockroach_boss_34
+  - first:
+      213: 1591728582668508296
+    second: trophy_cockroach_boss_35
+  - first:
+      213: -7797654591085482960
+    second: trophy_cockroach_boss_36
+  - first:
+      213: 799407614185742954
+    second: trophy_cockroach_boss_37
+  - first:
+      213: -7067074276525166091
+    second: trophy_cockroach_boss_38
+  - first:
+      213: 7618336593237818867
+    second: trophy_cockroach_boss_39
+  - first:
+      213: 7931085707236947
+    second: trophy_cockroach_boss_40
+  - first:
+      213: -198905834489710761
+    second: trophy_cockroach_boss_41
+  - first:
+      213: 7223341917683194906
+    second: trophy_cockroach_boss_42
+  - first:
+      213: -5826650228149434498
+    second: trophy_cockroach_boss_43
+  - first:
+      213: -8531707398985408948
+    second: trophy_cockroach_boss_44
+  - first:
+      213: -2456998379309677189
+    second: trophy_cockroach_boss_45
+  - first:
+      213: -3222180451580195199
+    second: trophy_cockroach_boss_46
+  - first:
+      213: -8131713299417863419
+    second: trophy_cockroach_boss_47
+  - first:
+      213: -7067805385774731447
+    second: trophy_cockroach_boss_48
+  - first:
+      213: 8205836559871189730
+    second: trophy_cockroach_boss_49
+  - first:
+      213: -4002997913638262426
+    second: trophy_cockroach_boss_50
+  - first:
+      213: -311919357708875779
+    second: trophy_cockroach_boss_51
+  - first:
+      213: 245715294672622714
+    second: trophy_cockroach_boss_52
+  - first:
+      213: 5849717435072303264
+    second: trophy_cockroach_boss_53
+  - first:
+      213: 3000822870840112793
+    second: trophy_cockroach_boss_54
+  - first:
+      213: -4805280263120516848
+    second: trophy_cockroach_boss_55
+  - first:
+      213: 7453907755045616898
+    second: trophy_cockroach_boss_56
+  - first:
+      213: -4940952227350604003
+    second: trophy_cockroach_boss_57
+  - first:
+      213: -9118181624814029867
+    second: trophy_cockroach_boss_58
+  - first:
+      213: -41245464985965885
+    second: trophy_cockroach_boss_59
+  - first:
+      213: 4974236321107592363
+    second: trophy_cockroach_boss_60
+  - first:
+      213: -8173504045567311466
+    second: trophy_cockroach_boss_61
+  - first:
+      213: 7652724904681813460
+    second: trophy_cockroach_boss_62
+  - first:
+      213: -392807060693308802
+    second: trophy_cockroach_boss_63
+  - first:
+      213: -6106571070564378440
+    second: trophy_cockroach_boss_64
+  - first:
+      213: 5448330072524999019
+    second: trophy_cockroach_boss_65
+  - first:
+      213: 1819262448610523640
+    second: trophy_cockroach_boss_66
+  - first:
+      213: 1479957549568884718
+    second: trophy_cockroach_boss_67
+  - first:
+      213: 3715351374772707118
+    second: trophy_cockroach_boss_68
+  - first:
+      213: 1160291461368970968
+    second: trophy_cockroach_boss_69
+  - first:
+      213: -6609301991451257265
+    second: trophy_cockroach_boss_70
+  - first:
+      213: -1916044775848307979
+    second: trophy_cockroach_boss_71
+  - first:
+      213: -1625927881880212808
+    second: trophy_cockroach_boss_72
+  - first:
+      213: -922403347751824327
+    second: trophy_cockroach_boss_73
+  - first:
+      213: -1281575337519138904
+    second: trophy_cockroach_boss_74
+  - first:
+      213: -1826462308736089537
+    second: trophy_cockroach_boss_75
+  - first:
+      213: 6235842522338431674
+    second: trophy_cockroach_boss_76
+  - first:
+      213: -7588137763889400469
+    second: trophy_cockroach_boss_77
+  - first:
+      213: 8183126652256179089
+    second: trophy_cockroach_boss_78
+  - first:
+      213: 2888071104459907102
+    second: trophy_cockroach_boss_79
+  - first:
+      213: -6753082829640049504
+    second: trophy_cockroach_boss_80
+  - first:
+      213: -1066491711251777409
+    second: trophy_cockroach_boss_81
+  - first:
+      213: 6745331511141833372
+    second: trophy_cockroach_boss_82
+  - first:
+      213: 930291755296626290
+    second: trophy_cockroach_boss_83
+  - first:
+      213: -2002823221907158620
+    second: trophy_cockroach_boss_84
+  - first:
+      213: -4541994760432581441
+    second: trophy_cockroach_boss_85
+  - first:
+      213: 4399842251728112411
+    second: trophy_cockroach_boss_86
+  - first:
+      213: -8999102980508927703
+    second: trophy_cockroach_boss_87
+  - first:
+      213: 2571166372583389127
+    second: trophy_cockroach_boss_88
+  - first:
+      213: 3534849268408477661
+    second: trophy_cockroach_boss_89
+  - first:
+      213: -8270888572954591097
+    second: trophy_cockroach_boss_90
+  - first:
+      213: 1746852862815900530
+    second: trophy_cockroach_boss_91
+  - first:
+      213: -7104174612558740109
+    second: trophy_cockroach_boss_92
+  - first:
+      213: -7382558893334777090
+    second: trophy_cockroach_boss_93
+  - first:
+      213: 7055564366818418495
+    second: trophy_cockroach_boss_94
+  - first:
+      213: -6921856533586093439
+    second: trophy_cockroach_boss_95
+  - first:
+      213: 5246626668824411811
+    second: trophy_cockroach_boss_96
+  - first:
+      213: 8255881515572160585
+    second: trophy_cockroach_boss_97
+  - first:
+      213: 5251243014602594314
+    second: trophy_cockroach_boss_98
+  - first:
+      213: -8117764291710794140
+    second: trophy_cockroach_boss_99
+  - first:
+      213: 2346123911220763944
+    second: trophy_cockroach_boss_100
+  - first:
+      213: -5788036388552977806
+    second: trophy_cockroach_boss_101
+  - first:
+      213: 1667268574060402290
+    second: trophy_cockroach_boss_102
+  - first:
+      213: -3070742203164280157
+    second: trophy_cockroach_boss_103
+  - first:
+      213: 3179540091658397875
+    second: trophy_cockroach_boss_104
+  - first:
+      213: 2289766157856819306
+    second: trophy_cockroach_boss_105
+  - first:
+      213: 3663647339314807519
+    second: trophy_cockroach_boss_106
+  - first:
+      213: 5049238247537043272
+    second: trophy_cockroach_boss_107
+  - first:
+      213: 2431259310924389057
+    second: trophy_cockroach_boss_108
+  - first:
+      213: -3521813060817597493
+    second: trophy_cockroach_boss_109
+  - first:
+      213: 5012624224555543956
+    second: trophy_cockroach_boss_110
+  - first:
+      213: 5694721949800217540
+    second: trophy_cockroach_boss_111
+  - first:
+      213: 929664024724654705
+    second: trophy_cockroach_boss_112
+  - first:
+      213: 2223808597356816787
+    second: trophy_cockroach_boss_113
+  - first:
+      213: 4728229950885196078
+    second: trophy_cockroach_boss_114
+  - first:
+      213: 4981355969802010920
+    second: trophy_cockroach_boss_115
+  - first:
+      213: 5996865447638310800
+    second: trophy_cockroach_boss_116
+  - first:
+      213: 315346897442427859
+    second: trophy_cockroach_boss_117
+  - first:
+      213: 43495344477696752
+    second: trophy_cockroach_boss_118
+  - first:
+      213: 969494761286984253
+    second: trophy_cockroach_boss_119
+  - first:
+      213: -3463123130661658712
+    second: trophy_cockroach_boss_120
+  - first:
+      213: -88198263198121911
+    second: trophy_cockroach_boss_121
+  - first:
+      213: -423267420783047027
+    second: trophy_cockroach_boss_122
+  - first:
+      213: -743296105069007234
+    second: trophy_cockroach_boss_123
+  - first:
+      213: -1431493772009145332
+    second: trophy_cockroach_boss_124
+  - first:
+      213: 8250026607629300778
+    second: trophy_cockroach_boss_125
+  - first:
+      213: 6156700345079473391
+    second: trophy_cockroach_boss_126
+  - first:
+      213: -4926596770698272111
+    second: trophy_cockroach_boss_127
+  - first:
+      213: -8334566468936044649
+    second: trophy_cockroach_boss_128
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64c30c3315e94c420800000000000000
+      internalID: 2649416552398470214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_1
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 944
+        width: 53
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfedc288d5b61eb70800000000000000
+      internalID: 8926533985885806332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_2
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 1008
+        width: 76
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1b689fd8cd5c5880800000000000000
+      internalID: -8620912469367821541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_3
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 1015
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce1c9be6ff636d750800000000000000
+      internalID: 6329306797018038764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_4
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 1018
+        width: 84
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092c557593ccdeda0800000000000000
+      internalID: -5913846189017152880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_5
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 1007
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e873f2313c1d0380800000000000000
+      internalID: -9003509082409961248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_6
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 1007
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c52525f3056e690800000000000000
+      internalID: -7573277490482619252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_7
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 994
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17443debb156fb930800000000000000
+      internalID: 4161155750553666673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_8
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 963
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91eacf6cae4ed470800000000000000
+      internalID: 8421254855746314652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 770
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5137fd46f0b2ba4a0800000000000000
+      internalID: -6581119085354978539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 623
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9989ecc2960e3820800000000000000
+      internalID: 2899762437646027166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_11
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 616
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e86e0fe45af425fc0800000000000000
+      internalID: -3507653588355586418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 485
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e7c3a687665cc40800000000000000
+      internalID: 5531940384658980496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_13
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 421
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13001c85570124ce0800000000000000
+      internalID: -1422556436109393871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_14
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 405
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74d1342c275480a0800000000000000
+      internalID: -6880278483617852293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_15
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 409
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d99fb2762d0bc1c0800000000000000
+      internalID: -4482474545332119085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_16
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 410
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503f74871d620c740800000000000000
+      internalID: 5170175053329330949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 142
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4169959e25e5cc920800000000000000
+      internalID: 3011885960999310868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_18
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 143
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bcac211112bc7490800000000000000
+      internalID: -7747121472611767117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_19
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 145
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90e6cee2dd9f73d00800000000000000
+      internalID: 952504574582484489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_20
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 142
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ec0b493ec4daa50800000000000000
+      internalID: 6533963174720359950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 132
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ee704c05523242d0800000000000000
+      internalID: -3296016636422619416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_22
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 129
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 929eeb636a70b7470800000000000000
+      internalID: 8393310740999498025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_23
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 128
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a1209ff05cdd400800000000000000
+      internalID: 350653018397612548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_24
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 129
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16f14aa0d5f6e510800000000000000
+      internalID: 1578218995998389789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_25
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 138
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9efc9af4a0b2b530800000000000000
+      internalID: 3869349252490395295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_26
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 132
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13ac15ab0fa3ed50800000000000000
+      internalID: 6765443529790235421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_27
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 134
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcd526e6e1ab01070800000000000000
+      internalID: 8075158771739024845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_28
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 121
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c043aefa4416b50800000000000000
+      internalID: 6584619652531621013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_29
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8eb105d56369e4a0800000000000000
+      internalID: -6563605692899279219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_30
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 128
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e811c3c258f859fe0800000000000000
+      internalID: -1182881524979330674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 98
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a1d5c1454aba02c0800000000000000
+      internalID: -4464551273965432407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_32
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 110
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bce42e516d339f70800000000000000
+      internalID: 9192758752793914545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_33
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 102
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e164428cbfad64b00800000000000000
+      internalID: 812577557716420126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_34
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 107
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7beb301ed291fcd80800000000000000
+      internalID: -8228330309343265097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_35
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 107
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88cdacc66b4f61610800000000000000
+      internalID: 1591728582668508296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_36
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 100
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ce721967a29c390800000000000000
+      internalID: -7797654591085482960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_37
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 94
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a62a84a5df0181b00800000000000000
+      internalID: 799407614185742954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_38
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 98
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f1ba627365bced90800000000000000
+      internalID: -7067074276525166091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_39
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 101
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fdbc4394c4c9b960800000000000000
+      internalID: 7618336593237818867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_40
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 94
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356534ac74d2c1000800000000000000
+      internalID: 7931085707236947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_41
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 96
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 757fc7782385d3df0800000000000000
+      internalID: -198905834489710761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_42
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 95
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c12b604377e3460800000000000000
+      internalID: 7223341917683194906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_43
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 96
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7744b80d74932fa0800000000000000
+      internalID: -5826650228149434498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_44
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 78
+        width: 20
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4e17e3d259499980800000000000000
+      internalID: -8531707398985408948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_45
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 101
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b754983edfcf6edd0800000000000000
+      internalID: -2456998379309677189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_46
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 95
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18eca5d73f38843d0800000000000000
+      internalID: -3222180451580195199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_47
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 89
+        width: 21
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50be0ec76d9562f80800000000000000
+      internalID: -8131713299417863419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 93
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94fed4fc27c1aed90800000000000000
+      internalID: -7067805385774731447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_49
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 87
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e22904ffdcf0e170800000000000000
+      internalID: 8205836559871189730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_50
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 93
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66926f83b9e7278c0800000000000000
+      internalID: -4002997913638262426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_51
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 78
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df7c13d2ff6dbabf0800000000000000
+      internalID: -311919357708875779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_52
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 85
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7497d632c4f86300800000000000000
+      internalID: 245715294672622714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_53
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 87
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a0d4e9930f5e2150800000000000000
+      internalID: 5849717435072303264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_54
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 83
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 996fa42808015a920800000000000000
+      internalID: 3000822870840112793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_55
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 90
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01981866f07305db0800000000000000
+      internalID: -4805280263120516848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_56
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 79
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20df5085c99917760800000000000000
+      internalID: 7453907755045616898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_57
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 79
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d179794a0263e6bb0800000000000000
+      internalID: -4940952227350604003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_58
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 80
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d337775f16b57180800000000000000
+      internalID: -9118181624814029867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_59
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 85
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ca6ae6d7777d6ff0800000000000000
+      internalID: -41245464985965885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_60
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 78
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba4c6745499080540800000000000000
+      internalID: 4974236321107592363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_61
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 82
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6910eb92061e19e80800000000000000
+      internalID: -8173504045567311466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_62
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 42
+        width: 48
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d5385341c0f33a60800000000000000
+      internalID: 7652724904681813460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_63
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 70
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7a2c1a3f087c8af0800000000000000
+      internalID: -392807060693308802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_64
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 74
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b8555f17f9114ba0800000000000000
+      internalID: -6106571070564378440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_65
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 67
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b694eef955b5c9b40800000000000000
+      internalID: 5448330072524999019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_66
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 72
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f933a2ee815f3910800000000000000
+      internalID: 1819262448610523640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_67
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 68
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeff5b8dc8dd98410800000000000000
+      internalID: 1479957549568884718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_68
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 74
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f161df3649f8330800000000000000
+      internalID: 3715351374772707118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_69
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 42
+        width: 24
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8def0d6cfee2a1010800000000000000
+      internalID: 1160291461368970968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_70
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 72
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f46144a3bda0744a0800000000000000
+      internalID: -6609301991451257265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_71
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 73
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f291d19d67d865e0800000000000000
+      internalID: -1916044775848307979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_72
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 63
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ba602ab43b8f69e0800000000000000
+      internalID: -1625927881880212808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_73
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 73
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9341f95da07f233f0800000000000000
+      internalID: -922403347751824327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_74
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 67
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a73546450ee63ee0800000000000000
+      internalID: -1281575337519138904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_75
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 67
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32452c053a17a6e0800000000000000
+      internalID: -1826462308736089537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_76
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 60
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab212433cb92a8650800000000000000
+      internalID: 6235842522338431674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_77
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 63
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6535ac48e481b690800000000000000
+      internalID: -7588137763889400469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_78
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 64
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193d2cb855e409170800000000000000
+      internalID: 8183126652256179089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_79
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 59
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10276b2e5d741820800000000000000
+      internalID: 2888071104459907102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_80
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 64
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0acd38022fa3842a0800000000000000
+      internalID: -6753082829640049504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_81
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 58
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7870fa607f0331f0800000000000000
+      internalID: -1066491711251777409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_82
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 60
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9a9bd5654b3c9d50800000000000000
+      internalID: 6745331511141833372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_83
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 64
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2761eeb2c6f09ec00800000000000000
+      internalID: 930291755296626290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_84
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 66
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a9025e14ea8434e0800000000000000
+      internalID: -2002823221907158620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_85
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 62
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb40bb474d797f0c0800000000000000
+      internalID: -4541994760432581441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_86
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 55
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1b420277316f0d30800000000000000
+      internalID: 4399842251728112411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_87
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 52
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9293b9db483cc1380800000000000000
+      internalID: -8999102980508927703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_88
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 48
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c73348713e9ea320800000000000000
+      internalID: 2571166372583389127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_89
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 54
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd769026eae4e0130800000000000000
+      internalID: 3534849268408477661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_90
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 57
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7804438f9a6e73d80800000000000000
+      internalID: -8270888572954591097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_91
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 23
+        width: 38
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273140b6c611e3810800000000000000
+      internalID: 1746852862815900530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_92
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 42
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 375861454d6e86d90800000000000000
+      internalID: -7104174612558740109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_93
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 41
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef2316d0dc1eb8990800000000000000
+      internalID: -7382558893334777090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_94
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 49
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3f9d1ed8666ae160800000000000000
+      internalID: 7055564366818418495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_95
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 43
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a52610820a0ff90800000000000000
+      internalID: -6921856533586093439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_96
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 43
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aebe505823cfc840800000000000000
+      internalID: 5246626668824411811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_97
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 42
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94864633f78c29270800000000000000
+      internalID: 8255881515572160585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_98
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 37
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0893a213b920e840800000000000000
+      internalID: 5251243014602594314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_99
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 30
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4664a3ee268e75f80800000000000000
+      internalID: -8117764291710794140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_100
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 32
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82d1d57544b1f8020800000000000000
+      internalID: 2346123911220763944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_101
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 36
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 272d3492293ccafa0800000000000000
+      internalID: -5788036388552977806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_102
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 36
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 276da0e3fe3532710800000000000000
+      internalID: 1667268574060402290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_103
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 34
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aab7975c388265d0800000000000000
+      internalID: -3070742203164280157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_104
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 30
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b869601edeff1c20800000000000000
+      internalID: 3179540091658397875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_105
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 36
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6844c95032e6cf10800000000000000
+      internalID: 2289766157856819306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_106
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 31
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd20a2228d3e7d230800000000000000
+      internalID: 3663647339314807519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_107
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 27
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847e2c22f6f721640800000000000000
+      internalID: 5049238247537043272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_108
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 34
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ca528046719db120800000000000000
+      internalID: 2431259310924389057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_109
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 38
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcbc2a83ea1002fc0800000000000000
+      internalID: -3521813060817597493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_110
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 37
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49da6299c2b609540800000000000000
+      internalID: 5012624224555543956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_111
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 31
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb36700177b70f40800000000000000
+      internalID: 5694721949800217540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_112
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 32
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17a4c224184d6ec00800000000000000
+      internalID: 929664024724654705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_113
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 31
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 399a9e5132e8cde10800000000000000
+      internalID: 2223808597356816787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_114
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 18
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e21ffdec61c0e9140800000000000000
+      internalID: 4728229950885196078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_115
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 22
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82102d7bcd4512540800000000000000
+      internalID: 4981355969802010920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_116
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 28
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09f9b441a55293350800000000000000
+      internalID: 5996865447638310800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_117
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 18
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d3d31b1556506400800000000000000
+      internalID: 315346897442427859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_118
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 14
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f2f9fc09c68a9000800000000000000
+      internalID: 43495344477696752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_119
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 21
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d32ec1a4956547d00800000000000000
+      internalID: 969494761286984253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_120
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 24
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af197f6cd380ffc0800000000000000
+      internalID: -3463123130661658712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_121
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 15
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 940054c9528a6cef0800000000000000
+      internalID: -88198263198121911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_122
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 16
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e0b3bf580402af0800000000000000
+      internalID: -423267420783047027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_123
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 16
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e2e6e61284fa5f0800000000000000
+      internalID: -743296105069007234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_124
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 17
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0cf53dafff422ce0800000000000000
+      internalID: -1431493772009145332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_125
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 19
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a24f3473d7bfd7270800000000000000
+      internalID: 8250026607629300778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_126
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 5
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe4acf0285ef07550800000000000000
+      internalID: 6156700345079473391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_127
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 11
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19261fad65631abb0800000000000000
+      internalID: -4926596770698272111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trophy_cockroach_boss_128
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 3
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79f6f2674fba55c80800000000000000
+      internalID: -8334566468936044649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      trophy_cockroach_boss_0: 2649416552398470214
+      trophy_cockroach_boss_1: 8926533985885806332
+      trophy_cockroach_boss_10: 2899762437646027166
+      trophy_cockroach_boss_100: 2346123911220763944
+      trophy_cockroach_boss_101: -5788036388552977806
+      trophy_cockroach_boss_102: 1667268574060402290
+      trophy_cockroach_boss_103: -3070742203164280157
+      trophy_cockroach_boss_104: 3179540091658397875
+      trophy_cockroach_boss_105: 2289766157856819306
+      trophy_cockroach_boss_106: 3663647339314807519
+      trophy_cockroach_boss_107: 5049238247537043272
+      trophy_cockroach_boss_108: 2431259310924389057
+      trophy_cockroach_boss_109: -3521813060817597493
+      trophy_cockroach_boss_11: -3507653588355586418
+      trophy_cockroach_boss_110: 5012624224555543956
+      trophy_cockroach_boss_111: 5694721949800217540
+      trophy_cockroach_boss_112: 929664024724654705
+      trophy_cockroach_boss_113: 2223808597356816787
+      trophy_cockroach_boss_114: 4728229950885196078
+      trophy_cockroach_boss_115: 4981355969802010920
+      trophy_cockroach_boss_116: 5996865447638310800
+      trophy_cockroach_boss_117: 315346897442427859
+      trophy_cockroach_boss_118: 43495344477696752
+      trophy_cockroach_boss_119: 969494761286984253
+      trophy_cockroach_boss_12: 5531940384658980496
+      trophy_cockroach_boss_120: -3463123130661658712
+      trophy_cockroach_boss_121: -88198263198121911
+      trophy_cockroach_boss_122: -423267420783047027
+      trophy_cockroach_boss_123: -743296105069007234
+      trophy_cockroach_boss_124: -1431493772009145332
+      trophy_cockroach_boss_125: 8250026607629300778
+      trophy_cockroach_boss_126: 6156700345079473391
+      trophy_cockroach_boss_127: -4926596770698272111
+      trophy_cockroach_boss_128: -8334566468936044649
+      trophy_cockroach_boss_13: -1422556436109393871
+      trophy_cockroach_boss_14: -6880278483617852293
+      trophy_cockroach_boss_15: -4482474545332119085
+      trophy_cockroach_boss_16: 5170175053329330949
+      trophy_cockroach_boss_17: 3011885960999310868
+      trophy_cockroach_boss_18: -7747121472611767117
+      trophy_cockroach_boss_19: 952504574582484489
+      trophy_cockroach_boss_2: -8620912469367821541
+      trophy_cockroach_boss_20: 6533963174720359950
+      trophy_cockroach_boss_21: -3296016636422619416
+      trophy_cockroach_boss_22: 8393310740999498025
+      trophy_cockroach_boss_23: 350653018397612548
+      trophy_cockroach_boss_24: 1578218995998389789
+      trophy_cockroach_boss_25: 3869349252490395295
+      trophy_cockroach_boss_26: 6765443529790235421
+      trophy_cockroach_boss_27: 8075158771739024845
+      trophy_cockroach_boss_28: 6584619652531621013
+      trophy_cockroach_boss_29: -6563605692899279219
+      trophy_cockroach_boss_3: 6329306797018038764
+      trophy_cockroach_boss_30: -1182881524979330674
+      trophy_cockroach_boss_31: -4464551273965432407
+      trophy_cockroach_boss_32: 9192758752793914545
+      trophy_cockroach_boss_33: 812577557716420126
+      trophy_cockroach_boss_34: -8228330309343265097
+      trophy_cockroach_boss_35: 1591728582668508296
+      trophy_cockroach_boss_36: -7797654591085482960
+      trophy_cockroach_boss_37: 799407614185742954
+      trophy_cockroach_boss_38: -7067074276525166091
+      trophy_cockroach_boss_39: 7618336593237818867
+      trophy_cockroach_boss_4: -5913846189017152880
+      trophy_cockroach_boss_40: 7931085707236947
+      trophy_cockroach_boss_41: -198905834489710761
+      trophy_cockroach_boss_42: 7223341917683194906
+      trophy_cockroach_boss_43: -5826650228149434498
+      trophy_cockroach_boss_44: -8531707398985408948
+      trophy_cockroach_boss_45: -2456998379309677189
+      trophy_cockroach_boss_46: -3222180451580195199
+      trophy_cockroach_boss_47: -8131713299417863419
+      trophy_cockroach_boss_48: -7067805385774731447
+      trophy_cockroach_boss_49: 8205836559871189730
+      trophy_cockroach_boss_5: -9003509082409961248
+      trophy_cockroach_boss_50: -4002997913638262426
+      trophy_cockroach_boss_51: -311919357708875779
+      trophy_cockroach_boss_52: 245715294672622714
+      trophy_cockroach_boss_53: 5849717435072303264
+      trophy_cockroach_boss_54: 3000822870840112793
+      trophy_cockroach_boss_55: -4805280263120516848
+      trophy_cockroach_boss_56: 7453907755045616898
+      trophy_cockroach_boss_57: -4940952227350604003
+      trophy_cockroach_boss_58: -9118181624814029867
+      trophy_cockroach_boss_59: -41245464985965885
+      trophy_cockroach_boss_6: -7573277490482619252
+      trophy_cockroach_boss_60: 4974236321107592363
+      trophy_cockroach_boss_61: -8173504045567311466
+      trophy_cockroach_boss_62: 7652724904681813460
+      trophy_cockroach_boss_63: -392807060693308802
+      trophy_cockroach_boss_64: -6106571070564378440
+      trophy_cockroach_boss_65: 5448330072524999019
+      trophy_cockroach_boss_66: 1819262448610523640
+      trophy_cockroach_boss_67: 1479957549568884718
+      trophy_cockroach_boss_68: 3715351374772707118
+      trophy_cockroach_boss_69: 1160291461368970968
+      trophy_cockroach_boss_7: 4161155750553666673
+      trophy_cockroach_boss_70: -6609301991451257265
+      trophy_cockroach_boss_71: -1916044775848307979
+      trophy_cockroach_boss_72: -1625927881880212808
+      trophy_cockroach_boss_73: -922403347751824327
+      trophy_cockroach_boss_74: -1281575337519138904
+      trophy_cockroach_boss_75: -1826462308736089537
+      trophy_cockroach_boss_76: 6235842522338431674
+      trophy_cockroach_boss_77: -7588137763889400469
+      trophy_cockroach_boss_78: 8183126652256179089
+      trophy_cockroach_boss_79: 2888071104459907102
+      trophy_cockroach_boss_8: 8421254855746314652
+      trophy_cockroach_boss_80: -6753082829640049504
+      trophy_cockroach_boss_81: -1066491711251777409
+      trophy_cockroach_boss_82: 6745331511141833372
+      trophy_cockroach_boss_83: 930291755296626290
+      trophy_cockroach_boss_84: -2002823221907158620
+      trophy_cockroach_boss_85: -4541994760432581441
+      trophy_cockroach_boss_86: 4399842251728112411
+      trophy_cockroach_boss_87: -8999102980508927703
+      trophy_cockroach_boss_88: 2571166372583389127
+      trophy_cockroach_boss_89: 3534849268408477661
+      trophy_cockroach_boss_9: -6581119085354978539
+      trophy_cockroach_boss_90: -8270888572954591097
+      trophy_cockroach_boss_91: 1746852862815900530
+      trophy_cockroach_boss_92: -7104174612558740109
+      trophy_cockroach_boss_93: -7382558893334777090
+      trophy_cockroach_boss_94: 7055564366818418495
+      trophy_cockroach_boss_95: -6921856533586093439
+      trophy_cockroach_boss_96: 5246626668824411811
+      trophy_cockroach_boss_97: 8255881515572160585
+      trophy_cockroach_boss_98: 5251243014602594314
+      trophy_cockroach_boss_99: -8117764291710794140
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

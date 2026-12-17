@@ -819,7 +819,7 @@ MonoBehaviour:
   citySearchDays: 0.5
   searchRegenDays: 10
   citySearchDanger: 0.2
-  cityDangerEncounter: city_bandits|stray_dogs|dog_pack
+  cityDangerEncounter: city_bandits|stray_dogs|dog_pack|cockroaches
   supplyDays: 7
 --- !u!114 &1142506505
 MonoBehaviour:
