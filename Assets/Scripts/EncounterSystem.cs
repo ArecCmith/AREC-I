@@ -41,11 +41,7 @@ public class EncounterSystem : MonoBehaviour
         return p;
     }
     [Range(0f, 1f)] public float radMutantChance = 0.9f;   // radioaktiv hududda
-    public string roadEncounters =
-        "*=bandits;road_robbers|uzbekistan=road_robbers;bandits;sandwolf_patrol;legion_patrol|" +
-        "west_europe=road_robbers;bandits;cult_patrol|sahara=sandwolf_patrol;road_robbers|" +
-        "siberia=legion_patrol;legion_armor;frost_patrol;road_robbers|japan=cult_patrol;road_robbers|" +
-        "north_america=road_robbers;bandits|arctic=frost_patrol";
+    public string roadEncounters = "";   // yo'l talonchilari hozircha yo'q
 
     [Header("O'yinchi")]
     public float playerAttack = 10f;

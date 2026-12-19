@@ -29,8 +29,7 @@ public class ProfilePanel : MonoBehaviour
         "black_ant_queen", "red_ant_queen", "termite_queen",
         "honeybee_queen", "yellowjacket_queen", "hornet_queen", "black_bee_male",
         "black_widow_boss", "tarantula_boss", "camel_spider_boss",
-                                "yellow_scorpion_boss", "black_scorpion_boss", "blue_scorpion_boss", "dog_boss", "cockroach_boss",
-        "warden", "raider_chief", "sand_chief", "legion_captain", "cult_leader", "sandwolf_chief", "frost_chief"
+                                       "yellow_scorpion_boss", "black_scorpion_boss", "blue_scorpion_boss", "dog_boss", "cockroach_boss"
     };
 
     static readonly string[] TabNames = { "Kolleksiya", "Raqamlar", "Qobiliyatlar", "Medallar" };

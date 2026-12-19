@@ -355,6 +355,7 @@ GameObject:
   - component: {fileID: 1142506529}
   - component: {fileID: 1142506530}
   - component: {fileID: 1142506531}
+  - component: {fileID: 1142506532}
   m_Layer: 0
   m_Name: Travel
   m_TagString: Untagged
@@ -522,7 +523,7 @@ MonoBehaviour:
   huntStrongLevel: 50
   huntEasyPower: 600
   radMutantChance: 0.9
-  roadEncounters: '*=bandits;road_robbers|uzbekistan=road_robbers;bandits;sandwolf_patrol;legion_patrol|west_europe=road_robbers;bandits;cult_patrol|sahara=sandwolf_patrol;road_robbers|siberia=legion_patrol;legion_armor;frost_patrol;road_robbers|japan=cult_patrol;road_robbers|north_america=road_robbers;bandits|arctic=frost_patrol'
+  roadEncounters: 
   playerAttack: 10
   playerDefense: 3
   fleeChance: 0.5
@@ -600,6 +601,10 @@ MonoBehaviour:
   poisonShotDmg: 250
   poisonShotRounds: 2
   pet: {fileID: 1142506518}
+  allyMove: 3
+  allyRange: 4
+  allyDmgMin: 35
+  allyDmgMax: 50
   sideFrac: 0.24
   viewRect:
     serializedVersion: 2
@@ -931,7 +936,7 @@ MonoBehaviour:
   citySearchDays: 0.5
   searchRegenDays: 10
   citySearchDanger: 0.2
-  cityDangerEncounter: city_bandits|stray_dogs|dog_pack|cockroaches
+  cityDangerEncounter: stray_dogs|dog_pack|cockroaches
   supplyDays: 7
 --- !u!114 &1142506505
 MonoBehaviour:
@@ -1797,6 +1802,34 @@ MonoBehaviour:
     y: 0.0635
     width: 0.1845
     height: 0.0661
+--- !u!114 &1142506532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142506492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6cb75994ebed84db92b3f54f1b9399, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StorySystem
+  storyEnabled: 0
+  travel: {fileID: 0}
+  inventory: {fileID: 0}
+  stats: {fileID: 0}
+  encounters: {fileID: 0}
+  ground: {fileID: 0}
+  crafting: {fileID: 0}
+  boyPos: {x: 53.55, y: 26.75}
+  factionPos: {x: 53.9, y: 27.56}
+  huntPos: {x: 53.7, y: 28.2}
+  housePos: {x: 53.65, y: 27.05}
+  factionId: white_bison
+  ratLair: rat
+  dogLair: dog
+  waitDays: 3
+  arriveKm: 25
 --- !u!1 &1282684220
 GameObject:
   m_ObjectHideFlags: 0
@@ -2084,6 +2117,7 @@ MonoBehaviour:
   worldMax: {x: 30, y: 30}
   mapQuad: {fileID: 1876660667}
   topLat: 90
+  followPlayer: 1
 --- !u!114 &1519820423
 MonoBehaviour:
   m_ObjectHideFlags: 0

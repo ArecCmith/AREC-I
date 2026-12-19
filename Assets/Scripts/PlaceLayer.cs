@@ -38,7 +38,7 @@ public class PlaceLayer : MonoBehaviour
     public float citySearchDays = 0.5f;
     public float searchRegenDays = 10f;
     [Range(0f, 1f)] public float citySearchDanger = 0.2f;
-    public string cityDangerEncounter = "city_bandits";
+    public string cityDangerEncounter = "stray_dogs|dog_pack|cockroaches";
 
     [Header("Fraksiya bazalari")]
     public float supplyDays = 7f;   // egallangan bazaning omboridan necha kunda bir resurs olinadi
@@ -266,7 +266,7 @@ public class PlaceLayer : MonoBehaviour
             var opts = cityDangerEncounter.Split('|');
             string pick = opts[Random.Range(0, opts.Length)].Trim();
             if (encounters.StartEncounterById(pick, null))
-                m += pick.Contains("dog") ? "\nItlar to'dasi hujum qildi!" : "\nQaroqchilar sizni payqab qoldi!";
+                m += pick.Contains("dog") ? "\nItlar to'dasi hujum qildi!" : "\nTarakanlar hujum qildi!";
         }
         travel.SetMessage(m);
         return m;
