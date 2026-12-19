@@ -353,6 +353,7 @@ GameObject:
   - component: {fileID: 1142506527}
   - component: {fileID: 1142506528}
   - component: {fileID: 1142506529}
+  - component: {fileID: 1142506533}
   - component: {fileID: 1142506530}
   - component: {fileID: 1142506531}
   - component: {fileID: 1142506532}
@@ -1158,9 +1159,9 @@ MonoBehaviour:
   huntDays: 0.1
   huntSearchHours: 1
   huntSearchEnergy: 5
-  topOffset: 110
-  bottomOffset: 140
-  columns: 7
+  topOffset: 100
+  bottomOffset: 130
+  columns: 9
   paperTint: {r: 0.88, g: 0.78, b: 0.6, a: 1}
   gridLine: {r: 0.35, g: 0.25, b: 0.15, a: 0.45}
   huntLeft:
@@ -1219,6 +1220,58 @@ MonoBehaviour:
   seedsPerFruit: 3
   seedDays: 0.05
   plantDays: 0.1
+  leftOffset: 0
+  rightOffset: 0
+  sLeftTitle:
+    serializedVersion: 2
+    x: 0.093
+    y: 0.7884
+    width: 0.3906
+    height: 0.0794
+  sTakeAll:
+    serializedVersion: 2
+    x: 0.4918
+    y: 0.7989
+    width: 0.1101
+    height: 0.0595
+  sGrid:
+    serializedVersion: 2
+    x: 0.0811
+    y: 0.1138
+    width: 0.5305
+    height: 0.5992
+  sTitle:
+    serializedVersion: 2
+    x: 0.6793
+    y: 0.791
+    width: 0.1778
+    height: 0.0794
+  sClose:
+    serializedVersion: 2
+    x: 0.8668
+    y: 0.7923
+    width: 0.0417
+    height: 0.0741
+  sRight:
+    serializedVersion: 2
+    x: 0.6689
+    y: 0.2222
+    width: 0.2515
+    height: 0.6601
+  sButtons:
+    serializedVersion: 2
+    x: 0.6622
+    y: 0.0992
+    width: 0.2664
+    height: 0.082
+  buttonWidth: 0.23
+  enemyColumns: 6
+  sFrame:
+    serializedVersion: 2
+    x: 0.0357
+    y: 0.0397
+    width: 0.9278
+    height: 0.922
 --- !u!114 &1142506512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1541,38 +1594,82 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fcf2c553d2db9f0439cc530a3e977a40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutWindow
-  inventory: {fileID: 1142506497}
-  paperTint: {r: 0.88, g: 0.78, b: 0.6, a: 1}
-  leftArea:
+  inventory: {fileID: 0}
+  pets: {fileID: 0}
+  ldFrame:
     serializedVersion: 2
-    x: 0.078
-    y: 0.286
-    width: 0.327
-    height: 0.594
-  midArea:
+    x: 0.0379
+    y: 0.041
+    width: 0.9241
+    height: 0.918
+  ldPetHead:
     serializedVersion: 2
-    x: 0.469
-    y: 0.303
-    width: 0.062
-    height: 0.556
-  rightArea:
+    x: 0.0818
+    y: 0.8122
+    width: 0.0677
+    height: 0.0608
+  ldPetArea:
     serializedVersion: 2
-    x: 0.596
-    y: 0.286
-    width: 0.323
-    height: 0.594
-  catArea:
+    x: 0.0818
+    y: 0.2275
+    width: 0.0677
+    height: 0.5794
+  ldAvailHead:
     serializedVersion: 2
-    x: 0.078
-    y: 0.115
-    width: 0.329
-    height: 0.106
-  startArea:
+    x: 0.2083
+    y: 0.8095
+    width: 0.3958
+    height: 0.0635
+  ldAvailArea:
     serializedVersion: 2
-    x: 0.592
-    y: 0.115
-    width: 0.33
-    height: 0.106
+    x: 0.2068
+    y: 0.2275
+    width: 0.3988
+    height: 0.5741
+  ldChosenHead:
+    serializedVersion: 2
+    x: 0.6749
+    y: 0.8095
+    width: 0.2396
+    height: 0.0635
+  ldChosenArea:
+    serializedVersion: 2
+    x: 0.6734
+    y: 0.2275
+    width: 0.2426
+    height: 0.5741
+  ldCats:
+  - serializedVersion: 2
+    x: 0.2091
+    y: 0.1111
+    width: 0.1101
+    height: 0.0582
+  - serializedVersion: 2
+    x: 0.3504
+    y: 0.1111
+    width: 0.1101
+    height: 0.0582
+  - serializedVersion: 2
+    x: 0.4933
+    y: 0.1111
+    width: 0.1109
+    height: 0.0582
+  ldStart:
+    serializedVersion: 2
+    x: 0.6674
+    y: 0.1111
+    width: 0.2522
+    height: 0.0582
+  windowSize: 0.94
+  spacing: 8
+  availCols: 2
+  availRows: 3
+  petRows: 3
+  fillScreen: 1
+  picSize: 0.8
+  ammoSize: 0.5
+  cardBorder: 0.2
+  cardCorner: 0.16
 --- !u!114 &1142506528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1675,7 +1772,7 @@ MonoBehaviour:
   progression: {fileID: 0}
   travel: {fileID: 0}
   stats: {fileID: 0}
-  firstLevel: 1
+  firstLevel: 26
   goldEvery: 5
   offerCount: 5
   disabledEffects:
@@ -1830,6 +1927,94 @@ MonoBehaviour:
   dogLair: dog
   waitDays: 3
   arriveKm: 25
+--- !u!114 &1142506533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142506492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcf2c553d2db9f0439cc530a3e977a40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LoadoutWindow
+  inventory: {fileID: 0}
+  pets: {fileID: 0}
+  ldFrame:
+    serializedVersion: 2
+    x: 0.0379
+    y: 0.041
+    width: 0.9241
+    height: 0.918
+  ldPetHead:
+    serializedVersion: 2
+    x: 0.0818
+    y: 0.8122
+    width: 0.0677
+    height: 0.0608
+  ldPetArea:
+    serializedVersion: 2
+    x: 0.0818
+    y: 0.2275
+    width: 0.0677
+    height: 0.5794
+  ldAvailHead:
+    serializedVersion: 2
+    x: 0.2083
+    y: 0.8095
+    width: 0.3958
+    height: 0.0635
+  ldAvailArea:
+    serializedVersion: 2
+    x: 0.2068
+    y: 0.2275
+    width: 0.3988
+    height: 0.5741
+  ldChosenHead:
+    serializedVersion: 2
+    x: 0.6749
+    y: 0.8095
+    width: 0.2396
+    height: 0.0635
+  ldChosenArea:
+    serializedVersion: 2
+    x: 0.6734
+    y: 0.2275
+    width: 0.2426
+    height: 0.5741
+  ldCats:
+  - serializedVersion: 2
+    x: 0.2091
+    y: 0.1111
+    width: 0.1101
+    height: 0.0582
+  - serializedVersion: 2
+    x: 0.3504
+    y: 0.1111
+    width: 0.1101
+    height: 0.0582
+  - serializedVersion: 2
+    x: 0.4933
+    y: 0.1111
+    width: 0.1109
+    height: 0.0582
+  ldStart:
+    serializedVersion: 2
+    x: 0.6674
+    y: 0.1111
+    width: 0.2522
+    height: 0.0582
+  windowSize: 0.94
+  spacing: 8
+  availCols: 3
+  availRows: 3
+  petRows: 3
+  fillScreen: 1
+  picSize: 0.8
+  ammoSize: 0.5
+  cardBorder: 0.2
+  cardCorner: 0.16
 --- !u!1 &1282684220
 GameObject:
   m_ObjectHideFlags: 0

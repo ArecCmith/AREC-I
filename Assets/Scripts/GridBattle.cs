@@ -523,9 +523,11 @@ public class GridBattle : MonoBehaviour
     }
 
     // qurol turi (class=auto / pistol / sniper) bo'yicha qobiliyat bonuslari
-    static void ApplyWeaponBonus(ItemDef w, ref float mn, ref float mx, ref int rng)
+    void ApplyWeaponBonus(ItemDef w, ref float mn, ref float mx, ref int rng)
     {
-        if (w == null || string.IsNullOrEmpty(w.tags)) return;
+        if (w == null) return;
+        if (Inv != null && Inventory.MaxDur(w) > 0 && Inv.CurrentDur(w.id) == 0) { mn *= 0.5f; mx *= 0.5f; }   // buzilgan qurol
+        if (string.IsNullOrEmpty(w.tags)) return;
         string cls = null;
         foreach (var t in w.tags.Split(';'))
         {

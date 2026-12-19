@@ -834,12 +834,11 @@ public class Inventory : MonoBehaviour
     {
         var l = DurList(id);
         if (l == null || l.Count == 0) return null;
-        l[0] -= amount;
+        if (l[0] <= 0) return null;                  // allaqachon buzilgan
+        l[0] = Mathf.Max(0, l[0] - amount);
         if (l[0] > 0) return null;
-        l.RemoveAt(0);
         var d = ItemDatabase.Get(id);
-        Remove(id, 1);
-        return (d != null ? d.name : id) + " yaroqsiz bo'ldi";
+        return (d != null ? d.name : id) + " buzildi: kuchi 50% ga tushdi";   // qurol qoladi, ta'mirlanmaydi
     }
     public string WearString()
     {

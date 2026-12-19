@@ -728,6 +728,7 @@ Icons/trophy/trophy_white_fox_boss
 Icons/trophy/trophy_white_wolf_boss
 Icons/trophy/trophy_yellow_scorpion_boss
 Icons/trophy/trophy_yellowjacket_queen
+Icons/ui/a round crosshair target sight
 Icons/ui/ui_amount_window
 Icons/ui/ui_bar_bottom
 Icons/ui/ui_bar_fill
@@ -757,6 +758,7 @@ Icons/ui/ui_death_window
 Icons/ui/ui_faction_window
 Icons/ui/ui_fish_window
 Icons/ui/ui_frame_dark
+Icons/ui/ui_icon_ap
 Icons/ui/ui_icon_arrow
 Icons/ui/ui_icon_clock
 Icons/ui/ui_icon_close
@@ -770,10 +772,12 @@ Icons/ui/ui_icon_health
 Icons/ui/ui_icon_house
 Icons/ui/ui_icon_inventory
 Icons/ui/ui_icon_lock
+Icons/ui/ui_icon_melee
 Icons/ui/ui_icon_menu
 Icons/ui/ui_icon_pet
 Icons/ui/ui_icon_profile
 Icons/ui/ui_icon_radiation
+Icons/ui/ui_icon_range
 Icons/ui/ui_icon_rest
 Icons/ui/ui_icon_search
 Icons/ui/ui_icon_shield
@@ -785,6 +789,7 @@ Icons/ui/ui_icon_water
 Icons/ui/ui_icon_waypoint
 Icons/ui/ui_icon_workshop
 Icons/ui/ui_inventory_window
+Icons/ui/ui_loadout_window
 Icons/ui/ui_medal_window
 Icons/ui/ui_panel_bg
 Icons/ui/ui_parchment
@@ -792,8 +797,10 @@ Icons/ui/ui_pet_window
 Icons/ui/ui_plaque
 Icons/ui/ui_rad_frame
 Icons/ui/ui_round_frame
+Icons/ui/ui_search_window
 Icons/ui/ui_slot
 Icons/ui/ui_topbar
+Icons/ui/ui_weapon_card
 Icons/ui/ui_wood_window
 Icons/xarita/death_bag
 Icons/xarita/death_token
