@@ -59,6 +59,8 @@ public class TravelController : MonoBehaviour
 
     Transform marker;
     LineRenderer line;
+    Transform goalRing, goalArrow;   // bosilgan joy: yashil doira va tepadan ko'rsatuvchi belgi
+    float[] cumKm;                   // yo'l bo'ylab to'plangan km (to'g'ri chiziqda yurish uchun)
     Vector2 downPos;
     float downTime;
     bool wasMulti;
@@ -503,6 +505,71 @@ public class TravelController : MonoBehaviour
         line.startColor = new Color(1f, 0.9f, 0.3f, 0.95f);
         line.endColor = new Color(1f, 0.9f, 0.3f, 0.95f);
         if (markerMaterial != null) line.sharedMaterial = markerMaterial;
+
+        goalRing = MakeGoalSprite("GoalRing", MakeRingSprite(), 9);
+        goalArrow = MakeGoalSprite("GoalArrow", MakeArrowSprite(), 12);
+    }
+
+    Transform MakeGoalSprite(string name, Sprite sp, int order)
+    {
+        var go = new GameObject(name);
+        var r = go.AddComponent<SpriteRenderer>();
+        r.sprite = sp;
+        r.sortingOrder = order;
+        if (markerMaterial != null) r.sharedMaterial = markerMaterial;
+        go.SetActive(false);
+        return go.transform;
+    }
+
+    static Sprite MakeRingSprite()
+    {
+        int s = 64;
+        var tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Bilinear;
+        var px = new Color32[s * s];
+        float c = (s - 1) * 0.5f;
+        for (int y = 0; y < s; y++)
+            for (int x = 0; x < s; x++)
+            {
+                float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c)) / (s * 0.5f);
+                float a = Mathf.Clamp01((1f - d) * 12f);
+                Color32 col = d > 0.78f ? new Color32(40, 120, 40, 255) : new Color32(90, 220, 90, 150);
+                col.a = (byte)Mathf.RoundToInt(a * col.a);
+                px[y * s + x] = col;
+            }
+        tex.SetPixels32(px);
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), s);
+    }
+
+    // pastga qaragan uchburchak; pivot uchida, ya'ni doira markaziga tegib turadi
+    static Sprite MakeArrowSprite()
+    {
+        int w = 48, h = 64;
+        var tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Bilinear;
+        var px = new Color32[w * h];
+        float cx = (w - 1) * 0.5f;
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                float half = (y / (float)(h - 1)) * (w * 0.5f);      // pastda 0, tepada keng
+                float edge = half - Mathf.Abs(x - cx);
+                float a = Mathf.Clamp01(edge * 0.8f);
+                bool rim = edge < 4f || y > h - 5;
+                Color32 col = rim ? new Color32(20, 70, 20, 255) : new Color32(110, 235, 90, 255);
+                col.a = (byte)Mathf.RoundToInt(a * 255f);
+                px[y * w + x] = col;
+            }
+        tex.SetPixels32(px);
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0f), h);
+    }
+
+    void ShowGoal(bool on)
+    {
+        if (goalRing != null) goalRing.gameObject.SetActive(on);
+        if (goalArrow != null) goalArrow.gameObject.SetActive(on);
     }
 
     static Sprite MakeCircleSprite()
@@ -528,15 +595,14 @@ public class TravelController : MonoBehaviour
         return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), s);
     }
 
+    // chiziq chizilmaydi: faqat bosilgan joyda belgi
     void DrawPath()
     {
-        line.positionCount = path.Count;
-        for (int i = 0; i < path.Count; i++)
-        {
-            Vector3 p = i == 0 ? startPos : i == path.Count - 1 ? goalPos : CellToWorld(path[i]);
-            p.z = -0.9f;
-            line.SetPosition(i, p);
-        }
+        line.positionCount = 0;
+        cumKm = new float[path.Count];
+        for (int i = 1; i < path.Count; i++) cumKm[i] = cumKm[i - 1] + EdgeKm(path[i - 1], path[i]);
+        goalRing.position = new Vector3(goalPos.x, goalPos.y, -0.95f);
+        ShowGoal(true);
     }
 
     void ClearPreview()
@@ -544,6 +610,7 @@ public class TravelController : MonoBehaviour
         pendingGoal = -1;
         path = null;
         line.positionCount = 0;
+        ShowGoal(false);
     }
 
     // ---------- Boshqaruv ----------
@@ -555,6 +622,13 @@ public class TravelController : MonoBehaviour
         float size = cam.orthographicSize;
         marker.localScale = Vector3.one * size * 0.05f;
         line.widthMultiplier = size * 0.012f;
+        if (goalRing != null && goalRing.gameObject.activeSelf)
+        {
+            goalRing.localScale = Vector3.one * size * 0.045f;
+            goalArrow.localScale = Vector3.one * size * 0.05f;
+            float bob = (0.5f + 0.5f * Mathf.Sin(Time.time * 6f)) * size * 0.02f;
+            goalArrow.position = goalRing.position + new Vector3(0f, size * 0.012f + bob, -0.02f);
+        }
         if (!moving && markerOverride.HasValue) marker.position = markerOverride.Value;
 
         if (moving)
@@ -576,7 +650,11 @@ public class TravelController : MonoBehaviour
             bool isTap = !wasMulti
                          && ((Vector2)Input.mousePosition - downPos).magnitude < tapMaxMove
                          && Time.time - downTime < tapMaxTime;
-            if (isTap && !locked && !UiBlocker.IsOver(Input.mousePosition)) OnTap(Input.mousePosition);
+            if (isTap && !locked && !UiBlocker.IsOver(Input.mousePosition))
+            {
+                if (StorySystem.TravelLocked) Toast.Show("Hozir Sasha bilan birgasiz");
+                else OnTap(Input.mousePosition);
+            }
         }
     }
 
@@ -660,8 +738,13 @@ public class TravelController : MonoBehaviour
             }
         }
         float realMin = d * 1440f / Mathf.Max(0.01f, gameMinutesPerSecond) / 60f;
-        msg = string.Format("Yo'l: {0:0} km, {1:0} soat (taxminan {2:0} real daqiqa).", km, d * 24f, realMin) + driveNote +
-      "\nYo'lga chiqish uchun shu joyga yana bosing";
+        msg = string.Format("Yo'l: {0:0} km, {1:0} soat (taxminan {2:0} real daqiqa).", km, d * 24f, realMin) + driveNote;
+        // bir bosishda yo'lga chiqiladi
+        markerOverride = null;
+        moving = true;
+        stepIndex = 0;
+        progress = 0f;
+        tickAcc = 0f;
     }
 
     void FlushTime()
@@ -695,13 +778,15 @@ public class TravelController : MonoBehaviour
         bool isTap = ((Vector2)Input.mousePosition - downPos).magnitude < tapMaxMove && Time.time - downTime < tapMaxTime;
         if (!isTap || UiBlocker.IsOver(Input.mousePosition)) return;
         Vector3 w = cam.ScreenToWorldPoint(Input.mousePosition);
-        if (((Vector2)(w - marker.position)).magnitude > cam.orthographicSize * 0.08f) return;
+        bool onPlayer = ((Vector2)(w - marker.position)).magnitude <= cam.orthographicSize * 0.08f;
+        if (!onPlayer && (locked || StorySystem.TravelLocked)) return;
 
         FlushTime();
         moving = false;
         ClearPreview();
         markerOverride = marker.position;
         msg = "To'xtadingiz";
+        if (!onPlayer) OnTap(Input.mousePosition);   // boshqa joy bosildi: yangi manzil tomon
     }
 
     // Real vaqtda yurish: 1 real soniya = gameMinutesPerSecond o'yin daqiqasi
@@ -752,9 +837,10 @@ public class TravelController : MonoBehaviour
 
         if (stepIndex >= path.Count - 1) { Arrive(); return; }
 
-        Vector3 pa = stepIndex == 0 ? startPos : CellToWorld(path[stepIndex]);
-        Vector3 pb = stepIndex + 1 == path.Count - 1 ? goalPos : CellToWorld(path[stepIndex + 1]);
-        marker.position = Vector3.Lerp(pa, pb, progress);
+        // belgi tomon to'g'ri chiziq bo'ylab (kataklar zinapoyasisiz)
+        float total = cumKm[cumKm.Length - 1];
+        float done = cumKm[stepIndex] + (cumKm[stepIndex + 1] - cumKm[stepIndex]) * progress;
+        marker.position = Vector3.Lerp(startPos, goalPos, total > 0f ? done / total : 1f);
 
         // kamerani endi MapCameraController ushlab turadi (yurganda o'yinchi doim markazda)
     }

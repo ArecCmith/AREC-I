@@ -103,3 +103,4 @@ dog_lair,Itlar ini,dog_boss*1;dog_mutant*2;dog*4,15,15,1,0,0,0,0,0,,0,dogs
 cockroaches,Tarakanlar,cockroach*6,7,7,0,2,2,0,0,0,,0,cockroaches
 cockroach_mutants,Mutant tarakanlar,cockroach_mutant*3,7,7,0,1,1,0,0,0,,1,cockroaches
 cockroach_lair,Tarakanlar ini,cockroach_boss*1;cockroach_mutant*3;cockroach*6,13,13,1,0,0,0,0,0,,0,cockroaches
+story_boars,Yovvoyi to'ng'izlar (hikoya),boar*3,9,9,0,0,0,0,0,0,,0

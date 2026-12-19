@@ -51,6 +51,8 @@ public class BossLairSystem : MonoBehaviour
     bool hasSafe;
 
     public IReadOnlyList<Lair> Lairs { get { return lairs; } }
+    public System.Action<string, bool> BattleEnded;   // (in id, g'alaba) — hikoya kuzatadi
+    public Lair Find(string id) { foreach (var l in lairs) if (l.id == id) return l; return null; }
 
     void Awake()
     {
@@ -254,6 +256,7 @@ public class BossLairSystem : MonoBehaviour
         var l = battleLair;
         battleLair = null;
         if (l == null) return;
+        if (BattleEnded != null) BattleEnded(l.id, win);
         if (!win)
         {
             if (stats == null || !stats.IsDead) PushBack(l);

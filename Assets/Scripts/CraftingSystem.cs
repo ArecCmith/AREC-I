@@ -68,6 +68,14 @@ public class CraftingSystem : MonoBehaviour
 
     public void Close() { open = false; }
 
+    // hikoya: ustaxonada kerakli retseptni ochib ko'rsatish
+    public void OpenRecipe(string id)
+    {
+        if (popup == null || RecipeDatabase.Get(id) == null) return;
+        if (!open) Toggle();
+        OpenPopup(id);
+    }
+
     void Start()
     {
         RecipeDatabase.Load();
@@ -91,11 +99,8 @@ public class CraftingSystem : MonoBehaviour
         return travel == null || travel.locked || travel.IsMoving || (stats != null && stats.IsDead);
     }
 
-    bool IsUnlocked(RecipeDef r)
-    {
-        if (!string.IsNullOrEmpty(r.unlock)) return unlocked.Contains(r.id);
-        return Level >= r.unlockLevel;
-    }
+    // ustaxona doim ochiq: daraja va chizma talab qilinmaydi
+    bool IsUnlocked(RecipeDef r) { return true; }
 
     string LockReason(RecipeDef r)
     {

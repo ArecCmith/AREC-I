@@ -23,6 +23,7 @@ public class FactionMapView : MonoBehaviour
     public float nearKm = 120f;          // (endi ishlatilmaydi)
     public float enterKm = 15f;          // o'yinchi belgidan shuncha km ichida bo'lsa fraksiya hududida
     public static FactionMapView Instance { get; private set; }
+    public static readonly HashSet<string> Burned = new HashSet<string>();   // yonib ketgan fraksiyalar
 
     [Header("Ko'rinish")]
     public float emblemMinPx = 28f;      // uzoqlashganda belgi radiusi kamida shuncha piksel
@@ -40,6 +41,7 @@ public class FactionMapView : MonoBehaviour
         public Text text;
         public Vector3 pos;      // bir marta hisoblanadi
         public float r;          // ekrandagi radius (uzoqda kattalashadi)
+        public bool burned;
     }
 
     readonly List<View> views = new List<View>();
@@ -202,7 +204,8 @@ public class FactionMapView : MonoBehaviour
 
         foreach (var v in views)
         {
-            // joy o'zgarmaydi, faqat uzoqlashganda belgi ko'rinadigan kattalikda qoladi
+            if (!v.burned && Burned.Contains(v.f.id)) BurnView(v);
+            // joy o'zgarmaydi
             v.r = Mathf.Max(emblemKm * upk, emblemMinPx * px);
             if (v.sr.sprite != null)
             {
@@ -227,6 +230,38 @@ public class FactionMapView : MonoBehaviour
         return window != null && window.IsOpen;
     }
 
+    void BurnView(View v)
+    {
+        v.burned = true;
+        var sp = IconDatabase.Load("Icons/faction_" + v.f.id + "_burned");
+        if (sp != null)
+        {
+            v.sr.sprite = sp;
+            if (v.sr.sharedMaterial != null) v.sr.sharedMaterial.mainTexture = sp.texture;
+        }
+        else v.sr.color = new Color(0.35f, 0.3f, 0.28f, 1f);
+        v.text.text = v.f.name + " (kul)";
+    }
+
+    // o'yinchi shu fraksiyaga km dan yaqinmi
+    public bool Near(string id, float km)
+    {
+        if (travel == null) return false;
+        Vector2 mp = travel.MarkerPos;
+        foreach (var v in views) if (v.f.id == id) return ((Vector2)v.pos - mp).magnitude <= km * upk;
+        return false;
+    }
+
+    // o'yinchi yonib ketgan fraksiya ustidami
+    public bool InBurnedZone()
+    {
+        if (travel == null) return false;
+        Vector2 mp = travel.MarkerPos;
+        float lim = enterKm * upk;
+        foreach (var v in views) if (v.burned && ((Vector2)v.pos - mp).magnitude <= lim) return true;
+        return false;
+    }
+
     // o'yinchi turgan fraksiya (bo'lmasa null)
     public TownFaction FactionHere()
     {
@@ -234,7 +269,7 @@ public class FactionMapView : MonoBehaviour
         Vector2 mp = travel.MarkerPos;
         float lim = enterKm * upk;
         foreach (var v in views)
-            if (((Vector2)v.pos - mp).magnitude <= lim) return v.f;
+            if (!v.burned && ((Vector2)v.pos - mp).magnitude <= lim) return v.f;
         return null;
     }
 

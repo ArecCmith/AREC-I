@@ -47,6 +47,7 @@ public class SaveData
     public string wear = "";
     public string milbase = "";
     public string bossLairs = "";
+    public string story = "";
     public string levelMedals = "";
 }
 
@@ -143,6 +144,7 @@ public class SaveSystem : MonoBehaviour
         if (crafting != null) d.recipes = crafting.SaveString();
         if (MilitaryBaseSystem.Instance != null) d.milbase = MilitaryBaseSystem.Instance.SaveString();
         if (BossLairSystem.Instance != null) d.bossLairs = BossLairSystem.Instance.SaveString();
+        if (StorySystem.Instance != null) d.story = StorySystem.Instance.SaveString();
         if (groundSystem != null) d.ground = groundSystem.SaveString();
         if (groundSystem != null) d.fires = groundSystem.FireString();
         if (groundSystem != null) d.corpses = groundSystem.CorpseString();
@@ -217,6 +219,7 @@ public class SaveSystem : MonoBehaviour
         if (crafting != null) crafting.LoadSave(d.recipes);
         if (MilitaryBaseSystem.Instance != null) MilitaryBaseSystem.Instance.LoadSave(d.milbase);
         if (BossLairSystem.Instance != null) BossLairSystem.Instance.LoadSave(d.bossLairs);
+        if (StorySystem.Instance != null) StorySystem.Instance.LoadSave(d.story);
         if (groundSystem != null) groundSystem.LoadSave(d.ground);
         if (groundSystem != null) groundSystem.LoadFire(d.fires);
         if (groundSystem != null) groundSystem.LoadCorpses(d.corpses);

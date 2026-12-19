@@ -166,6 +166,11 @@ public class GroundSystem : MonoBehaviour
 
     public void Toggle()
     {
+        if (!open && FactionMapView.Instance != null && FactionMapView.Instance.InBurnedZone())
+        {
+            Toast.Show("Bu yer kulga aylangan. Bu yerda hech narsa qilib bo'lmaydi");
+            return;
+        }
         open = !open;
         lastSig = null;
         note = "";

@@ -162,7 +162,15 @@ public class GridBattle : MonoBehaviour
         public float hp;
         public Transform tr, hpBg, hpFill;
         public bool moved, attacked;
+        public bool ally;          // hikoyadagi Sasha: kompyuter boshqaradi, yengilmaydi
     }
+
+    // --- hikoya ittifoqchisi (Sasha) ---
+    public static bool AllyActive;
+    public static string AllyName = "Sasha";
+    public static string AllyIcon = "story_sasha_token";
+    public int allyMove = 3, allyRange = 4;
+    public float allyDmgMin = 35f, allyDmgMax = 50f;
     readonly List<BPet> pets = new List<BPet>();
     BPet cur;                  // hozir navbatdagi hayvoncha
     bool petPhase;
@@ -179,7 +187,7 @@ public class GridBattle : MonoBehaviour
     BPet NextPet(BPet after)
     {
         int start = after == null ? 0 : pets.IndexOf(after) + 1;
-        for (int i = start; i < pets.Count; i++) if (pets[i].hp > 0f) return pets[i];
+        for (int i = start; i < pets.Count; i++) if (pets[i].hp > 0f && !pets[i].ally) return pets[i];
         return null;
     }
 
@@ -189,7 +197,7 @@ public class GridBattle : MonoBehaviour
         int bd = int.MaxValue;
         foreach (var b in pets)
         {
-            if (b.hp <= 0f) continue;
+            if (b.hp <= 0f || b.ally) continue;   // raqiblar Sashaga hujum qilmaydi
             int d = Cheb(x, y, b.x, b.y);
             if (d < bd) { bd = d; best = b; }
         }
@@ -305,7 +313,7 @@ public class GridBattle : MonoBehaviour
         units.Clear();
         RestoreCamera();
         UiBlocker.Clear("battle_panel");
-        if (pet != null) foreach (var b in pets) pet.EndBattle(b.p, b.hp);
+        if (pet != null) foreach (var b in pets) if (!b.ally) pet.EndBattle(b.p, b.hp);
         pets.Clear();
         cur = null;
         petPhase = false;
@@ -873,7 +881,7 @@ public class GridBattle : MonoBehaviour
         {
             foreach (var bp in pets)
             {
-                if (bp.hp <= 0f || Cheb(bp.x, bp.y, u.x, u.y) > 1) continue;
+                if (bp.ally || bp.hp <= 0f || Cheb(bp.x, bp.y, u.x, u.y) > 1) continue;
                 float pd = Random.Range(mn, mx);
                 bp.hp -= pd;
                 UpdatePetBar(bp);
@@ -1075,10 +1083,10 @@ public class GridBattle : MonoBehaviour
 
         foreach (var b in pets)
         {
-            var sp = pet != null ? pet.Portrait(b.p) : null;
+            var sp = b.ally ? IconDatabase.Load("Icons/" + AllyIcon) : (pet != null ? pet.Portrait(b.p) : null);
             if (sp != null)
             {
-                var holder = new GameObject("Pet_" + b.p.def.type);
+                var holder = new GameObject(b.ally ? "Ally" : "Pet_" + b.p.def.type);
                 holder.transform.SetParent(root.transform, false);
                 holder.transform.position = CellPos(b.x, b.y);
                 var img = new GameObject("img");
@@ -1091,7 +1099,9 @@ public class GridBattle : MonoBehaviour
                 img.transform.localScale = Vector3.one * (0.95f * cellSize / Mathf.Max(sb.x, sb.y, 1e-4f));
                 b.tr = holder.transform;
             }
+            else if (b.ally) b.tr = MakeToken("Ally", CellPos(b.x, b.y), new Color(0.4f, 0.75f, 0.4f), new Color(0.2f, 0.35f, 0.2f), 1f);
             else b.tr = MakeToken("Pet", CellPos(b.x, b.y), new Color(0.85f, 0.65f, 0.3f), new Color(0.45f, 0.3f, 0.15f), 0.9f);
+            if (b.ally) continue;   // Sashaning jon chizig'i yo'q
             Vector3 bp = CellPos(b.x, b.y) + new Vector3(0f, 0.46f * cellSize, 0f);
             var pbg = MakeSprite("hpBg", squareSprite, new Color(0f, 0f, 0f, 0.8f), bp, 1f, 26, b.tr);
             pbg.transform.localScale = new Vector3(0.8f * cellSize, 0.11f * cellSize, 1f);
@@ -1337,9 +1347,84 @@ public class GridBattle : MonoBehaviour
     [Header("Raqiblar aqli")]
     [Range(0f, 1f)] public float fleeHp = 0.35f;   // qochuvchining sog'lig'i shundan kam bo'lsa qochadi
 
+    // Sasha: eng yaqin raqibga yaqinlashib avtomatdan otadi
+    IEnumerator AllyTurn()
+    {
+        BPet a = null;
+        foreach (var b in pets) if (b.ally && b.hp > 0f) { a = b; break; }
+        if (a == null) yield break;
+        BUnit target = null;
+        int bd = int.MaxValue;
+        foreach (var u in units)
+        {
+            if (u.hp <= 0f || u.escaped) continue;
+            int d = Cheb(a.x, a.y, u.x, u.y);
+            if (d < bd) { bd = d; target = u; }
+        }
+        if (target == null) yield break;
+        if (!AllyCanShoot(a, target))
+        {
+            int[] prev;
+            var reach = Bfs(a.x, a.y, true, out prev);
+            int best = -1, bestScore = int.MaxValue;
+            for (int c = 0; c < W * H; c++)
+            {
+                if (reach[c] <= 0 || reach[c] > allyMove) continue;
+                int cx = c % W, cy = c / W;
+                if ((cx == exitX && cy == exitY) || (cx == plX && cy == plY) || UnitAt(cx, cy) != null || PetAt(cx, cy) != null) continue;
+                int d = Cheb(cx, cy, target.x, target.y);
+                bool shot = d <= allyRange && (d <= 1 || LineOfSight(cx, cy, target.x, target.y));
+                int score = (shot ? 0 : 1000) + d * 10 + reach[c];
+                if (score < bestScore) { bestScore = score; best = c; }
+            }
+            if (best >= 0)
+            {
+                var path = new List<int>();
+                int start = a.y * W + a.x;
+                for (int k = best; k != start && k >= 0; k = prev[k]) path.Add(k);
+                path.Reverse();
+                foreach (int c in path)
+                {
+                    a.x = c % W;
+                    a.y = c / W;
+                    yield return MoveTo(a.tr, CellPos(a.x, a.y));
+                }
+            }
+        }
+        if (!AllyCanShoot(a, target)) yield break;
+        yield return Lunge(a.tr, target.tr.position);
+        float raw = Random.Range(allyDmgMin, allyDmgMax);
+        if (target.def.armored) raw *= armorFactor;
+        float dmg = target.def.antiArmorOnly ? 0f : Mathf.Max(1f, raw - target.def.defense);
+        HitUnit(target, dmg);
+        msg = string.Format("{0}: {1} ga {2:0} zarar", AllyName, target.def.name, dmg);
+        if (target.hp <= 0f)
+        {
+            target.hp = 0f;
+            if (target.tr != null) target.tr.gameObject.SetActive(false);
+            pendingKills.Add(target.def);
+            msg += ". O'ldi";
+        }
+        yield return new WaitForSeconds(0.35f);
+    }
+
+    bool AllyCanShoot(BPet a, BUnit t)
+    {
+        if (t == null || t.hp <= 0f) return false;
+        int d = Cheb(a.x, a.y, t.x, t.y);
+        if (d > allyRange) return false;
+        if (t.def.flying) return true;
+        return d <= 1 || LineOfSight(a.x, a.y, t.x, t.y);
+    }
+
     IEnumerator EnemyTurn()
     {
         busy = true;
+        if (AllyActive)
+        {
+            yield return AllyTurn();
+            if (AliveCount() == 0) { busy = false; Victory(); yield break; }
+        }
         msg = "Dushmanlar navbati...";
         float totalDamage = 0f;
         int[] dummy;
@@ -1761,8 +1846,16 @@ public class GridBattle : MonoBehaviour
         pets.Clear();
         cur = null;
         petPhase = false;
-        if (pet == null) return;
         int[,] offs = { { 1, 0 }, { -1, 0 }, { 1, 1 }, { -1, 1 }, { 0, 1 }, { 2, 0 }, { -2, 0 }, { 2, 1 }, { -2, 1 }, { 0, 2 } };
+        if (AllyActive)   // Sasha o'yinchining yonida turadi
+            for (int a = 0; a < offs.GetLength(0); a++)
+            {
+                int x = plX + offs[a, 0], y = plY + offs[a, 1];
+                if (!In(x, y) || blocked[y * W + x] || UnitAt(x, y) != null || PetAt(x, y) != null || (x == exitX && y == exitY)) continue;
+                pets.Add(new BPet { ally = true, x = x, y = y, hp = 1f });
+                break;
+            }
+        if (pet == null) return;
         int k = 0;
         foreach (var p in pet.BattlePets())
         {
