@@ -1,0 +1,10 @@
+# baliq ovida tutiladigan narsalar: weight = nisbiy ehtimol (jami 100 bo'lishi shart emas)
+item,weight
+fish,80
+bone,4
+rag,4
+rope,3
+scrap_metal,3
+rubber,3
+tire,1.5
+wire_coil,1.5

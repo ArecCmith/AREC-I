@@ -3,6 +3,10 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
+// Inventar oynasi (ui_inventory_window rasmi):
+// chapda toifalar, "Hammasini tashlash", yuk; katta katak oyna; sahifalash.
+// O'ngda tanlangan narsa: nomi, ma'lumot, amallar, oddiy retseptlar (olovda), ta'mir;
+// pastda "Qadash" va "Tashlash". Ikkalasi ham miqdor oynasini (ui_amount_window) ochadi.
 public class InventoryPanel : MonoBehaviour
 {
     public Inventory inventory;
@@ -16,10 +20,43 @@ public class InventoryPanel : MonoBehaviour
     [Header("Oyna ko'rinishi")]
     public float topOffset = 110f;
     public float bottomOffset = 140f;
+    public float leftOffset = 0f;     // chap chetdan ichkariga
+    public float rightOffset = 0f;    // o'ng chetdan ichkariga
     public int columns = 7;
     public int rows = 3;
-    public Color paperTint = new Color(0.88f, 0.78f, 0.6f, 1f);
     public Color gridLine = new Color(0.35f, 0.25f, 0.15f, 0.45f);
+    public int maxRecipeRows = 2;
+
+    [Header("Uyalar (ui_inventory_window rasmiga nisbatan, 0..1)")]
+    public Rect[] tabAreas =
+    {
+        new Rect(0.0952f, 0.7923f, 0.0402f, 0.0714f),
+        new Rect(0.1548f, 0.7923f, 0.0402f, 0.0714f),
+        new Rect(0.2150f, 0.7923f, 0.0402f, 0.0714f),
+        new Rect(0.2753f, 0.7923f, 0.0402f, 0.0714f),
+        new Rect(0.3356f, 0.7923f, 0.0402f, 0.0714f),
+    };
+    public Rect dropAllArea = new Rect(0.3951f, 0.7817f, 0.1280f, 0.0847f);
+    public Rect weightArea = new Rect(0.5372f, 0.8003f, 0.0647f, 0.0489f);
+    public Rect gridArea = new Rect(0.0818f, 0.2421f, 0.5275f, 0.4696f);
+    public Rect prevArea = new Rect(0.2470f, 0.1190f, 0.0335f, 0.0582f);
+    public Rect pageArea = new Rect(0.2999f, 0.1230f, 0.0923f, 0.0503f);
+    public Rect nextArea = new Rect(0.4107f, 0.1177f, 0.0335f, 0.0595f);
+    public Rect titleArea = new Rect(0.6734f, 0.7751f, 0.1897f, 0.0992f);
+    public Rect closeArea = new Rect(0.8690f, 0.7963f, 0.0357f, 0.0635f);
+    public Rect infoArea = new Rect(0.6771f, 0.6296f, 0.2381f, 0.1376f);
+    public Rect lowerArea = new Rect(0.6734f, 0.2275f, 0.2433f, 0.3915f);
+    public Rect equipArea = new Rect(0.6734f, 0.2275f, 0.2433f, 0.5397f);
+    public Rect pinArea = new Rect(0.6607f, 0.1005f, 0.1265f, 0.0794f);
+    public Rect dropArea = new Rect(0.8021f, 0.1005f, 0.1265f, 0.0794f);
+
+    [Header("Miqdor oynasi (ui_amount_window rasmiga nisbatan, 0..1)")]
+    public Rect amTitleArea = new Rect(0.3317f, 0.8153f, 0.3366f, 0.0881f);
+    public Rect amCloseArea = new Rect(0.8572f, 0.7401f, 0.0447f, 0.0795f);
+    public Rect amPaperArea = new Rect(0.1065f, 0.3565f, 0.7869f, 0.3409f);
+    public float[] amStepX = { 0.0994f, 0.2358f, 0.3722f, 0.5078f, 0.6442f, 0.7798f };
+    public Rect amStepArea = new Rect(0f, 0.2188f, 0.1194f, 0.0952f);   // x amStepX dan olinadi
+    public Rect amOkArea = new Rect(0.3849f, 0.0668f, 0.2301f, 0.1136f);
 
     static readonly string[] TabNames = { "Hammasi", "Ovqat", "Dori", "Jihoz", "Boshqa" };
     static readonly string[] TabIcons = { "all", "food", "pills", "wear", "other" };
@@ -31,37 +68,47 @@ public class InventoryPanel : MonoBehaviour
         new[] { "weapon", "ammo", "armor" },
         new[] { "misc", "building" }
     };
+    static readonly int[] Steps = { -10, -5, -1, 1, 5, 10 };
     static readonly Color Ink = new Color(0.22f, 0.16f, 0.10f, 1f);
     static readonly Color Cream = new Color(0.95f, 0.9f, 0.8f, 1f);
-    const float Pad = 36f;
+    static readonly Color Gold = new Color(1f, 0.85f, 0.45f, 1f);
+    static readonly Color SelTint = new Color(1f, 0.85f, 0.4f, 0.35f);
 
     GameObject root;
-    RectTransform content, panelRt, gridVp;
+    RectTransform panelRt, win, content, gridVp;
     GridLayoutGroup gridLayout;
-    Text weightText, detailName, detailInfo, noteText, actionText, salvageText;
-    Image actionBg, salvageBg, dropBg, detailIcon, detailIconBg;
-    Button actionButton;
+    Sprite cardSp, btnGreenSp, btnLightSp, lockSp;
     readonly List<Image> tabBgs = new List<Image>();
-    readonly List<Image> papers = new List<Image>();
-    Sprite parchSp, cardSp, btnGreenSp, btnLightSp, btnFrameSp;
-    int tab;
-    int page;
-    Image prevBtn, nextBtn;
-    Text pageText;
-    static readonly Color ArrowOn = new Color(0.45f, 0.3f, 0.15f, 1f);
-    static readonly Color ArrowOff = new Color(0.45f, 0.3f, 0.15f, 0.25f);
+    readonly List<RectTransform> tabRts = new List<RectTransform>();
+    RectTransform dropAllRt, weightRt, prevRt, pageRt, nextRt, titleRt, closeRt, infoRt, lowerRt, equipRt, pinRt, dropRt;
+    Text weightText, pageText, detailName, detailInfo, pinText, dropText;
+    int tab, page;
     string selectedId;
     string lastSig;
-    GameObject equipBox;
-    RectTransform infoBox;
-    Image repairBg;
-    Button repairButton;
-    Image mergeBg;     // "Kavboy": to'pponchalarni birlashtirish / ajratish
-    Text mergeText;
+
+    // o'ng pastki qism
+    RectTransform actionRow, cookRow, repairRow, repairBtnRow;
+    readonly List<RectTransform> recipeRows = new List<RectTransform>();
+    Image actionBg, salvageBg, mergeBg, cookBg, repairBg;
+    Text actionText, salvageText, mergeText, cookCountText;
+    Slider cookSlider;
+    readonly List<RecipeDef> shownRecipes = new List<RecipeDef>();
+    int recipeSel;
+
+    // jihozlar (narsa tanlanmaganda)
     Image avatarImg;
     static readonly string[] EquipNames = { "Kostyum", "Zirh", "Sumka", "Niqob", "Chiroq", "Transport" };
     readonly Image[] eqIcons = new Image[Inventory.EquipSlots.Length];
     readonly string[] eqIds = new string[Inventory.EquipSlots.Length];
+
+    // miqdor oynasi
+    GameObject amRoot;
+    RectTransform amWin, amTitleRt, amCloseRt, amPaperRt, amOkRt;
+    readonly RectTransform[] amStepRts = new RectTransform[6];
+    Text amTitle, amValueText, amOkText;
+    Slider amSlider;
+    bool amPin;          // true: qadash, false: tashlash
+    string amId;
 
     void Start()
     {
@@ -74,6 +121,8 @@ public class InventoryPanel : MonoBehaviour
         Build();
         root.SetActive(false);
     }
+
+    // ---------- matnlar ----------
 
     static Color TypeColor(string type)
     {
@@ -117,25 +166,26 @@ public class InventoryPanel : MonoBehaviour
         }
         return null;
     }
+    static string TagVal(ItemDef d, string key) { return TagOf(d, key); }
 
     string Info(ItemDef d)
     {
         var sb = new StringBuilder();
+        int n = inventory.Count(d.id);
+        sb.Append("Soni: " + n + "   Og'irligi: " + Num(d.weight * n) + " kg\n");
         switch (d.type)
         {
             case "food":
             case "drink":
             case "med":
-                if (d.food > 0f) sb.Append("Ovqat +" + Num(d.food) + "\n");
-                if (d.water > 0f) sb.Append("Suv +" + Num(d.water) + "\n");
-                if (d.health > 0f) sb.Append("Sog'liq +" + Num(d.health) + "\n");
-                if (d.health < 0f) sb.Append("<color=#B02E1F>Sog'liq " + Num(d.health) + "</color>\n");
+                if (d.food > 0f) sb.Append("Ovqat +" + Num(d.food) + "  ");
+                if (d.water > 0f) sb.Append("Suv +" + Num(d.water) + "  ");
+                if (d.health > 0f) sb.Append("Sog'liq +" + Num(d.health));
+                if (d.health < 0f) sb.Append("<color=#B02E1F>Sog'liq " + Num(d.health) + "</color>");
+                sb.Append("\n");
                 break;
             case "weapon":
-                sb.Append("Zarar: " + Num(d.dmgMin) + "-" + Num(d.dmgMax) + "\n");
-                sb.Append("Masofa: " + Mathf.Max(1, d.range) + " katak\n");
-                sb.Append("Narxi: " + Mathf.Max(1, d.ap) + " ochko\n");
-                sb.Append("<i>Jang oldidan tanlanadi</i>\n");
+                sb.Append("Zarar: " + Num(d.dmgMin) + "-" + Num(d.dmgMax) + "   Masofa: " + Mathf.Max(1, d.range) + "   Ochko: " + Mathf.Max(1, d.ap) + "\n");
                 if (!string.IsNullOrEmpty(d.ammo))
                 {
                     var a = ItemDatabase.Get(d.ammo);
@@ -159,7 +209,7 @@ public class InventoryPanel : MonoBehaviour
                         var fd = ItemDatabase.Get(flt);
                         sb.Append((fd != null ? fd.name : flt) + " kerak (sizda " + inventory.Count(flt) + " ta)\n");
                     }
-                    if (TagOf(d, "charges") != null) sb.Append("Zaryad: " + inventory.LampCharges(d.id) + " / " + TagOf(d, "charges") + " (1 bino = 1 zaryad)\n");
+                    if (TagOf(d, "charges") != null) sb.Append("Zaryad: " + inventory.LampCharges(d.id) + " / " + TagOf(d, "charges") + "\n");
                     string spd = TagOf(d, "speed");
                     if (spd != null) sb.Append("Tezlik: soatiga " + spd + " km\n");
                     string fuel = TagOf(d, "fuel"), f100 = TagOf(d, "fuel100");
@@ -171,128 +221,219 @@ public class InventoryPanel : MonoBehaviour
                     if (d.tags != null && d.tags.Contains("fly")) sb.Append("Okean ustidan ucha oladi\n");
                     break;
                 }
-            case "ammo":
-                sb.Append("O'q-dori\n");
-                break;
             default:
                 string xp = TagOf(d, "xp");
-                sb.Append(xp != null ? "O'qilsa: tajriba +" + xp + "\n" : "Turli narsa\n");
+                if (xp != null) sb.Append("O'qilsa: tajriba +" + xp + "\n");
                 break;
         }
         int md = Inventory.MaxDur(d);
-        if (md > 0) sb.Append("Chidamlilik: " + inventory.CurrentDur(d.id) + " / " + md + (inventory.Count(d.id) > 1 ? " (eng eskisi)" : "") + "\n");
+        if (md > 0) sb.Append("Chidamlilik: " + inventory.CurrentDur(d.id) + " / " + md + "\n");
         if (d.rad != 0f) sb.Append("Radiatsiya " + (d.rad > 0f ? "+" : "") + Num(d.rad) + "\n");
-        sb.Append("Og'irlik: " + Num(d.weight) + " kg");
-        return sb.ToString();
+        float left = spoilage != null ? spoilage.InventoryLeft(d.id) : -1f;
+        if (left >= 0f) sb.Append("Aynishiga: " + left.ToString("0.0") + " kun\n");
+        if (inventory.IsEquipped(d.id)) sb.Append("Kiyilgan\n");
+        int pin = inventory.Pinned(d.id);
+        if (pin >= 0) sb.Append("Qadalgan: " + pin + " ta qoladi\n");
+        return sb.ToString().TrimEnd('\n');
     }
 
     bool InTab(ItemDef d)
     {
         var types = TabTypes[tab];
         if (types == null) return true;
-        foreach (var t in types)
-            if (d.type == t) return true;
+        foreach (var t in types) if (d.type == t) return true;
         return false;
     }
 
     // ---------- yordamchilar ----------
 
-    Image Paper(string n, Transform parent)
+    static void PlaceArea(RectTransform rt, Rect r)
     {
-        var img = UiKit.NewImage(n, parent, parchSp != null ? paperTint : new Color(0.45f, 0.37f, 0.25f), parchSp);
-        if (parchSp != null && parchSp.border != Vector4.zero) img.type = Image.Type.Sliced;
-        if (parchSp != null) papers.Add(img);
-        return img;
+        rt.anchorMin = new Vector2(r.xMin, r.yMin);
+        rt.anchorMax = new Vector2(r.xMax, r.yMax);
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
     }
 
-    Text InkText(string n, Transform parent, int size, TextAnchor a)
+    static Text Label(string n, Transform parent, int size, Color col, TextAnchor a)
     {
         var t = UiKit.NewText(n, parent, size, a);
-        t.color = parchSp != null ? Ink : UiKit.TextColor;
+        t.color = col;
+        t.horizontalOverflow = HorizontalWrapMode.Wrap;
+        t.verticalOverflow = VerticalWrapMode.Overflow;
         return t;
     }
 
-    Text Btn(Transform parent, string label, UnityEngine.Events.UnityAction act, int size, Sprite sp, out Image b)
+    static RectTransform Click(string n, Transform parent, UnityEngine.Events.UnityAction act)
     {
-        var t = UiKit.MakeButton(parent, label, act, size, out b);
-        if (sp != null)
+        var img = UiKit.NewImage(n, parent, new Color(0f, 0f, 0f, 0f), null);   // ko'rinmas, lekin bosiladi
+        var b = img.gameObject.AddComponent<Button>();
+        b.targetGraphic = img;
+        b.onClick.AddListener(act);
+        return img.rectTransform;
+    }
+
+    static Text ClickLabel(RectTransform rt, string text, int size, Color col)
+    {
+        var t = Label("Label", rt, size, col, TextAnchor.MiddleCenter);
+        t.fontStyle = FontStyle.Bold;
+        t.resizeTextForBestFit = true;
+        t.resizeTextMinSize = 12;
+        t.resizeTextMaxSize = size;
+        t.verticalOverflow = VerticalWrapMode.Truncate;
+        UiKit.Place(t.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 2f), new Vector2(-6f, -2f));
+        t.text = text;
+        return t;
+    }
+
+    // yashil tugma (o'ng pastki qismdagi amallar)
+    Text GreenBtn(Transform parent, string label, UnityEngine.Events.UnityAction act, out Image b)
+    {
+        var t = UiKit.MakeButton(parent, label, act, 26, out b);
+        if (btnGreenSp != null)
         {
-            b.sprite = sp;
+            b.sprite = btnGreenSp;
             b.color = Color.white;
-            if (sp.border != Vector4.zero) b.type = Image.Type.Sliced;
+            if (btnGreenSp.border != Vector4.zero) b.type = Image.Type.Sliced;
             t.color = Ink;
         }
         t.fontStyle = FontStyle.Bold;
-        var bb = b.GetComponent<Button>();
-        var cb = bb.colors;
-        cb.disabledColor = new Color(0.55f, 0.55f, 0.55f, 1f);
-        bb.colors = cb;
+        t.resizeTextForBestFit = true;
+        t.resizeTextMinSize = 12;
+        t.resizeTextMaxSize = 26;
+        var le = b.gameObject.AddComponent<LayoutElement>();
+        le.flexibleWidth = 1f;
+        le.preferredWidth = 1f;   // rasm o'lchami qatorni egallab olmasin
+        le.minWidth = 0f;
         return t;
     }
 
-    void Build()
+    static RectTransform Row(string n, Transform parent, float h)
     {
-        var bgSp = IconDatabase.Load("Icons/ui_panel_bg");
-        parchSp = IconDatabase.Load("Icons/ui_paper_panel") ?? IconDatabase.Load("Icons/ui_parchment");
-        cardSp = IconDatabase.Load("Icons/ui_card");
-        btnGreenSp = IconDatabase.Load("Icons/ui_btn_green");
-        btnLightSp = IconDatabase.Load("Icons/ui_btn_light");
-        btnFrameSp = IconDatabase.Load("Icons/ui_btn_frame");
-        var closeSp = IconDatabase.Load("Icons/ui_icon_close");
-
-        var canvas = UiKit.MakeCanvas("InventoryUI", 20);
-        var panel = UiKit.NewImage("InventoryPanel", canvas.transform, bgSp != null ? Color.white : new Color(0.1f, 0.08f, 0.06f, 1f), bgSp);
-        root = panel.gameObject;
-        panelRt = panel.rectTransform;
-        ApplyPanel();
-
-        // tepa: bo'limlar (kichik, chapda) va o'ngda yuk
-        var tabs = Paper("Tabs", panel.transform);
-        UiKit.Place(tabs.rectTransform, new Vector2(0f, 1f), new Vector2(0.65f, 1f), new Vector2(24f, -114f), new Vector2(-8f, -24f));
-        var tabRow = UiKit.NewRect("TabRow", tabs.transform);
-        UiKit.Place(tabRow, Vector2.zero, new Vector2(0.7f, 1f), new Vector2(22f, 12f), new Vector2(0f, -12f));
-        var hl = tabRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-        hl.spacing = 10f;
+        var rt = UiKit.NewRect(n, parent);
+        var le = rt.gameObject.AddComponent<LayoutElement>();
+        le.preferredHeight = h;
+        le.minHeight = h;
+        le.flexibleHeight = 0f;   // bo'sh joy bo'lsa ham qator cho'zilmaydi
+        var hl = rt.gameObject.AddComponent<HorizontalLayoutGroup>();
+        hl.spacing = 8f;
+        hl.childAlignment = TextAnchor.MiddleCenter;
         hl.childControlWidth = true;
         hl.childControlHeight = true;
         hl.childForceExpandWidth = false;
         hl.childForceExpandHeight = true;
-        hl.childAlignment = TextAnchor.MiddleLeft;
+        return rt;
+    }
+
+    // kichik uya: rasm + pastda son
+    Image IconSlot(Transform parent, string iconId, string caption, float size)
+    {
+        var bg = UiKit.NewImage("Slot", parent, cardSp != null ? Color.white : UiKit.CardColor, cardSp);
+        if (cardSp != null && cardSp.border != Vector4.zero) bg.type = Image.Type.Sliced;
+        bg.raycastTarget = false;
+        var le = bg.gameObject.AddComponent<LayoutElement>();
+        le.preferredWidth = size;
+        le.minWidth = size;
+        var sp = iconId != null ? IconDatabase.Item(iconId) : null;
+        var ic = UiKit.NewImage("Icon", bg.transform, Color.white, sp);
+        ic.preserveAspect = true;
+        ic.raycastTarget = false;
+        ic.enabled = sp != null;
+        UiKit.Place(ic.rectTransform, new Vector2(0f, 0.18f), Vector2.one, new Vector2(4f, 0f), new Vector2(-4f, -4f));
+        if (sp == null && iconId != null)
+        {
+            var d = ItemDatabase.Get(iconId);
+            var nt = Label("Name", bg.transform, 12, Ink, TextAnchor.MiddleCenter);
+            UiKit.Place(nt.rectTransform, new Vector2(0f, 0.18f), Vector2.one, new Vector2(2f, 0f), new Vector2(-2f, -2f));
+            nt.text = d != null ? d.name : iconId;
+        }
+        if (!string.IsNullOrEmpty(caption))
+        {
+            var t = Label("Count", bg.transform, 16, Ink, TextAnchor.LowerCenter);
+            t.fontStyle = FontStyle.Bold;
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            UiKit.Place(t.rectTransform, Vector2.zero, new Vector2(1f, 0.3f), Vector2.zero, Vector2.zero);
+            t.text = caption;
+        }
+        return bg;
+    }
+
+    static Slider MakeSlider(Transform parent)
+    {
+        var rt = UiKit.NewRect("Slider", parent);
+        var s = rt.gameObject.AddComponent<Slider>();
+        var bg = UiKit.NewImage("Track", rt, new Color(0.22f, 0.16f, 0.10f, 0.35f), null);
+        UiKit.Place(bg.rectTransform, new Vector2(0f, 0.35f), new Vector2(1f, 0.65f), Vector2.zero, Vector2.zero);
+        var fillArea = UiKit.NewRect("FillArea", rt);
+        UiKit.Place(fillArea, new Vector2(0f, 0.35f), new Vector2(1f, 0.65f), new Vector2(4f, 0f), new Vector2(-4f, 0f));
+        var fill = UiKit.NewImage("Fill", fillArea, new Color(0.55f, 0.36f, 0.16f, 1f), null);
+        UiKit.Place(fill.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        var handleArea = UiKit.NewRect("HandleArea", rt);
+        UiKit.Place(handleArea, Vector2.zero, Vector2.one, new Vector2(12f, 0f), new Vector2(-12f, 0f));
+        var handle = UiKit.NewImage("Handle", handleArea, Gold, UiKit.Circle);
+        handle.rectTransform.sizeDelta = new Vector2(34f, 0f);
+        s.fillRect = fill.rectTransform;
+        s.handleRect = handle.rectTransform;
+        s.targetGraphic = handle;
+        s.direction = Slider.Direction.LeftToRight;
+        s.wholeNumbers = true;
+        return s;
+    }
+
+    // ---------- qurish ----------
+
+    void Build()
+    {
+        var winSp = IconDatabase.Load("Icons/ui/ui_inventory_window") ?? IconDatabase.Load("Icons/ui_inventory_window");
+        cardSp = IconDatabase.Load("Icons/ui_card");
+        btnGreenSp = IconDatabase.Load("Icons/ui_btn_green");
+        btnLightSp = IconDatabase.Load("Icons/ui_btn_light");
+        lockSp = IconDatabase.Load("Icons/ui_icon_lock");
+        var closeSp = IconDatabase.Load("Icons/ui_icon_close");
+        var arrowSp = IconDatabase.Load("Icons/ui_icon_arrow");
+
+        var canvas = UiKit.MakeCanvas("InventoryUI", 20);
+        // eski fon yo'q: panel shaffof, faqat ortidagi xaritani bosishdan himoya qiladi
+        var panel = UiKit.NewImage("InventoryPanel", canvas.transform, new Color(0f, 0f, 0f, 0f), null);
+        root = panel.gameObject;
+        panelRt = panel.rectTransform;
+        ApplyPanel();
+
+        var holder = UiKit.NewRect("Holder", panel.transform);
+        UiKit.Place(holder, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        var frame = UiKit.NewImage("Window", holder, winSp != null ? Color.white : new Color(0.2f, 0.15f, 0.1f), winSp);
+        win = frame.rectTransform;
+        UiKit.Place(win, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        // oyna butun ekranga cho'ziladi (nisbat saqlanmaydi)
+
+        // toifalar
         for (int i = 0; i < TabNames.Length; i++)
         {
-            var cb = UiKit.NewImage("Tab" + i, tabRow, cardSp != null ? Color.white : UiKit.CardColor, cardSp);
-            if (cardSp != null && cardSp.border != Vector4.zero) cb.type = Image.Type.Sliced;
-            cb.gameObject.AddComponent<LayoutElement>().preferredWidth = 66f;
-            var b = cb.gameObject.AddComponent<Button>();
-            b.targetGraphic = cb;
             int idx = i;
-            b.onClick.AddListener(() => { tab = idx; page = 0; lastSig = null; });
+            var rt = Click("Tab" + i, win, () => { tab = idx; page = 0; lastSig = null; });
+            var img = rt.GetComponent<Image>();
             var ic = IconDatabase.Load("Icons/ui_cat_" + TabIcons[i]);
             if (ic != null)
             {
-                var img = UiKit.NewImage("Icon", cb.transform, Color.white, ic);
-                img.raycastTarget = false;
-                img.preserveAspect = true;
-                UiKit.Place(img.rectTransform, new Vector2(0.12f, 0.12f), new Vector2(0.88f, 0.88f), Vector2.zero, Vector2.zero);
+                var icon = UiKit.NewImage("Icon", rt, Color.white, ic);
+                icon.raycastTarget = false;
+                icon.preserveAspect = true;
+                UiKit.Place(icon.rectTransform, new Vector2(0.12f, 0.12f), new Vector2(0.88f, 0.88f), Vector2.zero, Vector2.zero);
             }
-            else
-            {
-                var t = InkText("Name", cb.transform, 16, TextAnchor.MiddleCenter);
-                UiKit.Place(t.rectTransform, Vector2.zero, Vector2.one, new Vector2(2f, 2f), new Vector2(-2f, -2f));
-                t.text = TabNames[i];
-            }
-            tabBgs.Add(cb);
+            else ClickLabel(rt, TabNames[i], 14, Ink);
+            tabBgs.Add(img);
+            tabRts.Add(rt);
         }
-        weightText = InkText("Weight", tabs.transform, 28, TextAnchor.MiddleRight);
+        dropAllRt = Click("DropAll", win, OnDropAll);
+        ClickLabel(dropAllRt, "Hammasini\ntashlash", 22, Cream);
+        weightRt = UiKit.NewRect("Weight", win);
+        weightText = Label("T", weightRt, 22, Cream, TextAnchor.MiddleCenter);
         weightText.fontStyle = FontStyle.Bold;
-        UiKit.Place(weightText.rectTransform, new Vector2(0.6f, 0f), Vector2.one, Vector2.zero, new Vector2(-30f, 0f));
+        weightText.horizontalOverflow = HorizontalWrapMode.Overflow;
+        UiKit.Place(weightText.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
 
-        // chap: narsalar
-        var items = Paper("Items", panel.transform);
-        UiKit.Place(items.rectTransform, Vector2.zero, new Vector2(0.65f, 1f), new Vector2(24f, 24f), new Vector2(-8f, -124f));
-        var sr = items.gameObject.AddComponent<ScrollRect>();
-        gridVp = UiKit.NewRect("Viewport", items.transform);
-        UiKit.Place(gridVp, Vector2.zero, Vector2.one, new Vector2(Pad, 96f), new Vector2(-Pad, -Pad));
+        // katak oyna
+        gridVp = UiKit.NewRect("Grid", win);
         gridVp.gameObject.AddComponent<RectMask2D>();
         content = UiKit.NewRect("Content", gridVp);
         content.anchorMin = new Vector2(0f, 1f);
@@ -301,69 +442,50 @@ public class InventoryPanel : MonoBehaviour
         content.offsetMin = Vector2.zero;
         content.offsetMax = Vector2.zero;
         gridLayout = content.gameObject.AddComponent<GridLayoutGroup>();
-        gridLayout.cellSize = new Vector2(170f, 170f);
+        gridLayout.cellSize = new Vector2(120f, 120f);
         gridLayout.spacing = Vector2.zero;
         gridLayout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
         gridLayout.constraintCount = columns;
+        gridLayout.childAlignment = TextAnchor.UpperLeft;   // chap yuqoridan boshlab
+        gridLayout.startCorner = GridLayoutGroup.Corner.UpperLeft;
         content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        sr.viewport = gridVp;
-        sr.content = content;
-        sr.horizontal = false;
-        sr.vertical = false;
-        sr.movementType = ScrollRect.MovementType.Clamped;
-        sr.scrollSensitivity = 30f;
 
-        // o'ng: ma'lumot
-        var detail = Paper("Detail", panel.transform);
-        UiKit.Place(detail.rectTransform, new Vector2(0.65f, 0f), Vector2.one, new Vector2(8f, 24f), new Vector2(-24f, -24f));
+        // sahifalash
+        prevRt = Arrow("Prev", arrowSp, true, () => { page--; lastSig = null; });
+        nextRt = Arrow("Next", arrowSp, false, () => { page++; lastSig = null; });
+        pageRt = UiKit.NewRect("Page", win);
+        pageText = Label("T", pageRt, 24, Ink, TextAnchor.MiddleCenter);
+        pageText.fontStyle = FontStyle.Bold;
+        pageText.horizontalOverflow = HorizontalWrapMode.Overflow;
+        UiKit.Place(pageText.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
 
-        detailName = InkText("Name", detail.transform, 36, TextAnchor.MiddleLeft);
+        // o'ng: sarlavha va yopish
+        titleRt = UiKit.NewRect("Title", win);
+        detailName = Label("T", titleRt, 30, Ink, TextAnchor.MiddleLeft);
         detailName.fontStyle = FontStyle.Bold;
-        UiKit.Place(detailName.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(Pad, -110f), new Vector2(-140f, -30f));
-
-        var close = UiKit.NewImage("Close", detail.transform, btnFrameSp != null ? Color.white : UiKit.ButtonColor, btnFrameSp);
-        if (btnFrameSp != null && btnFrameSp.border != Vector4.zero) close.type = Image.Type.Sliced;
-        UiKit.PlaceFixed(close.rectTransform, Vector2.one, new Vector2(-78f, -70f), new Vector2(92f, 92f));
-        var closeB = close.gameObject.AddComponent<Button>();
-        closeB.targetGraphic = close;
-        closeB.onClick.AddListener(() => inventory.Close());
+        detailName.resizeTextForBestFit = true;
+        detailName.resizeTextMinSize = 16;
+        detailName.resizeTextMaxSize = 30;
+        detailName.verticalOverflow = VerticalWrapMode.Truncate;
+        UiKit.Place(detailName.rectTransform, Vector2.zero, Vector2.one, new Vector2(10f, 0f), new Vector2(-4f, 0f));
+        closeRt = Click("Close", win, () => inventory.Close());
         if (closeSp != null)
         {
-            var x = UiKit.NewImage("Icon", close.transform, Color.white, closeSp);
+            var x = UiKit.NewImage("Icon", closeRt, Ink, closeSp);
             x.raycastTarget = false;
             x.preserveAspect = true;
-            UiKit.Place(x.rectTransform, new Vector2(0.2f, 0.2f), new Vector2(0.8f, 0.8f), Vector2.zero, Vector2.zero);
+            UiKit.Place(x.rectTransform, new Vector2(0.18f, 0.18f), new Vector2(0.82f, 0.82f), Vector2.zero, Vector2.zero);
         }
-        else
-        {
-            var x = UiKit.NewText("X", close.transform, 52, TextAnchor.MiddleCenter);
-            x.fontStyle = FontStyle.Bold;
-            x.color = Cream;
-            UiKit.Place(x.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        }
+        else ClickLabel(closeRt, "X", 30, Ink);
 
-        var sep = UiKit.NewImage("Sep", detail.transform, gridLine, null);
-        sep.raycastTarget = false;
-        UiKit.Place(sep.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(Pad, -124f), new Vector2(-Pad, -122f));
-
-        detailIconBg = UiKit.NewImage("IconBg", detail.transform, cardSp != null ? Color.white : UiKit.CardColor, cardSp);
-        if (cardSp != null && cardSp.border != Vector4.zero) detailIconBg.type = Image.Type.Sliced;
-        detailIconBg.raycastTarget = false;
-        UiKit.PlaceFixed(detailIconBg.rectTransform, new Vector2(0f, 1f), new Vector2(Pad + 85f, -215f), new Vector2(170f, 170f));
-        detailIcon = UiKit.NewImage("BigIcon", detailIconBg.transform, Color.white, null);
-        detailIcon.raycastTarget = false;
-        detailIcon.preserveAspect = true;
-        UiKit.Place(detailIcon.rectTransform, Vector2.zero, Vector2.one, new Vector2(12f, 12f), new Vector2(-12f, -12f));
-
-        infoBox = UiKit.NewRect("InfoScroll", detail.transform);
-        UiKit.Place(infoBox, Vector2.zero, Vector2.one, new Vector2(Pad + 190f, 290f), new Vector2(-Pad, -130f));
-        var isr = infoBox.gameObject.AddComponent<ScrollRect>();
-        var ivp = UiKit.NewImage("Viewport", infoBox, new Color(0f, 0f, 0f, 0.001f), null);
-        UiKit.Place(ivp.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        // o'ng: ma'lumot (aylantirsa bo'ladi)
+        infoRt = UiKit.NewRect("Info", win);
+        var isr = infoRt.gameObject.AddComponent<ScrollRect>();
+        var ivp = UiKit.NewImage("Viewport", infoRt, new Color(0f, 0f, 0f, 0.001f), null);
+        UiKit.Place(ivp.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 4f), new Vector2(-6f, -4f));
         ivp.gameObject.AddComponent<RectMask2D>();
-        detailInfo = InkText("Info", ivp.transform, 28, TextAnchor.UpperLeft);
-        detailInfo.lineSpacing = 1.1f;
-        detailInfo.verticalOverflow = VerticalWrapMode.Overflow;
+        detailInfo = Label("Info", ivp.transform, 22, Ink, TextAnchor.UpperLeft);
+        detailInfo.supportRichText = true;
         var irt = detailInfo.rectTransform;
         irt.anchorMin = new Vector2(0f, 1f);
         irt.anchorMax = new Vector2(1f, 1f);
@@ -375,40 +497,43 @@ public class InventoryPanel : MonoBehaviour
         isr.content = irt;
         isr.horizontal = false;
         isr.movementType = ScrollRect.MovementType.Clamped;
-        // sahifalash: pastki burchaklarda strelkalar, o'rtada sahifa raqami
-        var arrowSp = IconDatabase.Load("Icons/ui_icon_arrow");
-        prevBtn = PageArrow(items.transform, arrowSp, true);
-        nextBtn = PageArrow(items.transform, arrowSp, false);
-        pageText = InkText("Page", items.transform, 28, TextAnchor.MiddleCenter);
-        pageText.fontStyle = FontStyle.Bold;
-        UiKit.Place(pageText.rectTransform, new Vector2(0.35f, 0f), new Vector2(0.65f, 0f), new Vector2(0f, 26f), new Vector2(0f, 86f));
 
-        noteText = InkText("Note", detail.transform, 26, TextAnchor.MiddleCenter);
-        noteText.fontStyle = FontStyle.Bold;
-        UiKit.Place(noteText.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(Pad, 220f), new Vector2(-Pad, 285f));
+        // o'ng: pastki qism (amallar, retseptlar, ta'mir)
+        lowerRt = UiKit.NewRect("Lower", win);
+        var vl = lowerRt.gameObject.AddComponent<VerticalLayoutGroup>();
+        vl.padding = new RectOffset(8, 8, 8, 8);
+        vl.spacing = 8f;
+        vl.childAlignment = TextAnchor.UpperCenter;
+        vl.childControlWidth = true;
+        vl.childControlHeight = true;
+        vl.childForceExpandWidth = true;
+        vl.childForceExpandHeight = false;
 
-        Image tmp;
-        Btn(detail.transform, "Tashlash", OnDrop, 30, btnLightSp, out tmp);
-        dropBg = tmp;
-        UiKit.Place(dropBg.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(Pad, 128f), new Vector2(-Pad, 212f));
-        actionText = Btn(detail.transform, "", OnAction, 34, btnGreenSp, out actionBg);
-        UiKit.Place(actionBg.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(Pad, 30f), new Vector2(-Pad, 118f));
-        salvageText = Btn(detail.transform, "Ajratish", OnSalvage, 32, btnLightSp, out salvageBg);
-        UiKit.Place(salvageBg.rectTransform, new Vector2(0.5f, 0f), new Vector2(1f, 0f), new Vector2(6f, 30f), new Vector2(-Pad, 118f));
-        actionButton = actionBg.GetComponent<Button>();
-        Text rt;
-        rt = Btn(detail.transform, "Ta'mirlash", OnRepair, 30, btnGreenSp, out repairBg);
-        UiKit.Place(repairBg.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(Pad, 222f), new Vector2(-Pad, 300f));
-        repairButton = repairBg.GetComponent<Button>();
-        repairBg.gameObject.SetActive(false);
-        mergeText = Btn(detail.transform, "Birlashtirish", OnMerge, 30, btnGreenSp, out mergeBg);
-        UiKit.Place(mergeBg.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(Pad, 222f), new Vector2(-Pad, 300f));
-        mergeBg.gameObject.SetActive(false);
-        // narsa tanlanmaganda: qahramon va uning jihozlari (faqat ko'rish uchun)
-        var eq = UiKit.NewRect("Equipment", detail.transform);
-        equipBox = eq.gameObject;
-        UiKit.Place(eq, Vector2.zero, Vector2.one, new Vector2(Pad, Pad), new Vector2(-Pad, -130f));
-        avatarImg = UiKit.NewImage("Avatar", eq, Color.white, null);
+        actionRow = Row("Actions", lowerRt, 56f);
+        actionText = GreenBtn(actionRow, "", OnAction, out actionBg);
+        salvageText = GreenBtn(actionRow, "Ajratish", OnSalvage, out salvageBg);
+        mergeText = GreenBtn(actionRow, "Birlashtirish", OnMerge, out mergeBg);
+
+        for (int i = 0; i < Mathf.Max(1, maxRecipeRows); i++) recipeRows.Add(Row("Recipe" + i, lowerRt, 64f));
+
+        cookRow = Row("Cook", lowerRt, 52f);
+        cookSlider = MakeSlider(cookRow);
+        var sle = cookSlider.gameObject.AddComponent<LayoutElement>();
+        sle.flexibleWidth = 1.5f;
+        sle.preferredWidth = 1f;
+        cookSlider.onValueChanged.AddListener(v => { if (cookCountText != null) cookCountText.text = "x" + Mathf.RoundToInt(v); });
+        cookCountText = Label("N", cookRow, 22, Ink, TextAnchor.MiddleCenter);
+        cookCountText.fontStyle = FontStyle.Bold;
+        cookCountText.gameObject.AddComponent<LayoutElement>().preferredWidth = 50f;
+        GreenBtn(cookRow, "Pishirish", OnCook, out cookBg);
+
+        repairRow = Row("RepairNeeds", lowerRt, 64f);
+        repairBtnRow = Row("RepairBtn", lowerRt, 52f);
+        GreenBtn(repairBtnRow, "Ta'mirlash", OnRepair, out repairBg);
+
+        // jihozlar (narsa tanlanmaganda)
+        equipRt = UiKit.NewRect("Equipment", win);
+        avatarImg = UiKit.NewImage("Avatar", equipRt, Color.white, null);
         avatarImg.preserveAspect = true;
         avatarImg.raycastTarget = false;
         UiKit.Place(avatarImg.rectTransform, new Vector2(0.25f, 0.02f), new Vector2(0.75f, 0.98f), Vector2.zero, Vector2.zero);
@@ -417,20 +542,34 @@ public class InventoryPanel : MonoBehaviour
             bool right = i >= 3;
             int row = i % 3;
             float y1 = 0.98f - row * 0.33f;
-            EquipSlot(eq, i, new Vector2(right ? 0.78f : 0f, y1 - 0.3f), new Vector2(right ? 1f : 0.22f, y1), EquipNames[i]);
+            EquipSlot(equipRt, i, new Vector2(right ? 0.76f : 0.02f, y1 - 0.3f), new Vector2(right ? 0.98f : 0.24f, y1), EquipNames[i]);
         }
+
+        // pastki tugmalar
+        pinRt = Click("Pin", win, () => OpenAmount(true));
+        pinText = ClickLabel(pinRt, "Qadash", 28, Cream);
+        dropRt = Click("Drop", win, OnDropBtn);
+        dropText = ClickLabel(dropRt, "Tashlash", 28, Cream);
+
+        BuildAmount(canvas.transform);
+        ApplyAreas();
     }
-    Image PageArrow(Transform parent, Sprite sp, bool left)
+
+    RectTransform Arrow(string n, Sprite arrowSp, bool flip, UnityEngine.Events.UnityAction act)
     {
-        var img = UiKit.NewImage(left ? "Prev" : "Next", parent, ArrowOn, sp != null ? sp : UiKit.Circle);
-        img.preserveAspect = true;
-        UiKit.PlaceFixed(img.rectTransform, left ? Vector2.zero : new Vector2(1f, 0f), new Vector2(left ? 80f : -80f, 56f), new Vector2(96f, 64f));
-        if (left) img.rectTransform.localScale = new Vector3(-1f, 1f, 1f);   // chapga qaragan strelka
-        var b = img.gameObject.AddComponent<Button>();
-        b.targetGraphic = img;
-        b.onClick.AddListener(() => { page += left ? -1 : 1; lastSig = null; });
-        return img;
+        var rt = Click(n, win, act);
+        if (arrowSp != null)
+        {
+            var img = UiKit.NewImage("Icon", rt, Ink, arrowSp);
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            UiKit.Place(img.rectTransform, new Vector2(0.12f, 0.12f), new Vector2(0.88f, 0.88f), Vector2.zero, Vector2.zero);
+            if (flip) img.rectTransform.localScale = new Vector3(-1f, 1f, 1f);
+        }
+        else ClickLabel(rt, flip ? "<" : ">", 30, Ink);
+        return rt;
     }
+
     void EquipSlot(Transform parent, int idx, Vector2 aMin, Vector2 aMax, string caption)
     {
         var bg = UiKit.NewImage("Slot" + idx, parent, cardSp != null ? Color.white : UiKit.CardColor, cardSp);
@@ -442,13 +581,222 @@ public class InventoryPanel : MonoBehaviour
         var ic = UiKit.NewImage("Icon", bg.transform, Color.white, null);
         ic.preserveAspect = true;
         ic.raycastTarget = false;
-        UiKit.Place(ic.rectTransform, Vector2.zero, Vector2.one, new Vector2(12f, 12f), new Vector2(-12f, -12f));
+        UiKit.Place(ic.rectTransform, Vector2.zero, Vector2.one, new Vector2(10f, 10f), new Vector2(-10f, -10f));
         eqIcons[idx] = ic;
-        var cap = InkText("Cap", bg.transform, 20, TextAnchor.UpperLeft);
+        var cap = Label("Cap", bg.transform, 16, Ink, TextAnchor.UpperLeft);
         cap.fontStyle = FontStyle.Bold;
-        UiKit.Place(cap.rectTransform, Vector2.zero, Vector2.one, new Vector2(8f, 4f), new Vector2(-4f, -6f));
+        UiKit.Place(cap.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 4f), new Vector2(-4f, -4f));
         cap.text = caption;
     }
+
+    void BuildAmount(Transform canvas)
+    {
+        var amSp = IconDatabase.Load("Icons/ui/ui_amount_window") ?? IconDatabase.Load("Icons/ui_amount_window");
+        var dim = UiKit.NewImage("AmountPopup", canvas, new Color(0f, 0f, 0f, 0.55f), null);
+        amRoot = dim.gameObject;
+        UiKit.Place(dim.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        var holder = UiKit.NewRect("Holder", dim.transform);
+        UiKit.Place(holder, new Vector2(0.18f, 0.15f), new Vector2(0.82f, 0.85f), Vector2.zero, Vector2.zero);
+        var frame = UiKit.NewImage("Window", holder, amSp != null ? Color.white : new Color(0.2f, 0.15f, 0.1f), amSp);
+        amWin = frame.rectTransform;
+        UiKit.Place(amWin, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        var fit = frame.gameObject.AddComponent<AspectRatioFitter>();
+        fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        fit.aspectRatio = amSp != null ? amSp.rect.width / Mathf.Max(1f, amSp.rect.height) : 2f;
+
+        amTitleRt = UiKit.NewRect("Title", amWin);
+        amTitle = Label("T", amTitleRt, 32, Gold, TextAnchor.MiddleCenter);
+        amTitle.fontStyle = FontStyle.Bold;
+        amTitle.horizontalOverflow = HorizontalWrapMode.Overflow;
+        UiKit.Place(amTitle.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        amCloseRt = Click("Close", amWin, CloseAmount);
+        ClickLabel(amCloseRt, "X", 30, Cream);
+
+        amPaperRt = UiKit.NewRect("Paper", amWin);
+        amValueText = Label("Value", amPaperRt, 34, Ink, TextAnchor.MiddleCenter);
+        amValueText.fontStyle = FontStyle.Bold;
+        amValueText.horizontalOverflow = HorizontalWrapMode.Overflow;
+        UiKit.Place(amValueText.rectTransform, new Vector2(0f, 0.55f), Vector2.one, Vector2.zero, Vector2.zero);
+        amSlider = MakeSlider(amPaperRt);
+        UiKit.Place((RectTransform)amSlider.transform, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.48f), Vector2.zero, Vector2.zero);
+        amSlider.onValueChanged.AddListener(v => UpdateAmountText());
+
+        for (int i = 0; i < Steps.Length; i++)
+        {
+            int step = Steps[i];
+            amStepRts[i] = Click("Step" + i, amWin, () => { amSlider.value = Mathf.Clamp(amSlider.value + step, amSlider.minValue, amSlider.maxValue); });
+            ClickLabel(amStepRts[i], (step > 0 ? "+" : "") + step, 28, Cream);
+        }
+        amOkRt = Click("Ok", amWin, ConfirmAmount);
+        amOkText = ClickLabel(amOkRt, "", 30, Gold);
+        amRoot.SetActive(false);
+    }
+
+    void ApplyAreas()
+    {
+        if (win == null) return;
+        for (int i = 0; i < tabRts.Count && i < tabAreas.Length; i++) PlaceArea(tabRts[i], tabAreas[i]);
+        PlaceArea(dropAllRt, dropAllArea);
+        PlaceArea(weightRt, weightArea);
+        PlaceArea(gridVp, gridArea);
+        PlaceArea(prevRt, prevArea);
+        PlaceArea(pageRt, pageArea);
+        PlaceArea(nextRt, nextArea);
+        PlaceArea(titleRt, titleArea);
+        PlaceArea(closeRt, closeArea);
+        PlaceArea(infoRt, infoArea);
+        PlaceArea(lowerRt, lowerArea);
+        PlaceArea(equipRt, equipArea);
+        PlaceArea(pinRt, pinArea);
+        PlaceArea(dropRt, dropArea);
+
+        PlaceArea(amTitleRt, amTitleArea);
+        PlaceArea(amCloseRt, amCloseArea);
+        PlaceArea(amPaperRt, amPaperArea);
+        for (int i = 0; i < amStepRts.Length && i < amStepX.Length; i++)
+            PlaceArea(amStepRts[i], new Rect(amStepX[i], amStepArea.y, amStepArea.width, amStepArea.height));
+        PlaceArea(amOkRt, amOkArea);
+    }
+
+    void ApplyPanel()
+    {
+        if (panelRt == null) return;
+        UiKit.Place(panelRt, Vector2.zero, Vector2.one, new Vector2(leftOffset, bottomOffset), new Vector2(-rightOffset, -topOffset));   // panellar orasi
+    }
+
+    void FitGrid()
+    {
+        if (gridLayout == null || gridVp == null || columns <= 0) return;
+        // kataklar oynani to'liq egallaydi: eni ustunlarga, bo'yi qatorlarga bo'linadi
+        float cw = Mathf.Floor(gridVp.rect.width / columns);
+        float ch = Mathf.Floor(gridVp.rect.height / Mathf.Max(1, rows));
+        if (cw > 20f && ch > 20f &&
+            (Mathf.Abs(gridLayout.cellSize.x - cw) > 0.5f || Mathf.Abs(gridLayout.cellSize.y - ch) > 0.5f || gridLayout.constraintCount != columns))
+        {
+            gridLayout.cellSize = new Vector2(cw, ch);
+            gridLayout.constraintCount = columns;
+        }
+    }
+
+    // ---------- katak oyna ----------
+
+    void Rebuild()
+    {
+        for (int i = content.childCount - 1; i >= 0; i--) Destroy(content.GetChild(i).gameObject);
+        if (selectedId != null && inventory.Count(selectedId) <= 0) selectedId = null;
+
+        var list = new List<ItemDef>();
+        foreach (var d in ItemDatabase.All)
+            if (inventory.Count(d.id) > 0 && InTab(d)) list.Add(d);
+        int per = Mathf.Max(1, columns * rows);
+        int pages = Mathf.Max(1, (list.Count + per - 1) / per);
+        page = Mathf.Clamp(page, 0, pages - 1);
+        for (int i = page * per; i < Mathf.Min(list.Count, (page + 1) * per); i++)
+            MakeCard(list[i], inventory.Count(list[i].id));
+
+        prevRt.gameObject.SetActive(pages > 1 && page > 0);
+        nextRt.gameObject.SetActive(pages > 1 && page < pages - 1);
+        pageText.text = (page + 1) + " / " + pages;
+
+        for (int i = 0; i < tabBgs.Count; i++)
+            tabBgs[i].color = i == tab ? SelTint : new Color(0f, 0f, 0f, 0f);
+
+        UpdateDetail();
+    }
+
+    void MakeCard(ItemDef d, int n)
+    {
+        bool equipped = inventory.IsEquipped(d.id);
+        bool selected = d.id == selectedId;
+
+        var q = IconDatabase.QualityColor(IconDatabase.Quality(d));
+        var bg = UiKit.NewImage(d.id, content, selected ? SelTint : new Color(q.r, q.g, q.b, 0.12f), null);
+        var b = bg.gameObject.AddComponent<Button>();
+        b.targetGraphic = bg;
+        var bc = b.colors;
+        bc.highlightedColor = new Color(1f, 1f, 1f, 0.9f);
+        bc.pressedColor = new Color(0.8f, 0.8f, 0.8f, 1f);
+        b.colors = bc;
+        string id = d.id;
+        b.onClick.AddListener(() => { selectedId = selectedId == id ? null : id; lastSig = null; });
+
+        var lr = UiKit.NewImage("LineR", bg.transform, gridLine, null);
+        lr.raycastTarget = false;
+        UiKit.Place(lr.rectTransform, new Vector2(1f, 0f), Vector2.one, new Vector2(-1f, 8f), new Vector2(1f, -8f));
+        var lb = UiKit.NewImage("LineB", bg.transform, gridLine, null);
+        lb.raycastTarget = false;
+        UiKit.Place(lb.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(8f, -1f), new Vector2(-8f, 1f));
+
+        var sprite = IconDatabase.Item(d.id);
+        if (sprite != null)
+        {
+            var img = UiKit.NewImage("Icon", bg.transform, Color.white, sprite);
+            img.raycastTarget = false;
+            img.preserveAspect = true;
+            UiKit.Place(img.rectTransform, Vector2.zero, Vector2.one, new Vector2(14f, 14f), new Vector2(-12f, -12f));
+        }
+        else
+        {
+            var name = Label("Name", bg.transform, 18, Ink, TextAnchor.MiddleCenter);
+            UiKit.Place(name.rectTransform, Vector2.zero, Vector2.one, new Vector2(12f, 24f), new Vector2(-8f, -24f));
+            name.text = d.name;
+        }
+
+        var strip = UiKit.NewImage("Type", bg.transform, TypeColor(d.type), null);
+        strip.raycastTarget = false;
+        UiKit.Place(strip.rectTransform, Vector2.zero, new Vector2(0f, 1f), new Vector2(4f, 12f), new Vector2(8f, -12f));
+        IconDatabase.AddRankBadge(bg.transform, IconDatabase.Rank(d));
+
+        var count = Label("Count", bg.transform, 24, Ink, TextAnchor.LowerRight);
+        count.fontStyle = FontStyle.Bold;
+        UiKit.Place(count.rectTransform, Vector2.zero, Vector2.one, new Vector2(8f, 4f), new Vector2(-10f, -4f));
+        count.text = n.ToString();
+
+        // qadalgan: qulf va qoldiriladigan soni (pastki o'rtada)
+        int pin = inventory.Pinned(d.id);
+        if (pin >= 0)
+        {
+            var lk = UiKit.NewImage("Pin", bg.transform, Ink, lockSp != null ? lockSp : UiKit.Circle);
+            lk.preserveAspect = true;
+            lk.raycastTarget = false;
+            UiKit.PlaceFixed(lk.rectTransform, new Vector2(0.5f, 0f), new Vector2(-12f, 18f), new Vector2(26f, 26f));
+            var pt = Label("PinN", bg.transform, 18, Ink, TextAnchor.MiddleLeft);
+            pt.fontStyle = FontStyle.Bold;
+            pt.horizontalOverflow = HorizontalWrapMode.Overflow;
+            UiKit.PlaceFixed(pt.rectTransform, new Vector2(0.5f, 0f), new Vector2(18f, 18f), new Vector2(40f, 26f));
+            pt.text = pin.ToString();
+        }
+
+        var badges = new List<string>();
+        if (equipped) badges.Add("<color=#8A5A14>K</color>");
+        float left = spoilage != null ? spoilage.InventoryLeft(d.id) : -1f;
+        if (left >= 0f) badges.Add("<color=#B5601A>" + left.ToString("0.#") + "k</color>");
+        if (d.rad > 0f) badges.Add("<color=#5E7A12>rad</color>");
+        else if (d.rad < 0f) badges.Add("<color=#1F6A94>-rad</color>");
+        if (quick != null && QuickSlots.Allowed(d))
+        {
+            bool on = quick.Has(d.id);
+            var ssp = IconDatabase.Load(on ? "Icons/ui_icon_star" : "Icons/ui_icon_star_off");
+            var star = UiKit.NewImage("Star", bg.transform,
+                on ? new Color(1f, 0.75f, 0.2f) : new Color(0.45f, 0.38f, 0.3f, 0.8f), ssp != null ? ssp : UiKit.Circle);
+            star.preserveAspect = true;
+            UiKit.PlaceFixed(star.rectTransform, Vector2.zero, new Vector2(30f, 28f), new Vector2(40f, 40f));
+            var sb = star.gameObject.AddComponent<Button>();
+            sb.targetGraphic = star;
+            var item = d;
+            sb.onClick.AddListener(() => { inventory.SetNote(quick.Toggle(item)); lastSig = null; });
+        }
+        if (badges.Count > 0)
+        {
+            var bt = Label("Badges", bg.transform, 18, Ink, TextAnchor.UpperRight);
+            bt.fontStyle = FontStyle.Bold;
+            bt.supportRichText = true;
+            UiKit.Place(bt.rectTransform, Vector2.zero, Vector2.one, new Vector2(12f, 4f), new Vector2(-8f, -4f));
+            bt.text = string.Join(" ", badges);
+        }
+    }
+
+    // ---------- o'ng oyna ----------
 
     void UpdateEquip()
     {
@@ -463,213 +811,111 @@ public class InventoryPanel : MonoBehaviour
         }
     }
 
-    void ApplyPanel()
+    static void ClearRow(RectTransform row)
     {
-        if (panelRt == null) return;
-        UiKit.Place(panelRt, Vector2.zero, Vector2.one, new Vector2(0f, bottomOffset), new Vector2(0f, -topOffset));
+        for (int i = row.childCount - 1; i >= 0; i--) Destroy(row.GetChild(i).gameObject);
     }
 
-    void FitGrid()
+    static string TagIcon(string key)
     {
-        if (gridLayout == null || gridVp == null || columns <= 0) return;
-        float c = Mathf.Floor(Mathf.Min(gridVp.rect.width / columns, gridVp.rect.height / Mathf.Max(1, rows)));
-        if (c > 20f && (Mathf.Abs(gridLayout.cellSize.x - c) > 0.5f || gridLayout.constraintCount != columns))
+        if (!key.StartsWith("@")) return key;
+        switch (key.Substring(1))
         {
-            gridLayout.cellSize = new Vector2(c, c);
-            gridLayout.constraintCount = columns;
-        }
-    }
-    void Rebuild()
-    {
-        for (int i = content.childCount - 1; i >= 0; i--) Destroy(content.GetChild(i).gameObject);
-
-        if (selectedId != null && inventory.Count(selectedId) <= 0) selectedId = null;
-
-        var list = new List<ItemDef>();
-        foreach (var d in ItemDatabase.All)
-            if (inventory.Count(d.id) > 0 && InTab(d)) list.Add(d);
-        int per = Mathf.Max(1, columns * rows);
-        int pages = Mathf.Max(1, (list.Count + per - 1) / per);
-        page = Mathf.Clamp(page, 0, pages - 1);
-        for (int i = page * per; i < Mathf.Min(list.Count, (page + 1) * per); i++)
-            MakeCard(list[i], inventory.Count(list[i].id));
-
-        prevBtn.gameObject.SetActive(pages > 1);
-        nextBtn.gameObject.SetActive(pages > 1);
-        prevBtn.color = page > 0 ? ArrowOn : ArrowOff;
-        nextBtn.color = page < pages - 1 ? ArrowOn : ArrowOff;
-        prevBtn.GetComponent<Button>().interactable = page > 0;
-        nextBtn.GetComponent<Button>().interactable = page < pages - 1;
-        pageText.text = pages > 1 ? (page + 1) + " / " + pages : "";
-
-        for (int i = 0; i < tabBgs.Count; i++)
-            tabBgs[i].color = i == tab ? new Color(1f, 0.92f, 0.6f) : (cardSp != null ? new Color(0.82f, 0.78f, 0.7f) : UiKit.CardColor);
-
-        UpdateDetail();
-    }
-
-    void MakeCard(ItemDef d, int n)
-    {
-        bool equipped = inventory.IsEquipped(d.id);   // tanlangan qurollar inventarda ko'rinmaydi
-        bool selected = d.id == selectedId;
-
-        // shaffof katak: sifat juda yengil tus bilan, tanlangani sarg'ish
-        var q = IconDatabase.QualityColor(IconDatabase.Quality(d));
-        var bg = UiKit.NewImage(d.id, content, selected ? new Color(1f, 0.85f, 0.4f, 0.3f) : new Color(q.r, q.g, q.b, 0.12f), null);
-        var b = bg.gameObject.AddComponent<Button>();
-        b.targetGraphic = bg;
-        var bc = b.colors;
-        bc.highlightedColor = new Color(1f, 1f, 1f, 0.9f);
-        bc.pressedColor = new Color(0.8f, 0.8f, 0.8f, 1f);
-        b.colors = bc;
-        string id = d.id;
-        b.onClick.AddListener(() => { selectedId = selectedId == id ? null : id; lastSig = null; });
-
-        // kataklar orasidagi ingichka chiziqlar
-        var lr = UiKit.NewImage("LineR", bg.transform, gridLine, null);
-        lr.raycastTarget = false;
-        UiKit.Place(lr.rectTransform, new Vector2(1f, 0f), Vector2.one, new Vector2(-1f, 8f), new Vector2(1f, -8f));
-        var lb = UiKit.NewImage("LineB", bg.transform, gridLine, null);
-        lb.raycastTarget = false;
-        UiKit.Place(lb.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(8f, -1f), new Vector2(-8f, 1f));
-
-        // rasm yoki nomi
-        var sprite = IconDatabase.Item(d.id);
-        if (sprite != null)
-        {
-            var img = UiKit.NewImage("Icon", bg.transform, Color.white, sprite);
-            img.raycastTarget = false;
-            img.preserveAspect = true;
-            UiKit.Place(img.rectTransform, Vector2.zero, Vector2.one, new Vector2(16f, 16f), new Vector2(-14f, -14f));
-        }
-        else
-        {
-            var name = InkText("Name", bg.transform, 22, TextAnchor.MiddleCenter);
-            UiKit.Place(name.rectTransform, Vector2.zero, Vector2.one, new Vector2(16f, 30f), new Vector2(-10f, -30f));
-            name.text = d.name;
-        }
-
-        // chap chetda tur rangi (ingichka)
-        var strip = UiKit.NewImage("Type", bg.transform, TypeColor(d.type), null);
-        strip.raycastTarget = false;
-        UiKit.Place(strip.rectTransform, Vector2.zero, new Vector2(0f, 1f), new Vector2(5f, 14f), new Vector2(9f, -14f));
-        IconDatabase.AddRankBadge(bg.transform, IconDatabase.Rank(d));
-
-        // soni (pastki o'ngda)
-        var count = InkText("Count", bg.transform, 28, TextAnchor.LowerRight);
-        count.fontStyle = FontStyle.Bold;
-        UiKit.Place(count.rectTransform, Vector2.zero, Vector2.one, new Vector2(8f, 6f), new Vector2(-12f, -6f));
-        count.text = n.ToString();
-
-        // belgilar (yuqori o'ngda): J jangda, K kiyilgan, aynish muddati, radiatsiya
-        var badges = new List<string>();
-        if (equipped) badges.Add("<color=#8A5A14>K</color>");
-        float left = spoilage != null ? spoilage.InventoryLeft(d.id) : -1f;
-        if (left >= 0f) badges.Add("<color=#B5601A>" + left.ToString("0.#") + "k</color>");
-        if (d.rad > 0f) badges.Add("<color=#5E7A12>rad</color>");
-        else if (d.rad < 0f) badges.Add("<color=#1F6A94>-rad</color>");
-        if (quick != null && QuickSlots.Allowed(d))
-        {
-            bool on = quick.Has(d.id);
-            var ssp = IconDatabase.Load(on ? "Icons/ui_icon_star" : "Icons/ui_icon_star_off");
-            var star = UiKit.NewImage("Star", bg.transform,
-                on ? new Color(1f, 0.75f, 0.2f) : new Color(0.45f, 0.38f, 0.3f, 0.8f), ssp != null ? ssp : UiKit.Circle);
-            star.preserveAspect = true;
-            UiKit.PlaceFixed(star.rectTransform, Vector2.zero, new Vector2(36f, 34f), new Vector2(46f, 46f));
-            var sb = star.gameObject.AddComponent<Button>();
-            sb.targetGraphic = star;
-            var item = d;
-            sb.onClick.AddListener(() => { inventory.SetNote(quick.Toggle(item)); lastSig = null; });
-        }
-        if (badges.Count > 0)
-        {
-            var bt = InkText("Badges", bg.transform, 22, TextAnchor.UpperRight);
-            bt.fontStyle = FontStyle.Bold;
-            UiKit.Place(bt.rectTransform, Vector2.zero, Vector2.one, new Vector2(14f, 6f), new Vector2(-10f, -6f));
-            bt.text = string.Join(" ", badges);
+            case "wood": return "wood";
+            case "metal": return "scrap_metal";
+            case "herb": return "healing_leaf";
+            case "adhesive": return "glue";
+            default: return key.Substring(1);
         }
     }
 
     void UpdateDetail()
     {
         var d = ItemDatabase.Get(selectedId);
-        if (d == null)
+        bool has = d != null;
+        equipRt.gameObject.SetActive(!has);
+        infoRt.gameObject.SetActive(has);
+        lowerRt.gameObject.SetActive(has);
+        pinRt.gameObject.SetActive(has);
+        dropRt.gameObject.SetActive(has && ground != null);
+        if (!has)
         {
             detailName.text = "Jihozlar";
-            detailInfo.text = "";
-            detailIconBg.gameObject.SetActive(false);
-            actionBg.gameObject.SetActive(false);
-            salvageBg.gameObject.SetActive(false);
-            dropBg.gameObject.SetActive(false);
-            repairBg.gameObject.SetActive(false);
-            equipBox.SetActive(true);
             UpdateEquip();
             return;
         }
-        equipBox.SetActive(false);
-        bool equipped = inventory.IsEquipped(d.id);   // tanlangan qurollar inventarda ko'rinmaydi
-        string act = ActionLabel(d, equipped);
-        bool isPlate = d.tags != null && d.tags.Contains("plate");
-        bool canSeed = ground != null && ground.CanMakeSeeds(d);
-        bool canSalvage = isPlate || canSeed || (crafting != null && crafting.CanSalvage(d));
-        salvageText.text = isPlate ? "Maydalash" : canSeed ? "Urug' olish" : "Ajratish";
-
-        var sprite = IconDatabase.Item(d.id);
-        detailIcon.sprite = sprite;
-        detailIconBg.gameObject.SetActive(sprite != null);
-        bool canRepair = inventory.CanRepair(d);
-        string dualTo = TagVal(d, "dual"), dualOf = TagVal(d, "dual_of");
-        bool canMerge = AbilityBonus.Get("cowboy") > 0f && dualTo != null && ItemDatabase.Get(dualTo) != null && inventory.Count(d.id) >= 2;
-        bool canSplit = dualOf != null && ItemDatabase.Get(dualOf) != null;   // ajratish medalsiz ham mumkin
-        bool showMerge = !canRepair && (canMerge || canSplit);
-        mergeBg.gameObject.SetActive(showMerge);
-        if (showMerge) mergeText.text = canSplit ? "Ikkiga ajratish" : "Birlashtirish";
-        infoBox.offsetMin = new Vector2(sprite != null ? Pad + 190f : Pad, canRepair || showMerge ? 310f : 290f);
-        repairBg.gameObject.SetActive(canRepair);
-        if (canRepair) repairButton.interactable = inventory.WearFraction(d) > 0.001f;
 
         detailName.text = d.name;
-        string info = Info(d);
-        float left = spoilage != null ? spoilage.InventoryLeft(d.id) : -1f;
-        if (left >= 0f) info += "\nAynishiga: " + left.ToString("0.0") + " kun";
-        if (equipped) info += "\nKiyilgan";
-        if (isPlate)
-            info += "\n\nMaydalansa: Temir parchasi x1" +
-                    (city != null && city.HasPlate(d.id) ? "\nBu davlat raqami albomda bor" : "\nAlbomga qo'ysangiz: maks. sog'liq +" + (city != null ? city.healthPerPlate : 2f));
-        else if (canSeed) info += "\n\nUrug' olinsa: " + ground.SeedPreview(d);
-        else if (canSalvage) info += "\n\nAjratilsa: " + crafting.SalvagePreview(d);
-        if (canRepair) info += "\n\nTa'mir: " + inventory.RepairPreview(d);
-        if (showMerge && canSplit) info += "\n\nAjratilsa: " + ItemDatabase.Get(dualOf).name + " x2";
-        else if (showMerge) info += "\n\nIkkitasi birlashsa: " + ItemDatabase.Get(dualTo).name;
-        detailInfo.text = info;
+        detailInfo.text = Info(d);
+        bool isPlate = d.tags != null && d.tags.Contains("plate");
+        dropText.text = isPlate ? "Maydalash" : "Tashlash";
 
+        // amallar qatori
+        string act = ActionLabel(d, inventory.IsEquipped(d.id));
+        bool canSeed = ground != null && ground.CanMakeSeeds(d);
+        bool canSalvage = canSeed || (crafting != null && crafting.CanSalvage(d));
+        string dualTo = TagVal(d, "dual"), dualOf = TagVal(d, "dual_of");
+        bool canMerge = AbilityBonus.Get("cowboy") > 0f && dualTo != null && ItemDatabase.Get(dualTo) != null && inventory.Count(d.id) >= 2;
+        bool canSplit = dualOf != null && ItemDatabase.Get(dualOf) != null;
         actionBg.gameObject.SetActive(act.Length > 0);
         actionText.text = act;
-        actionButton.interactable = true;
-
-        // amal va ajratish bitta qatorda; ajratish bo'lmasa, amal butun qatorni egallaydi
         salvageBg.gameObject.SetActive(canSalvage);
-        var art = actionBg.rectTransform;
-        art.anchorMax = new Vector2(canSalvage && act.Length > 0 ? 0.5f : 1f, 0f);
-        art.offsetMax = new Vector2(canSalvage && act.Length > 0 ? -6f : -Pad, 118f);
-        var srt = salvageBg.rectTransform;
-        srt.anchorMin = new Vector2(act.Length > 0 ? 0.5f : 0f, 0f);
-        srt.offsetMin = new Vector2(act.Length > 0 ? 6f : Pad, 30f);
-        dropBg.gameObject.SetActive(ground != null);
-    }
+        salvageText.text = canSeed ? "Urug' olish" : "Ajratish";
+        mergeBg.gameObject.SetActive(canMerge || canSplit);
+        mergeText.text = canSplit ? "Ikkiga ajratish" : "Birlashtirish";
+        actionRow.gameObject.SetActive(act.Length > 0 || canSalvage || canMerge || canSplit);
 
-    static string TagVal(ItemDef d, string key)
-    {
-        if (d == null || string.IsNullOrEmpty(d.tags)) return null;
-        foreach (var t in d.tags.Split(';'))
+        // oddiy retseptlar
+        shownRecipes.Clear();
+        if (crafting != null) shownRecipes.AddRange(crafting.SimpleRecipesFor(d, recipeRows.Count));
+        if (recipeSel >= shownRecipes.Count) recipeSel = 0;
+        for (int i = 0; i < recipeRows.Count; i++)
         {
-            var kv = t.Trim().Split('=');
-            if (kv.Length == 2 && kv[0].Trim() == key) return kv[1].Trim();
+            var row = recipeRows[i];
+            ClearRow(row);
+            bool on = i < shownRecipes.Count;
+            row.gameObject.SetActive(on);
+            if (!on) continue;
+            var r = shownRecipes[i];
+            int idx = i;
+            var sel = UiKit.NewImage("Sel", row, i == recipeSel && shownRecipes.Count > 1 ? SelTint : new Color(0f, 0f, 0f, 0.001f), null);
+            sel.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UiKit.Place(sel.rectTransform, Vector2.zero, Vector2.one, new Vector2(-4f, -2f), new Vector2(4f, 2f));
+            var sb = sel.gameObject.AddComponent<Button>();
+            sb.targetGraphic = sel;
+            sb.onClick.AddListener(() => { recipeSel = idx; lastSig = null; });
+            foreach (var ing in r.ingredients)
+                IconSlot(row, TagIcon((ing.isTag ? "@" : "") + ing.key), ing.amount > 1 ? "x" + ing.amount : "", 56f);
+            if (r.needs.Contains("fire")) IconSlot(row, "fire", "", 56f);
+            var arrow = Label("Arrow", row, 34, Ink, TextAnchor.MiddleCenter);
+            arrow.fontStyle = FontStyle.Bold;
+            arrow.gameObject.AddComponent<LayoutElement>().preferredWidth = 36f;
+            arrow.text = "\u2192";
+            IconSlot(row, r.result, r.count > 1 ? "x" + r.count : "", 56f);
         }
-        return null;
+        bool cook = shownRecipes.Count > 0;
+        cookRow.gameObject.SetActive(cook);
+        if (cook)
+        {
+            int max = Mathf.Max(1, crafting.MaxCraftTimes(shownRecipes[recipeSel]));
+            cookSlider.minValue = 1;
+            cookSlider.maxValue = max;
+            cookSlider.value = Mathf.Clamp(cookSlider.value, 1, max);
+            cookCountText.text = "x" + Mathf.RoundToInt(cookSlider.value);
+        }
+
+        // ta'mir
+        bool canRepair = inventory.CanRepair(d) && inventory.WearFraction(d) > 0.001f;
+        ClearRow(repairRow);
+        repairRow.gameObject.SetActive(canRepair);
+        repairBtnRow.gameObject.SetActive(canRepair);
+        if (canRepair)
+            foreach (var kv in inventory.RepairNeeds(d))
+                IconSlot(repairRow, TagIcon(kv.Key), kv.Value.x + "/" + kv.Value.y, 56f);
     }
 
-    // "Kavboy": ikki bir xil to'pponcha -> qo'shaloq; qo'shaloq -> ikkita oddiy
+    // ---------- amallar ----------
+
     void OnMerge()
     {
         var d = ItemDatabase.Get(selectedId);
@@ -700,19 +946,11 @@ public class InventoryPanel : MonoBehaviour
         if (d != null) inventory.SetNote(inventory.Repair(d));
         lastSig = null;
     }
-    void OnDrop()
+
+    void OnCook()
     {
-        var d = ItemDatabase.Get(selectedId);
-        if (d != null && d.tags != null && d.tags.Contains("plate"))
-        {
-            inventory.SetNote(ground != null ? ground.ButcherFromInventory(d.id) : "");
-            lastSig = null;
-            return;
-        }
-        if (d == null || ground == null) return;
-        int n = inventory.Count(d.id);
-        ground.DropFromInventory(d.id, n);
-        inventory.SetNote(d.name + " x" + n + " yerga tashlandi");
+        if (crafting == null || recipeSel >= shownRecipes.Count) return;
+        crafting.CraftTimes(shownRecipes[recipeSel], Mathf.RoundToInt(cookSlider.value));
         lastSig = null;
     }
 
@@ -757,16 +995,115 @@ public class InventoryPanel : MonoBehaviour
         lastSig = null;
     }
 
+    void OnDropBtn()
+    {
+        var d = ItemDatabase.Get(selectedId);
+        if (d == null) return;
+        if (d.tags != null && d.tags.Contains("plate"))
+        {
+            inventory.SetNote(ground != null ? ground.ButcherFromInventory(d.id) : "");
+            lastSig = null;
+            return;
+        }
+        OpenAmount(false);
+    }
+
+    // shu narsadan inventarda albatta qoladigani: kiyilgani va qurol uyalaridagilar
+    int Reserved(string id)
+    {
+        int n = inventory.IsEquipped(id) ? 1 : 0;
+        for (int i = 0; i < Inventory.SlotCount; i++) if (inventory.SlotId(i) == id) n++;
+        return n;
+    }
+
+    // qadalgan miqdordan ortig'i va qadalmagan hamma narsa yerga tashlanadi
+    void OnDropAll()
+    {
+        if (ground == null) return;
+        int kinds = 0;
+        var ids = new List<string>();
+        foreach (var d in ItemDatabase.All) if (inventory.Count(d.id) > 0) ids.Add(d.id);
+        foreach (var id in ids)
+        {
+            int have = inventory.Count(id);
+            int keep = Mathf.Max(Mathf.Max(0, inventory.Pinned(id)), Reserved(id));
+            int drop = have - keep;
+            if (drop <= 0) continue;
+            ground.DropFromInventory(id, drop);
+            if (inventory.Count(id) < have) kinds++;
+        }
+        string msg = kinds > 0 ? kinds + " xil narsa yerga tashlandi" : "Tashlanadigan narsa yo'q";
+        inventory.SetNote(msg);
+        if (ground.travel != null) ground.travel.SetMessage(msg);
+        lastSig = null;
+    }
+
+    // ---------- miqdor oynasi ----------
+
+    void OpenAmount(bool pin)
+    {
+        var d = ItemDatabase.Get(selectedId);
+        if (d == null) return;
+        int have = inventory.Count(d.id);
+        if (have <= 0) return;
+        amPin = pin;
+        amId = d.id;
+        amTitle.text = d.name;
+        amOkText.text = pin ? "Qadash" : "Tashlash";
+        amSlider.minValue = pin ? 0 : 1;
+        amSlider.maxValue = Mathf.Max(amSlider.minValue, have);
+        int cur = inventory.Pinned(d.id);
+        amSlider.value = pin ? (cur >= 0 ? Mathf.Min(cur, have) : have) : have;
+        UpdateAmountText();
+        amRoot.SetActive(true);
+    }
+
+    void CloseAmount() { if (amRoot != null) amRoot.SetActive(false); }
+
+    void UpdateAmountText()
+    {
+        int v = Mathf.RoundToInt(amSlider.value);
+        int have = inventory.Count(amId);
+        if (amPin)
+            amValueText.text = v > 0 ? "Qoldiriladi: " + v + " / " + have : "Qadash olib tashlanadi";
+        else
+            amValueText.text = "Tashlanadi: " + v + " / " + have;
+    }
+
+    void ConfirmAmount()
+    {
+        int v = Mathf.RoundToInt(amSlider.value);
+        var d = ItemDatabase.Get(amId);
+        if (d != null)
+        {
+            if (amPin)
+            {
+                inventory.SetPin(amId, v > 0 ? v : -1);
+                inventory.SetNote(v > 0 ? d.name + ": " + v + " ta qadaldi" : d.name + ": qadash olib tashlandi");
+            }
+            else if (ground != null)
+            {
+                int n = Mathf.Min(v, inventory.Count(amId));
+                ground.DropFromInventory(amId, n);
+                inventory.SetNote(d.name + " x" + n + " yerga tashlandi");
+            }
+        }
+        CloseAmount();
+        lastSig = null;
+    }
+
+    // ---------- yangilash ----------
+
     void Update()
     {
         if (root == null) return;
         bool open = inventory.IsOpen;
         if (root.activeSelf != open) root.SetActive(open);
-        if (!open) return;
+        if (!open) { CloseAmount(); return; }
 
         ApplyPanel();
+        ApplyAreas();
         FitGrid();
-        foreach (var p in papers) if (p != null && p.color != paperTint) p.color = paperTint;
 
         string spoilSig = "";
         if (spoilage != null)
@@ -775,7 +1112,9 @@ public class InventoryPanel : MonoBehaviour
                 float l = spoilage.InventoryLeft(d.id);
                 if (l >= 0f) spoilSig += l.ToString("0.#");
             }
-        string sig = inventory.SaveString() + "|" + inventory.SlotsString() + "|" + inventory.EquipString() + "|" + tab + "|" + selectedId + "|" + spoilSig + "|" + (quick != null ? quick.SaveString() : "") + "|" + inventory.WearString() + "|" + page;
+        string sig = inventory.SaveString() + "|" + inventory.SlotsString() + "|" + inventory.EquipString() + "|" + tab + "|" +
+                     selectedId + "|" + spoilSig + "|" + (quick != null ? quick.SaveString() : "") + "|" + inventory.WearString() + "|" +
+                     page + "|" + inventory.PinsString() + "|" + recipeSel + "|" + (crafting != null ? crafting.FireHereSig() : "");
         if (sig != lastSig)
         {
             lastSig = sig;
@@ -783,8 +1122,7 @@ public class InventoryPanel : MonoBehaviour
         }
 
         float w = inventory.TotalWeight;
-        weightText.text = string.Format("{0:0.0} / {1:0} kg", w, inventory.MaxWeight);
-        weightText.color = w > inventory.MaxWeight ? new Color(0.69f, 0.18f, 0.12f) : (parchSp != null ? Ink : UiKit.TextColor);
-        noteText.text = "";   // amallar haqida yozuvlar hozircha ko'rsatilmaydi
+        weightText.text = string.Format("{0:0}/{1:0}", w, inventory.MaxWeight);
+        weightText.color = w > inventory.MaxWeight ? new Color(1f, 0.45f, 0.35f) : Cream;
     }
 }

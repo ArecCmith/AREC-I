@@ -354,6 +354,7 @@ GameObject:
   - component: {fileID: 1142506528}
   - component: {fileID: 1142506529}
   - component: {fileID: 1142506530}
+  - component: {fileID: 1142506531}
   m_Layer: 0
   m_Name: Travel
   m_TagString: Untagged
@@ -542,41 +543,9 @@ MonoBehaviour:
   stats: {fileID: 1142506495}
   travel: {fileID: 1142506493}
   startItems:
-  - canned_meat:2
-  - bread:2
-  - water_bottle:2
-  - bandage:2
-  - knife:1
-  - assault_rifle:1
-  - rifle_ammo:300
-  - rpg:1
-  - rocket:30
-  - body_armor:1
-  - medkit:30
-  - body_armor:1
-  - jacket:1
-  - fur_coat:1
-  - flamethrower:1
-  - military_backpack:1
-  - military_armor:1
-  - military_uniform:1
-  - dry_ration:1
-  - chocolate:2
-  - flashlight:1
-  - battery:2
-  - gas_mask:1
-  - gas_filter:1
-  - military_uniform:1
-  - helicopter:1
-  - diesel:30000
-  - encyclopedia:1
-  - flint:3
-  - wood:10
-  - glue:10
-  - duct_tape:5
-  - rag:5
-  - gasoline:5
-  - scrap_metal:40
+  - 
+  debugStartKit: 1
+  debugKit: fishing_rod:1;homemade_fishing_rod:1;bread:10;stale_bread:5;fat:5;rotten_food:5;pistol:2;homemade_pistol:2;pistol_ammo:200;homemade_ammo:200;akm:1;auto_ammo:300;svd:1;rifle_ammo:60;crossbow:1;arrow:40;grenade:10;axe:1;canned_meat:10;water_bottle:10;sausage:5;medkit:5;bandage:10
   startWeapon: knife
   fistDamage: 4
   maxWeight: 30
@@ -781,12 +750,155 @@ MonoBehaviour:
   spoilage: {fileID: 1142506513}
   quick: {fileID: 1142506520}
   city: {fileID: 1142506517}
-  topOffset: 110
-  bottomOffset: 140
-  columns: 8
+  topOffset: 69
+  bottomOffset: 95
+  leftOffset: -92
+  rightOffset: -92
+  columns: 9
   rows: 3
-  paperTint: {r: 0.88, g: 0.78, b: 0.6, a: 1}
   gridLine: {r: 0.35, g: 0.25, b: 0.15, a: 0.45}
+  maxRecipeRows: 2
+  tabAreas:
+  - serializedVersion: 2
+    x: 0.0952
+    y: 0.7923
+    width: 0.0402
+    height: 0.0714
+  - serializedVersion: 2
+    x: 0.1548
+    y: 0.7923
+    width: 0.0402
+    height: 0.0714
+  - serializedVersion: 2
+    x: 0.215
+    y: 0.7923
+    width: 0.0402
+    height: 0.0714
+  - serializedVersion: 2
+    x: 0.2753
+    y: 0.7923
+    width: 0.0402
+    height: 0.0714
+  - serializedVersion: 2
+    x: 0.3356
+    y: 0.7923
+    width: 0.0402
+    height: 0.0714
+  dropAllArea:
+    serializedVersion: 2
+    x: 0.3951
+    y: 0.7817
+    width: 0.128
+    height: 0.0847
+  weightArea:
+    serializedVersion: 2
+    x: 0.5372
+    y: 0.8003
+    width: 0.0647
+    height: 0.0489
+  gridArea:
+    serializedVersion: 2
+    x: 0.0818
+    y: 0.2421
+    width: 0.5275
+    height: 0.4696
+  prevArea:
+    serializedVersion: 2
+    x: 0.247
+    y: 0.119
+    width: 0.0335
+    height: 0.0582
+  pageArea:
+    serializedVersion: 2
+    x: 0.2999
+    y: 0.123
+    width: 0.0923
+    height: 0.0503
+  nextArea:
+    serializedVersion: 2
+    x: 0.4107
+    y: 0.1177
+    width: 0.0335
+    height: 0.0595
+  titleArea:
+    serializedVersion: 2
+    x: 0.6734
+    y: 0.7751
+    width: 0.1897
+    height: 0.0992
+  closeArea:
+    serializedVersion: 2
+    x: 0.869
+    y: 0.7963
+    width: 0.0357
+    height: 0.0635
+  infoArea:
+    serializedVersion: 2
+    x: 0.6771
+    y: 0.6296
+    width: 0.2381
+    height: 0.1376
+  lowerArea:
+    serializedVersion: 2
+    x: 0.6734
+    y: 0.2275
+    width: 0.2433
+    height: 0.3915
+  equipArea:
+    serializedVersion: 2
+    x: 0.6734
+    y: 0.2275
+    width: 0.2433
+    height: 0.5397
+  pinArea:
+    serializedVersion: 2
+    x: 0.6607
+    y: 0.1005
+    width: 0.1265
+    height: 0.0794
+  dropArea:
+    serializedVersion: 2
+    x: 0.8021
+    y: 0.1005
+    width: 0.1265
+    height: 0.0794
+  amTitleArea:
+    serializedVersion: 2
+    x: 0.3317
+    y: 0.8153
+    width: 0.3366
+    height: 0.0881
+  amCloseArea:
+    serializedVersion: 2
+    x: 0.8572
+    y: 0.7401
+    width: 0.0447
+    height: 0.0795
+  amPaperArea:
+    serializedVersion: 2
+    x: 0.1065
+    y: 0.3565
+    width: 0.7869
+    height: 0.3409
+  amStepX:
+  - 0.0994
+  - 0.2358
+  - 0.3722
+  - 0.5078
+  - 0.6442
+  - 0.7798
+  amStepArea:
+    serializedVersion: 2
+    x: 0
+    y: 0.2188
+    width: 0.1194
+    height: 0.0952
+  amOkArea:
+    serializedVersion: 2
+    x: 0.3849
+    y: 0.0668
+    width: 0.2301
+    height: 0.1136
 --- !u!114 &1142506504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1020,6 +1132,7 @@ MonoBehaviour:
   city: {fileID: 1142506517}
   radiation: {fileID: 1142506512}
   woodWindow: {fileID: 0}
+  fishWindow: {fileID: 0}
   cam: {fileID: 1519820420}
   markerMaterial: {fileID: 2100000, guid: ebf243bbfcb47cd458baa80bef606083, type: 2}
   searchDays: 0.25
@@ -1595,6 +1708,95 @@ MonoBehaviour:
     height: 0.06
   windowHeight: 0.98
   cardGap: 12
+--- !u!114 &1142506531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142506492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 347ed899993cae649bfa3dfe6ec4c525, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WoodcutWindow
+  ground: {fileID: 0}
+  handPerHour: 5
+  energyPerHour: 5
+  maxHours: 12
+  woodItem: wood
+  toolArea:
+    serializedVersion: 2
+    x: 0.2597
+    y: 0.6389
+    width: 0.0848
+    height: 0.1508
+  toolPrevArea:
+    serializedVersion: 2
+    x: 0.1734
+    y: 0.6759
+    width: 0.0439
+    height: 0.078
+  toolNextArea:
+    serializedVersion: 2
+    x: 0.3869
+    y: 0.6759
+    width: 0.0432
+    height: 0.078
+  clockArea:
+    serializedVersion: 2
+    x: 0.2597
+    y: 0.3942
+    width: 0.0841
+    height: 0.1508
+  minusArea:
+    serializedVersion: 2
+    x: 0.1734
+    y: 0.4312
+    width: 0.0439
+    height: 0.078
+  plusArea:
+    serializedVersion: 2
+    x: 0.3869
+    y: 0.4312
+    width: 0.0432
+    height: 0.078
+  eqLeftArea:
+    serializedVersion: 2
+    x: 0.2418
+    y: 0.1944
+    width: 0.0432
+    height: 0.0767
+  eqSignArea:
+    serializedVersion: 2
+    x: 0.285
+    y: 0.1944
+    width: 0.0342
+    height: 0.0767
+  eqRightArea:
+    serializedVersion: 2
+    x: 0.3192
+    y: 0.1958
+    width: 0.0439
+    height: 0.0754
+  resultArea:
+    serializedVersion: 2
+    x: 0.5208
+    y: 0.1746
+    width: 0.3542
+    height: 0.6481
+  closeArea:
+    serializedVersion: 2
+    x: 0.3051
+    y: 0.0635
+    width: 0.1838
+    height: 0.0661
+  cutArea:
+    serializedVersion: 2
+    x: 0.5089
+    y: 0.0635
+    width: 0.1845
+    height: 0.0661
 --- !u!1 &1282684220
 GameObject:
   m_ObjectHideFlags: 0

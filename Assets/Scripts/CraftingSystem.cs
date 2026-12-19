@@ -304,6 +304,53 @@ public class CraftingSystem : MonoBehaviour
         note += broken;
         travel.SetMessage(note);
     }
+    // ---------- inventardagi oddiy retseptlar ----------
+    // shu narsa masalliq bo'lgan, faqat olovda tayyorlanadigan, ko'pi bilan 2 masalliqli ochiq retseptlar
+    public List<RecipeDef> SimpleRecipesFor(ItemDef d, int max)
+    {
+        var l = new List<RecipeDef>();
+        if (d == null) return l;
+        foreach (var r in RecipeDatabase.All)
+        {
+            if (l.Count >= max) break;
+            if (r.ingredients.Count == 0 || r.ingredients.Count > 2) continue;
+            if (r.needs.Count != 1 || !r.needs.Contains("fire")) continue;
+            if (!IsUnlocked(r)) continue;
+            bool uses = false;
+            foreach (var ing in r.ingredients)
+                if (ing.isTag ? HasTag(d, ing.key) : ing.key == d.id) uses = true;
+            if (uses) l.Add(r);
+        }
+        return l;
+    }
+
+    // materiallar necha marta yetadi
+    public int MaxCraftTimes(RecipeDef r)
+    {
+        var counts = Counts();
+        int m = int.MaxValue;
+        foreach (var ing in r.ingredients)
+            if (ing.amount > 0) m = Mathf.Min(m, Have(ing, counts) / ing.amount);
+        return m == int.MaxValue ? 0 : m;
+    }
+
+    public string FireHereSig() { return NeedOk("fire") ? "f" : ""; }
+
+    // bir necha marta tayyorlash (material tugasa to'xtaydi)
+    public void CraftTimes(RecipeDef r, int times)
+    {
+        if (!StationOk(r)) { travel.SetMessage("Olov kerak: avval olov yoqing"); return; }
+        int done = 0;
+        for (int i = 0; i < times; i++)
+        {
+            if (!CanCraft(r, Counts())) break;
+            Craft(r);
+            done++;
+        }
+        var res = ItemDatabase.Get(r.result);
+        travel.SetMessage(done > 0 ? (res != null ? res.name : r.result) + " x" + done * r.count + " tayyorlandi" : "Material yetarli emas");
+    }
+
     // ---------- ajratish (inventardan chaqiriladi) ----------
 
     public bool CanSalvage(ItemDef d)

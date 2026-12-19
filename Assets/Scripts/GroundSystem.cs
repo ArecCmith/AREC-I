@@ -15,6 +15,7 @@ public class GroundSystem : MonoBehaviour
     public CitySystem city;
     public RadiationSystem radiation;
     public WoodcutWindow woodWindow;
+    public FishingWindow fishWindow;
     public Camera cam;
     public Material markerMaterial;   // Marker (Sprites/Default)
 
@@ -183,6 +184,9 @@ public class GroundSystem : MonoBehaviour
         if (woodWindow == null) woodWindow = GetComponent<WoodcutWindow>();
         if (woodWindow == null) woodWindow = gameObject.AddComponent<WoodcutWindow>();
         woodWindow.ground = this;
+        if (fishWindow == null) fishWindow = GetComponent<FishingWindow>();
+        if (fishWindow == null) fishWindow = gameObject.AddComponent<FishingWindow>();
+        fishWindow.ground = this;
         root.SetActive(false);
     }
 
@@ -1246,6 +1250,7 @@ public class GroundSystem : MonoBehaviour
     {
         if (Busy()) { note = "Hozir mumkin emas"; return; }
         if (!travel.NearWater(travel.PlayerCell)) { note = "Yaqinda suv yo'q"; return; }
+        if (fishWindow != null) { fishWindow.Open(); return; }
 
         // qarmoq kerak
         string rod = null;

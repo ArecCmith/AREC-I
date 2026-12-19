@@ -756,13 +756,7 @@ public class TravelController : MonoBehaviour
         Vector3 pb = stepIndex + 1 == path.Count - 1 ? goalPos : CellToWorld(path[stepIndex + 1]);
         marker.position = Vector3.Lerp(pa, pb, progress);
 
-        bool touching = Input.touchCount > 0 || Input.GetMouseButton(0);
-        if (followCamera && !touching)
-        {
-            var c = cam.transform.position;
-            var target = new Vector3(marker.position.x, marker.position.y, c.z);
-            cam.transform.position = Vector3.Lerp(c, target, Time.deltaTime * 3f);
-        }
+        // kamerani endi MapCameraController ushlab turadi (yurganda o'yinchi doim markazda)
     }
 
     void OnGUI()

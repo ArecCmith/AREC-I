@@ -28,6 +28,7 @@ public class SaveData
     public string waypoint = "";
     public bool dead;
     public string items = "";
+    public string pins = "";
     public string weapon = "";
     public string armor = "";
     public string savedAt = "";
@@ -136,6 +137,7 @@ public class SaveSystem : MonoBehaviour
         d.slots = inventory.SlotsString();
         d.equip = inventory.EquipString();
         d.wear = inventory.WearString();
+        d.pins = inventory.PinsString();
         if (death != null) death.GetSave(out d.bagCell, out d.bagItems, out d.bagDay, out d.tokens, out d.deathDone);
         if (progression != null) { d.level = progression.Level; d.xp = progression.Xp; }
         if (crafting != null) d.recipes = crafting.SaveString();
@@ -210,6 +212,7 @@ public class SaveSystem : MonoBehaviour
         inventory.LoadSlots(d.slots);
         if (!string.IsNullOrEmpty(d.equip)) inventory.LoadEquip(d.equip);
         inventory.LoadWear(d.wear);
+        inventory.LoadPins(d.pins);
         if (death != null) death.LoadSave(d.bagCell, d.bagItems, d.bagDay, d.tokens, d.deathDone);
         if (crafting != null) crafting.LoadSave(d.recipes);
         if (MilitaryBaseSystem.Instance != null) MilitaryBaseSystem.Instance.LoadSave(d.milbase);

@@ -9,6 +9,16 @@ public class Inventory : MonoBehaviour
 
     [Header("Boshlang'ich narsalar (id:soni)")]
     public string[] startItems = { "knife:1", "canned_meat:2", "water_bottle:2", "bandage:2" };
+#if UNITY_EDITOR
+    [Header("Test")]
+    public bool debugStartKit = true;   // yangi o'yinda test to'plamini ham beradi
+    [TextArea(3, 8)]
+    public string debugKit =
+        "fishing_rod:1;homemade_fishing_rod:1;bread:10;stale_bread:5;fat:5;rotten_food:5;" +
+        "pistol:2;homemade_pistol:2;pistol_ammo:200;homemade_ammo:200;" +
+        "akm:1;auto_ammo:300;svd:1;rifle_ammo:60;crossbow:1;arrow:40;grenade:10;axe:1;" +
+        "canned_meat:10;water_bottle:10;sausage:5;medkit:5;bandage:10";
+#endif
     public string startWeapon = "knife";
     public float fistDamage = 4f;
     public float maxWeight = 30f;
@@ -160,6 +170,18 @@ public class Inventory : MonoBehaviour
             if (p.Length > 1) int.TryParse(p[1], out n);
             Add(p[0].Trim(), n);
         }
+#if UNITY_EDITOR
+        if (debugStartKit && !string.IsNullOrEmpty(debugKit))
+            foreach (var s in debugKit.Split(';'))
+            {
+                var p = s.Trim().Split(':');
+                if (p[0].Length == 0) continue;
+                if (ItemDatabase.Get(p[0]) == null) { Debug.LogWarning("Test to'plami: noma'lum item " + p[0]); continue; }
+                int n = 1;
+                if (p.Length > 1) int.TryParse(p[1], out n);
+                Add(p[0], n);
+            }
+#endif
         if (Has(startWeapon)) weaponId = startWeapon;
         if (weaponId != null) AddToSlots(weaponId);
     }
@@ -488,6 +510,52 @@ public class Inventory : MonoBehaviour
         if (ing.isTag) return ing.key == "wood" ? "Yog'och" : ing.key == "metal" ? "Temir" : ing.key;
         var d = ItemDatabase.Get(ing.key);
         return d != null ? d.name : ing.key;
+    }
+
+    // ---------- qadash: "Hammasini tashlash"da shu miqdor qoladi ----------
+    readonly Dictionary<string, int> pins = new Dictionary<string, int>();
+
+    public int Pinned(string id) { int n; return id != null && pins.TryGetValue(id, out n) ? n : -1; }
+    public void SetPin(string id, int keep) { if (keep < 0) pins.Remove(id); else pins[id] = keep; }
+
+    public string PinsString()
+    {
+        var parts = new List<string>();
+        foreach (var kv in pins) parts.Add(kv.Key + ":" + kv.Value);
+        return string.Join(";", parts);
+    }
+
+    public void LoadPins(string s)
+    {
+        pins.Clear();
+        if (string.IsNullOrEmpty(s)) return;
+        foreach (var part in s.Split(';'))
+        {
+            var kv = part.Split(':');
+            int n;
+            if (kv.Length >= 2 && int.TryParse(kv[1], out n)) pins[kv[0].Trim()] = n;
+        }
+    }
+
+    // ta'mir uchun kerakli materiallar: (kalit, (bor, kerak)); kalit "@teg" bo'lishi mumkin
+    public List<KeyValuePair<string, Vector2Int>> RepairNeeds(ItemDef d)
+    {
+        var l = new List<KeyValuePair<string, Vector2Int>>();
+        if (d == null || WearFraction(d) <= 0.001f) return l;
+        if (IsVehicleRepair(d))
+        {
+            foreach (var kv in RepairCost(d)) l.Add(new KeyValuePair<string, Vector2Int>(kv.Key, new Vector2Int(HaveKey(kv.Key), kv.Value)));
+            return l;
+        }
+        var r = RecipeDatabase.ForResult(d.id);
+        if (r == null) return l;
+        float miss = WearFraction(d);
+        foreach (var ing in r.ingredients)
+        {
+            int need = Mathf.Max(1, Mathf.CeilToInt(ing.amount * repairCostFactor * miss));
+            l.Add(new KeyValuePair<string, Vector2Int>((ing.isTag ? "@" : "") + ing.key, new Vector2Int(HaveIng(ing), need)));
+        }
+        return l;
     }
 
     // ---------- transport ta'miri: repair= tegi bo'yicha, har safar +50% ----------

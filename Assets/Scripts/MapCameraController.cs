@@ -17,6 +17,9 @@ public class MapCameraController : MonoBehaviour
     bool dragBlocked;
     bool pinchBlocked;
 
+    public bool followPlayer = true;   // yurganda o'yinchi doim ekran markazida
+    TravelController travel;
+
     void Awake()
     {
         cam = GetComponent<Camera>();
@@ -28,6 +31,17 @@ public class MapCameraController : MonoBehaviour
         if (Input.touchCount >= 2) HandlePinch();
         else if (Input.touchCount == 1) HandleTouchDrag();
         else HandleMouse();
+        ClampPosition();
+    }
+
+    // surish va kattalashtirishdan keyin ishlaydi: yurish paytida kamera o'yinchida qoladi
+    void LateUpdate()
+    {
+        if (!followPlayer) return;
+        if (travel == null) travel = FindFirstObjectByType<TravelController>();
+        if (travel == null || !travel.IsMoving) return;
+        var p = travel.MarkerPos;
+        transform.position = new Vector3(p.x, p.y, transform.position.z);
         ClampPosition();
     }
 

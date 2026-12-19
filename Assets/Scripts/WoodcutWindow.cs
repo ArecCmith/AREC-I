@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Daraxt kesish oynasi: asbob tanlash (qo'l / bolta / benzopila) va soat
+// Daraxt kesish oynasi (ui_fish_window rasmi, baliq ovi oynasi bilan bir xil tuzilish):
+// chap tepada asbob (qo'l / bolta / benzopila), pastda soat va - / +,
+// pastki qatorda "asbob = yog'och xN", o'ngda sarf yoki kesilgan yog'och.
 public class WoodcutWindow : MonoBehaviour
 {
     public GroundSystem ground;
@@ -13,28 +15,33 @@ public class WoodcutWindow : MonoBehaviour
     public int maxHours = 12;
     public string woodItem = "wood";
 
-    [Header("Oyna uyalari (rasmga nisbatan, 0..1)")]
-    public Rect toolArea = new Rect(0.100f, 0.474f, 0.283f, 0.370f);
-    public Rect prevArea = new Rect(0.078f, 0.292f, 0.043f, 0.079f);
-    public Rect nameArea = new Rect(0.167f, 0.292f, 0.150f, 0.079f);
-    public Rect nextArea = new Rect(0.362f, 0.292f, 0.042f, 0.079f);
-    public Rect midArea = new Rect(0.472f, 0.310f, 0.056f, 0.546f);
-    public Rect infoArea = new Rect(0.617f, 0.321f, 0.283f, 0.522f);
-    public Rect closeArea = new Rect(0.085f, 0.123f, 0.314f, 0.094f);
-    public Rect cutArea = new Rect(0.601f, 0.123f, 0.314f, 0.094f);
-    public Color slotColor = new Color(0.27f, 0.21f, 0.16f, 1f);
+    [Header("Oyna uyalari (ui_fish_window rasmiga nisbatan, 0..1)")]
+    public Rect toolArea = new Rect(0.2597f, 0.6389f, 0.0848f, 0.1508f);
+    public Rect toolPrevArea = new Rect(0.1734f, 0.6759f, 0.0439f, 0.0780f);
+    public Rect toolNextArea = new Rect(0.3869f, 0.6759f, 0.0432f, 0.0780f);
+    public Rect clockArea = new Rect(0.2597f, 0.3942f, 0.0841f, 0.1508f);
+    public Rect minusArea = new Rect(0.1734f, 0.4312f, 0.0439f, 0.0780f);
+    public Rect plusArea = new Rect(0.3869f, 0.4312f, 0.0432f, 0.0780f);
+    public Rect eqLeftArea = new Rect(0.2418f, 0.1944f, 0.0432f, 0.0767f);
+    public Rect eqSignArea = new Rect(0.2850f, 0.1944f, 0.0342f, 0.0767f);
+    public Rect eqRightArea = new Rect(0.3192f, 0.1958f, 0.0439f, 0.0754f);
+    public Rect resultArea = new Rect(0.5208f, 0.1746f, 0.3542f, 0.6481f);
+    public Rect closeArea = new Rect(0.3051f, 0.0635f, 0.1838f, 0.0661f);
+    public Rect cutArea = new Rect(0.5089f, 0.0635f, 0.1845f, 0.0661f);
 
+    static readonly Color Ink = new Color(0.25f, 0.17f, 0.10f, 1f);
     static readonly Color Cream = new Color(0.95f, 0.9f, 0.8f, 1f);
+    static readonly Color Gold = new Color(1f, 0.85f, 0.45f, 1f);
 
     GameObject popup;
-    RectTransform toolRt, prevRt, nameRt, nextRt, midRt, infoRt, closeRt, cutRt;
-    Image toolIcon;
-    Text toolText, nameText, timeText, costText, infoText, noteText;
-    Button cutBtn, prevBtn, nextBtn;
+    RectTransform win, toolRt, toolPrevRt, toolNextRt, clockRt, minusRt, plusRt;
+    RectTransform eqLeftRt, eqSignRt, eqRightRt, resultRt, closeRt, cutRt;
+    Image toolIcon, eqToolIcon, eqWoodIcon, resultIcon;
+    Text toolFallback, eqToolFallback, timeText, eqWoodText, infoText, resultText, cutText;
     readonly List<string> tools = new List<string>();   // "" = qo'l
     int toolIndex;
     int hours = 1;
-    string note = "";
+    int cutTotal;     // shu oyna ochilgandan beri kesilgan
     string lastSig;
 
     TravelController Travel { get { return ground != null ? ground.travel : null; } }
@@ -51,10 +58,10 @@ public class WoodcutWindow : MonoBehaviour
     public void Open()
     {
         if (popup == null || Inv == null) return;
-        note = "";
         RefreshTools();
         toolIndex = tools.Count - 1;   // eng kuchli asbob oldindan tanlanadi
         hours = 1;
+        cutTotal = 0;
         lastSig = null;
         popup.SetActive(true);
     }
@@ -108,14 +115,19 @@ public class WoodcutWindow : MonoBehaviour
     {
         if (tools.Count == 0) return;
         toolIndex = (toolIndex + d + tools.Count) % tools.Count;
-        note = "";
         lastSig = null;
+    }
+
+    // energiya yetadigan eng ko'p soat (kamida 1)
+    int MaxHoursNow()
+    {
+        int byEnergy = Stats != null && energyPerHour > 0f ? Mathf.FloorToInt(Stats.energy / energyPerHour) : maxHours;
+        return Mathf.Max(1, Mathf.Min(maxHours, byEnergy));
     }
 
     void AddHours(int d)
     {
-        hours = Mathf.Clamp(hours + d, 1, maxHours);
-        note = "";
+        hours = Mathf.Clamp(hours + d, 1, MaxHoursNow());
         lastSig = null;
     }
 
@@ -123,7 +135,7 @@ public class WoodcutWindow : MonoBehaviour
     {
         var t = Tool;
         string why = Blocked(t);
-        if (why != null) { note = why; lastSig = null; return; }
+        if (why != null) { Travel.SetMessage(why); return; }
 
         string f = Fuel(t);
         int fph = FuelPerHour(t);
@@ -146,15 +158,16 @@ public class WoodcutWindow : MonoBehaviour
 
         int n = done * PerHour(t);
         ground.AddToGround(Travel.PlayerCell, woodItem, n);
+        cutTotal += n;
         Travel.AddDays(done / 24f);
-        var w = ItemDatabase.Get(woodItem);
-        note = "Daraxt kesildi: " + (w != null ? w.name : woodItem) + " x" + n;
-        if (done < hours && why != null) note += "\n" + done + " soatdan keyin to'xtadi: " + why;
-        if (broken != null) note += "\n" + broken;
-        Travel.SetMessage(note.Replace("\n", ". "));
+        string msg = null;
+        if (done < hours && why != null) msg = done + " soatdan keyin to'xtadi: " + why;
+        if (broken != null) msg = msg != null ? msg + ". " + broken : broken;
+        if (msg != null) Travel.SetMessage(msg);
         RefreshTools();
         lastSig = null;
     }
+
     // ---------- ko'rinish ----------
 
     static void PlaceArea(RectTransform rt, Rect r)
@@ -165,66 +178,64 @@ public class WoodcutWindow : MonoBehaviour
         rt.offsetMax = Vector2.zero;
     }
 
-    Image SkinBtn(Transform parent, string label, UnityEngine.Events.UnityAction act, int size, Sprite sp, out Text t)
-    {
-        Image b;
-        t = UiKit.MakeButton(parent, label, act, size, out b);
-        if (sp != null)
-        {
-            b.sprite = sp;
-            b.color = Color.white;
-            if (sp.border != Vector4.zero) b.type = Image.Type.Sliced;
-            t.color = new Color(0.22f, 0.16f, 0.10f, 1f);
-        }
-        t.fontStyle = FontStyle.Bold;
-        var bb = b.GetComponent<Button>();
-        var cb = bb.colors;
-        cb.disabledColor = new Color(0.55f, 0.55f, 0.55f, 1f);
-        bb.colors = cb;
-        return b;
-    }
-
-    Button ArrowBtn(string n, RectTransform parent, Sprite arrow, bool flip, UnityEngine.Events.UnityAction act)
-    {
-        var bg = UiKit.NewImage(n, parent, new Color(1f, 1f, 1f, 0.01f), null);
-        UiKit.Place(bg.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        var b = bg.gameObject.AddComponent<Button>();
-        b.targetGraphic = bg;
-        b.onClick.AddListener(act);
-        if (arrow != null)
-        {
-            var img = UiKit.NewImage("Icon", bg.transform, Color.white, arrow);
-            img.preserveAspect = true;
-            img.raycastTarget = false;
-            UiKit.Place(img.rectTransform, new Vector2(0.1f, 0.1f), new Vector2(0.9f, 0.9f), Vector2.zero, Vector2.zero);
-            if (flip) img.rectTransform.localScale = new Vector3(-1f, 1f, 1f);
-        }
-        else
-        {
-            var t = UiKit.NewText("T", bg.transform, 40, TextAnchor.MiddleCenter);
-            UiKit.Place(t.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            t.color = Cream;
-            t.text = flip ? "<" : ">";
-        }
-        return b;
-    }
-
-    Text CreamText(string n, Transform parent, int size, TextAnchor a)
+    static Text Label(string n, Transform parent, int size, Color col, TextAnchor a)
     {
         var t = UiKit.NewText(n, parent, size, a);
-        t.color = Cream;
+        t.color = col;
+        t.horizontalOverflow = HorizontalWrapMode.Wrap;
+        t.verticalOverflow = VerticalWrapMode.Overflow;
         return t;
+    }
+
+    RectTransform Click(string n, UnityEngine.Events.UnityAction act)
+    {
+        var img = UiKit.NewImage(n, win, new Color(0f, 0f, 0f, 0f), null);   // ko'rinmas, lekin bosiladi
+        var b = img.gameObject.AddComponent<Button>();
+        b.targetGraphic = img;
+        b.onClick.AddListener(act);
+        return img.rectTransform;
+    }
+
+    Image SlotIcon(string n, out RectTransform rt, out Text fallback)
+    {
+        rt = UiKit.NewRect(n, win);
+        var img = UiKit.NewImage("Icon", rt, Color.white, null);
+        img.preserveAspect = true;
+        img.raycastTarget = false;
+        UiKit.Place(img.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 6f), new Vector2(-6f, -6f));
+        fallback = Label("Name", rt, 18, Ink, TextAnchor.MiddleCenter);
+        UiKit.Place(fallback.rectTransform, Vector2.zero, Vector2.one, new Vector2(4f, 4f), new Vector2(-4f, -4f));
+        return img;
+    }
+
+    RectTransform SymbolBtn(string n, string symbol, UnityEngine.Events.UnityAction act)
+    {
+        var rt = Click(n, act);
+        var t = Label("T", rt, 44, Ink, TextAnchor.MiddleCenter);
+        t.fontStyle = FontStyle.Bold;
+        t.horizontalOverflow = HorizontalWrapMode.Overflow;
+        UiKit.Place(t.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        t.text = symbol;
+        return rt;
+    }
+
+    RectTransform Arrow(string n, Sprite arrowSp, bool flip, UnityEngine.Events.UnityAction act)
+    {
+        if (arrowSp == null) return SymbolBtn(n, flip ? "<" : ">", act);
+        var rt = Click(n, act);
+        var img = UiKit.NewImage("Icon", rt, Ink, arrowSp);
+        img.preserveAspect = true;
+        img.raycastTarget = false;
+        UiKit.Place(img.rectTransform, new Vector2(0.15f, 0.15f), new Vector2(0.85f, 0.85f), Vector2.zero, Vector2.zero);
+        if (flip) img.rectTransform.localScale = new Vector3(-1f, 1f, 1f);
+        return rt;
     }
 
     void Build()
     {
-        var winSp = IconDatabase.Load("Icons/ui_wood_window");
+        var winSp = IconDatabase.Load("Icons/ui/ui_fish_window") ?? IconDatabase.Load("Icons/ui_fish_window");
         var arrowSp = IconDatabase.Load("Icons/ui_icon_arrow");
         var clockSp = IconDatabase.Load("Icons/ui_icon_clock");
-        var enSp = IconDatabase.Load("Icons/ui_icon_energy");
-        var btnGreenSp = IconDatabase.Load("Icons/ui_btn_green");
-        var btnLightSp = IconDatabase.Load("Icons/ui_btn_light");
-        var btnFrameSp = IconDatabase.Load("Icons/ui_btn_frame");
 
         var canvas = UiKit.MakeCanvas("WoodUI", 25);
         var dim = UiKit.NewImage("WoodPopup", canvas.transform, new Color(0f, 0f, 0f, 0.6f), null);
@@ -232,85 +243,74 @@ public class WoodcutWindow : MonoBehaviour
         UiKit.Place(dim.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
 
         var holder = UiKit.NewRect("Holder", dim.transform);
-        UiKit.Place(holder, new Vector2(0.04f, 0.04f), new Vector2(0.96f, 0.96f), Vector2.zero, Vector2.zero);
-        var win = UiKit.NewRect("Window", holder);
+        UiKit.Place(holder, new Vector2(0.03f, 0.03f), new Vector2(0.97f, 0.97f), Vector2.zero, Vector2.zero);
+        var frame = UiKit.NewImage("Window", holder, winSp != null ? Color.white : new Color(0.2f, 0.15f, 0.1f), winSp);
+        win = frame.rectTransform;
         UiKit.Place(win, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        var fit = win.gameObject.AddComponent<AspectRatioFitter>();
+        var fit = frame.gameObject.AddComponent<AspectRatioFitter>();
         fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
         fit.aspectRatio = winSp != null ? winSp.rect.width / Mathf.Max(1f, winSp.rect.height) : 1.78f;
 
-        // uyalar ichi shaffof: orqasiga to'q fon, ustiga ramka
-        var back = UiKit.NewImage("Back", win, slotColor, null);
-        UiKit.Place(back.rectTransform, new Vector2(0.02f, 0.02f), new Vector2(0.98f, 0.98f), Vector2.zero, Vector2.zero);
-        var frame = UiKit.NewImage("Frame", win, winSp != null ? Color.white : new Color(0.2f, 0.15f, 0.1f), winSp);
-        UiKit.Place(frame.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        // chap tepa: asbob
+        toolIcon = SlotIcon("Tool", out toolRt, out toolFallback);
+        toolPrevRt = Arrow("ToolPrev", arrowSp, true, () => Step(-1));
+        toolNextRt = Arrow("ToolNext", arrowSp, false, () => Step(1));
 
-        // chap: asbob rasmi
-        toolRt = UiKit.NewRect("Tool", win);
-        toolIcon = UiKit.NewImage("Icon", toolRt, Color.white, null);
-        toolIcon.preserveAspect = true;
-        toolIcon.raycastTarget = false;
-        UiKit.Place(toolIcon.rectTransform, Vector2.zero, Vector2.one, new Vector2(20f, 20f), new Vector2(-20f, -20f));
-        toolText = CreamText("Name", toolRt, 40, TextAnchor.MiddleCenter);
-        toolText.fontStyle = FontStyle.Bold;
-        UiKit.Place(toolText.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-
-        // strelkalar va asbob nomi
-        prevRt = UiKit.NewRect("Prev", win);
-        prevBtn = ArrowBtn("Btn", prevRt, arrowSp, true, () => Step(-1));
-        nextRt = UiKit.NewRect("Next", win);
-        nextBtn = ArrowBtn("Btn", nextRt, arrowSp, false, () => Step(1));
-        nameRt = UiKit.NewRect("ToolName", win);
-        nameText = CreamText("T", nameRt, 28, TextAnchor.MiddleCenter);
-        nameText.fontStyle = FontStyle.Bold;
-        nameText.resizeTextForBestFit = true;
-        nameText.resizeTextMinSize = 14;
-        nameText.resizeTextMaxSize = 28;
-        UiKit.Place(nameText.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 2f), new Vector2(-6f, -2f));
-
-        // o'rta ustun: soat, vaqt, + / -, energiya
-        midRt = UiKit.NewRect("Middle", win);
-        var clock = UiKit.NewImage("Clock", midRt, Cream, clockSp != null ? clockSp : UiKit.Circle);
+        // chap past: soat va - / +
+        clockRt = UiKit.NewRect("Clock", win);
+        var clock = UiKit.NewImage("Icon", clockRt, Color.white, clockSp != null ? clockSp : UiKit.Circle);
         clock.preserveAspect = true;
         clock.raycastTarget = false;
-        UiKit.Place(clock.rectTransform, new Vector2(0.08f, 0.82f), new Vector2(0.92f, 0.97f), Vector2.zero, Vector2.zero);
-        timeText = CreamText("Time", midRt, 30, TextAnchor.MiddleCenter);
+        UiKit.Place(clock.rectTransform, new Vector2(0.15f, 0.38f), new Vector2(0.85f, 0.95f), Vector2.zero, Vector2.zero);
+        timeText = Label("Time", clockRt, 30, Ink, TextAnchor.MiddleCenter);
         timeText.fontStyle = FontStyle.Bold;
         timeText.horizontalOverflow = HorizontalWrapMode.Overflow;
-        UiKit.Place(timeText.rectTransform, new Vector2(0f, 0.72f), new Vector2(1f, 0.81f), Vector2.zero, Vector2.zero);
-        Text pt, mt;
-        var plus = SkinBtn(midRt, "+", () => AddHours(1), 44, btnFrameSp, out pt);
-        UiKit.Place(plus.rectTransform, new Vector2(0.06f, 0.53f), new Vector2(0.94f, 0.68f), Vector2.zero, Vector2.zero);
-        pt.color = Cream;
-        var minus = SkinBtn(midRt, "-", () => AddHours(-1), 44, btnFrameSp, out mt);
-        UiKit.Place(minus.rectTransform, new Vector2(0.06f, 0.34f), new Vector2(0.94f, 0.49f), Vector2.zero, Vector2.zero);
-        mt.color = Cream;
-        var en = UiKit.NewImage("Energy", midRt, new Color(1f, 0.85f, 0.4f), enSp != null ? enSp : UiKit.Circle);
-        en.preserveAspect = true;
-        en.raycastTarget = false;
-        UiKit.Place(en.rectTransform, new Vector2(0.12f, 0.15f), new Vector2(0.88f, 0.28f), Vector2.zero, Vector2.zero);
-        costText = CreamText("Cost", midRt, 28, TextAnchor.MiddleCenter);
-        costText.fontStyle = FontStyle.Bold;
-        costText.horizontalOverflow = HorizontalWrapMode.Overflow;
-        UiKit.Place(costText.rectTransform, new Vector2(0f, 0.03f), new Vector2(1f, 0.14f), Vector2.zero, Vector2.zero);
+        UiKit.Place(timeText.rectTransform, new Vector2(0f, 0.02f), new Vector2(1f, 0.36f), Vector2.zero, Vector2.zero);
+        minusRt = SymbolBtn("Minus", "-", () => AddHours(-1));
+        plusRt = SymbolBtn("Plus", "+", () => AddHours(1));
 
-        // o'ng: ma'lumot
-        infoRt = UiKit.NewRect("Info", win);
-        infoText = CreamText("T", infoRt, 26, TextAnchor.UpperLeft);
-        infoText.lineSpacing = 1.1f;
-        infoText.supportRichText = true;
-        UiKit.Place(infoText.rectTransform, Vector2.zero, Vector2.one, new Vector2(22f, 90f), new Vector2(-22f, -20f));
-        noteText = CreamText("Note", infoRt, 24, TextAnchor.LowerCenter);
-        noteText.color = new Color(1f, 0.82f, 0.45f);
-        UiKit.Place(noteText.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(16f, 12f), new Vector2(-16f, 90f));
+        // pastda: asbob = yog'och xN
+        eqToolIcon = SlotIcon("EqTool", out eqLeftRt, out eqToolFallback);
+        eqSignRt = UiKit.NewRect("EqSign", win);
+        var eq = Label("T", eqSignRt, 44, Cream, TextAnchor.MiddleCenter);
+        eq.fontStyle = FontStyle.Bold;
+        eq.horizontalOverflow = HorizontalWrapMode.Overflow;
+        UiKit.Place(eq.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        eq.text = "=";
+        Text dummy;
+        eqWoodIcon = SlotIcon("EqWood", out eqRightRt, out dummy);
+        UiKit.Place(eqWoodIcon.rectTransform, new Vector2(0f, 0.25f), Vector2.one, new Vector2(4f, 0f), new Vector2(-4f, -4f));
+        eqWoodText = Label("Count", eqRightRt, 20, Ink, TextAnchor.LowerCenter);
+        eqWoodText.fontStyle = FontStyle.Bold;
+        eqWoodText.horizontalOverflow = HorizontalWrapMode.Overflow;
+        UiKit.Place(eqWoodText.rectTransform, Vector2.zero, new Vector2(1f, 0.32f), Vector2.zero, Vector2.zero);
+
+        // o'ng: oldin sarf, keyin kesilgan yog'och
+        resultRt = UiKit.NewRect("Result", win);
+        infoText = Label("Info", resultRt, 30, Ink, TextAnchor.MiddleCenter);
+        infoText.fontStyle = FontStyle.Bold;
+        infoText.lineSpacing = 1.3f;
+        UiKit.Place(infoText.rectTransform, Vector2.zero, Vector2.one, new Vector2(20f, 20f), new Vector2(-20f, -20f));
+        resultIcon = UiKit.NewImage("Wood", resultRt, Color.white, null);
+        resultIcon.preserveAspect = true;
+        resultIcon.raycastTarget = false;
+        UiKit.Place(resultIcon.rectTransform, new Vector2(0.25f, 0.35f), new Vector2(0.75f, 0.8f), Vector2.zero, Vector2.zero);
+        resultText = Label("Count", resultRt, 44, Ink, TextAnchor.MiddleCenter);
+        resultText.fontStyle = FontStyle.Bold;
+        resultText.horizontalOverflow = HorizontalWrapMode.Overflow;
+        UiKit.Place(resultText.rectTransform, new Vector2(0f, 0.18f), new Vector2(1f, 0.33f), Vector2.zero, Vector2.zero);
 
         // pastki tugmalar
-        Text t1, t2;
-        var cl = SkinBtn(win, "Yopish", Close, 36, btnLightSp, out t1);
-        closeRt = cl.rectTransform;
-        var cu = SkinBtn(win, "Kesish", DoCut, 36, btnGreenSp, out t2);
-        cutRt = cu.rectTransform;
-        cutBtn = cu.GetComponent<Button>();
+        closeRt = Click("Close", Close);
+        var ct = Label("Label", closeRt, 30, Cream, TextAnchor.MiddleCenter);
+        ct.fontStyle = FontStyle.Bold;
+        UiKit.Place(ct.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        ct.text = "Yopish";
+        cutRt = Click("Cut", DoCut);
+        cutText = Label("Label", cutRt, 30, Gold, TextAnchor.MiddleCenter);
+        cutText.fontStyle = FontStyle.Bold;
+        UiKit.Place(cutText.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        cutText.text = "Kesish";
 
         ApplyAreas();
     }
@@ -319,13 +319,25 @@ public class WoodcutWindow : MonoBehaviour
     {
         if (toolRt == null) return;
         PlaceArea(toolRt, toolArea);
-        PlaceArea(prevRt, prevArea);
-        PlaceArea(nameRt, nameArea);
-        PlaceArea(nextRt, nextArea);
-        PlaceArea(midRt, midArea);
-        PlaceArea(infoRt, infoArea);
+        PlaceArea(toolPrevRt, toolPrevArea);
+        PlaceArea(toolNextRt, toolNextArea);
+        PlaceArea(clockRt, clockArea);
+        PlaceArea(minusRt, minusArea);
+        PlaceArea(plusRt, plusArea);
+        PlaceArea(eqLeftRt, eqLeftArea);
+        PlaceArea(eqSignRt, eqSignArea);
+        PlaceArea(eqRightRt, eqRightArea);
+        PlaceArea(resultRt, resultArea);
         PlaceArea(closeRt, closeArea);
         PlaceArea(cutRt, cutArea);
+    }
+
+    void SetToolIcon(Image img, Text fallback, ItemDef t)
+    {
+        Sprite sp = t != null ? IconDatabase.Item(t.id) : IconDatabase.Load("Icons/ui_icon_hand");
+        img.sprite = sp;
+        img.enabled = sp != null;
+        fallback.text = sp != null ? "" : (t != null ? t.name : "Qo'l");
     }
 
     void Refresh()
@@ -333,37 +345,47 @@ public class WoodcutWindow : MonoBehaviour
         RefreshTools();
         var t = Tool;
         int ph = PerHour(t);
-        string tname = t != null ? t.name : "Qo'l";
 
-        Sprite sp = t != null ? IconDatabase.Item(t.id) : IconDatabase.Load("Icons/ui_icon_hand");
-        toolIcon.sprite = sp;
-        toolIcon.enabled = sp != null;
-        toolText.text = sp != null ? "" : tname;
-        nameText.text = tname;
-        prevBtn.interactable = nextBtn.interactable = tools.Count > 1;
+        SetToolIcon(toolIcon, toolFallback, t);
+        SetToolIcon(eqToolIcon, eqToolFallback, t);
+        toolPrevRt.gameObject.SetActive(tools.Count > 1);
+        toolNextRt.gameObject.SetActive(tools.Count > 1);
 
+        hours = Mathf.Clamp(hours, 1, MaxHoursNow());   // energiya kamaysa, soat ham kamayadi
         timeText.text = hours + ":00";
-        costText.text = "-" + Mathf.RoundToInt(energyPerHour * hours);
 
-        var sb = new System.Text.StringBuilder();
-        sb.Append("<b>" + tname + "</b>\n\n");
-        sb.Append("Soatiga: " + ph + " ta yog'och\n");
-        sb.Append("Energiya: soatiga -" + Mathf.RoundToInt(energyPerHour) + "\n");
-        string f = Fuel(t);
-        int fph = FuelPerHour(t);
-        if (f != null && fph > 0)
-        {
-            var fd = ItemDatabase.Get(f);
-            sb.Append((fd != null ? fd.name : f) + ": soatiga -" + fph + " (sizda " + Inv.Count(f) + ")\n");
-        }
-        if (t != null && Inventory.Num(t, "dur") > 0f) sb.Append("Har soatda chidamliligi kamayadi\n");
-        sb.Append("\n<b>" + hours + " soatda: " + ph * hours + " ta yog'och</b>\n");
-        if (Stats != null) sb.Append("Sizdagi energiya: " + Mathf.FloorToInt(Stats.energy));
-        infoText.text = sb.ToString();
+        var woodSp = IconDatabase.Item(woodItem);
+        eqWoodIcon.sprite = woodSp;
+        eqWoodIcon.enabled = woodSp != null;
+        eqWoodText.text = "x" + ph * hours;
 
+        bool any = cutTotal > 0;
+        infoText.gameObject.SetActive(!any);
+        resultIcon.gameObject.SetActive(any);
+        resultText.gameObject.SetActive(any);
         string why = Blocked(t);
-        cutBtn.interactable = why == null;
-        noteText.text = note.Length > 0 ? note : (why ?? "");
+        if (!any)
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.Append("Vaqt: " + hours + " soat\n");
+            sb.Append("Energiya: -" + Mathf.RoundToInt(energyPerHour * hours));
+            string f = Fuel(t);
+            int fph = FuelPerHour(t);
+            if (f != null && fph > 0)
+            {
+                var fd = ItemDatabase.Get(f);
+                sb.Append("\n" + (fd != null ? fd.name : f) + ": -" + fph * hours + " (sizda " + Inv.Count(f) + ")");
+            }
+            if (why != null) sb.Append("\n\n<size=24>" + why + "</size>");
+            infoText.text = sb.ToString();
+        }
+        else
+        {
+            resultIcon.sprite = woodSp;
+            resultIcon.enabled = woodSp != null;
+            resultText.text = "x " + cutTotal;
+        }
+        cutText.color = why == null ? Gold : new Color(0.6f, 0.58f, 0.55f, 1f);
     }
 
     void Update()
@@ -371,7 +393,7 @@ public class WoodcutWindow : MonoBehaviour
         if (popup == null || !popup.activeSelf) return;
         if (ground == null || !ground.IsOpen || Travel == null || Travel.locked) { Close(); return; }
         ApplyAreas();
-        string sig = Inv.SaveString() + "|" + toolIndex + "|" + hours + "|" + note + "|" +
+        string sig = Inv.SaveString() + "|" + toolIndex + "|" + hours + "|" + cutTotal + "|" +
                      (Stats != null ? Mathf.FloorToInt(Stats.energy) : 0) + "|" + Travel.PlayerCell;
         if (sig != lastSig)
         {
