@@ -46,6 +46,7 @@ public class SaveData
     public string equip = "";
     public string wear = "";
     public string milbase = "";
+    public string banditbase = "";
     public string bossLairs = "";
     public string story = "";
     public string levelMedals = "";
@@ -142,7 +143,10 @@ public class SaveSystem : MonoBehaviour
         if (death != null) death.GetSave(out d.bagCell, out d.bagItems, out d.bagDay, out d.tokens, out d.deathDone);
         if (progression != null) { d.level = progression.Level; d.xp = progression.Xp; }
         if (crafting != null) d.recipes = crafting.SaveString();
-        if (MilitaryBaseSystem.Instance != null) d.milbase = MilitaryBaseSystem.Instance.SaveString();
+        var mbEast = MilitaryBaseSystem.Find("east");
+        if (mbEast != null) d.milbase = mbEast.SaveString();
+        var mbBandit = MilitaryBaseSystem.Find("bandit_factory");
+        if (mbBandit != null) d.banditbase = mbBandit.SaveString();
         if (BossLairSystem.Instance != null) d.bossLairs = BossLairSystem.Instance.SaveString();
         if (StorySystem.Instance != null) d.story = StorySystem.Instance.SaveString();
         if (groundSystem != null) d.ground = groundSystem.SaveString();
@@ -217,7 +221,10 @@ public class SaveSystem : MonoBehaviour
         inventory.LoadPins(d.pins);
         if (death != null) death.LoadSave(d.bagCell, d.bagItems, d.bagDay, d.tokens, d.deathDone);
         if (crafting != null) crafting.LoadSave(d.recipes);
-        if (MilitaryBaseSystem.Instance != null) MilitaryBaseSystem.Instance.LoadSave(d.milbase);
+        var lbEast = MilitaryBaseSystem.Find("east");
+        if (lbEast != null) lbEast.LoadSave(d.milbase);
+        var lbBandit = MilitaryBaseSystem.Find("bandit_factory");
+        if (lbBandit != null) lbBandit.LoadSave(d.banditbase);
         if (BossLairSystem.Instance != null) BossLairSystem.Instance.LoadSave(d.bossLairs);
         if (StorySystem.Instance != null) StorySystem.Instance.LoadSave(d.story);
         if (groundSystem != null) groundSystem.LoadSave(d.ground);

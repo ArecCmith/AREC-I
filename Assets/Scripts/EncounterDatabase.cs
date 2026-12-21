@@ -22,6 +22,9 @@ public class EnemyDef
     public bool vehicle;            // BTR: faqat avtomat, miltiq, pulemyot va portlovchi o'tadi
     public bool tankArmor;          // tank: faqat portlovchi o'tadi
     public bool explosive;          // granata otadi: to'siq ortidan ham yetadi
+    public float resist;            // har qanday zarar shuncha % kamayadi (resist=50)
+    public float blast;             // portlovchidan qo'shimcha zarar % (blast=100)
+    public bool knockback;          // zarbasi o'yinchini bir katak orqaga otadi
     public List<KeyValuePair<string, float>> loot = new List<KeyValuePair<string, float>>();
 }
 
@@ -240,6 +243,7 @@ public static class EncounterDatabase
             d.vehicle = traits.Contains("vehicle");
             d.tankArmor = traits.Contains("tank_armor");
             d.explosive = traits.Contains("explosive");
+            d.knockback = traits.Contains("knockback");
             foreach (var tpart in traits.Split(';'))
             {
                 string[] kv = tpart.Trim().Split('=');
@@ -252,6 +256,8 @@ public static class EncounterDatabase
                     case "summon": d.summonId = p[0].Trim(); d.summonEvery = (int)Num(p, 1, 2f); d.summonCount = (int)Num(p, 2, 1f); break;
                     case "freeze": d.freeze = (int)Num(p, 0, 1f); break;
                     case "dodge": d.dodge = Num(p, 0); break;
+                    case "resist": d.resist = Num(p, 0); break;
+                    case "blast": d.blast = Num(p, 0); break;
                 }
             }
 

@@ -92,3 +92,12 @@ cockroach_boss,Tarakanlar qiroli,1000,65,0,2,1,0,0,,Qirol jag'lari,summon=cockro
 dog,It,30,20,0,3,1,0,0,,Tishlar,flank,dog_carcass,,15,25,0
 dog_mutant,Mutant it,50,38,0,3,1,0,0,,Mutant jag',flank,dog_mutant_carcass,,25,50,0
 dog_boss,Itlar yo'lboshchisi,2000,75,0,3,1,0,0,,Kuchli jag',flank;summon=dog_mutant:1:1,dog_boss_carcass,,50,100,0
+# --- Banditlar (zavod) ---
+bandit_thug,Bandit,100,60,0,3,1,0,0,,Tayoq,,,,50,75,400
+bandit_brute,Jahldor bandit,100,90,0,4,1,0,0,,Ikki tig'li bolta,knockback,,,75,100,1000
+bandit_gunner,Baquvvat bandit,100,125,0,3,4,0,0,,Pulemyot,,,,100,150,1200
+bandit_sniper,Niqobli bandit,100,125,0,3,6,0,0,,Snayper miltig'i,pierce,,,100,150,800
+bandit_dog,Bandit iti,300,60,0,5,1,0,0,,Tishlar,,,,50,75,0
+bandit_shield,Qalqonli bandit,100,60,0,2,4,0,0,,Desert Eagle,antiarmor_only;resist=50;blast=100,,,50,75,1000
+bandit_technical,Pulemyotli mashina,1,125,0,5,5,0,0,,Pulemyot,resist=25;blast=100,,,100,150,2000
+bandit_boss,Sardor,500,175,0,5,6,0,0,,Oltin Desert Eagle,resist=45;blast=100;dodge=50,,,150,200,8500

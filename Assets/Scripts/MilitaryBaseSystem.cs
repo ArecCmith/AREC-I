@@ -26,6 +26,8 @@ public class MilitaryBaseSystem : MonoBehaviour
     public Camera cam;
 
     [Header("Joylashuv")]
+    public string id = "east";           // saqlash uchun nom (har bazada boshqa)
+    public string hqName = "Shtab";      // markaziy qism nomi
     public string baseName = "Sharqiy qo'mondonlik";
     public string image = "Icons/harbiy_baza_sharq";
     public float lat = 49.10f;
@@ -89,7 +91,18 @@ public const string HQ = "hq";
     Vector3 lastSafe;         // dushman zonasidan tashqaridagi oxirgi joy
     bool hasSafe;
 
-    void Awake() { Instance = this; }
+    public static readonly List<MilitaryBaseSystem> All = new List<MilitaryBaseSystem>();
+    public static MilitaryBaseSystem Find(string baseId)
+    {
+        foreach (var b in All) if (b != null && b.id == baseId) return b;
+        return null;
+    }
+
+    void Awake()
+    {
+        All.Add(this);
+        if (Instance == null || id == "east") Instance = this;
+    }
 
     void Start()
     {
@@ -114,6 +127,7 @@ public const string HQ = "hq";
     void OnDestroy()
     {
         foreach (var m in mats) if (m != null) Destroy(m);
+        All.Remove(this);
         if (Instance == this) Instance = null;
     }
 
@@ -127,7 +141,7 @@ public const string HQ = "hq";
     void Build()
     {
         center = LatLonToWorld(lat, lon);
-        root = new GameObject("MilitaryBase").transform;
+        root = new GameObject("Base_" + id).transform;
         root.position = center;
 
         // asosiy rasm: radiusi 1 birlik qilib o'lchanadi, keyin root bilan kattalashadi
@@ -241,7 +255,7 @@ public const string HQ = "hq";
 
     public string ZoneName(string zone)
     {
-        if (zone == HQ) return "Shtab";
+        if (zone == HQ) return hqName;
         var p = parts.Find(x => x.id == zone);
         return p != null ? p.name : zone;
     }

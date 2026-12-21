@@ -105,3 +105,4 @@ r_aek,aek,1,steel_ingot:8;weapon_parts:8;spring:4;screws:15,1.5,1,military,toolk
 r_flash_grenade,flash_grenade,2,gunpowder:50;aluminum_ingot:1;spring:1,0.3,1,military,toolkit
 r_military_armor,military_armor,1,steel_ingot:10;titanium_ingot:2;cloth:10;screws:10,2,1,military,toolkit|welder
 r_poison_ammo,poison_dose,10,venom_gland:2;med_spirit:1,0.2,1,military,
+r_gold_eagle,gold_eagle,1,steel_ingot:6;weapon_parts:8;spring:3;screws:12,1.5,1,bandit,toolkit|welder

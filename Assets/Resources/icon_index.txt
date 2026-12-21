@@ -1,3 +1,4 @@
+Icons/bandit_zavod
 Icons/battle_bg_desert
 Icons/battle_bg_forest
 Icons/battle_bg_ice
@@ -27,6 +28,7 @@ Icons/binolar/bld_warehouse_a
 Icons/binolar/bld_warehouse_b
 Icons/buyumlar/dual_homemade_pistol
 Icons/buyumlar/dual_pistol
+Icons/buyumlar/gold_eagle
 Icons/buyumlar/item_acid_gland
 Icons/buyumlar/item_activated_charcoal
 Icons/buyumlar/item_aek
@@ -548,6 +550,13 @@ Icons/player/player_metal_suit
 Icons/player/player_military_uniform
 Icons/player/player_simple_uniform
 Icons/player/player_steel_suit
+Icons/raqiblar/enemy_bandit_boss
+Icons/raqiblar/enemy_bandit_brute
+Icons/raqiblar/enemy_bandit_dog
+Icons/raqiblar/enemy_bandit_shield
+Icons/raqiblar/enemy_bandit_sniper
+Icons/raqiblar/enemy_bandit_technical
+Icons/raqiblar/enemy_bandit_thug
 Icons/raqiblar/enemy_black_ant_queen
 Icons/raqiblar/enemy_black_ant_soldier
 Icons/raqiblar/enemy_black_ant_warrior

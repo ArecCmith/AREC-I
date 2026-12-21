@@ -386,3 +386,4 @@ dog_boss_carcass,Itlar yo'lboshchisi jasadi,misc,0,0,0,0,0,0,0,,0,30,0,0,0,0,0,0
 cockroach_carcass,Tarakan jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,mutant_meat:1
 cockroach_mutant_carcass,Mutant tarakan jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:3
 cockroach_boss_carcass,Tarakanlar qiroli jasadi,misc,0,0,0,0,0,0,0,,0,20,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,mutant_meat:10
+gold_eagle,Oltin Desert Eagle,weapon,0,0,0,160,220,4,1,pistol_ammo,0,2.0,0,0,0,0,0,0,,class=pistol;quality=4,,

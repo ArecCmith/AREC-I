@@ -1,0 +1,1248 @@
+fileFormatVersion: 2
+guid: c47297e8ca89a5842b6acf0f2e0f5b12
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2458393147958089378
+    second: enemy_bandit_brute_0
+  - first:
+      213: -5335352509291351549
+    second: enemy_bandit_brute_1
+  - first:
+      213: -6567596896717308363
+    second: enemy_bandit_brute_2
+  - first:
+      213: -2950373618705975313
+    second: enemy_bandit_brute_3
+  - first:
+      213: 3543285290294526992
+    second: enemy_bandit_brute_4
+  - first:
+      213: 6206465891971544133
+    second: enemy_bandit_brute_5
+  - first:
+      213: -5027188856028446178
+    second: enemy_bandit_brute_6
+  - first:
+      213: 3599175534309942344
+    second: enemy_bandit_brute_7
+  - first:
+      213: -2909128182049070152
+    second: enemy_bandit_brute_8
+  - first:
+      213: -5983102020803818656
+    second: enemy_bandit_brute_9
+  - first:
+      213: -5018139830916344932
+    second: enemy_bandit_brute_10
+  - first:
+      213: 3522513612184108157
+    second: enemy_bandit_brute_11
+  - first:
+      213: 7319812946934548518
+    second: enemy_bandit_brute_12
+  - first:
+      213: -6106860354577690523
+    second: enemy_bandit_brute_13
+  - first:
+      213: 2504617319445506635
+    second: enemy_bandit_brute_14
+  - first:
+      213: 8524195178406433345
+    second: enemy_bandit_brute_15
+  - first:
+      213: 4995592355624633940
+    second: enemy_bandit_brute_16
+  - first:
+      213: 1030895432837964688
+    second: enemy_bandit_brute_17
+  - first:
+      213: -3153628863084338899
+    second: enemy_bandit_brute_18
+  - first:
+      213: 4333876077312222715
+    second: enemy_bandit_brute_19
+  - first:
+      213: -6301245890747040958
+    second: enemy_bandit_brute_20
+  - first:
+      213: -6521310865793244984
+    second: enemy_bandit_brute_21
+  - first:
+      213: 3511290047585227909
+    second: enemy_bandit_brute_22
+  - first:
+      213: 3421723529020249641
+    second: enemy_bandit_brute_23
+  - first:
+      213: 6207445190190716497
+    second: enemy_bandit_brute_24
+  - first:
+      213: 6218756603507556251
+    second: enemy_bandit_brute_25
+  - first:
+      213: -5970207271699191959
+    second: enemy_bandit_brute_26
+  - first:
+      213: 701797485562622594
+    second: enemy_bandit_brute_27
+  - first:
+      213: 5146170587324957803
+    second: enemy_bandit_brute_28
+  - first:
+      213: -5407066375596726579
+    second: enemy_bandit_brute_29
+  - first:
+      213: 7127101217527949183
+    second: enemy_bandit_brute_30
+  - first:
+      213: -6291132024827151333
+    second: enemy_bandit_brute_31
+  - first:
+      213: 4350362181150437742
+    second: enemy_bandit_brute_32
+  - first:
+      213: -1682893483838567980
+    second: enemy_bandit_brute_33
+  - first:
+      213: 6852849565850133303
+    second: enemy_bandit_brute_34
+  - first:
+      213: -9024930765236333742
+    second: enemy_bandit_brute_35
+  - first:
+      213: -1759573697879148429
+    second: enemy_bandit_brute_36
+  - first:
+      213: 6988016127325485986
+    second: enemy_bandit_brute_37
+  - first:
+      213: -215723840410342116
+    second: enemy_bandit_brute_38
+  - first:
+      213: 8084400597953379384
+    second: enemy_bandit_brute_39
+  - first:
+      213: 8350987984988712582
+    second: enemy_bandit_brute_40
+  - first:
+      213: 8380366216349444334
+    second: enemy_bandit_brute_41
+  - first:
+      213: -3298124800218678173
+    second: enemy_bandit_brute_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 4
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy_bandit_brute_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 11
+        width: 1023
+        height: 1013
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5924b1057802edd0800000000000000
+      internalID: -2458393147958089378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 467
+        width: 27
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3023334292505f5b0800000000000000
+      internalID: -5335352509291351549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 483
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53ef4374b653bd4a0800000000000000
+      internalID: -6567596896717308363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_3
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 464
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe7b85653da2e07d0800000000000000
+      internalID: -2950373618705975313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_4
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 472
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0144fd9c2374c2130800000000000000
+      internalID: 3543285290294526992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_5
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 462
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 544ba8178dbc12650800000000000000
+      internalID: 6206465891971544133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_6
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 463
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e124f91ee56db3ab0800000000000000
+      internalID: -5027188856028446178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_7
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 457
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84422d64417d2f130800000000000000
+      internalID: 3599175534309942344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_8
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 467
+        width: 26
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b323e6e453b0a7d0800000000000000
+      internalID: -2909128182049070152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_9
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 458
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b01137960c7fca0800000000000000
+      internalID: -5983102020803818656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 447
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c931ef8396cfb5ab0800000000000000
+      internalID: -5018139830916344932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_11
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 450
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7c36ba977b72e030800000000000000
+      internalID: 3522513612184108157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_12
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 453
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 628c65cd713359560800000000000000
+      internalID: 7319812946934548518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_13
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 447
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5601b70fcd2104ba0800000000000000
+      internalID: -6106860354577690523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_14
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 451
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a27d79e2032c220800000000000000
+      internalID: 2504617319445506635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_15
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 427
+        width: 20
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14253050a560c4670800000000000000
+      internalID: 8524195178406433345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_16
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 452
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456c9a797c8e35540800000000000000
+      internalID: 4995592355624633940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_17
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 454
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09321ea2fe97e4e00800000000000000
+      internalID: 1030895432837964688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_18
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 454
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d216076f14f0c34d0800000000000000
+      internalID: -3153628863084338899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 432
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf522c89455052c30800000000000000
+      internalID: 4333876077312222715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_20
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 441
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24bf1af6f3a7d88a0800000000000000
+      internalID: -6301245890747040958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_21
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 429
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c0af76a156af75a0800000000000000
+      internalID: -6521310865793244984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_22
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 441
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5849ea5d1bb9ab030800000000000000
+      internalID: 3511290047585227909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 394
+        width: 37
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92619daab676c7f20800000000000000
+      internalID: 3421723529020249641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 404
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15656041386452650800000000000000
+      internalID: 6207445190190716497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 394
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9fbea8be267d4650800000000000000
+      internalID: 6218756603507556251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 383
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9676aee2e10952da0800000000000000
+      internalID: -5970207271699191959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 367
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 282f83748194db900800000000000000
+      internalID: 701797485562622594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_28
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 401
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b64411332eeda6740800000000000000
+      internalID: 5146170587324957803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_29
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 372
+        width: 32
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6299d77cd36f4b0800000000000000
+      internalID: -5407066375596726579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_30
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 380
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f77e10ddbcc88e260800000000000000
+      internalID: 7127101217527949183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_31
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 383
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1cf71951c861b8a0800000000000000
+      internalID: -6291132024827151333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_32
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 420
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e61f3c3ca579f5c30800000000000000
+      internalID: 4350362181150437742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_33
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 417
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d98bf4fa4925a8e0800000000000000
+      internalID: -1682893483838567980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_34
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 381
+        width: 18
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733efa74f563a1f50800000000000000
+      internalID: 6852849565850133303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_35
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 405
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 253189ff84101c280800000000000000
+      internalID: -9024930765236333742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_36
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 377
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 378facd5b0db497e0800000000000000
+      internalID: -1759573697879148429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_37
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 383
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2abbfe9c4ab6af060800000000000000
+      internalID: 6988016127325485986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_38
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 355
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1d22c26f48910df0800000000000000
+      internalID: -215723840410342116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_39
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 341
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83c77f6c28f813070800000000000000
+      internalID: 8084400597953379384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 305
+        width: 26
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68eaec0b35ba4e370800000000000000
+      internalID: 8350987984988712582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_41
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 366
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee861353caa0d4470800000000000000
+      internalID: 8380366216349444334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_bandit_brute_42
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 352
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36c3f0ae7f4ba32d0800000000000000
+      internalID: -3298124800218678173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      enemy_bandit_brute_0: -2458393147958089378
+      enemy_bandit_brute_1: -5335352509291351549
+      enemy_bandit_brute_10: -5018139830916344932
+      enemy_bandit_brute_11: 3522513612184108157
+      enemy_bandit_brute_12: 7319812946934548518
+      enemy_bandit_brute_13: -6106860354577690523
+      enemy_bandit_brute_14: 2504617319445506635
+      enemy_bandit_brute_15: 8524195178406433345
+      enemy_bandit_brute_16: 4995592355624633940
+      enemy_bandit_brute_17: 1030895432837964688
+      enemy_bandit_brute_18: -3153628863084338899
+      enemy_bandit_brute_19: 4333876077312222715
+      enemy_bandit_brute_2: -6567596896717308363
+      enemy_bandit_brute_20: -6301245890747040958
+      enemy_bandit_brute_21: -6521310865793244984
+      enemy_bandit_brute_22: 3511290047585227909
+      enemy_bandit_brute_23: 3421723529020249641
+      enemy_bandit_brute_24: 6207445190190716497
+      enemy_bandit_brute_25: 6218756603507556251
+      enemy_bandit_brute_26: -5970207271699191959
+      enemy_bandit_brute_27: 701797485562622594
+      enemy_bandit_brute_28: 5146170587324957803
+      enemy_bandit_brute_29: -5407066375596726579
+      enemy_bandit_brute_3: -2950373618705975313
+      enemy_bandit_brute_30: 7127101217527949183
+      enemy_bandit_brute_31: -6291132024827151333
+      enemy_bandit_brute_32: 4350362181150437742
+      enemy_bandit_brute_33: -1682893483838567980
+      enemy_bandit_brute_34: 6852849565850133303
+      enemy_bandit_brute_35: -9024930765236333742
+      enemy_bandit_brute_36: -1759573697879148429
+      enemy_bandit_brute_37: 6988016127325485986
+      enemy_bandit_brute_38: -215723840410342116
+      enemy_bandit_brute_39: 8084400597953379384
+      enemy_bandit_brute_4: 3543285290294526992
+      enemy_bandit_brute_40: 8350987984988712582
+      enemy_bandit_brute_41: 8380366216349444334
+      enemy_bandit_brute_42: -3298124800218678173
+      enemy_bandit_brute_5: 6206465891971544133
+      enemy_bandit_brute_6: -5027188856028446178
+      enemy_bandit_brute_7: 3599175534309942344
+      enemy_bandit_brute_8: -2909128182049070152
+      enemy_bandit_brute_9: -5983102020803818656
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

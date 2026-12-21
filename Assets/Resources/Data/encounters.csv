@@ -88,3 +88,10 @@ cockroaches,Tarakanlar,cockroach*6,7,7,0,2,2,0,0,0,,0,cockroaches
 cockroach_mutants,Mutant tarakanlar,cockroach_mutant*3,7,7,0,1,1,0,0,0,,1,cockroaches
 cockroach_lair,Tarakanlar ini,cockroach_boss*1;cockroach_mutant*3;cockroach*6,13,13,1,0,0,0,0,0,,0,cockroaches
 story_boars,Yovvoyi to'ng'izlar (hikoya),boar*3,9,9,0,0,0,0,0,0,,0
+bandit_gate,Avtoturargoh,bandit_thug*6;bandit_dog*3;bandit_technical*1,15,15,0,0,0,0,0,0,,0,
+bandit_workshop,Sex,bandit_thug*8;bandit_brute*3;bandit_gunner*2,15,15,0,0,0,0,0,0,,0,
+bandit_warehouse,Ombor,bandit_thug*5;bandit_shield*3;bandit_sniper*2;bandit_gunner*1,15,15,0,0,0,0,0,0,,0,
+bandit_garage,Garaj,bandit_technical*2;bandit_gunner*3;bandit_thug*4,15,15,0,0,0,0,0,0,,0,
+bandit_prison,Qamoqxona,bandit_brute*4;bandit_shield*2;bandit_dog*4;bandit_thug*4,15,15,0,0,0,0,0,0,,0,
+bandit_farm,Ekin maydoni,bandit_thug*6;bandit_dog*4;bandit_sniper*3,15,15,0,0,0,0,0,0,,0,
+bandit_office,Ofis,bandit_boss*1;bandit_shield*4;bandit_gunner*3;bandit_brute*3;bandit_sniper*2,15,15,1,0,0,0,0,0,,0,

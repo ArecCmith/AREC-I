@@ -641,9 +641,9 @@ public class GridBattle : MonoBehaviour
         float raw = Random.Range(mn, mx);
         if (t.def.armored && !w.antiArmor) raw *= armorFactor;
         bool immune = (t.def.antiArmorOnly && !w.antiArmor) || !CanHurt(t, w, w.ammo, false);
-        float dmg = immune ? 0f : Mathf.Max(1f, raw - t.def.defense);
+        float dmg = immune ? 0f : Mathf.Max(1f, Resist(t, raw - t.def.defense, false));
         HitUnit(t, dmg);
-        msg = string.Format("{0}: {1} {2} ga {3:0} zarar", medal, w.name, t.def.name, dmg);
+        msg = string.Format("{0}: {1} {2} ga {3:0} zarar", medal);
         if (t.hp <= 0f)
         {
             t.hp = 0f;
@@ -713,6 +713,14 @@ public class GridBattle : MonoBehaviour
         if (t.def.tankArmor) return boom;
         if (t.def.vehicle) return boom || ammo == "auto_ammo" || ammo == "rifle_ammo";
         return true;
+    }
+
+    // qarshilik: resist — har qanday zarar % kamayadi; blast — portlovchidan qo'shimcha %
+    static float Resist(BUnit t, float dmg, bool boom)
+    {
+        if (t.def.resist > 0f) dmg *= Mathf.Clamp01(1f - t.def.resist / 100f);
+        if (boom && t.def.blast > 0f) dmg *= 1f + t.def.blast / 100f;
+        return dmg;
     }
 
     // zarar avval qobiqqa, keyin jonga
@@ -847,10 +855,10 @@ public class GridBattle : MonoBehaviour
             if (anti && (t.shell > 0f || t.def.armored)) raw *= 2f;   // zirhteshar: zirh bor paytda +100%
             else if (t.def.armored) raw *= armorFactor;
             bool immune = (t.def.antiArmorOnly && !anti) || !CanHurt(t, w, ammo, grenade);
-            float dmg = immune ? 0f : Mathf.Max(1f, raw - t.def.defense);
+            float dmg = immune ? 0f : Mathf.Max(1f, Resist(t, raw - t.def.defense, grenade && burn <= 0f));
             HitUnit(t, dmg);
-            if (!immune && poisonShot) { t.poisonR = poisonShotRounds; t.poisonD = poisonShotDmg; }
-            total += dmg;
+            if (!immune && poisonShot)
+                total += dmg;
             if (grenade) t.stun = Mathf.Max(t.stun, 1);
             if (!immune && burn > 0f) { t.burn = burnRounds; t.burnDmg = burn; }
             if (!immune && bleed > 0f) { t.bleed = 2; t.bleedDmg = bleed; }
@@ -1397,7 +1405,7 @@ public class GridBattle : MonoBehaviour
         yield return Lunge(a.tr, target.tr.position);
         float raw = Random.Range(allyDmgMin, allyDmgMax);
         if (target.def.armored) raw *= armorFactor;
-        float dmg = target.def.antiArmorOnly ? 0f : Mathf.Max(1f, raw - target.def.defense);
+        float dmg = target.def.antiArmorOnly ? 0f : Mathf.Max(1f, Resist(target, raw - target.def.defense, false));
         HitUnit(target, dmg);
         msg = string.Format("{0}: {1} ga {2:0} zarar", AllyName, target.def.name, dmg);
         if (target.hp <= 0f)
@@ -1636,6 +1644,18 @@ public class GridBattle : MonoBehaviour
                 {
                     frozen = u.def.freeze;
                     msg += ", muzlab qoldingiz (yurish -" + frozen + ")";
+                }
+                if (u.def.knockback)   // bir katak orqaga otib yuboradi
+                {
+                    int kx = plX + (int)Mathf.Sign(plX - u.x) * (plX != u.x ? 1 : 0);
+                    int ky = plY + (int)Mathf.Sign(plY - u.y) * (plY != u.y ? 1 : 0);
+                    if (In(kx, ky) && !blocked[ky * W + kx] && UnitAt(kx, ky) == null && PetAt(kx, ky) == null && !(kx == exitX && ky == exitY))
+                    {
+                        plX = kx;
+                        plY = ky;
+                        yield return MoveTo(playerTr, CellPos(plX, plY));
+                        msg += ", orqaga otilib ketdingiz";
+                    }
                 }
 
                 if (st != null && st.IsDead)
@@ -1962,7 +1982,7 @@ public class GridBattle : MonoBehaviour
         float raw = Random.Range(cur.p.DmgMin, cur.p.DmgMax);
         bool weak = u.def.armored;
         if (weak) raw *= armorFactor;
-        float dmg = u.def.antiArmorOnly ? 0f : Mathf.Max(1f, raw - u.def.defense);
+        float dmg = u.def.antiArmorOnly ? 0f : Mathf.Max(1f, Resist(u, raw - u.def.defense, false));
         HitUnit(u, dmg);
         cur.attacked = true;
         msg = string.Format("{0}: {1} ga {2:0} zarar", cur.p.Name, u.def.name, dmg) + (weak ? " (zirh!)" : "");
