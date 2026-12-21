@@ -547,9 +547,9 @@ public class Inventory : MonoBehaviour
             foreach (var kv in RepairCost(d)) l.Add(new KeyValuePair<string, Vector2Int>(kv.Key, new Vector2Int(HaveKey(kv.Key), kv.Value)));
             return l;
         }
-        var r = RecipeDatabase.ForResult(d.id);
+        var r = RepairRecipe(d);
         if (r == null) return l;
-        float miss = WearFraction(d);
+        float miss = Mathf.Min(WearFraction(d), repairStep);
         foreach (var ing in r.ingredients)
         {
             int need = Mathf.Max(1, Mathf.CeilToInt(ing.amount * repairCostFactor * miss));
@@ -560,7 +560,30 @@ public class Inventory : MonoBehaviour
 
     // ---------- transport ta'miri: repair= tegi bo'yicha, har safar +50% ----------
     [Header("Transport ta'miri")]
-    public float vehicleRepair = 0.5f;
+    public float vehicleRepair = 0.25f;
+    public float repairStep = 0.25f;   // kostyum bir bosishda shuncha tiklanadi
+
+    // tugmada ko'rsatiladigan foiz
+    public int RepairPercent(ItemDef d)
+    {
+        return Mathf.RoundToInt((IsVehicleRepair(d) ? vehicleRepair : repairStep) * 100f);
+    }
+
+    // ta'mir retsepti: yasash retseptidan; bo'lmasa kostyumning "repair=" tegidan
+    static RecipeDef RepairRecipe(ItemDef d)
+    {
+        var r = RecipeDatabase.ForResult(d.id);
+        if (r != null) return r;
+        var cost = RepairCost(d);
+        if (cost.Count == 0) return null;
+        r = new RecipeDef { id = "repair_" + d.id, result = d.id };
+        foreach (var kv in cost)
+        {
+            bool tag = kv.Key.StartsWith("@");
+            r.ingredients.Add(new Ingredient { key = tag ? kv.Key.Substring(1) : kv.Key, isTag = tag, amount = kv.Value });
+        }
+        return r;
+    }
 
     static bool IsVehicleRepair(ItemDef d) { return d != null && MaxDur(d) > 0 && TagValue(d, "repair") != null; }
 
@@ -653,10 +676,11 @@ public class Inventory : MonoBehaviour
     public string RepairPreview(ItemDef d)
     {
         if (IsVehicleRepair(d)) return VehicleRepairPreview(d);
-        var r = RecipeDatabase.ForResult(d.id);
+        var r = RepairRecipe(d);
         if (r == null) return "ta'mir retsepti hali yo'q";
         float miss = WearFraction(d);
         if (miss <= 0.001f) return "ta'mir kerak emas";
+        miss = Mathf.Min(miss, repairStep);
         var parts = new List<string>();
         foreach (var ing in r.ingredients)
         {
@@ -669,11 +693,12 @@ public class Inventory : MonoBehaviour
     public string Repair(ItemDef d)
     {
         if (IsVehicleRepair(d)) return VehicleRepair(d);
-        var r = RecipeDatabase.ForResult(d.id);
+        var r = RepairRecipe(d);
         if (r == null) return "Bu kostyum uchun ta'mir retsepti hali yo'q";
         float baseS = ShieldOf(d);
         float miss = WearFraction(d);
         if (miss <= 0.001f) return d.name + " butun";
+        miss = Mathf.Min(miss, repairStep);   // bir bosishda 25%
         // material yetganicha tiklanadi
         float frac = miss;
         foreach (var ing in r.ingredients)

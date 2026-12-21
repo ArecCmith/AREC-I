@@ -33,8 +33,8 @@ public class CraftingSystem : MonoBehaviour
     public Rect craftArea = new Rect(0.592f, 0.115f, 0.330f, 0.106f);
     RectTransform needRt, midRt, resultRt, closeRt, craftRt;
 
-    static readonly string[] CatIds = { "all", "build", "med", "tools", "weapon", "chem", "wear", "vehicle" };
-    static readonly string[] CatNames = { "Hammasi", "Binolar", "Dorilar", "Asboblar", "Qurollar", "Pishirish va kimyo", "Kiyimlar", "Transport" };
+    static readonly string[] CatIds = { "all", "build", "med", "tools", "weapon", "chem", "wear", "vehicle", "bp" };
+    static readonly string[] CatNames = { "Hammasi", "Binolar", "Dorilar", "Asboblar", "Qurollar", "Pishirish va kimyo", "Kiyimlar", "Transport", "Chizmalar" };
     static readonly Color Ink = new Color(0.22f, 0.16f, 0.10f, 1f);    // pergamentdagi matn
     static readonly Color Good = new Color(0.22f, 0.52f, 0.18f, 1f);
     static readonly Color Bad = new Color(0.75f, 0.18f, 0.12f, 1f);
@@ -105,7 +105,7 @@ public class CraftingSystem : MonoBehaviour
     string LockReason(RecipeDef r)
     {
         if (string.IsNullOrEmpty(r.unlock)) return r.unlockLevel + "-darajada ochiladi";
-         
+
         if (r.unlock.StartsWith("boss:"))
         {
             var e = EncounterDatabase.GetEnemy(r.unlock.Substring(5));
@@ -472,6 +472,44 @@ public class CraftingSystem : MonoBehaviour
         return (min / 60) + ":" + (min % 60).ToString("00");
     }
 
+    // ---------- ustaxona oynasi: ui_workshop_window rasmi (joylar rasmga nisbatan, 0..1) ----------
+    [Header("Ustaxona oynasi rasmi (ui_workshop_window, 0..1)")]
+    public float leftOffset = 0f, rightOffset = 0f;
+    public Rect wFrame = new Rect(0.0372f, 0.0410f, 0.9249f, 0.9180f);   // ramkaning o'zi (shaffof hoshiyasiz)
+    public Rect[] wCats =
+    {
+        new Rect(0.1034f, 0.7434f, 0.0506f, 0.0899f), new Rect(0.1890f, 0.7434f, 0.0506f, 0.0899f),
+        new Rect(0.1034f, 0.5913f, 0.0506f, 0.0886f), new Rect(0.1890f, 0.5913f, 0.0506f, 0.0886f),
+        new Rect(0.1034f, 0.4392f, 0.0506f, 0.0886f), new Rect(0.1890f, 0.4392f, 0.0506f, 0.0886f),
+        new Rect(0.1034f, 0.2857f, 0.0506f, 0.0899f), new Rect(0.1890f, 0.2857f, 0.0506f, 0.0899f),
+    };
+    public Rect wBlueprints = new Rect(0.1027f, 0.1587f, 0.1399f, 0.0661f);   // pastdagi keng uya: «Chizmalar»
+    public Rect wLevel = new Rect(0.3385f, 0.7950f, 0.0350f, 0.0648f);
+    public Rect wTitle = new Rect(0.3854f, 0.7698f, 0.4732f, 0.1085f);
+    public Rect wClose = new Rect(0.8646f, 0.7884f, 0.0461f, 0.0794f);
+    public Rect wGrid = new Rect(0.3214f, 0.1138f, 0.5982f, 0.6005f);
+    RectTransform winRt;
+
+    void ApplyFrame()
+    {
+        if (winRt == null || wFrame.width <= 0f || wFrame.height <= 0f) return;
+        winRt.anchorMin = new Vector2(-wFrame.x / wFrame.width, -wFrame.y / wFrame.height);
+        winRt.anchorMax = new Vector2((1f - wFrame.x) / wFrame.width, (1f - wFrame.y) / wFrame.height);
+        winRt.offsetMin = Vector2.zero;
+        winRt.offsetMax = Vector2.zero;
+    }
+
+    // rasmdagi uya ustida ko'rinmas tugma
+    Image SlotButton(string n, Rect r, UnityEngine.Events.UnityAction act)
+    {
+        var img = UiKit.NewImage(n, winRt, new Color(1f, 1f, 1f, 0f), null);
+        PlaceArea(img.rectTransform, r);
+        var b = img.gameObject.AddComponent<Button>();
+        b.targetGraphic = img;
+        b.onClick.AddListener(act);
+        return img;
+    }
+
     void Build()
     {
         cardSp = IconDatabase.Load("Icons/ui_card");
@@ -481,103 +519,95 @@ public class CraftingSystem : MonoBehaviour
         btnLightSp = IconDatabase.Load("Icons/ui_btn_light");
         clockSp = IconDatabase.Load("Icons/ui_icon_clock");
         lockSp = IconDatabase.Load("Icons/ui_icon_lock");
-        var bgSp = IconDatabase.Load("Icons/ui_panel_bg");
-        var btnFrameSp = IconDatabase.Load("Icons/ui_btn_frame");
-        var closeSp = IconDatabase.Load("Icons/ui_icon_close");
+        var winSp = IconDatabase.Load("Icons/ui/ui_workshop_window") ?? IconDatabase.Load("Icons/ui_workshop_window");
 
-        // butun ekran: yuqori va pastki panellar orasida, xarita ko'rinmaydi
+        // yuqori va pastki panellar orasida; rasm chetidagi shaffof hoshiya tashqarida qoladi
         var canvas = UiKit.MakeCanvas("CraftUI", 20);
-        var panel = UiKit.NewImage("CraftPanel", canvas.transform, bgSp != null ? Color.white : new Color(0.1f, 0.08f, 0.06f, 1f), bgSp);
+        var panel = UiKit.NewImage("CraftPanel", canvas.transform, new Color(0f, 0f, 0f, 0f), null);
         root = panel.gameObject;
         panelRt = panel.rectTransform;
         ApplyPanel();
+        var win = UiKit.NewImage("Window", panel.transform, winSp != null ? Color.white : new Color(0.1f, 0.08f, 0.06f, 1f), winSp);
+        win.raycastTarget = false;
+        winRt = win.rectTransform;
+        ApplyFrame();
 
-        // chap: bo'limlar (butun balandlik bo'ylab, 2 ustun, 4 qator)
-        var left = Panel("Categories", panel.transform, parchSp, new Color(0.45f, 0.37f, 0.25f));
-        catRt = left.rectTransform;
-        UiKit.Place(catRt, Vector2.zero, new Vector2(0.22f, 1f), new Vector2(24f, 24f), new Vector2(-8f, -24f));
-        catLayout = left.gameObject.AddComponent<GridLayoutGroup>();
-        catLayout.cellSize = new Vector2(150f, 150f);
-        catLayout.spacing = new Vector2(16f, 16f);
-        catLayout.padding = new RectOffset(26, 26, 26, 26);
-        catLayout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        catLayout.constraintCount = 2;
-        catLayout.childAlignment = TextAnchor.MiddleCenter;
+        // chap: 8 ta bo'lim uyalari va pastda keng «Chizmalar» uyasi
         for (int i = 0; i < CatIds.Length; i++)
         {
-            var cb = Panel("Cat" + i, left.transform, cardSp, UiKit.CardColor);
-            var b = cb.gameObject.AddComponent<Button>();
-            b.targetGraphic = cb;
             int idx = i;
-            b.onClick.AddListener(() => { cat = idx; lastSig = null; });
-            var ic = IconDatabase.Load("Icons/ui_cat_" + CatIds[i]);
+            bool wide = CatIds[i] == "bp";
+            Rect r = wide ? wBlueprints : (i < wCats.Length ? wCats[i] : wCats[wCats.Length - 1]);
+            var slot = SlotButton("Cat" + i, r, () => { cat = idx; lastSig = null; });
+            var hi = UiKit.NewImage("Active", slot.transform, new Color(1f, 0.85f, 0.45f, 0f), null);   // tanlangani yorishadi
+            hi.raycastTarget = false;
+            UiKit.Place(hi.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            var ic = wide ? null : IconDatabase.Load("Icons/ui_cat_" + CatIds[i]);
             if (ic != null)
             {
-                var img = UiKit.NewImage("Icon", cb.transform, Color.white, ic);
+                var img = UiKit.NewImage("Icon", slot.transform, Color.white, ic);
                 img.raycastTarget = false;
                 img.preserveAspect = true;
-                UiKit.Place(img.rectTransform, new Vector2(0.14f, 0.14f), new Vector2(0.86f, 0.86f), Vector2.zero, Vector2.zero);
+                UiKit.Place(img.rectTransform, new Vector2(0.1f, 0.1f), new Vector2(0.9f, 0.9f), Vector2.zero, Vector2.zero);
             }
             else
             {
-                var t = InkText("Name", cb.transform, 24, TextAnchor.MiddleCenter);
-                UiKit.Place(t.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 6f), new Vector2(-6f, -6f));
+                var t = UiKit.NewText("Name", slot.transform, wide ? 30 : 22, TextAnchor.MiddleCenter);
+                t.color = Ink;
+                t.fontStyle = FontStyle.Bold;
+                t.raycastTarget = false;
+                t.resizeTextForBestFit = true;
+                t.resizeTextMinSize = 10;
+                t.resizeTextMaxSize = wide ? 30 : 22;
+                UiKit.Place(t.rectTransform, Vector2.zero, Vector2.one, new Vector2(4f, 2f), new Vector2(-4f, -2f));
                 t.text = CatNames[i];
             }
-            catBgs.Add(cb);
+            catBgs.Add(hi);
         }
 
-        // tepa: daraja nishoni, sarlavha va daraja
-        var badge = UiKit.NewImage("LevelBadge", panel.transform, new Color(0.3f, 0.48f, 0.3f), btnFrameSp);
-        if (btnFrameSp != null && btnFrameSp.border != Vector4.zero) badge.type = Image.Type.Sliced;
-        badge.raycastTarget = false;
-        UiKit.PlaceFixed(badge.rectTransform, new Vector2(0.22f, 1f), new Vector2(70f, -62f), new Vector2(84f, 84f));
-        levelNum = UiKit.NewText("Num", badge.transform, 42, TextAnchor.MiddleCenter);
+        // tepa: daraja raqami (kichik uyada), sarlavha va daraja yozuvi
+        var lv = UiKit.NewRect("LevelSlot", winRt);
+        PlaceArea(lv, wLevel);
+        levelNum = UiKit.NewText("Num", lv, 40, TextAnchor.MiddleCenter);
         levelNum.fontStyle = FontStyle.Bold;
+        levelNum.color = new Color(0.20f, 0.38f, 0.14f, 1f);
+        levelNum.resizeTextForBestFit = true;
+        levelNum.resizeTextMinSize = 10;
+        levelNum.resizeTextMaxSize = 40;
         UiKit.Place(levelNum.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
 
-        titleText = UiKit.NewText("Title", panel.transform, 38, TextAnchor.MiddleLeft);
+        var ta = UiKit.NewRect("TitleArea", winRt);
+        PlaceArea(ta, wTitle);
+        titleText = UiKit.NewText("Title", ta, 38, TextAnchor.LowerLeft);
         titleText.fontStyle = FontStyle.Bold;
-        UiKit.Place(titleText.rectTransform, new Vector2(0.22f, 1f), Vector2.one, new Vector2(130f, -62f), new Vector2(-150f, -14f));
-        levelText = UiKit.NewText("Level", panel.transform, 30, TextAnchor.MiddleLeft);
-        levelText.color = new Color(0.6f, 0.9f, 0.45f);
-        UiKit.Place(levelText.rectTransform, new Vector2(0.22f, 1f), Vector2.one, new Vector2(130f, -108f), new Vector2(-150f, -62f));
+        titleText.color = Ink;
+        titleText.resizeTextForBestFit = true;
+        titleText.resizeTextMinSize = 12;
+        titleText.resizeTextMaxSize = 38;
+        UiKit.Place(titleText.rectTransform, new Vector2(0f, 0.45f), Vector2.one, new Vector2(10f, 0f), new Vector2(-10f, -4f));
+        levelText = UiKit.NewText("Level", ta, 28, TextAnchor.UpperLeft);
+        levelText.color = new Color(0.25f, 0.45f, 0.15f, 1f);
+        levelText.resizeTextForBestFit = true;
+        levelText.resizeTextMinSize = 10;
+        levelText.resizeTextMaxSize = 28;
+        UiKit.Place(levelText.rectTransform, Vector2.zero, new Vector2(1f, 0.45f), new Vector2(10f, 4f), new Vector2(-10f, 0f));
 
-        // o'ng yuqori: kvadrat yopish tugmasi
-        var close = UiKit.NewImage("Close", panel.transform, btnFrameSp != null ? Color.white : UiKit.ButtonColor, btnFrameSp);
-        if (btnFrameSp != null && btnFrameSp.border != Vector4.zero) close.type = Image.Type.Sliced;
-        UiKit.PlaceFixed(close.rectTransform, Vector2.one, new Vector2(-78f, -64f), new Vector2(104f, 104f));
-        var closeB = close.gameObject.AddComponent<Button>();
-        closeB.targetGraphic = close;
-        closeB.onClick.AddListener(() => { open = false; popup.SetActive(false); });
-        if (closeSp != null)
-        {
-            var x = UiKit.NewImage("Icon", close.transform, Color.white, closeSp);
-            x.raycastTarget = false;
-            x.preserveAspect = true;
-            UiKit.Place(x.rectTransform, new Vector2(0.2f, 0.2f), new Vector2(0.8f, 0.8f), Vector2.zero, Vector2.zero);
-        }
-        else
-        {
-            var x = UiKit.NewText("X", close.transform, 58, TextAnchor.MiddleCenter);
-            x.fontStyle = FontStyle.Bold;
-            x.color = new Color(0.95f, 0.9f, 0.8f);
-            UiKit.Place(x.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        }
+        // rasmdagi «X» ustida yopish tugmasi
+        SlotButton("Close", wClose, () => { open = false; popup.SetActive(false); });
 
-        // o'ng: retseptlar kataklari (eniga avtomatik moslashadi)
-        var gridBg = Panel("Grid", panel.transform, parchSp, new Color(0.40f, 0.33f, 0.22f));
-        UiKit.Place(gridBg.rectTransform, new Vector2(0.22f, 0f), Vector2.one, new Vector2(8f, 24f), new Vector2(-24f, -124f));
+        // o'ng: retseptlar kataklari (9 ustun, ko'p bo'lsa skroll)
+        var gridBg = UiKit.NewImage("Grid", winRt, new Color(1f, 1f, 1f, 0f), null);   // sudrash uchun
+        PlaceArea(gridBg.rectTransform, wGrid);
         var sr = gridBg.gameObject.AddComponent<ScrollRect>();
         gridVp = UiKit.NewRect("Viewport", gridBg.transform);
-        UiKit.Place(gridVp, Vector2.zero, Vector2.one, new Vector2(18f, 18f), new Vector2(-18f, -18f));
+        UiKit.Place(gridVp, Vector2.zero, Vector2.one, new Vector2(14f, 14f), new Vector2(-14f, -14f));
         gridVp.gameObject.AddComponent<RectMask2D>();
         grid = UiKit.NewRect("Content", gridVp);
         grid.anchorMin = new Vector2(0f, 1f);
         grid.anchorMax = new Vector2(1f, 1f);
         grid.pivot = new Vector2(0.5f, 1f);
         grid.offsetMin = Vector2.zero;
-        grid.offsetMax = Vector2.zero; 
+        grid.offsetMax = Vector2.zero;
         gridLayout = grid.gameObject.AddComponent<GridLayoutGroup>();
         gridLayout.cellSize = new Vector2(170f, 170f);
         gridLayout.spacing = Vector2.zero;
@@ -598,7 +628,8 @@ public class CraftingSystem : MonoBehaviour
     void ApplyPanel()
     {
         if (panelRt == null) return;
-        UiKit.Place(panelRt, Vector2.zero, Vector2.one, new Vector2(0f, bottomOffset), new Vector2(0f, -topOffset));
+        UiKit.Place(panelRt, Vector2.zero, Vector2.one, new Vector2(leftOffset, bottomOffset), new Vector2(-rightOffset, -topOffset));
+        ApplyFrame();
     }
 
     // kataklar va bo'limlar kattaligini ekranga moslash
@@ -668,102 +699,168 @@ public class CraftingSystem : MonoBehaviour
         rt.offsetMax = Vector2.zero;
     }
 
+    // ---------- yasash oynasi: ui_craft_popup rasmi (joylar rasmga nisbatan, 0..1) ----------
+    [Header("Yasash oynasi rasmi (ui_craft_popup, 0..1)")]
+    public Rect pFrame = new Rect(0.0372f, 0.0410f, 0.9249f, 0.9180f);
+    public Rect pNeedHead = new Rect(0.0997f, 0.7870f, 0.2686f, 0.0741f);
+    public Rect pNeed = new Rect(0.0893f, 0.2857f, 0.2879f, 0.4894f);
+    public Rect pMid = new Rect(0.4442f, 0.2857f, 0.1124f, 0.5886f);
+    public Rect pResHead = new Rect(0.6332f, 0.7870f, 0.2679f, 0.0741f);
+    public Rect pResult = new Rect(0.6235f, 0.2857f, 0.2872f, 0.4894f);
+    public Rect pClose = new Rect(0.1287f, 0.1058f, 0.2061f, 0.0741f);
+    public Rect pMinus = new Rect(0.4062f, 0.1058f, 0.0394f, 0.0741f);
+    public Rect pQty = new Rect(0.4643f, 0.1058f, 0.0714f, 0.0741f);
+    public Rect pPlus = new Rect(0.5543f, 0.1058f, 0.0394f, 0.0741f);
+    public Rect pCraft = new Rect(0.6637f, 0.1058f, 0.2083f, 0.0741f);
+    [Range(0.5f, 1f)] public float popupSize = 0.92f;   // ekranga nisbatan
+    RectTransform popFrameRt, popWinRt;
+    AspectRatioFitter popFit;
+    Text qtyText, craftLabel;
+    int qty = 1;
+
+    RectTransform PArea(string n, Rect r)
+    {
+        var rt = UiKit.NewRect(n, popWinRt);
+        PlaceArea(rt, r);
+        return rt;
+    }
+
+    Text PlateText(Transform parent, string s, int size, Color c)
+    {
+        var t = UiKit.NewText("T", parent, size, TextAnchor.MiddleCenter);
+        t.color = c;
+        t.fontStyle = FontStyle.Bold;
+        t.raycastTarget = false;
+        t.resizeTextForBestFit = true;
+        t.resizeTextMinSize = 10;
+        t.resizeTextMaxSize = size;
+        UiKit.Place(t.rectTransform, Vector2.zero, Vector2.one, new Vector2(8f, 2f), new Vector2(-8f, -2f));
+        t.text = s;
+        return t;
+    }
+
+    Button PButton(string n, Rect r, UnityEngine.Events.UnityAction act)
+    {
+        var img = UiKit.NewImage(n, popWinRt, new Color(1f, 1f, 1f, 0f), null);
+        PlaceArea(img.rectTransform, r);
+        var b = img.gameObject.AddComponent<Button>();
+        b.targetGraphic = img;
+        b.onClick.AddListener(act);
+        return b;
+    }
+
     void BuildPopup(Transform canvas)
     {
-        const float pad = 36f;   // qog'oz chetidan ichkariga masofa
         var cream = new Color(0.95f, 0.9f, 0.8f, 1f);
 
         var dim = UiKit.NewImage("Popup", canvas, new Color(0f, 0f, 0f, 0.6f), null);
         popup = dim.gameObject;
         UiKit.Place(dim.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
 
-        // oyna: yaxlit rasm, o'z nisbatini saqlaydi
-        var winSp = IconDatabase.Load("Icons/ui_craft_window");
-        var holder = UiKit.NewRect("Holder", dim.transform);
-        UiKit.Place(holder, new Vector2(0.04f, 0.04f), new Vector2(0.96f, 0.96f), Vector2.zero, Vector2.zero);
-        var win = UiKit.NewImage("Window", holder, winSp != null ? Color.white : UiKit.PanelColor, winSp != null ? winSp : frameSp);
-        UiKit.Place(win.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        var fit = win.gameObject.AddComponent<AspectRatioFitter>();
-        fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
-        fit.aspectRatio = winSp != null ? winSp.rect.width / Mathf.Max(1f, winSp.rect.height) : 1.79f;
+        // oyna: yaxlit rasm, nisbati saqlanadi; shaffof hoshiya tashqarida qoladi
+        var winSp = IconDatabase.Load("Icons/ui/ui_craft_popup") ?? IconDatabase.Load("Icons/ui_craft_popup");
+        popFrameRt = UiKit.NewRect("Frame", dim.transform);
+        popFit = popFrameRt.gameObject.AddComponent<AspectRatioFitter>();
+        popFit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        float aspect = winSp != null ? winSp.rect.width / Mathf.Max(1f, winSp.rect.height) : 16f / 9f;
+        popFit.aspectRatio = aspect * pFrame.width / Mathf.Max(0.01f, pFrame.height);
+        var win = UiKit.NewImage("Window", popFrameRt, winSp != null ? Color.white : UiKit.PanelColor, winSp);
+        popWinRt = win.rectTransform;
+        ApplyAreas();
 
-        // chap uya: kerakli resurslar
-        var need = Panel("Need", win.transform, parchSp, new Color(0.45f, 0.37f, 0.25f));
-        needRt = need.rectTransform;
-        Header(need.transform, "Kerak:");
-        needRow = UiKit.NewRect("Row", need.transform);
-        UiKit.Place(needRow, Vector2.zero, Vector2.one, new Vector2(pad, pad), new Vector2(-pad, -130f));
+        // sarlavhalar taxtachalar ustida
+        PlateText(PArea("NeedHead", pNeedHead), "Kerak:", 34, Ink);
+        PlateText(PArea("ResHead", pResHead), "Natija:", 34, Ink);
+
+        // chap: kerakli materiallar
+        needRt = PArea("Need", pNeed);
+        needRow = UiKit.NewRect("Row", needRt);
+        UiKit.Place(needRow, Vector2.zero, Vector2.one, new Vector2(16f, 12f), new Vector2(-16f, -12f));
         var nl = needRow.gameObject.AddComponent<GridLayoutGroup>();
         nl.cellSize = new Vector2(130f, 180f);
         nl.spacing = new Vector2(12f, 12f);
         nl.childAlignment = TextAnchor.UpperCenter;
         needGrid = nl;
 
-        // o'rta ustun: soat, vaqt va strelka
-        midRt = UiKit.NewRect("Middle", win.transform);
+        // o'rta temir ustun: soat, vaqt va strelka
+        midRt = PArea("Middle", pMid);
         var clock = UiKit.NewImage("Clock", midRt, cream, clockSp != null ? clockSp : UiKit.Circle);
         clock.preserveAspect = true;
         clock.raycastTarget = false;
-        UiKit.Place(clock.rectTransform, new Vector2(0.05f, 0.64f), new Vector2(0.95f, 0.9f), Vector2.zero, Vector2.zero);
+        UiKit.Place(clock.rectTransform, new Vector2(0.15f, 0.66f), new Vector2(0.85f, 0.88f), Vector2.zero, Vector2.zero);
         timeText = UiKit.NewText("Time", midRt, 32, TextAnchor.MiddleCenter);
         timeText.fontStyle = FontStyle.Bold;
         timeText.color = cream;
-        timeText.horizontalOverflow = HorizontalWrapMode.Overflow;
-        UiKit.Place(timeText.rectTransform, new Vector2(0f, 0.52f), new Vector2(1f, 0.63f), Vector2.zero, Vector2.zero);
+        timeText.resizeTextForBestFit = true;
+        timeText.resizeTextMinSize = 10;
+        timeText.resizeTextMaxSize = 32;
+        UiKit.Place(timeText.rectTransform, new Vector2(0.04f, 0.54f), new Vector2(0.96f, 0.65f), Vector2.zero, Vector2.zero);
         var arrowSp = IconDatabase.Load("Icons/ui_icon_arrow");
         if (arrowSp != null)
         {
             var arrow = UiKit.NewImage("Arrow", midRt, Color.white, arrowSp);
             arrow.preserveAspect = true;
             arrow.raycastTarget = false;
-            UiKit.Place(arrow.rectTransform, new Vector2(0.05f, 0.3f), new Vector2(0.95f, 0.5f), Vector2.zero, Vector2.zero);
+            UiKit.Place(arrow.rectTransform, new Vector2(0.12f, 0.34f), new Vector2(0.88f, 0.52f), Vector2.zero, Vector2.zero);
         }
         else
         {
             var arrow = UiKit.NewText("Arrow", midRt, 70, TextAnchor.MiddleCenter);
             arrow.color = cream;
-            UiKit.Place(arrow.rectTransform, new Vector2(0f, 0.3f), new Vector2(1f, 0.5f), Vector2.zero, Vector2.zero);
+            UiKit.Place(arrow.rectTransform, new Vector2(0f, 0.34f), new Vector2(1f, 0.52f), Vector2.zero, Vector2.zero);
             arrow.text = "→";
         }
+        popupNote = UiKit.NewText("Note", midRt, 22, TextAnchor.MiddleCenter);
+        popupNote.color = cream;
+        popupNote.resizeTextForBestFit = true;
+        popupNote.resizeTextMinSize = 10;
+        popupNote.resizeTextMaxSize = 22;
+        UiKit.Place(popupNote.rectTransform, new Vector2(0.04f, 0.04f), new Vector2(0.96f, 0.3f), Vector2.zero, Vector2.zero);
 
-        // o'ng uya: natija
-        var result = Panel("Result", win.transform, parchSp, new Color(0.45f, 0.37f, 0.25f));
-        resultRt = result.rectTransform;
-        Header(result.transform, "Natija:");
-        var iconBg = Panel("IconBg", result.transform, cardSp, UiKit.CardColor);
-        UiKit.PlaceFixed(iconBg.rectTransform, new Vector2(0f, 1f), new Vector2(pad + 85f, -220f), new Vector2(170f, 170f));
+        // o'ng: natija (rasm, nomi, xususiyatlari)
+        resultRt = PArea("Result", pResult);
+        var iconHold = UiKit.NewRect("IconHold", resultRt);
+        UiKit.Place(iconHold, new Vector2(0.03f, 0.55f), new Vector2(0.36f, 0.98f), Vector2.zero, Vector2.zero);
+        var iconBg = Panel("IconBg", iconHold, cardSp, UiKit.CardColor);
+        var ifit = iconBg.gameObject.AddComponent<AspectRatioFitter>();
+        ifit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        ifit.aspectRatio = 1f;
         resIcon = UiKit.NewImage("Icon", iconBg.transform, Color.white, null);
         resIcon.preserveAspect = true;
         resIcon.raycastTarget = false;
-        UiKit.Place(resIcon.rectTransform, Vector2.zero, Vector2.one, new Vector2(14f, 14f), new Vector2(-14f, -14f));
-        resName = InkText("Name", result.transform, 36, TextAnchor.MiddleLeft);
+        UiKit.Place(resIcon.rectTransform, Vector2.zero, Vector2.one, new Vector2(12f, 12f), new Vector2(-12f, -12f));
+        resName = InkText("Name", resultRt, 36, TextAnchor.MiddleLeft);
         resName.fontStyle = FontStyle.Bold;
-        UiKit.Place(resName.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(pad + 190f, -305f), new Vector2(-pad, -135f));
-        resInfo = InkText("Info", result.transform, 28, TextAnchor.UpperLeft);
+        resName.resizeTextForBestFit = true;
+        resName.resizeTextMinSize = 12;
+        resName.resizeTextMaxSize = 36;
+        UiKit.Place(resName.rectTransform, new Vector2(0.39f, 0.55f), new Vector2(0.98f, 0.98f), Vector2.zero, Vector2.zero);
+        resInfo = InkText("Info", resultRt, 28, TextAnchor.UpperLeft);
         resInfo.lineSpacing = 1.1f;
-        UiKit.Place(resInfo.rectTransform, Vector2.zero, Vector2.one, new Vector2(pad, pad), new Vector2(-pad, -320f));
+        resInfo.resizeTextForBestFit = true;
+        resInfo.resizeTextMinSize = 12;
+        resInfo.resizeTextMaxSize = 28;
+        UiKit.Place(resInfo.rectTransform, new Vector2(0.03f, 0.02f), new Vector2(0.98f, 0.52f), Vector2.zero, Vector2.zero);
 
-        // pastki uyalar: tugmalar
-        Image cb, ab;
-        UiKit.MakeButton(win.transform, "Yopish", () => popup.SetActive(false), 38, out cb);
-        closeRt = cb.rectTransform;
-        SkinButton(cb, btnLightSp);
-        UiKit.MakeButton(win.transform, "Yasash", OnAction, 38, out ab);
-        craftRt = ab.rectTransform;
-        SkinButton(ab, btnGreenSp);
-        craftBtn = ab.GetComponent<Button>();
-        var colors = craftBtn.colors;
-        colors.disabledColor = new Color(0.55f, 0.55f, 0.55f, 1f);
-        craftBtn.colors = colors;
-        foreach (var t in new[] { cb.GetComponentInChildren<Text>(), ab.GetComponentInChildren<Text>() })
-            if (t != null) t.fontStyle = FontStyle.Bold;
+        // pastki qator: Yopish | − son + | Yasash
+        PlateText(PButton("Close", pClose, () => popup.SetActive(false)).transform, "Yopish", 36, cream);
+        PButton("Minus", pMinus, () => { qty = Mathf.Max(1, qty - 1); UpdatePopup(Counts()); });
+        PButton("Plus", pPlus, () => { qty++; UpdatePopup(Counts()); });
+        qtyText = PlateText(PArea("Qty", pQty), "1", 36, cream);
+        craftBtn = PButton("Craft", pCraft, OnAction);
+        craftLabel = PlateText(craftBtn.transform, "Yasash", 36, cream);
+    }
 
-        popupNote = UiKit.NewText("Note", win.transform, 26, TextAnchor.MiddleCenter);
-        popupNote.color = cream;
-        UiKit.Place(popupNote.rectTransform, new Vector2(closeArea.xMax, closeArea.yMin), new Vector2(craftArea.xMin, closeArea.yMax),
-                    new Vector2(10f, 0f), new Vector2(-10f, 0f));
-
-        ApplyAreas();
+    // yasash oynasi ekranga sig'adi, ramka shaffof hoshiyasiz to'ldiradi
+    void ApplyAreas()
+    {
+        if (popFrameRt == null || popWinRt == null || pFrame.width <= 0f || pFrame.height <= 0f) return;
+        float m = (1f - popupSize) * 0.5f;
+        UiKit.Place(popFrameRt, new Vector2(m, m), new Vector2(1f - m, 1f - m), Vector2.zero, Vector2.zero);
+        popWinRt.anchorMin = new Vector2(-pFrame.x / pFrame.width, -pFrame.y / pFrame.height);
+        popWinRt.anchorMax = new Vector2((1f - pFrame.x) / pFrame.width, (1f - pFrame.y) / pFrame.height);
+        popWinRt.offsetMin = Vector2.zero;
+        popWinRt.offsetMax = Vector2.zero;
     }
 
     // kerakli narsalar ko'p bo'lsa, kataklar kichrayib hammasi qog'ozga sig'adi
@@ -792,15 +889,6 @@ public class CraftingSystem : MonoBehaviour
             needGrid.constraintCount = bestCols;
             needGrid.cellSize = new Vector2(best, Mathf.Floor(best * aspect));
         }
-    }
-    void ApplyAreas()
-    {
-        if (needRt == null) return;
-        PlaceArea(needRt, needArea);
-        PlaceArea(midRt, midArea);
-        PlaceArea(resultRt, resultArea);
-        PlaceArea(closeRt, closeArea);
-        PlaceArea(craftRt, craftArea);
     }
 
     void MakeCell(RecipeDef r, ItemDef res, bool unl, bool can)
@@ -871,6 +959,7 @@ public class CraftingSystem : MonoBehaviour
     {
         selected = id;
         note = "";
+        qty = 1;
         popup.SetActive(true);
         UpdatePopup(Counts());
     }
@@ -945,12 +1034,18 @@ public class CraftingSystem : MonoBehaviour
         var res = r != null ? ItemDatabase.Get(r.result) : null;
         if (r == null || res == null) { popup.SetActive(false); return; }
 
+        // son: 1 dan material yetadigan maksimal songacha
+        int maxQ = Mathf.Max(1, MaxCraftTimes(r));
+        qty = Mathf.Clamp(qty, 1, maxQ);
+        if (qtyText != null) qtyText.text = qty.ToString();
+
         for (int i = needRow.childCount - 1; i >= 0; i--) Destroy(needRow.GetChild(i).gameObject);
         foreach (var ing in r.ingredients)
         {
             int have = Have(ing, counts);
+            int needN = ing.amount * qty;
             var sp = IconDatabase.Item(ing.isTag ? TagIcon(ing.key) : ing.key);
-            IngCell(sp, IngName(ing), have + "/" + ing.amount, have >= ing.amount ? Good : Bad);
+            IngCell(sp, IngName(ing), have + "/" + needN, have >= needN ? Good : Bad);
         }
         foreach (var n in r.needs)
         {
@@ -958,21 +1053,23 @@ public class CraftingSystem : MonoBehaviour
             IngCell(IconDatabase.Item(NeedIcon(n)), NeedName(n), ok ? "bor" : "kerak", ok ? Good : Bad);
         }
 
-        timeText.text = FormatTime(r.time);
+        timeText.text = FormatTime(r.time * qty);
         resIcon.sprite = IconDatabase.Item(res.id);
         resIcon.enabled = resIcon.sprite != null;
-        resName.text = res.name + " x" + r.count;
+        resName.text = res.name + " x" + r.count * qty;
         string info = Stats(res);
         if (!IsUnlocked(r)) info += (info.Length > 0 ? "\n\n" : "") + "<color=#B02E1F>" + LockReason(r) + "</color>";
         resInfo.text = info;
-        craftBtn.interactable = IsUnlocked(r) && CanCraft(r, counts);
+        bool can = IsUnlocked(r) && CanCraft(r, counts) && MaxCraftTimes(r) >= qty;
+        craftBtn.interactable = can;
+        if (craftLabel != null) craftLabel.color = can ? new Color(0.95f, 0.9f, 0.8f, 1f) : new Color(0.6f, 0.58f, 0.52f, 1f);
     }
 
     void Rebuild()
     {
         for (int i = grid.childCount - 1; i >= 0; i--) Destroy(grid.GetChild(i).gameObject);
         for (int i = 0; i < catBgs.Count; i++)
-            catBgs[i].color = i == cat ? new Color(1f, 0.92f, 0.6f) : (cardSp != null ? new Color(0.82f, 0.78f, 0.7f) : UiKit.CardColor);
+            catBgs[i].color = new Color(1f, 0.85f, 0.45f, i == cat ? 0.32f : 0f);
         titleText.text = "Ustaxona: " + CatNames[cat];
         levelText.text = Level + "-darajali omon qoluvchi";
         levelNum.text = Level.ToString();
@@ -983,7 +1080,8 @@ public class CraftingSystem : MonoBehaviour
         {
             var res = ItemDatabase.Get(r.result);
             if (res == null) continue;
-            if (cat != 0 && CatOf(res) != CatIds[cat]) continue;
+            if (CatIds[cat] == "bp") { if (string.IsNullOrEmpty(r.unlock)) continue; }   // faqat chizma bilan ochiladiganlar
+            else if (cat != 0 && CatOf(res) != CatIds[cat]) continue;
             bool unl = IsUnlocked(r);
             if (!unl && r.unlock == "faction") continue;   // fraksiya chizmasi: sotib olinmaguncha ko'rinmaydi
             MakeCell(r, res, unl, unl && CanCraft(r, counts));
@@ -1000,7 +1098,12 @@ public class CraftingSystem : MonoBehaviour
     void OnAction()
     {
         var r = RecipeDatabase.Get(selected);
-        if (r != null) Craft(r);
+        if (r != null)
+        {
+            if (qty > 1) CraftTimes(r, qty);
+            else Craft(r);
+        }
+        qty = 1;
         lastSig = null;
     }
 

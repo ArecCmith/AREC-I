@@ -637,7 +637,8 @@ public class ProfilePanel : MonoBehaviour
         for (int i = 0; i < tabBgs.Count; i++)
         {
             tabBgs[i].gameObject.SetActive(!petMode);
-            tabBgs[i].sprite = i == tab && btnGreenSp != null ? btnGreenSp : btnLightSp;
+            tabBgs[i].sprite = btnLightSp;   // tanlangan bo'lim yashil emas, sariq tus bilan ajraladi
+            if (btnLightSp != null) tabBgs[i].color = i == tab ? new Color(1f, 0.85f, 0.55f, 1f) : Color.white;
             if (btnLightSp == null) tabBgs[i].color = i == tab ? UiKit.ActiveColor : UiKit.ButtonColor;
         }
 

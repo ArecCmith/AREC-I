@@ -247,8 +247,8 @@ grenade,Granata,weapon,0,0,0,120,180,4,2,grenade,0,0.4,0,0.02,0.02,0.02,0,0.08,,
 flash_grenade,Yorug'lik granatasi,weapon,0,0,0,5,10,4,2,flash_grenade,0,0.3,0,0.02,0.02,0.02,0,0.08,,class=grenade;grenade;flash=2
 homemade_launcher,Qo'lbola granatomyot,weapon,0,0,0,400,600,5,3,homemade_rocket,0,5.0,0,0,0,0,0,0.02,,class=launcher;grenade
 rpg7,RPG-7,weapon,0,0,0,700,1000,6,4,rocket,0,6.3,0,0,0,0,0,0.01,,class=launcher;antiarmor;grenade
-simple_uniform,Oddiy forma,armor,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0.8,,slot=suit;shield=50;radprot=1
-military_uniform,Harbiy forma,armor,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,slot=suit;shield=100;radprot=2
+simple_uniform,Oddiy forma,armor,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0.8,,slot=suit;shield=50;radprot=1;repair=cloth:6|thread:4
+military_uniform,Harbiy forma,armor,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,slot=suit;shield=100;radprot=2;repair=cloth:10|thread:6|leather:2
 metal_suit,Metall forma,armor,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,slot=suit;shield=200;radprot=3
 armored_suit,Zirhlangan forma,armor,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,slot=suit;shield=300;radprot=3
 leather_metal_suit,Teri-metall forma,armor,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,slot=suit;shield=500;radprot=4
@@ -256,7 +256,7 @@ chitin_suit,Xitin forma,armor,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,slot=suit;shield=7
 iron_suit,Temir forma,armor,0,0,0,0,0,0,0,,0,6,0,0,0,0,0,0,,slot=suit;shield=1000;radprot=5
 steel_suit,Po'lat forma,armor,0,0,0,0,0,0,0,,0,7,0,0,0,0,0,0,,slot=suit;shield=1500;radprot=5
 antirad_suit,Radiatsiyaga qarshi forma,armor,0,0,0,0,0,0,0,,0,6,0,0,0,0,0,0,,slot=suit;shield=1200;radprot=8
-hazmat_suit,Kimyoviy himoya kostyumi,armor,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,slot=suit;shield=200;radprot=10
+hazmat_suit,Kimyoviy himoya kostyumi,armor,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,slot=suit;shield=200;radprot=10;repair=rubber:6|@adhesive:2|cloth:4
 homemade_armor,Qo'lbola zirh,armor,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,slot=armor;shield=50
 simple_armor,Oddiy zirh,armor,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,slot=armor;shield=100
 military_armor,Harbiy zirh,armor,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,slot=armor;shield=200

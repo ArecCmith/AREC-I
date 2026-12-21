@@ -169,6 +169,118 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &281615364
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 281615365}
+  - component: {fileID: 281615366}
+  m_Layer: 0
+  m_Name: BanditBase
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &281615365
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 281615364}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1417282223}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &281615366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 281615364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0d3599e1c9a4b745b46f146395aa2a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BanditBaseSystem
+  travel: {fileID: 0}
+  mapView: {fileID: 0}
+  places: {fileID: 0}
+  cam: {fileID: 0}
+  id: bandit_factory
+  hqName: Ofis
+  baseName: Banditlar zavodi
+  image: Icons/bandit_zavod
+  lat: 59
+  lon: 29.2
+  radiusKm: 40
+  hqFrac: 0.32
+  outerFrac: 0.96
+  minPx: 40
+  sortingOrder: 5
+  dimColor: {r: 0.12, g: 0.12, b: 0.12, a: 0.62}
+  labelFont: 24
+  labelColor: {r: 1, g: 0.62, b: 0.45, a: 1}
+  hqEncounter: bandit_office
+  parts:
+  - id: workshop
+    name: Sex
+    encounter: bandit_workshop
+    fromDeg: 330
+    toDeg: 30
+    loot: tools:20-40;weapon_parts:20-40;screws:30-60;nails:30-60;spring:10-20;wire_coil:10-20;duct_tape:10-20;steel_ingot:10-20
+    unlock: 
+  - id: warehouse
+    name: Ombor
+    encounter: bandit_warehouse
+    fromDeg: 30
+    toDeg: 90
+    loot: canned_meat:20;stew:15;pickles:15;bread:20;sugar:30;soda:30;alcohol:20;pistol_ammo:100-200;shotgun_ammo:50-100
+    unlock: 
+  - id: garage
+    name: Garaj
+    encounter: bandit_garage
+    fromDeg: 90
+    toDeg: 150
+    loot: rifle_ammo:100-200;auto_ammo:100-200;gasoline:500;diesel:500;car_parts:10;tools:10
+    unlock: 
+  - id: gate
+    name: Avtoturargoh
+    encounter: bandit_gate
+    fromDeg: 150
+    toDeg: 210
+    loot: tire:4-8;car_parts:5-10;battery:2-4;gasoline:200-400;diesel:200-400;scrap_metal:30-60
+    unlock: 
+  - id: prison
+    name: Qamoqxona
+    encounter: bandit_prison
+    fromDeg: 210
+    toDeg: 270
+    loot: medkit:5;bandage:30;antibiotics:10;rope:20;leather:10;simple_armor:2;gas_mask:2
+    unlock: 
+  - id: farm
+    name: Ekin maydoni
+    encounter: bandit_farm
+    fromDeg: 270
+    toDeg: 330
+    loot: potato:100;corn:50;apple:100;potato_seeds:20;corn_seeds:20;vegetable_seeds:20;fruit_seeds:10
+    unlock: 
+  hqLoot: pistol_ammo:300;medkit:5;alcohol:20
+  hqUnlock: r_gold_eagle
+  encounters: {fileID: 0}
+  crafting: {fileID: 0}
+  ground: {fileID: 0}
+  stats: {fileID: 0}
 --- !u!1 &829048519
 GameObject:
   m_ObjectHideFlags: 0
@@ -905,6 +1017,7 @@ MonoBehaviour:
     y: 0.0668
     width: 0.2301
     height: 0.1136
+  repairCell: {x: 94, y: 110}
 --- !u!114 &1142506504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1064,9 +1177,9 @@ MonoBehaviour:
   ground: {fileID: 1142506511}
   salvageReturn: 0.5
   salvageDays: 0.1
-  topOffset: 110
-  bottomOffset: 140
-  columns: 9
+  topOffset: 100
+  bottomOffset: 130
+  columns: 10
   gridLine: {r: 0.35, g: 0.25, b: 0.15, a: 0.45}
   paperTint: {r: 0.88, g: 0.78, b: 0.6, a: 1}
   needArea:
@@ -1099,6 +1212,152 @@ MonoBehaviour:
     y: 0.115
     width: 0.33
     height: 0.106
+  leftOffset: 0
+  rightOffset: 0
+  wFrame:
+    serializedVersion: 2
+    x: 0.0372
+    y: 0.041
+    width: 0.9249
+    height: 0.918
+  wCats:
+  - serializedVersion: 2
+    x: 0.1034
+    y: 0.7434
+    width: 0.0506
+    height: 0.0899
+  - serializedVersion: 2
+    x: 0.189
+    y: 0.7434
+    width: 0.0506
+    height: 0.0899
+  - serializedVersion: 2
+    x: 0.1034
+    y: 0.5913
+    width: 0.0506
+    height: 0.0886
+  - serializedVersion: 2
+    x: 0.189
+    y: 0.5913
+    width: 0.0506
+    height: 0.0886
+  - serializedVersion: 2
+    x: 0.1034
+    y: 0.4392
+    width: 0.0506
+    height: 0.0886
+  - serializedVersion: 2
+    x: 0.189
+    y: 0.4392
+    width: 0.0506
+    height: 0.0886
+  - serializedVersion: 2
+    x: 0.1034
+    y: 0.2857
+    width: 0.0506
+    height: 0.0899
+  - serializedVersion: 2
+    x: 0.189
+    y: 0.2857
+    width: 0.0506
+    height: 0.0899
+  wBlueprints:
+    serializedVersion: 2
+    x: 0.1027
+    y: 0.1587
+    width: 0.1399
+    height: 0.0661
+  wLevel:
+    serializedVersion: 2
+    x: 0.3385
+    y: 0.795
+    width: 0.035
+    height: 0.0648
+  wTitle:
+    serializedVersion: 2
+    x: 0.3854
+    y: 0.7698
+    width: 0.4732
+    height: 0.1085
+  wClose:
+    serializedVersion: 2
+    x: 0.8646
+    y: 0.7884
+    width: 0.0461
+    height: 0.0794
+  wGrid:
+    serializedVersion: 2
+    x: 0.3214
+    y: 0.1138
+    width: 0.5982
+    height: 0.6005
+  pFrame:
+    serializedVersion: 2
+    x: 0.0372
+    y: 0.041
+    width: 0.9249
+    height: 0.918
+  pNeedHead:
+    serializedVersion: 2
+    x: 0.0997
+    y: 0.787
+    width: 0.2686
+    height: 0.0741
+  pNeed:
+    serializedVersion: 2
+    x: 0.0893
+    y: 0.2857
+    width: 0.2879
+    height: 0.4894
+  pMid:
+    serializedVersion: 2
+    x: 0.4442
+    y: 0.2857
+    width: 0.1124
+    height: 0.5886
+  pResHead:
+    serializedVersion: 2
+    x: 0.6332
+    y: 0.787
+    width: 0.2679
+    height: 0.0741
+  pResult:
+    serializedVersion: 2
+    x: 0.6235
+    y: 0.2857
+    width: 0.2872
+    height: 0.4894
+  pClose:
+    serializedVersion: 2
+    x: 0.1287
+    y: 0.1058
+    width: 0.2061
+    height: 0.0741
+  pMinus:
+    serializedVersion: 2
+    x: 0.4062
+    y: 0.1058
+    width: 0.0394
+    height: 0.0741
+  pQty:
+    serializedVersion: 2
+    x: 0.4643
+    y: 0.1058
+    width: 0.0714
+    height: 0.0741
+  pPlus:
+    serializedVersion: 2
+    x: 0.5543
+    y: 0.1058
+    width: 0.0394
+    height: 0.0741
+  pCraft:
+    serializedVersion: 2
+    x: 0.6637
+    y: 0.1058
+    width: 0.2083
+    height: 0.0741
+  popupSize: 0.92
 --- !u!114 &1142506510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2106,6 +2365,8 @@ MonoBehaviour:
   mapView: {fileID: 0}
   places: {fileID: 0}
   cam: {fileID: 0}
+  id: east
+  hqName: Shtab
   baseName: Sharqiy qo'mondonlik
   image: Icons/harbiy_baza_sharq
   lat: 49.1
@@ -2187,7 +2448,8 @@ Transform:
   m_LocalPosition: {x: -28.22401, y: -19.65193, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 281615365}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1519820418

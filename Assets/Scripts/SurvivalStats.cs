@@ -135,6 +135,11 @@ public class SurvivalStats : MonoBehaviour
         float regen = (house ? restHealthPerHourHouse : restHealthPerHourOutside) * hours
                       + (food > 30f && water > 30f ? regenPerDay * days : 0f);
         dHealth = Mathf.Min(maxHealth - health, regen);
+        // ovqat yoki suv dam olish paytida tugasa, qolgan vaqtda sog'liq kamayadi
+        float fr = foodPerDay * Pick(foodUse, biome) * mul, wr = waterPerDay * Pick(waterUse, biome) * mul;
+        float tEmpty = Mathf.Min(fr > 0f ? food / fr : 1e9f, wr > 0f ? water / wr : 1e9f);
+        float starveDays = Mathf.Max(0f, days - tEmpty);
+        if (starveDays > 0f) dHealth -= starveDamagePerDay * starveDays;
     }
 
     public void Damage(float amount)

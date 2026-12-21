@@ -88,6 +88,35 @@ public class InventoryPanel : MonoBehaviour
 
     // o'ng pastki qism
     RectTransform actionRow, cookRow, repairRow, repairBtnRow;
+    LayoutElement repairLE;
+    Text repairLabel;
+    ScrollRect infoScroll;
+    string infoShownId;
+
+    // ta'mir materiali: orqa fonsiz rasm, ostida alohida qora son
+    void RepairCell(Transform parent, string iconId, string caption)
+    {
+        var cell = UiKit.NewRect("Need", parent);
+        var sp = IconDatabase.Item(iconId);
+        var ic = UiKit.NewImage("Icon", cell, Color.white, sp);
+        ic.preserveAspect = true;
+        ic.raycastTarget = false;
+        ic.enabled = sp != null;
+        UiKit.Place(ic.rectTransform, new Vector2(0f, 0.28f), Vector2.one, Vector2.zero, Vector2.zero);
+        if (sp == null)
+        {
+            var d = ItemDatabase.Get(iconId);
+            var nt = Label("Name", cell, 14, Ink, TextAnchor.MiddleCenter);
+            UiKit.Place(nt.rectTransform, new Vector2(0f, 0.28f), Vector2.one, Vector2.zero, Vector2.zero);
+            nt.text = d != null ? d.name : iconId;
+        }
+        var t = Label("Count", cell, 22, Ink, TextAnchor.MiddleCenter);
+        t.fontStyle = FontStyle.Bold;
+        t.horizontalOverflow = HorizontalWrapMode.Overflow;
+        UiKit.Place(t.rectTransform, Vector2.zero, new Vector2(1f, 0.25f), Vector2.zero, Vector2.zero);
+        t.text = caption;
+    }
+    public Vector2 repairCell = new Vector2(84f, 100f);   // ta'mir materiali katagi
     readonly List<RectTransform> recipeRows = new List<RectTransform>();
     Image actionBg, salvageBg, mergeBg, cookBg, repairBg;
     Text actionText, salvageText, mergeText, cookCountText;
@@ -172,7 +201,7 @@ public class InventoryPanel : MonoBehaviour
     {
         var sb = new StringBuilder();
         int n = inventory.Count(d.id);
-        sb.Append("Soni: " + n + "   Og'irligi: " + Num(d.weight * n) + " kg\n");
+        sb.Append("Soni: " + n + "\nOg'irligi: " + Num(d.weight * n) + " kg\n");
         switch (d.type)
         {
             case "food":
@@ -290,12 +319,21 @@ public class InventoryPanel : MonoBehaviour
     Text GreenBtn(Transform parent, string label, UnityEngine.Events.UnityAction act, out Image b)
     {
         var t = UiKit.MakeButton(parent, label, act, 26, out b);
-        if (btnGreenSp != null)
+        var normal = btnLightSp != null ? btnLightSp : btnGreenSp;
+        if (normal != null)
         {
-            b.sprite = btnGreenSp;
+            b.sprite = normal;
             b.color = Color.white;
-            if (btnGreenSp.border != Vector4.zero) b.type = Image.Type.Sliced;
+            if (normal.border != Vector4.zero) b.type = Image.Type.Sliced;
             t.color = Ink;
+        }
+        if (btnGreenSp != null)   // yashil faqat bosilgan paytda
+        {
+            var bb = b.GetComponent<Button>();
+            bb.transition = Selectable.Transition.SpriteSwap;
+            var ss = bb.spriteState;
+            ss.pressedSprite = btnGreenSp;
+            bb.spriteState = ss;
         }
         t.fontStyle = FontStyle.Bold;
         t.resizeTextForBestFit = true;
@@ -484,22 +522,32 @@ public class InventoryPanel : MonoBehaviour
         var ivp = UiKit.NewImage("Viewport", infoRt, new Color(0f, 0f, 0f, 0.001f), null);
         UiKit.Place(ivp.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 4f), new Vector2(-6f, -4f));
         ivp.gameObject.AddComponent<RectMask2D>();
-        detailInfo = Label("Info", ivp.transform, 22, Ink, TextAnchor.UpperLeft);
+        // aylanadigan ustun: ma'lumot, ostida amallar va ta'mir (ketma-ket)
+        var infoContent = UiKit.NewRect("Content", ivp.transform);
+        infoContent.anchorMin = new Vector2(0f, 1f);
+        infoContent.anchorMax = new Vector2(1f, 1f);
+        infoContent.pivot = new Vector2(0.5f, 1f);
+        infoContent.offsetMin = Vector2.zero;
+        infoContent.offsetMax = Vector2.zero;
+        var icl = infoContent.gameObject.AddComponent<VerticalLayoutGroup>();
+        icl.spacing = 10f;
+        icl.childAlignment = TextAnchor.UpperCenter;
+        icl.childControlWidth = true;
+        icl.childControlHeight = true;
+        icl.childForceExpandWidth = true;
+        icl.childForceExpandHeight = false;
+        infoContent.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        detailInfo = Label("Info", infoContent, 22, Ink, TextAnchor.UpperLeft);
         detailInfo.supportRichText = true;
-        var irt = detailInfo.rectTransform;
-        irt.anchorMin = new Vector2(0f, 1f);
-        irt.anchorMax = new Vector2(1f, 1f);
-        irt.pivot = new Vector2(0.5f, 1f);
-        irt.offsetMin = Vector2.zero;
-        irt.offsetMax = Vector2.zero;
-        detailInfo.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         isr.viewport = ivp.rectTransform;
-        isr.content = irt;
+        isr.content = infoContent;
+        isr.scrollSensitivity = 30f;   // aylantirish tezligi
+        infoScroll = isr; 
         isr.horizontal = false;
         isr.movementType = ScrollRect.MovementType.Clamped;
 
         // o'ng: pastki qism (amallar, retseptlar, ta'mir)
-        lowerRt = UiKit.NewRect("Lower", win);
+        lowerRt = UiKit.NewRect("Lower", infoContent);
         var vl = lowerRt.gameObject.AddComponent<VerticalLayoutGroup>();
         vl.padding = new RectOffset(8, 8, 8, 8);
         vl.spacing = 8f;
@@ -527,9 +575,16 @@ public class InventoryPanel : MonoBehaviour
         cookCountText.gameObject.AddComponent<LayoutElement>().preferredWidth = 50f;
         GreenBtn(cookRow, "Pishirish", OnCook, out cookBg);
 
-        repairRow = Row("RepairNeeds", lowerRt, 64f);
+        repairRow = UiKit.NewRect("RepairNeeds", lowerRt);
+        repairLE = repairRow.gameObject.AddComponent<LayoutElement>();
+        repairLE.flexibleHeight = 0f;
+        var rg = repairRow.gameObject.AddComponent<GridLayoutGroup>();
+        rg.cellSize = repairCell;
+        rg.spacing = new Vector2(8f, 8f);
+        rg.childAlignment = TextAnchor.UpperCenter;
+        rg.constraint = GridLayoutGroup.Constraint.Flexible;
         repairBtnRow = Row("RepairBtn", lowerRt, 52f);
-        GreenBtn(repairBtnRow, "Ta'mirlash", OnRepair, out repairBg);
+        repairLabel = GreenBtn(repairBtnRow, "Ta'mirlash", OnRepair, out repairBg);
 
         // jihozlar (narsa tanlanmaganda)
         equipRt = UiKit.NewRect("Equipment", win);
@@ -644,8 +699,9 @@ public class InventoryPanel : MonoBehaviour
         PlaceArea(nextRt, nextArea);
         PlaceArea(titleRt, titleArea);
         PlaceArea(closeRt, closeArea);
-        PlaceArea(infoRt, infoArea);
-        PlaceArea(lowerRt, lowerArea);
+        // ma'lumot va amallar bitta ustunda: sarlavha ostidan o'ng qog'ozning pastigacha
+        PlaceArea(infoRt, Rect.MinMaxRect(Mathf.Min(infoArea.xMin, lowerArea.xMin), lowerArea.yMin,
+                                          Mathf.Max(infoArea.xMax, lowerArea.xMax), infoArea.yMax));
         PlaceArea(equipRt, equipArea);
         PlaceArea(pinRt, pinArea);
         PlaceArea(dropRt, dropArea);
@@ -847,6 +903,11 @@ public class InventoryPanel : MonoBehaviour
 
         detailName.text = d.name;
         detailInfo.text = Info(d);
+        if (infoScroll != null && infoShownId != selectedId)
+        {
+            infoShownId = selectedId;
+            infoScroll.verticalNormalizedPosition = 1f;
+        }
         bool isPlate = d.tags != null && d.tags.Contains("plate");
         dropText.text = isPlate ? "Maydalash" : "Tashlash";
 
@@ -910,8 +971,16 @@ public class InventoryPanel : MonoBehaviour
         repairRow.gameObject.SetActive(canRepair);
         repairBtnRow.gameObject.SetActive(canRepair);
         if (canRepair)
-            foreach (var kv in inventory.RepairNeeds(d))
-                IconSlot(repairRow, TagIcon(kv.Key), kv.Value.x + "/" + kv.Value.y, 56f);
+        {
+            var needs = inventory.RepairNeeds(d);
+            foreach (var kv in needs) RepairCell(repairRow, TagIcon(kv.Key), kv.Value.x + "/" + kv.Value.y);
+            if (repairLabel != null) repairLabel.text = "Ta'mirlash +" + inventory.RepairPercent(d) + "%";
+            // sig'masa keyingi qatorga o'tadi: balandlik qatorlar soniga qarab
+            float w = Mathf.Max(repairCell.x, infoRt.rect.width - 40f);   // o'ng qog'ozning kengligi bo'yicha
+            int perRow = Mathf.Max(1, Mathf.FloorToInt((w + 8f) / (repairCell.x + 8f)));
+            int rows = Mathf.Max(1, Mathf.CeilToInt(needs.Count / (float)perRow));
+            repairLE.preferredHeight = repairLE.minHeight = rows * repairCell.y + (rows - 1) * 8f;
+        }
     }
 
     // ---------- amallar ----------

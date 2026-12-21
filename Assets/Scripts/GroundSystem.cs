@@ -182,7 +182,7 @@ public class GroundSystem : MonoBehaviour
     void Start()
     {
         if (cam == null) cam = Camera.main;
-        if (rest != null) rest.HouseAt = HasHouse;
+        if (rest != null) { rest.HouseAt = HasHouse; rest.BestHouseAt = BestHouse; }
         if (encounters != null) encounters.SafeAt = HasHouse;
         LoadVehicles();
         BuildUi();
@@ -1369,6 +1369,18 @@ public class GroundSystem : MonoBehaviour
         var cb = bb.colors;
         cb.disabledColor = new Color(0.55f, 0.55f, 0.55f, 1f);
         bb.colors = cb;
+        if (btnGreenSp != null)   // yashil faqat bosilgan paytda
+        {
+            if (sp == btnGreenSp && btnLightSp != null)
+            {
+                b.sprite = btnLightSp;
+                b.type = btnLightSp.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            }
+            bb.transition = Selectable.Transition.SpriteSwap;
+            var ss = bb.spriteState;
+            ss.pressedSprite = btnGreenSp;
+            bb.spriteState = ss;
+        }
         return b;
     }
 

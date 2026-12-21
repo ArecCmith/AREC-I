@@ -738,6 +738,9 @@ Icons/trophy/trophy_white_wolf_boss
 Icons/trophy/trophy_yellow_scorpion_boss
 Icons/trophy/trophy_yellowjacket_queen
 Icons/ui/a round crosshair target sight
+Icons/ui/rest_house
+Icons/ui/rest_open
+Icons/ui/rest_tent
 Icons/ui/ui_amount_window
 Icons/ui/ui_bar_bottom
 Icons/ui/ui_bar_fill
@@ -762,6 +765,7 @@ Icons/ui/ui_cat_tools
 Icons/ui/ui_cat_vehicle
 Icons/ui/ui_cat_weapon
 Icons/ui/ui_cat_wear
+Icons/ui/ui_craft_popup
 Icons/ui/ui_craft_window
 Icons/ui/ui_death_window
 Icons/ui/ui_faction_window
@@ -805,11 +809,14 @@ Icons/ui/ui_parchment
 Icons/ui/ui_pet_window
 Icons/ui/ui_plaque
 Icons/ui/ui_rad_frame
+Icons/ui/ui_rest_needle
+Icons/ui/ui_rest_window
 Icons/ui/ui_round_frame
 Icons/ui/ui_search_window
 Icons/ui/ui_slot
 Icons/ui/ui_topbar
 Icons/ui/ui_weapon_card
 Icons/ui/ui_wood_window
+Icons/ui/ui_workshop_window
 Icons/xarita/death_bag
 Icons/xarita/death_token

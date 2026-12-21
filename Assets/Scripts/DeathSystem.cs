@@ -21,6 +21,8 @@ public class DeathSystem : MonoBehaviour
     [Range(0.1f, 1f)] public float respawnHealthPart = 0.5f;
     public float respawnFood = 40f;
     public float respawnWater = 40f;
+    public float respawnKm = 1000f;     // halok bo'lgan joydan shuncha km uzoqda tug'iladi
+    public float respawnSpreadKm = 100f; // ± farq
 
     [Header("Yo'qotish qoidalari")]
     public int lossLevel1 = 50;
@@ -171,33 +173,67 @@ public class DeathSystem : MonoBehaviour
 
     public void Respawn()
     {
+        if (stats == null || !stats.IsDead || ScreenBlink.Busy) return;
+        ScreenBlink.Play(DoRespawn);   // ko'z yumiladi, yangi joyda ochiladi
+    }
+
+    void DoRespawn()
+    {
         if (stats == null || !stats.IsDead) return;
 
         int cell = travel.PlayerCell;
         float lat = cell / 360 + 0.5f - 90f;
         float lon = cell % 360 + 0.5f - 180f;
-        PlaceDef best = null;
-        float bestD = float.MaxValue;
-        foreach (var p in PlaceDatabase.All)
-        {
-            if (p.type != "city" && p.type != "landmark") continue;
-            float d = PlaceDatabase.DistanceKm(lat, lon, p.lat, p.lon);
-            if (d < bestD)
-            {
-                bestD = d;
-                best = p;
-            }
-        }
+        float nLat, nLon;
+        FindRespawnPoint(lat, lon, out nLat, out nLon);
 
         stats.LoadState(stats.maxHealth * respawnHealthPart, respawnFood, respawnWater, false);
         stats.energy = Mathf.Max(stats.energy, stats.maxEnergy * 0.5f);
-        if (best != null) travel.Teleport(best.lat, best.lon);
+        travel.Teleport(nLat, nLon);
         deathDone = false;
         stats.lastDamageSource = "";
         pickupArmed = hasBag && travel.PlayerCell != bagCell;
 
-        string where = best != null ? best.name : "yaqin joy";
-        travel.SetMessage("Siz " + where + " yaqinida o'zingizga keldingiz. " + lastLossNote);
+        // eng yaqin shahar nomi xabar uchun
+        PlaceDef best = null;
+        float bestD = float.MaxValue;
+        foreach (var p in PlaceDatabase.All)
+        {
+            if (p.type != "city") continue;
+            float d = PlaceDatabase.DistanceKm(nLat, nLon, p.lat, p.lon);
+            if (d < bestD) { bestD = d; best = p; }
+        }
+        float km = PlaceDatabase.DistanceKm(lat, lon, nLat, nLon);
+        string where = best != null && bestD < 300f ? best.name + " atrofida" : "notanish joyda";
+        travel.SetMessage("Siz halok bo'lgan joydan " + Mathf.RoundToInt(km) + " km uzoqda, " + where + " o'zingizga keldingiz. " + lastLossNote);
+    }
+
+    // halok bo'lgan joydan ~1000 km uzoqdagi tasodifiy quruqlik (topilmasa doira kengayadi)
+    void FindRespawnPoint(float lat, float lon, out float rLat, out float rLon)
+    {
+        const float R = 6371f;
+        for (int pass = 0; pass < 6; pass++)
+        {
+            float spread = respawnSpreadKm * (1 + pass);
+            for (int i = 0; i < 300; i++)
+            {
+                float dist = respawnKm + UnityEngine.Random.Range(-spread, spread);
+                float brg = UnityEngine.Random.Range(0f, 2f * Mathf.PI);
+                float d = dist / R, p1 = lat * Mathf.Deg2Rad, l1 = lon * Mathf.Deg2Rad;
+                float p2 = Mathf.Asin(Mathf.Sin(p1) * Mathf.Cos(d) + Mathf.Cos(p1) * Mathf.Sin(d) * Mathf.Cos(brg));
+                float l2 = l1 + Mathf.Atan2(Mathf.Sin(brg) * Mathf.Sin(d) * Mathf.Cos(p1), Mathf.Cos(d) - Mathf.Sin(p1) * Mathf.Sin(p2));
+                float la = p2 * Mathf.Rad2Deg;
+                float lo = Mathf.Repeat(l2 * Mathf.Rad2Deg + 180f, 360f) - 180f;
+                if (la < -60f || la > 80f) continue;   // Antarktida va qutbdan qochamiz
+                int c = Mathf.Clamp(Mathf.FloorToInt(la + 90f), 0, 179) * 360 + Mathf.Clamp(Mathf.FloorToInt(lo + 180f), 0, 359);
+                if (!travel.IsLandCell(c)) continue;
+                rLat = la;
+                rLon = lo;
+                return;
+            }
+        }
+        rLat = lat;   // hech qayerda topilmasa (deyarli bo'lmaydi) — joyida
+        rLon = lon;
     }
     // ---------- qop ----------
 
