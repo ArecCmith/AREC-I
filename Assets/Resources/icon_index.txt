@@ -553,6 +553,7 @@ Icons/player/player_steel_suit
 Icons/raqiblar/enemy_bandit_boss
 Icons/raqiblar/enemy_bandit_brute
 Icons/raqiblar/enemy_bandit_dog
+Icons/raqiblar/enemy_bandit_gunner
 Icons/raqiblar/enemy_bandit_shield
 Icons/raqiblar/enemy_bandit_sniper
 Icons/raqiblar/enemy_bandit_technical
