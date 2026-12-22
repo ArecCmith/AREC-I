@@ -1,6 +1,8 @@
 id,result,count,ingredients,time,level,unlock,station
 r_fire,fire,1,@wood:5,0.05,1,,
 r_boil_water,water_bottle,1,dirty_water:1,0.05,1,,fire
+r_coffee,coffee,1,coffee_beans:1;water_bottle:1,0.05,1,,fire
+r_tea,tea,1,tea_leaves:1;water_bottle:1,0.05,1,,fire
 r_cook_meat,cooked_meat,1,raw_meat:1,0.1,1,,fire
 r_cook_mutant,cooked_mutant_meat,1,mutant_meat:1,0.1,1,,fire
 r_glue,glue,3,bone:1;water_bottle:1;rag:1,0.1,1,,fire

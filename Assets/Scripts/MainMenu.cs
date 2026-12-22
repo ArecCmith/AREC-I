@@ -59,17 +59,6 @@ public class MainMenu : MonoBehaviour
         catch (Exception e) { Debug.LogWarning("Saqlash faylini o'qib bo'lmadi: " + e.Message); return null; }
     }
 
-    // ---------- sozlamalar ----------
-    static int Fps { get { return PlayerPrefs.GetInt("set_fps", 30); } set { PlayerPrefs.SetInt("set_fps", value); } }
-    static bool KeepAwake { get { return PlayerPrefs.GetInt("set_awake", 0) == 1; } set { PlayerPrefs.SetInt("set_awake", value ? 1 : 0); } }
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    static void ApplySettings()
-    {
-        Application.targetFrameRate = Fps;
-        Screen.sleepTimeout = KeepAwake ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
-    }
-
     // ---------- qurish ----------
     void Start()
     {
@@ -171,7 +160,7 @@ public class MainMenu : MonoBehaviour
 
         continueBtn = MenuButton(box, "Davom etish", () => StartGame(false));
         MenuButton(box, "Yangi o'yin", () => { if (HasSave) OpenConfirm(); else StartGame(true); });
-        MenuButton(box, "Sozlamalar", OpenSettings);
+        MenuButton(box, "Sozlamalar", () => { if (!busy) SettingsWindow.Open(() => continueBtn.SetActive(HasSave)); });
         MenuButton(box, "Yutuqlar", OpenAwards);
         MenuButton(box, "Chiqish", () => { if (!busy) StartCoroutine(ExitRun()); });
         continueBtn.SetActive(HasSave);
@@ -588,28 +577,6 @@ public class MainMenu : MonoBehaviour
         var d = ReadSave();
         string info = d != null ? "Saqlangan o'yin: " + d.level + "-daraja, " + (Mathf.FloorToInt(d.days) + 1) + "-kun\n\n" : "";
         Line(body, info + "Yangi o'yin boshlansa, eski o'yin butunlay o'chadi.\nIshonchingiz komilmi?", 42, TextAnchor.MiddleCenter, 0f, 1f);
-    }
-
-    void OpenSettings()
-    {
-        var body = OpenPopup("Sozlamalar", null, null, "Yopish", () => { PlayerPrefs.Save(); ClosePopup(); });
-        Option(body, "Kadr tezligi", 0.55f, new[] { "30", "60" }, Fps >= 60 ? 1 : 0, i => Fps = i == 1 ? 60 : 30);
-        Option(body, "Ekran o'chmasin", 0.15f, new[] { "Yo'q", "Ha" }, KeepAwake ? 1 : 0, i => KeepAwake = i == 1);
-    }
-
-    void Option(RectTransform body, string label, float y, string[] names, int cur, System.Action<int> set)
-    {
-        var t = Line(body, label, 42, TextAnchor.MiddleLeft, y, y + 0.28f);
-        t.rectTransform.anchorMax = new Vector2(0.45f, y + 0.28f);
-        for (int i = 0; i < names.Length; i++)
-        {
-            int id = i;
-            var b = PlateButton(body, names[i], () => { set(id); ApplySettings(); OpenSettings(); }, 38);
-            float x = 0.48f + i * 0.26f;
-            UiKit.Place(b.rectTransform, new Vector2(x, y), new Vector2(x + 0.25f, y + 0.28f), Vector2.zero, Vector2.zero);
-            if (i == cur) b.color = new Color(1f, 0.85f, 0.55f, 1f);      // tanlangani sarg'ish
-            else b.color = new Color(0.75f, 0.75f, 0.75f, 1f);
-        }
     }
 
     void OpenAwards()

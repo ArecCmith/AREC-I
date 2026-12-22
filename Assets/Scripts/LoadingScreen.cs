@@ -314,6 +314,7 @@ public class LoadingScreen : MonoBehaviour
                 im[i].color = i < 2 ? new Color(1f, 0.7f, 0.1f, 0.4f * open) : new Color(1f, 0.86f, 0.25f, 1f);
             }
             yield return null;
+            if (im[0] == null) yield break;     // oyna yopildi, rasmlar o'chirilgan
         }
         for (int i = 0; i < 4; i++) Destroy(im[i].gameObject);
     }

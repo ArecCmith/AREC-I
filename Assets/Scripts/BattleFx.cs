@@ -547,7 +547,7 @@ public class BattleFx : MonoBehaviour
 
     static void Shake(float dur, float amp)
     {
-        if (cam == null || shaking) return;
+        if (cam == null || shaking || !GameSettings.Shake) return;
         I.StartCoroutine(ShakeRun(dur, amp));
     }
 

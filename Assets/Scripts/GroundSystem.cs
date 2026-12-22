@@ -105,6 +105,10 @@ public class GroundSystem : MonoBehaviour
     readonly Dictionary<int, float> markerSize = new Dictionary<int, float>();
     readonly Dictionary<int, float> fireUntil = new Dictionary<int, float>();
     string selectedBuilding;
+    string selectedItem;                    // tanlangan oddiy narsa: o'ngda ma'lumoti va amallari
+    InventoryPanel invPanel;
+    InventoryPanel.DetailView itemView;
+    RectTransform rightRt;
     GameObject bActionBtn;
     Text bActionText;
     GameObject bTakeBtn;
@@ -370,16 +374,94 @@ public class GroundSystem : MonoBehaviour
         AddToGround(travel.PlayerCell, id, n);
     }
 
+    // bir marta bosilsa tanlanadi, ikki marta bosilsa inventarga olinadi (bino olinmaydi)
     void Take(string id)
     {
         var def = ItemDatabase.Get(id);
-        if (IsBuilding(def) || IsCorpse(def))
+        if (DoubleTap.Hit("gr:" + id))
         {
-            selectedBuilding = selectedBuilding == id ? null : id;
-            lastSig = null;
+            if (!IsBuilding(def)) TakeItem(id);
             return;
         }
+        if (IsBuilding(def) || IsCorpse(def))
+        {
+            selectedItem = null;
+            selectedBuilding = selectedBuilding == id ? null : id;
+        }
+        else
+        {
+            selectedBuilding = null;
+            selectedItem = selectedItem == id ? null : id;
+        }
+        lastSig = null;
+    }
+
+    public void TakeItem(string id)
+    {
+        int n = CountHere(id);
+        if (n <= 0) return;
         TakeStack(id);
+        if (selectedItem == id) selectedItem = null;
+        var d = ItemDatabase.Get(id);
+        if (d != null) Toast.Show(d.name + " x" + n + " olindi", 1.2f);
+    }
+
+    public void Refresh() { lastSig = null; }
+
+    // o'yinchi turgan joyda shu narsadan nechta bor
+    public int CountHere(string id)
+    {
+        var c = CellItems(travel.PlayerCell, false);
+        int n;
+        return c != null && c.TryGetValue(id, out n) ? n : 0;
+    }
+
+    // Yerdagi narsa bilan amal: "take" dagilar vaqtincha inventarga o'tadi, amal bajariladi,
+    // ishlatilmay qolgani yerga qaytadi. Kiyilgan narsa inventarda qoladi.
+    public bool WithGround(Dictionary<string, int> take, System.Action act)
+    {
+        if (Busy()) return false;
+        int cell = travel.PlayerCell;
+        var before = new Dictionary<string, int>();
+        var worn = new HashSet<string>();       // amaldan oldin ham kiyilgan bo'lganlar
+        var c = CellItems(cell, false);
+        if (c == null) return false;
+        foreach (var kv in take)
+        {
+            int n = Mathf.Min(kv.Value, CountHere(kv.Key));
+            before[kv.Key] = inventory.Count(kv.Key);
+            if (inventory.IsEquipped(kv.Key)) worn.Add(kv.Key);
+            if (n <= 0) continue;
+            if (c[kv.Key] == n) c.Remove(kv.Key); else c[kv.Key] -= n;
+            inventory.Add(kv.Key, n);
+        }
+        act();
+        foreach (var kv in before)
+        {
+            int left = inventory.Count(kv.Key) - kv.Value;
+            if (left <= 0 || (inventory.IsEquipped(kv.Key) && !worn.Contains(kv.Key))) continue;
+            inventory.Remove(kv.Key, left);
+            AddToGround(cell, kv.Key, left);
+        }
+        c = CellItems(cell, false);
+        if (c != null && c.Count == 0) ground.Remove(cell);
+        UpdateMarker(cell);
+        lastSig = null;
+        return true;
+    }
+
+    // tanlangan narsa ma'lumotini o'ng qog'ozda ko'rsatadi
+    void ShowItem(ItemDef d)
+    {
+        if (itemView == null)
+        {
+            if (invPanel == null) invPanel = FindFirstObjectByType<InventoryPanel>(FindObjectsInactive.Include);
+            if (invPanel == null || rightRt == null) return;
+            itemView = invPanel.MakeView(rightRt, true);
+            Stretch(itemView.rt, 0.02f, 0.02f, 0.98f, 0.83f);
+        }
+        itemView.rt.gameObject.SetActive(true);
+        invPanel.Fill(itemView, d);
     }
 
     void TakeStack(string id)
@@ -1561,6 +1643,7 @@ public class GroundSystem : MonoBehaviour
 
         // o'ng qog'oz ichi (y: 1 = tepa, 0 = past)
         var right = Area("Info", pt, sRight);
+        rightRt = right;
 
         findText = RightText("Find", right, 24, TextAnchor.UpperLeft);   // tanlangan bino haqida
         Stretch(findText.rectTransform, 0.04f, 0.36f, 0.96f, 0.82f);
@@ -1950,7 +2033,7 @@ public class GroundSystem : MonoBehaviour
     void MakeCard(ItemDef d, int n)
     {
         bool building = IsBuilding(d);
-        bool selected = d.id == selectedBuilding;
+        bool selected = d.id == selectedBuilding || d.id == selectedItem;
         // shaffof katak; bino biroz to'qroq, tanlangani sarg'ish
         var bg = UiKit.NewImage(d.id, content,
             selected ? new Color(1f, 0.85f, 0.4f, 0.28f) : building ? new Color(0f, 0f, 0f, 0.07f) : Color.clear, null);
@@ -2070,8 +2153,10 @@ public class GroundSystem : MonoBehaviour
         bool sel = selectedBuilding != null &&
            ((c != null && c.ContainsKey(selectedBuilding)) || (selectedBuilding == "fire" && FireAt(cell)));
         if (!sel) selectedBuilding = null;
-        bool spot = !sel && city != null && city.HasSpot;
-        bool rows = !sel && !spot;
+        if (selectedItem != null && (insideMode || c == null || !c.ContainsKey(selectedItem))) selectedItem = null;
+        var itemDef = selectedItem != null ? ItemDatabase.Get(selectedItem) : null;
+        bool spot = !sel && itemDef == null && city != null && city.HasSpot;
+        bool rows = !sel && !spot && itemDef == null;
 
         // sarlavha: biom nomi (holat qavsda), "topish mumkin" alohida qatorda
         titleText.text = "<b>" + travel.CurrentBiomeName + "</b>" +
@@ -2084,7 +2169,7 @@ public class GroundSystem : MonoBehaviour
         sepLine.SetActive(rows);
         meetHead.gameObject.SetActive(rows);
         meetView.gameObject.SetActive(rows);
-        findText.gameObject.SetActive(!rows);
+        findText.gameObject.SetActive(!rows && itemDef == null);
 
         string label = sel ? BuildingAction(selectedBuilding) : "";
         bActionBtn.SetActive(sel && label.Length > 0);
@@ -2110,6 +2195,12 @@ public class GroundSystem : MonoBehaviour
             spotText.text = city.SpotInfo();
             spotText.rectTransform.anchorMax = new Vector2(0.96f, loot != null ? 0.40f : 0.82f);   // mashinada matn yuqoridan
         }
+        if (itemDef != null)
+        {
+            titleText.text = "<b>" + itemDef.name + "</b>";
+            ShowItem(itemDef);
+        }
+        else if (itemView != null) itemView.rt.gameObject.SetActive(false);
     }
 
     // fraksiya hududi: chap tomon bo'sh, o'ngda rasm va «Kirish»
@@ -2118,6 +2209,8 @@ public class GroundSystem : MonoBehaviour
         leftTitle.text = "Shu joyda";
         takeAllBtn.SetActive(false);
         selectedBuilding = null;
+        selectedItem = null;
+        if (itemView != null) itemView.rt.gameObject.SetActive(false);
         titleText.text = "<b>" + facHere.name + "</b>";
         facImage.sprite = IconDatabase.Load("Icons/" + facHere.banner);
         facImage.gameObject.SetActive(facImage.sprite != null);
@@ -2212,7 +2305,9 @@ public class GroundSystem : MonoBehaviour
             if (le != null && Mathf.Abs(le.preferredWidth - bw) > 0.5f) le.preferredWidth = bw;
         }
         string sig = travel.PlayerCell + "|" + SaveString() + "|" + Mathf.CeilToInt(FireHoursLeft(travel.PlayerCell)) + "|" +
-             selectedBuilding + "|" + PlantSig(travel.PlayerCell) + "|" + seedIndex + "|" + inventory.SaveString() + "|" + (city != null ? city.SpotSig() : "") + "|" + (facHere != null ? facHere.id : "");
+             selectedBuilding + "|" + PlantSig(travel.PlayerCell) + "|" + seedIndex + "|" + inventory.SaveString() + "|" + (city != null ? city.SpotSig() : "") + "|" + (facHere != null ? facHere.id : "") + "|" + selectedItem;
+        if (selectedItem != null)
+            sig += "|" + inventory.EquipString() + "|" + inventory.WearString() + "|" + (itemView != null ? itemView.RecipeSel : 0);
         if (sig != lastSig)
         {
             lastSig = sig;

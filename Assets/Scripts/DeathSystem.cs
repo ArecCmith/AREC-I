@@ -124,7 +124,7 @@ public class DeathSystem : MonoBehaviour
     {
         int lvl = progression != null ? progression.Level : 1;
         string cause = string.IsNullOrEmpty(stats.lastDamageSource) ? "Noma'lum" : stats.lastDamageSource;
-        var entry = new DeathEntry { name = playerName, cause = cause, date = DateTime.Now.ToString("dd.MM.yyyy HH:mm") };
+        var entry = new DeathEntry { name = GameSettings.PlayerName, cause = cause, date = DateTime.Now.ToString("dd.MM.yyyy HH:mm") };
         var tk = AddDeath(travel.MarkerPos, entry);
         Debug.Log("Halokat qayd etildi: " + cause + ", daraja " + lvl);
 

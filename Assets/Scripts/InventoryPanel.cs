@@ -80,18 +80,34 @@ public class InventoryPanel : MonoBehaviour
     Sprite cardSp, btnGreenSp, btnLightSp, lockSp;
     readonly List<Image> tabBgs = new List<Image>();
     readonly List<RectTransform> tabRts = new List<RectTransform>();
-    RectTransform dropAllRt, weightRt, prevRt, pageRt, nextRt, titleRt, closeRt, infoRt, lowerRt, equipRt, pinRt, dropRt;
-    Text weightText, pageText, detailName, detailInfo, pinText, dropText;
+    RectTransform dropAllRt, weightRt, prevRt, pageRt, nextRt, titleRt, closeRt, infoRt, equipRt, pinRt, dropRt;
+    Text weightText, pageText, detailName, pinText, dropText;
     int tab, page;
     string selectedId;
     string lastSig;
 
-    // o'ng pastki qism
-    RectTransform actionRow, cookRow, repairRow, repairBtnRow;
-    LayoutElement repairLE;
-    Text repairLabel;
-    ScrollRect infoScroll;
-    string infoShownId;
+    // Narsa haqidagi ma'lumot va amallar ustuni. Inventarda ham, qidiruv oynasida ham shu ishlatiladi.
+    public class DetailView
+    {
+        public RectTransform rt;
+        public bool onGround;       // true: yerdagi narsa (qidiruv oynasi)
+        public ItemDef item;
+        internal Text info, actionText, salvageText, mergeText, cookCountText, repairLabel;
+        internal RectTransform actionRow, cookRow, repairRow, repairBtnRow;
+        internal readonly List<RectTransform> recipeRows = new List<RectTransform>();
+        internal readonly List<RecipeDef> recipes = new List<RecipeDef>();
+        internal LayoutElement repairLE;
+        internal ScrollRect scroll;
+        internal string shownId;
+        internal Image takeBg, actionBg, salvageBg, mergeBg;
+        internal Slider cookSlider;
+        internal int recipeSel;
+        public int RecipeSel { get { return recipeSel; } }
+    }
+    enum Act { Use, Salvage, Merge, Cook, Repair }
+    DetailView view;
+    string pendingEquip;        // kiyim uyasi bosildi: ikkinchi bosish kutilmoqda
+    float pendingEquipAt;
 
     // ta'mir materiali: orqa fonsiz rasm, ostida alohida qora son
     void RepairCell(Transform parent, string iconId, string caption)
@@ -117,12 +133,6 @@ public class InventoryPanel : MonoBehaviour
         t.text = caption;
     }
     public Vector2 repairCell = new Vector2(84f, 100f);   // ta'mir materiali katagi
-    readonly List<RectTransform> recipeRows = new List<RectTransform>();
-    Image actionBg, salvageBg, mergeBg, cookBg, repairBg;
-    Text actionText, salvageText, mergeText, cookCountText;
-    Slider cookSlider;
-    readonly List<RecipeDef> shownRecipes = new List<RecipeDef>();
-    int recipeSel;
 
     // jihozlar (narsa tanlanmaganda)
     Image avatarImg;
@@ -197,10 +207,10 @@ public class InventoryPanel : MonoBehaviour
     }
     static string TagVal(ItemDef d, string key) { return TagOf(d, key); }
 
-    string Info(ItemDef d)
+    string Info(ItemDef d, bool onGround)
     {
         var sb = new StringBuilder();
-        int n = inventory.Count(d.id);
+        int n = onGround ? ground.CountHere(d.id) : inventory.Count(d.id);
         sb.Append("Soni: " + n + "\nOg'irligi: " + Num(d.weight * n) + " kg\n");
         switch (d.type)
         {
@@ -258,8 +268,14 @@ public class InventoryPanel : MonoBehaviour
         int md = Inventory.MaxDur(d);
         if (md > 0) sb.Append("Chidamlilik: " + inventory.CurrentDur(d.id) + " / " + md + "\n");
         if (d.rad != 0f) sb.Append("Radiatsiya " + (d.rad > 0f ? "+" : "") + Num(d.rad) + "\n");
-        float left = spoilage != null ? spoilage.InventoryLeft(d.id) : -1f;
+        float left = spoilage == null ? -1f : onGround ? spoilage.GroundLeft(ground.travel.PlayerCell, d.id) : spoilage.InventoryLeft(d.id);
         if (left >= 0f) sb.Append("Aynishiga: " + left.ToString("0.0") + " kun\n");
+        if (onGround)
+        {
+            int inBag = inventory.Count(d.id);
+            if (inBag > 0) sb.Append("Inventarda: " + inBag + " ta\n");
+            return sb.ToString().TrimEnd('\n');
+        }
         if (inventory.IsEquipped(d.id)) sb.Append("Kiyilgan\n");
         int pin = inventory.Pinned(d.id);
         if (pin >= 0) sb.Append("Qadalgan: " + pin + " ta qoladi\n");
@@ -423,9 +439,7 @@ public class InventoryPanel : MonoBehaviour
     void Build()
     {
         var winSp = IconDatabase.Load("Icons/ui/ui_inventory_window") ?? IconDatabase.Load("Icons/ui_inventory_window");
-        cardSp = IconDatabase.Load("Icons/ui_card");
-        btnGreenSp = IconDatabase.Load("Icons/ui_btn_green");
-        btnLightSp = IconDatabase.Load("Icons/ui_btn_light");
+        LoadSprites();
         lockSp = IconDatabase.Load("Icons/ui_icon_lock");
         var closeSp = IconDatabase.Load("Icons/ui_icon_close");
         var arrowSp = IconDatabase.Load("Icons/ui_icon_arrow");
@@ -516,75 +530,9 @@ public class InventoryPanel : MonoBehaviour
         }
         else ClickLabel(closeRt, "X", 30, Ink);
 
-        // o'ng: ma'lumot (aylantirsa bo'ladi)
-        infoRt = UiKit.NewRect("Info", win);
-        var isr = infoRt.gameObject.AddComponent<ScrollRect>();
-        var ivp = UiKit.NewImage("Viewport", infoRt, new Color(0f, 0f, 0f, 0.001f), null);
-        UiKit.Place(ivp.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 4f), new Vector2(-6f, -4f));
-        ivp.gameObject.AddComponent<RectMask2D>();
-        // aylanadigan ustun: ma'lumot, ostida amallar va ta'mir (ketma-ket)
-        var infoContent = UiKit.NewRect("Content", ivp.transform);
-        infoContent.anchorMin = new Vector2(0f, 1f);
-        infoContent.anchorMax = new Vector2(1f, 1f);
-        infoContent.pivot = new Vector2(0.5f, 1f);
-        infoContent.offsetMin = Vector2.zero;
-        infoContent.offsetMax = Vector2.zero;
-        var icl = infoContent.gameObject.AddComponent<VerticalLayoutGroup>();
-        icl.spacing = 10f;
-        icl.childAlignment = TextAnchor.UpperCenter;
-        icl.childControlWidth = true;
-        icl.childControlHeight = true;
-        icl.childForceExpandWidth = true;
-        icl.childForceExpandHeight = false;
-        infoContent.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        detailInfo = Label("Info", infoContent, 22, Ink, TextAnchor.UpperLeft);
-        detailInfo.supportRichText = true;
-        isr.viewport = ivp.rectTransform;
-        isr.content = infoContent;
-        isr.scrollSensitivity = 30f;   // aylantirish tezligi
-        infoScroll = isr; 
-        isr.horizontal = false;
-        isr.movementType = ScrollRect.MovementType.Clamped;
-
-        // o'ng: pastki qism (amallar, retseptlar, ta'mir)
-        lowerRt = UiKit.NewRect("Lower", infoContent);
-        var vl = lowerRt.gameObject.AddComponent<VerticalLayoutGroup>();
-        vl.padding = new RectOffset(8, 8, 8, 8);
-        vl.spacing = 8f;
-        vl.childAlignment = TextAnchor.UpperCenter;
-        vl.childControlWidth = true;
-        vl.childControlHeight = true;
-        vl.childForceExpandWidth = true;
-        vl.childForceExpandHeight = false;
-
-        actionRow = Row("Actions", lowerRt, 56f);
-        actionText = GreenBtn(actionRow, "", OnAction, out actionBg);
-        salvageText = GreenBtn(actionRow, "Ajratish", OnSalvage, out salvageBg);
-        mergeText = GreenBtn(actionRow, "Birlashtirish", OnMerge, out mergeBg);
-
-        for (int i = 0; i < Mathf.Max(1, maxRecipeRows); i++) recipeRows.Add(Row("Recipe" + i, lowerRt, 64f));
-
-        cookRow = Row("Cook", lowerRt, 52f);
-        cookSlider = MakeSlider(cookRow);
-        var sle = cookSlider.gameObject.AddComponent<LayoutElement>();
-        sle.flexibleWidth = 1.5f;
-        sle.preferredWidth = 1f;
-        cookSlider.onValueChanged.AddListener(v => { if (cookCountText != null) cookCountText.text = "x" + Mathf.RoundToInt(v); });
-        cookCountText = Label("N", cookRow, 22, Ink, TextAnchor.MiddleCenter);
-        cookCountText.fontStyle = FontStyle.Bold;
-        cookCountText.gameObject.AddComponent<LayoutElement>().preferredWidth = 50f;
-        GreenBtn(cookRow, "Pishirish", OnCook, out cookBg);
-
-        repairRow = UiKit.NewRect("RepairNeeds", lowerRt);
-        repairLE = repairRow.gameObject.AddComponent<LayoutElement>();
-        repairLE.flexibleHeight = 0f;
-        var rg = repairRow.gameObject.AddComponent<GridLayoutGroup>();
-        rg.cellSize = repairCell;
-        rg.spacing = new Vector2(8f, 8f);
-        rg.childAlignment = TextAnchor.UpperCenter;
-        rg.constraint = GridLayoutGroup.Constraint.Flexible;
-        repairBtnRow = Row("RepairBtn", lowerRt, 52f);
-        repairLabel = GreenBtn(repairBtnRow, "Ta'mirlash", OnRepair, out repairBg);
+        // o'ng: ma'lumot va amallar ustuni
+        view = MakeView(win, false);
+        infoRt = view.rt;
 
         // jihozlar (narsa tanlanmaganda)
         equipRt = UiKit.NewRect("Equipment", win);
@@ -610,6 +558,93 @@ public class InventoryPanel : MonoBehaviour
         ApplyAreas();
     }
 
+    void LoadSprites()
+    {
+        if (cardSp == null) cardSp = IconDatabase.Load("Icons/ui_card");
+        if (btnGreenSp == null) btnGreenSp = IconDatabase.Load("Icons/ui_btn_green");
+        if (btnLightSp == null) btnLightSp = IconDatabase.Load("Icons/ui_btn_light");
+    }
+
+    // ma'lumot, amallar, oddiy retseptlar va ta'mir ustunini yasaydi (joyini chaqirgan oyna beradi)
+    public DetailView MakeView(Transform parent, bool onGround)
+    {
+        LoadSprites();
+        var v = new DetailView { onGround = onGround };
+        Image btnBg;
+        // o'ng: ma'lumot (aylantirsa bo'ladi)
+        var infoRt = UiKit.NewRect("Info", parent);
+        v.rt = infoRt;
+        var isr = infoRt.gameObject.AddComponent<ScrollRect>();
+        var ivp = UiKit.NewImage("Viewport", infoRt, new Color(0f, 0f, 0f, 0.001f), null);
+        UiKit.Place(ivp.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 4f), new Vector2(-6f, -4f));
+        ivp.gameObject.AddComponent<RectMask2D>();
+        // aylanadigan ustun: ma'lumot, ostida amallar va ta'mir (ketma-ket)
+        var infoContent = UiKit.NewRect("Content", ivp.transform);
+        infoContent.anchorMin = new Vector2(0f, 1f);
+        infoContent.anchorMax = new Vector2(1f, 1f);
+        infoContent.pivot = new Vector2(0.5f, 1f);
+        infoContent.offsetMin = Vector2.zero;
+        infoContent.offsetMax = Vector2.zero;
+        var icl = infoContent.gameObject.AddComponent<VerticalLayoutGroup>();
+        icl.spacing = 10f;
+        icl.childAlignment = TextAnchor.UpperCenter;
+        icl.childControlWidth = true;
+        icl.childControlHeight = true;
+        icl.childForceExpandWidth = true;
+        icl.childForceExpandHeight = false;
+        infoContent.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        v.info = Label("Info", infoContent, 22, Ink, TextAnchor.UpperLeft);
+        v.info.supportRichText = true;
+        isr.viewport = ivp.rectTransform;
+        isr.content = infoContent;
+        isr.scrollSensitivity = 30f;   // aylantirish tezligi
+        v.scroll = isr;
+        isr.horizontal = false;
+        isr.movementType = ScrollRect.MovementType.Clamped;
+
+        // o'ng: pastki qism (amallar, retseptlar, ta'mir)
+        var lowerRt = UiKit.NewRect("Lower", infoContent);
+        var vl = lowerRt.gameObject.AddComponent<VerticalLayoutGroup>();
+        vl.padding = new RectOffset(8, 8, 8, 8);
+        vl.spacing = 8f;
+        vl.childAlignment = TextAnchor.UpperCenter;
+        vl.childControlWidth = true;
+        vl.childControlHeight = true;
+        vl.childForceExpandWidth = true;
+        vl.childForceExpandHeight = false;
+
+        v.actionRow = Row("Actions", lowerRt, 56f);
+        if (onGround) GreenBtn(v.actionRow, "Olish", () => { if (v.item != null) ground.TakeItem(v.item.id); }, out v.takeBg);
+        v.actionText = GreenBtn(v.actionRow, "", () => Press(v, Act.Use), out v.actionBg);
+        v.salvageText = GreenBtn(v.actionRow, "Ajratish", () => Press(v, Act.Salvage), out v.salvageBg);
+        v.mergeText = GreenBtn(v.actionRow, "Birlashtirish", () => Press(v, Act.Merge), out v.mergeBg);
+
+        for (int i = 0; i < Mathf.Max(1, maxRecipeRows); i++) v.recipeRows.Add(Row("Recipe" + i, lowerRt, 64f));
+
+        v.cookRow = Row("Cook", lowerRt, 52f);
+        v.cookSlider = MakeSlider(v.cookRow);
+        var sle = v.cookSlider.gameObject.AddComponent<LayoutElement>();
+        sle.flexibleWidth = 1.5f;
+        sle.preferredWidth = 1f;
+        v.cookSlider.onValueChanged.AddListener(x => { if (v.cookCountText != null) v.cookCountText.text = "x" + Mathf.RoundToInt(x); });
+        v.cookCountText = Label("N", v.cookRow, 22, Ink, TextAnchor.MiddleCenter);
+        v.cookCountText.fontStyle = FontStyle.Bold;
+        v.cookCountText.gameObject.AddComponent<LayoutElement>().preferredWidth = 50f;
+        GreenBtn(v.cookRow, "Pishirish", () => Press(v, Act.Cook), out btnBg);
+
+        v.repairRow = UiKit.NewRect("RepairNeeds", lowerRt);
+        v.repairLE = v.repairRow.gameObject.AddComponent<LayoutElement>();
+        v.repairLE.flexibleHeight = 0f;
+        var rg = v.repairRow.gameObject.AddComponent<GridLayoutGroup>();
+        rg.cellSize = repairCell;
+        rg.spacing = new Vector2(8f, 8f);
+        rg.childAlignment = TextAnchor.UpperCenter;
+        rg.constraint = GridLayoutGroup.Constraint.Flexible;
+        v.repairBtnRow = Row("RepairBtn", lowerRt, 52f);
+        v.repairLabel = GreenBtn(v.repairBtnRow, "Ta'mirlash", () => Press(v, Act.Repair), out btnBg);
+        return v;
+    }
+
     RectTransform Arrow(string n, Sprite arrowSp, bool flip, UnityEngine.Events.UnityAction act)
     {
         var rt = Click(n, win, act);
@@ -632,7 +667,21 @@ public class InventoryPanel : MonoBehaviour
         UiKit.Place(bg.rectTransform, aMin, aMax, Vector2.zero, Vector2.zero);
         var b = bg.gameObject.AddComponent<Button>();
         b.targetGraphic = bg;
-        b.onClick.AddListener(() => { if (eqIds[idx] != null) { selectedId = eqIds[idx]; lastSig = null; } });
+        b.onClick.AddListener(() =>
+        {
+            string worn = eqIds[idx];
+            if (string.IsNullOrEmpty(worn)) return;
+            if (DoubleTap.Hit("eq:" + worn))        // ikki marta: yechiladi
+            {
+                pendingEquip = null;
+                var wd = ItemDatabase.Get(worn);
+                if (wd != null && inventory.IsEquipped(worn)) { inventory.ToggleEquip(wd); Toast.Show(wd.name + " yechildi", 1.2f); }
+                lastSig = null;
+                return;
+            }
+            pendingEquip = worn;                    // bir marta: biroz kutib, ma'lumoti ochiladi
+            pendingEquipAt = Time.unscaledTime + DoubleTap.Gap;
+        });
         var ic = UiKit.NewImage("Icon", bg.transform, Color.white, null);
         ic.preserveAspect = true;
         ic.raycastTarget = false;
@@ -774,7 +823,12 @@ public class InventoryPanel : MonoBehaviour
         bc.pressedColor = new Color(0.8f, 0.8f, 0.8f, 1f);
         b.colors = bc;
         string id = d.id;
-        b.onClick.AddListener(() => { selectedId = selectedId == id ? null : id; lastSig = null; });
+        b.onClick.AddListener(() =>
+        {
+            if (DoubleTap.Hit("inv:" + id)) { DropStack(id); return; }
+            selectedId = selectedId == id ? null : id;
+            lastSig = null;
+        });
 
         var lr = UiKit.NewImage("LineR", bg.transform, gridLine, null);
         lr.raycastTarget = false;
@@ -891,7 +945,6 @@ public class InventoryPanel : MonoBehaviour
         bool has = d != null;
         equipRt.gameObject.SetActive(!has);
         infoRt.gameObject.SetActive(has);
-        lowerRt.gameObject.SetActive(has);
         pinRt.gameObject.SetActive(has);
         dropRt.gameObject.SetActive(has && ground != null);
         if (!has)
@@ -902,49 +955,59 @@ public class InventoryPanel : MonoBehaviour
         }
 
         detailName.text = d.name;
-        detailInfo.text = Info(d);
-        if (infoScroll != null && infoShownId != selectedId)
-        {
-            infoShownId = selectedId;
-            infoScroll.verticalNormalizedPosition = 1f;
-        }
         bool isPlate = d.tags != null && d.tags.Contains("plate");
         dropText.text = isPlate ? "Maydalash" : "Tashlash";
+        Fill(view, d);
+    }
+
+    // narsa haqidagi ustunni to'ldiradi
+    public void Fill(DetailView v, ItemDef d)
+    {
+        v.item = d;
+        v.info.text = Info(d, v.onGround);
+        if (v.scroll != null && v.shownId != d.id)
+        {
+            v.shownId = d.id;
+            v.scroll.verticalNormalizedPosition = 1f;
+        }
+        int have = v.onGround ? ground.CountHere(d.id) + inventory.Count(d.id) : inventory.Count(d.id);
 
         // amallar qatori
-        string act = ActionLabel(d, inventory.IsEquipped(d.id));
+        bool worn = inventory.IsEquipped(d.id);
+        string act = ActionLabel(d, worn);
+        if (v.onGround && worn) act = "";      // shunaqasi allaqachon kiyilgan
         bool canSeed = ground != null && ground.CanMakeSeeds(d);
         bool canSalvage = canSeed || (crafting != null && crafting.CanSalvage(d));
         string dualTo = TagVal(d, "dual"), dualOf = TagVal(d, "dual_of");
-        bool canMerge = AbilityBonus.Get("cowboy") > 0f && dualTo != null && ItemDatabase.Get(dualTo) != null && inventory.Count(d.id) >= 2;
+        bool canMerge = AbilityBonus.Get("cowboy") > 0f && dualTo != null && ItemDatabase.Get(dualTo) != null && have >= 2;
         bool canSplit = dualOf != null && ItemDatabase.Get(dualOf) != null;
-        actionBg.gameObject.SetActive(act.Length > 0);
-        actionText.text = act;
-        salvageBg.gameObject.SetActive(canSalvage);
-        salvageText.text = canSeed ? "Urug' olish" : "Ajratish";
-        mergeBg.gameObject.SetActive(canMerge || canSplit);
-        mergeText.text = canSplit ? "Ikkiga ajratish" : "Birlashtirish";
-        actionRow.gameObject.SetActive(act.Length > 0 || canSalvage || canMerge || canSplit);
+        v.actionBg.gameObject.SetActive(act.Length > 0);
+        v.actionText.text = act;
+        v.salvageBg.gameObject.SetActive(canSalvage);
+        v.salvageText.text = canSeed ? "Urug' olish" : "Ajratish";
+        v.mergeBg.gameObject.SetActive(canMerge || canSplit);
+        v.mergeText.text = canSplit ? "Ikkiga ajratish" : "Birlashtirish";
+        v.actionRow.gameObject.SetActive(v.onGround || act.Length > 0 || canSalvage || canMerge || canSplit);
 
         // oddiy retseptlar
-        shownRecipes.Clear();
-        if (crafting != null) shownRecipes.AddRange(crafting.SimpleRecipesFor(d, recipeRows.Count));
-        if (recipeSel >= shownRecipes.Count) recipeSel = 0;
-        for (int i = 0; i < recipeRows.Count; i++)
+        v.recipes.Clear();
+        if (crafting != null) v.recipes.AddRange(crafting.SimpleRecipesFor(d, v.recipeRows.Count));
+        if (v.recipeSel >= v.recipes.Count) v.recipeSel = 0;
+        for (int i = 0; i < v.recipeRows.Count; i++)
         {
-            var row = recipeRows[i];
+            var row = v.recipeRows[i];
             ClearRow(row);
-            bool on = i < shownRecipes.Count;
+            bool on = i < v.recipes.Count;
             row.gameObject.SetActive(on);
             if (!on) continue;
-            var r = shownRecipes[i];
+            var r = v.recipes[i];
             int idx = i;
-            var sel = UiKit.NewImage("Sel", row, i == recipeSel && shownRecipes.Count > 1 ? SelTint : new Color(0f, 0f, 0f, 0.001f), null);
+            var sel = UiKit.NewImage("Sel", row, i == v.recipeSel && v.recipes.Count > 1 ? SelTint : new Color(0f, 0f, 0f, 0.001f), null);
             sel.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             UiKit.Place(sel.rectTransform, Vector2.zero, Vector2.one, new Vector2(-4f, -2f), new Vector2(4f, 2f));
             var sb = sel.gameObject.AddComponent<Button>();
             sb.targetGraphic = sel;
-            sb.onClick.AddListener(() => { recipeSel = idx; lastSig = null; });
+            sb.onClick.AddListener(() => { v.recipeSel = idx; Changed(v); });
             foreach (var ing in r.ingredients)
                 IconSlot(row, TagIcon((ing.isTag ? "@" : "") + ing.key), ing.amount > 1 ? "x" + ing.amount : "", 56f);
             if (r.needs.Contains("fire")) IconSlot(row, "fire", "", 56f);
@@ -954,41 +1017,132 @@ public class InventoryPanel : MonoBehaviour
             arrow.text = "\u2192";
             IconSlot(row, r.result, r.count > 1 ? "x" + r.count : "", 56f);
         }
-        bool cook = shownRecipes.Count > 0;
-        cookRow.gameObject.SetActive(cook);
+        bool cook = v.recipes.Count > 0;
+        v.cookRow.gameObject.SetActive(cook);
         if (cook)
         {
-            int max = Mathf.Max(1, crafting.MaxCraftTimes(shownRecipes[recipeSel]));
-            cookSlider.minValue = 1;
-            cookSlider.maxValue = max;
-            cookSlider.value = Mathf.Clamp(cookSlider.value, 1, max);
-            cookCountText.text = "x" + Mathf.RoundToInt(cookSlider.value);
+            int max = Mathf.Max(1, MaxTimes(v, v.recipes[v.recipeSel]));
+            v.cookSlider.minValue = 1;
+            v.cookSlider.maxValue = max;
+            v.cookSlider.value = Mathf.Clamp(v.cookSlider.value, 1, max);
+            v.cookCountText.text = "x" + Mathf.RoundToInt(v.cookSlider.value);
         }
 
         // ta'mir
         bool canRepair = inventory.CanRepair(d) && inventory.WearFraction(d) > 0.001f;
-        ClearRow(repairRow);
-        repairRow.gameObject.SetActive(canRepair);
-        repairBtnRow.gameObject.SetActive(canRepair);
+        ClearRow(v.repairRow);
+        v.repairRow.gameObject.SetActive(canRepair);
+        v.repairBtnRow.gameObject.SetActive(canRepair);
         if (canRepair)
         {
             var needs = inventory.RepairNeeds(d);
-            foreach (var kv in needs) RepairCell(repairRow, TagIcon(kv.Key), kv.Value.x + "/" + kv.Value.y);
-            if (repairLabel != null) repairLabel.text = "Ta'mirlash +" + inventory.RepairPercent(d) + "%";
+            foreach (var kv in needs) RepairCell(v.repairRow, TagIcon(kv.Key), kv.Value.x + "/" + kv.Value.y);
+            if (v.repairLabel != null) v.repairLabel.text = "Ta'mirlash +" + inventory.RepairPercent(d) + "%";
             // sig'masa keyingi qatorga o'tadi: balandlik qatorlar soniga qarab
-            float w = Mathf.Max(repairCell.x, infoRt.rect.width - 40f);   // o'ng qog'ozning kengligi bo'yicha
+            float w = Mathf.Max(repairCell.x, v.rt.rect.width - 40f);   // o'ng qog'ozning kengligi bo'yicha
             int perRow = Mathf.Max(1, Mathf.FloorToInt((w + 8f) / (repairCell.x + 8f)));
             int rows = Mathf.Max(1, Mathf.CeilToInt(needs.Count / (float)perRow));
-            repairLE.preferredHeight = repairLE.minHeight = rows * repairCell.y + (rows - 1) * 8f;
+            v.repairLE.preferredHeight = v.repairLE.minHeight = rows * repairCell.y + (rows - 1) * 8f;
         }
+    }
+
+    // materiallar necha marta yetadi (qidiruv oynasida yerdagilar ham hisobga olinadi)
+    int MaxTimes(DetailView v, RecipeDef r)
+    {
+        if (!v.onGround) return crafting.MaxCraftTimes(r);
+        int m = int.MaxValue;
+        foreach (var ing in r.ingredients)
+        {
+            if (ing.amount <= 0) continue;
+            int n = 0;
+            foreach (var d in ItemDatabase.All)
+                if (Uses(ing, d)) n += inventory.Count(d.id) + ground.CountHere(d.id);
+            m = Mathf.Min(m, n / ing.amount);
+        }
+        return m == int.MaxValue ? 0 : m;
+    }
+
+    static bool Uses(Ingredient ing, ItemDef d)
+    {
+        return ing.isTag ? Inventory.HasFlag(d, ing.key) : ing.key == d.id;
+    }
+
+    void Changed(DetailView v)
+    {
+        lastSig = null;
+        if (v.onGround) ground.Refresh();
     }
 
     // ---------- amallar ----------
 
-    void OnMerge()
+    void Press(DetailView v, Act kind)
     {
-        var d = ItemDatabase.Get(selectedId);
+        var d = v.item;
         if (d == null) return;
+        if (!v.onGround)
+        {
+            Do(v, d, kind);
+            lastSig = null;
+            return;
+        }
+
+        // yerdagi narsa: keraklisi olinadi, amal bajariladi, ortgani joyiga qaytadi
+        var take = new Dictionary<string, int>();
+        if (kind == Act.Cook)
+        {
+            if (v.recipeSel < v.recipes.Count)
+                foreach (var ing in v.recipes[v.recipeSel].ingredients)
+                    foreach (var it in ItemDatabase.All)
+                        if (Uses(ing, it) && ground.CountHere(it.id) > 0) take[it.id] = ground.CountHere(it.id);
+        }
+        else
+        {
+            int n = 1;
+            if (kind == Act.Use && d.type == "misc" && d.tags != null && d.tags.Contains("wood")) n = 5;
+            if (kind == Act.Merge && TagVal(d, "dual_of") == null) n = 2;
+            take[d.id] = n;
+        }
+        inventory.SetNote("");
+        if (!ground.WithGround(take, () => Do(v, d, kind))) { Toast.Show("Hozir mumkin emas", 1.5f); return; }
+        if (!string.IsNullOrEmpty(inventory.Note)) Toast.Show(inventory.Note, 1.5f);
+        Changed(v);
+    }
+
+    void Do(DetailView v, ItemDef d, Act kind)
+    {
+        switch (kind)
+        {
+            case Act.Use: OnAction(d); break;
+            case Act.Salvage: OnSalvage(d); break;
+            case Act.Merge: OnMerge(d); break;
+            case Act.Repair: inventory.SetNote(inventory.Repair(d)); break;
+            case Act.Cook:
+                if (crafting == null || v.recipeSel >= v.recipes.Count) break;
+                if (crafting.FireHereSig().Length == 0) { inventory.SetNote("Olov kerak: avval olov yoqing"); crafting.CraftTimes(v.recipes[v.recipeSel], 0); break; }
+                var res = ItemDatabase.Get(v.recipes[v.recipeSel].result);
+                int had = res != null ? inventory.Count(res.id) : 0;
+                crafting.CraftTimes(v.recipes[v.recipeSel], Mathf.RoundToInt(v.cookSlider.value));
+                int made = res != null ? inventory.Count(res.id) - had : 0;
+                inventory.SetNote(made > 0 ? res.name + " x" + made + " tayyorlandi" : "Material yetarli emas");
+                break;
+        }
+    }
+
+    // inventarda ikki marta bosildi: hammasi (qadalgan va kiyilgan bo'lsa ham) yerga tushadi
+    void DropStack(string id)
+    {
+        var d = ItemDatabase.Get(id);
+        int n = inventory.Count(id);
+        if (ground == null || d == null || n <= 0) return;
+        ground.DropFromInventory(id, n);
+        bool ok = inventory.Count(id) < n;
+        if (ok) selectedId = null;
+        Toast.Show(ok ? d.name + " x" + n + " yerga tashlandi" : "Hozir mumkin emas", 1.2f);
+        lastSig = null;
+    }
+
+    void OnMerge(ItemDef d)
+    {
         string dualOf = TagVal(d, "dual_of"), dualTo = TagVal(d, "dual");
         if (dualOf != null && ItemDatabase.Get(dualOf) != null)
         {
@@ -1009,24 +1163,9 @@ public class InventoryPanel : MonoBehaviour
         lastSig = null;
     }
 
-    void OnRepair()
+    void OnSalvage(ItemDef d)
     {
-        var d = ItemDatabase.Get(selectedId);
-        if (d != null) inventory.SetNote(inventory.Repair(d));
-        lastSig = null;
-    }
-
-    void OnCook()
-    {
-        if (crafting == null || recipeSel >= shownRecipes.Count) return;
-        crafting.CraftTimes(shownRecipes[recipeSel], Mathf.RoundToInt(cookSlider.value));
-        lastSig = null;
-    }
-
-    void OnSalvage()
-    {
-        var d = ItemDatabase.Get(selectedId);
-        if (d == null || crafting == null) return;
+        if (crafting == null) return;
         if (ground != null && ground.CanMakeSeeds(d))
         {
             inventory.SetNote(ground.MakeSeeds(d.id));
@@ -1037,10 +1176,8 @@ public class InventoryPanel : MonoBehaviour
         lastSig = null;
     }
 
-    void OnAction()
+    void OnAction(ItemDef d)
     {
-        var d = ItemDatabase.Get(selectedId);
-        if (d == null) return;
         if (d.tags != null && d.tags.Contains("plate"))
         {
             inventory.SetNote(city != null ? city.PutInAlbum(d.id) : "");
@@ -1168,7 +1305,13 @@ public class InventoryPanel : MonoBehaviour
         if (root == null) return;
         bool open = inventory.IsOpen;
         if (root.activeSelf != open) root.SetActive(open);
-        if (!open) { CloseAmount(); return; }
+        if (!open) { CloseAmount(); pendingEquip = null; return; }
+        if (pendingEquip != null && Time.unscaledTime >= pendingEquipAt)
+        {
+            selectedId = pendingEquip;
+            pendingEquip = null;
+            lastSig = null;
+        }
 
         ApplyPanel();
         ApplyAreas();
@@ -1183,7 +1326,7 @@ public class InventoryPanel : MonoBehaviour
             }
         string sig = inventory.SaveString() + "|" + inventory.SlotsString() + "|" + inventory.EquipString() + "|" + tab + "|" +
                      selectedId + "|" + spoilSig + "|" + (quick != null ? quick.SaveString() : "") + "|" + inventory.WearString() + "|" +
-                     page + "|" + inventory.PinsString() + "|" + recipeSel + "|" + (crafting != null ? crafting.FireHereSig() : "");
+                     page + "|" + inventory.PinsString() + "|" + view.recipeSel + "|" + (crafting != null ? crafting.FireHereSig() : "");
         if (sig != lastSig)
         {
             lastSig = sig;
@@ -1193,5 +1336,21 @@ public class InventoryPanel : MonoBehaviour
         float w = inventory.TotalWeight;
         weightText.text = string.Format("{0:0}/{1:0}", w, inventory.MaxWeight);
         weightText.color = w > inventory.MaxWeight ? new Color(1f, 0.45f, 0.35f) : Cream;
+    }
+}
+
+// Ikki marta tez bosishni aniqlaydi. Kataklar har bosishda qayta yasalgani uchun narsa nomi bo'yicha eslab qoladi.
+public static class DoubleTap
+{
+    public const float Gap = 0.35f;
+    static string last;
+    static float at;
+
+    public static bool Hit(string key)
+    {
+        bool hit = key == last && Time.unscaledTime - at <= Gap;
+        last = hit ? null : key;
+        at = Time.unscaledTime;
+        return hit;
     }
 }

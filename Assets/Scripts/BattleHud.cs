@@ -199,7 +199,7 @@ public class BattleHud : MonoBehaviour
 
         // chap tepa: o'yinchi kartochkasi
         RectTransform body;
-        var pc = UnitCard(left.transform, playerName, out body);
+        var pc = UnitCard(left.transform, GameSettings.PlayerName, out body);
         UiKit.Place(pc.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(pad, -pad - unitCardHeight), new Vector2(-pad, -pad));
         var ring = SideSquare(body, UiKit.Circle, new Color(0.1f, 0.1f, 0.08f, 1f));
         pPortrait = UiKit.NewImage("Portrait", ring.transform, Color.white, null);

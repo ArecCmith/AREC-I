@@ -1,13 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+// O'yin ichidagi menyu: bosh menyudagi tik oyna uslubida (Resources/Menu/menu_panel, 496x842)
 public class MenuPanel : MonoBehaviour
 {
     public SaveSystem saveSystem;
 
-    GameObject root, mainGroup, confirmGroup;
+    GameObject root;
     Text noteText;
-    bool confirming;
 
     void Start()
     {
@@ -19,51 +19,38 @@ public class MenuPanel : MonoBehaviour
         }
 
         var canvas = UiKit.MakeCanvas("MenuUI", 21);
-        var back = UiKit.NewImage("Backdrop", canvas.transform, new Color(0f, 0f, 0f, 0.5f), null);
+        PlateUi.Scale(canvas);
+        var back = UiKit.NewImage("Backdrop", canvas.transform, new Color(0f, 0f, 0f, 0.6f), null);
         UiKit.Place(back.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         root = back.gameObject;
 
-        var panel = UiKit.NewImage("MenuPanel", back.transform, UiKit.PanelColor, null);
-        UiKit.PlaceFixed(panel.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760f, 660f));
+        var sp = PlateUi.Picture("menu_panel");
+        var panel = UiKit.NewImage("MenuPanel", back.transform, sp != null ? Color.white : UiKit.PanelColor, sp);
+        UiKit.PlaceFixed(panel.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(612f, 1040f));
 
-        var title = UiKit.NewText("Title", panel.transform, 48, TextAnchor.MiddleCenter);
-        UiKit.Place(title.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(0f, -100f), Vector2.zero);
+        var title = UiKit.NewText("Title", panel.transform, 54, TextAnchor.MiddleCenter);
+        PlateUi.Area(title.rectTransform, 90, 72, 316, 57, 496, 842);
         title.text = "Menyu";
+        title.color = PlateUi.Ink;
+        title.fontStyle = FontStyle.Bold;
 
-        // asosiy tugmalar
-        mainGroup = UiKit.NewRect("Main", panel.transform).gameObject;
-        UiKit.Place((RectTransform)mainGroup.transform, Vector2.zero, Vector2.one, new Vector2(60f, 110f), new Vector2(-60f, -110f));
-        string[] labels = { "Saqlash", "Yangi o'yin", "Bosh menyuga chiqish", "Yopish" };
+        string[] labels = { "Davom etish", "Saqlash", "Sozlamalar", "Bosh menyu" };
         UnityEngine.Events.UnityAction[] actions =
         {
+            () => saveSystem.ToggleMenu(),
             () => saveSystem.Save(true),
-            () => confirming = true,
-            () => saveSystem.GoToMenu(),
-            () => saveSystem.ToggleMenu()
+            () => SettingsWindow.Open(null),
+            () => saveSystem.GoToMenu()
         };
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < labels.Length; i++)
         {
-            Image bg;
-            UiKit.MakeButton(mainGroup.transform, labels[i], actions[i], 40, out bg);
-            float top = 1f - i / 4f;
-            UiKit.Place(bg.rectTransform, new Vector2(0f, top - 1f / 4f), new Vector2(1f, top),
-                        new Vector2(0f, 12f), new Vector2(0f, -12f));
+            var b = PlateUi.Button(panel.transform, labels[i], actions[i], 44);
+            PlateUi.Area(b.rectTransform, 80, 176 + i * 122, 336, 102, 496, 842);
         }
 
-        // tasdiqlash
-        confirmGroup = UiKit.NewRect("Confirm", panel.transform).gameObject;
-        UiKit.Place((RectTransform)confirmGroup.transform, Vector2.zero, Vector2.one, new Vector2(60f, 110f), new Vector2(-60f, -110f));
-        var q = UiKit.NewText("Question", confirmGroup.transform, 36, TextAnchor.MiddleCenter);
-        UiKit.Place(q.rectTransform, new Vector2(0f, 0.5f), Vector2.one, Vector2.zero, Vector2.zero);
-        q.text = "Barcha yutuqlar o'chadi.\nYangidan boshlaysizmi?";
-        Image yesBg, noBg;
-        UiKit.MakeButton(confirmGroup.transform, "Ha", () => saveSystem.NewGame(), 40, out yesBg);
-        UiKit.Place(yesBg.rectTransform, Vector2.zero, new Vector2(0.48f, 0.45f), Vector2.zero, Vector2.zero);
-        UiKit.MakeButton(confirmGroup.transform, "Yo'q", () => confirming = false, 40, out noBg);
-        UiKit.Place(noBg.rectTransform, new Vector2(0.52f, 0f), new Vector2(1f, 0.45f), Vector2.zero, Vector2.zero);
-
-        noteText = UiKit.NewText("Note", panel.transform, 30, TextAnchor.MiddleCenter);
-        UiKit.Place(noteText.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(20f, 20f), new Vector2(-20f, 100f));
+        noteText = UiKit.NewText("Note", panel.transform, 32, TextAnchor.MiddleCenter);
+        PlateUi.Area(noteText.rectTransform, 85, 672, 326, 80, 496, 842);
+        noteText.color = PlateUi.Accent;
 
         root.SetActive(false);
     }
@@ -73,13 +60,6 @@ public class MenuPanel : MonoBehaviour
         if (root == null) return;
         bool open = saveSystem.MenuOpen;
         if (root.activeSelf != open) root.SetActive(open);
-        if (!open)
-        {
-            confirming = false;
-            return;
-        }
-        mainGroup.SetActive(!confirming);
-        confirmGroup.SetActive(confirming);
-        noteText.text = saveSystem.Note;
+        if (open) noteText.text = saveSystem.Note;
     }
 }
