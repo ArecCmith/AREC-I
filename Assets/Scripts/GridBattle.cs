@@ -163,6 +163,7 @@ public class GridBattle : MonoBehaviour
         public Transform tr, hpBg, hpFill;
         public bool moved, attacked;
         public bool ally;          // hikoyadagi Sasha: kompyuter boshqaradi, yengilmaydi
+        public int stun;           // portlashdan gangigan: shuncha navbatni o'tkazib yuboradi
     }
 
     // --- hikoya ittifoqchisi (Sasha) ---
@@ -187,7 +188,7 @@ public class GridBattle : MonoBehaviour
     BPet NextPet(BPet after)
     {
         int start = after == null ? 0 : pets.IndexOf(after) + 1;
-        for (int i = start; i < pets.Count; i++) if (pets[i].hp > 0f && !pets[i].ally) return pets[i];
+        for (int i = start; i < pets.Count; i++) if (pets[i].hp > 0f && !pets[i].ally && pets[i].stun <= 0) return pets[i];
         return null;
     }
 
@@ -301,6 +302,7 @@ public class GridBattle : MonoBehaviour
 
     void End(string message)
     {
+        victoryPending = false;
         active = false;
         busy = false;
         playerTurn = false;
@@ -330,7 +332,30 @@ public class GridBattle : MonoBehaviour
         if (owner != null) owner.GridBattleFinished(message);
     }
 
+    [Header("G'alaba")]
+    public float victoryDelay = 1f;     // oxirgi raqib o'lgach effektlar tugashi uchun kutish
+    public float victoryHold = 1.3f;    // ko'z yumiq turganda "G'ALABA!" yozuvi turadigan vaqt
+    bool victoryPending;
+
+    // oxirgi raqib o'ldi: effektlar tugaydi, ko'z yumiladi, "G'ALABA!" yoziladi, xaritada ochiladi
     void Victory()
+    {
+        if (victoryPending) return;
+        victoryPending = true;
+        busy = true;
+        playerTurn = false;
+        petPhase = false;
+        HideReach();
+        StartCoroutine(VictoryRoutine());
+    }
+
+    IEnumerator VictoryRoutine()
+    {
+        yield return new WaitForSeconds(victoryDelay);
+        ScreenBlink.Play(() => { victoryPending = false; FinishVictory(); }, "G'ALABA!", victoryHold, new Color(1f, 0.82f, 0.25f));
+    }
+
+    void FinishVictory()
     {
         var defs = new List<EnemyDef>();
         foreach (var u in units) if (!u.escaped && !u.summoned) defs.Add(u.def);
@@ -635,6 +660,7 @@ public class GridBattle : MonoBehaviour
         else yield return Lunge(playerTr, t.tr.position);
         if (EnemyDodges(t))
         {
+            if (t.tr != null) BattleFx.Float(t.tr, "Chap berdi", BattleFx.MissColor);
             msg = medal + ": " + t.def.name + " o'qdan bo'yin tovladi";
             yield return new WaitForSeconds(0.3f);
             yield break;
@@ -726,8 +752,12 @@ public class GridBattle : MonoBehaviour
     }
 
     // zarar avval qobiqqa, keyin jonga
-    void HitUnit(BUnit u, float dmg)
+    void HitUnit(BUnit u, float dmg) { HitUnit(u, dmg, BattleFx.DmgColor); }
+
+    // zarar yozuvi raqib ustida chiqib, yuqoriga ko'tarilib yo'qoladi (rang — zarar turi)
+    void HitUnit(BUnit u, float dmg, Color col)
     {
+        if (u.tr != null) BattleFx.Float(u.tr, dmg > 0f ? "-" + Mathf.RoundToInt(dmg) : "0", dmg > 0f ? col : BattleFx.MissColor);
         if (u.shell > 0f)
         {
             float s = Mathf.Min(u.shell, dmg);
@@ -867,7 +897,7 @@ public class GridBattle : MonoBehaviour
         int dodged = 0;
         foreach (var t in targets)
         {
-            if (!grenade && EnemyDodges(t)) { dodged++; continue; }
+            if (!grenade && EnemyDodges(t)) { dodged++; if (t.tr != null) BattleFx.Float(t.tr, "Chap berdi", BattleFx.MissColor); continue; }
             float raw = Random.Range(mn, mx);
             if (anti && (t.shell > 0f || t.def.armored)) raw *= 2f;   // zirhteshar: zirh bor paytda +100%
             else if (t.def.armored) raw *= armorFactor;
@@ -875,9 +905,9 @@ public class GridBattle : MonoBehaviour
             float dmg = immune ? 0f : Mathf.Max(1f, Resist(t, raw - t.def.defense, grenade && burn <= 0f));
             HitUnit(t, dmg);
             if (dmg > 0f && t.tr != null) BattleFx.Impact(t.tr.position, grenade ? aimPos : shooterPos, BattleFx.KindOf(t.def));
-            if (!immune && poisonShot)
-                total += dmg;
-            if (grenade) t.stun = Mathf.Max(t.stun, 1);
+            if (!immune && poisonShot) { t.poisonR = poisonShotRounds; t.poisonD = poisonShotDmg; }
+            total += dmg;
+            if (grenade && burn <= 0f) t.stun = Mathf.Max(t.stun, 1);   // Molotov faqat yondiradi, gangitmaydi
             if (!immune && burn > 0f) { t.burn = burnRounds; t.burnDmg = burn; }
             if (!immune && bleed > 0f) { t.bleed = 2; t.bleedDmg = bleed; }
             if (t.hp <= 0f)
@@ -914,6 +944,7 @@ public class GridBattle : MonoBehaviour
                 bp.hp -= pd;
                 UpdatePetBar(bp);
                 BattleFx.Impact(bp.tr.position, aimPos, BattleFx.HitKind.Blood);
+                if (WNum(w, "burn") <= 0f) bp.stun = Mathf.Max(bp.stun, 1);
                 msg += ". " + bp.p.Name + " ham jarohatlandi: -" + Mathf.RoundToInt(pd);
                 if (bp.hp <= 0f) { bp.hp = 0f; bp.tr.gameObject.SetActive(false); msg += ", yiqildi"; }
             }
@@ -1374,6 +1405,7 @@ public class GridBattle : MonoBehaviour
         }
         petPhase = false;
         cur = null;
+        foreach (var b in pets) if (!b.ally && b.stun > 0) b.stun--;   // gangigan hayvoncha shu navbatni o'tkazdi
         playerTurn = false;
         HideReach();
         StartCoroutine(EnemyTurn());
@@ -1394,6 +1426,13 @@ public class GridBattle : MonoBehaviour
         BPet a = null;
         foreach (var b in pets) if (b.ally && b.hp > 0f) { a = b; break; }
         if (a == null) yield break;
+        if (a.stun > 0)
+        {
+            a.stun--;
+            msg = AllyName + " o'ziga kela olmayapti";
+            yield return new WaitForSeconds(0.4f);
+            yield break;
+        }
         BUnit target = null;
         int bd = int.MaxValue;
         foreach (var u in units)
@@ -1484,7 +1523,7 @@ public class GridBattle : MonoBehaviour
             if (u.burn > 0)
             {
                 u.burn--;
-                HitUnit(u, u.burnDmg);
+                HitUnit(u, u.burnDmg, BattleFx.BurnColor);
                 msg = u.def.name + " yonmoqda: -" + Mathf.RoundToInt(u.burnDmg);
                 if (u.hp <= 0f)
                 {
@@ -1498,7 +1537,7 @@ public class GridBattle : MonoBehaviour
             if (u.poisonR > 0)
             {
                 u.poisonR--;
-                HitUnit(u, u.poisonD);
+                HitUnit(u, u.poisonD, BattleFx.PoisonColor);
                 msg = u.def.name + " zaharlangan: -" + Mathf.RoundToInt(u.poisonD);
                 if (u.hp <= 0f)
                 {
@@ -1512,7 +1551,7 @@ public class GridBattle : MonoBehaviour
             if (u.bleed > 0)
             {
                 u.bleed--;
-                HitUnit(u, u.bleedDmg);
+                HitUnit(u, u.bleedDmg, BattleFx.BleedColor);
                 msg = u.def.name + " qon yo'qotmoqda: -" + Mathf.RoundToInt(u.bleedDmg);
                 if (u.hp <= 0f)
                 {
@@ -1634,10 +1673,13 @@ public class GridBattle : MonoBehaviour
             if (toPet)
             {
                 yield return EnemyAttackFx(u, tp.x, tp.y, tp.tr.position);
+                if (blastKilledPlayer) { End("Siz halok bo'ldingiz"); yield break; }
+                if (AliveCount() == 0) break;
                 float pd = EnemyDamage(u);
                 tp.hp -= pd;
                 UpdatePetBar(tp);
                 BattleFx.Impact(tp.tr.position, u.tr.position, BattleFx.HitKind.Blood);
+                if (u.def.explosive) tp.stun = Mathf.Max(tp.stun, 1);   // portlash hayvonchani gangitadi (o'yinchini emas)
                 msg = string.Format("{0} {1} ga {2:0} zarar berdi", u.def.name, tp.p.Name, pd);
                 if (tp.hp <= 0f)
                 {
@@ -1649,6 +1691,7 @@ public class GridBattle : MonoBehaviour
             else
             {
                 yield return EnemyAttackFx(u, plX, plY, playerTr.position);
+                if (AliveCount() == 0) break;
                 if (blindRounds > 0)
                 {
                     msg = u.def.name + " ko'r bo'lib, mo'ljalga ola olmadi";
@@ -1896,11 +1939,63 @@ public class GridBattle : MonoBehaviour
         {
             yield return BattleFx.Throw(u.tr.position, toPos, IconDatabase.Item("grenade"));
             BattleFx.Explode(toPos, BlastCells(tx, ty), false);
+            if (EnemyBlastSplash(u, tx, ty)) yield return new WaitForSeconds(0.6f);
         }
         else if (u.def.range > 1 && d > 1)
             yield return BattleFx.Shot(u.tr.position, toPos, false);
         else
             yield return Lunge(u.tr, toPos);
+    }
+
+    // raqib granatasi: nishon atrofidagi 8 katakdagi hammaga zarar (nishonning o'ziga asosiy kod beradi)
+    bool blastKilledPlayer;
+    bool EnemyBlastSplash(BUnit u, int tx, int ty)
+    {
+        blastKilledPlayer = false;
+        var notes = new List<string>();
+        Vector3 c = CellPos(tx, ty);
+        if (!(plX == tx && plY == ty) && Cheb(plX, plY, tx, ty) <= 1)
+        {
+            float sd = EnemyDamage(u);
+            string note = "";
+            float toHp = LuckyClamp(AbsorbShield(sd), ref note);
+            var st = Stats;
+            if (st != null && toHp > 0f) { st.lastDamageSource = u.def.name; st.Damage(toHp); }
+            BattleFx.Impact(playerTr.position, c, BattleFx.HitKind.Blood);
+            notes.Add("sizga -" + Mathf.RoundToInt(sd) + note);
+            if (st != null && st.IsDead) blastKilledPlayer = true;
+        }
+        foreach (var bp in pets)
+        {
+            if (bp.hp <= 0f || (bp.x == tx && bp.y == ty) || Cheb(bp.x, bp.y, tx, ty) > 1) continue;
+            float pd = EnemyDamage(u);
+            bp.hp -= pd;
+            UpdatePetBar(bp);
+            BattleFx.Impact(bp.tr.position, c, BattleFx.HitKind.Blood);
+            bp.stun = Mathf.Max(bp.stun, 1);
+            string pn = bp.ally ? AllyName : bp.p.Name;
+            notes.Add(pn + " -" + Mathf.RoundToInt(pd));
+            if (bp.hp <= 0f) { bp.hp = 0f; bp.tr.gameObject.SetActive(false); notes.Add(pn + " yiqildi"); }
+        }
+        foreach (var o in units)
+        {
+            if (o == u || o.hp <= 0f || o.escaped || Cheb(o.x, o.y, tx, ty) > 1) continue;
+            if (!CanHurt(o, null, null, true)) continue;
+            float od = Mathf.Max(1f, Resist(o, EnemyDamage(u) - o.def.defense, true));
+            HitUnit(o, od);
+            o.stun = Mathf.Max(o.stun, 1);
+            if (o.tr != null) BattleFx.Impact(o.tr.position, c, BattleFx.KindOf(o.def));
+            notes.Add(o.def.name + " -" + Mathf.RoundToInt(od));
+            if (o.hp <= 0f)
+            {
+                o.hp = 0f;
+                if (o.tr != null) o.tr.gameObject.SetActive(false);
+                pendingKills.Add(o.def);
+            }
+        }
+        if (notes.Count == 0) return false;
+        msg = u.def.name + " granatasi portladi: " + string.Join(", ", notes.ToArray());
+        return true;
     }
 
     IEnumerator Lunge(Transform t, Vector3 toward)
@@ -2056,7 +2151,12 @@ public class GridBattle : MonoBehaviour
         // dushman rasmlari doim o'yinchi tomonga qaraydi (rasmlar o'ngga qaragan)
         if (active)
             foreach (var u in units)
+            {
                 if (u.img != null && u.x != plX) u.img.flipX = plX < u.x;
+                if (u.tr != null) BattleFx.Marks(u.tr, u.stun > 0 && u.hp > 0f, u.burn > 0 && u.hp > 0f, u.poisonR > 0 && u.hp > 0f);
+            }
+        foreach (var bp in pets)
+            if (bp.tr != null) BattleFx.Marks(bp.tr, bp.stun > 0 && bp.hp > 0f, false, false);
 
         if (Input.touchCount >= 2) wasMulti = true;
         if (Input.GetMouseButtonDown(0))

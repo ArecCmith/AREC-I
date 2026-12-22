@@ -660,6 +660,8 @@ MonoBehaviour:
   - 
   debugStartKit: 1
   debugKit: fishing_rod:1;homemade_fishing_rod:1;bread:10;stale_bread:5;fat:5;rotten_food:5;pistol:2;homemade_pistol:2;pistol_ammo:200;homemade_ammo:200;akm:1;auto_ammo:300;svd:1;rifle_ammo:60;crossbow:1;arrow:40;grenade:10;axe:1;canned_meat:10;water_bottle:10;sausage:5;medkit:5;bandage:10
+  debugGive: poison_dose:5
+  debugGiveNow: 0
   startWeapon: knife
   fistDamage: 4
   maxWeight: 30
@@ -670,6 +672,7 @@ MonoBehaviour:
   suitBrokenWear: 0.1
   repairCostFactor: 0.4
   vehicleRepair: 0.5
+  repairStep: 0.25
   filterHours: 24
 --- !u!114 &1142506498
 MonoBehaviour:
@@ -1142,6 +1145,8 @@ MonoBehaviour:
   respawnHealthPart: 0.5
   respawnFood: 40
   respawnWater: 40
+  respawnKm: 1000
+  respawnSpreadKm: 100
   lossLevel1: 100
   loss1: 0.1
   drop1: 0.1
@@ -1373,8 +1378,75 @@ MonoBehaviour:
   travel: {fileID: 1142506493}
   stats: {fileID: 1142506495}
   encounters: {fileID: 1142506496}
-  maxHours: 12
+  maxRestHours: 24
   autoRestHours: 8
+  defaultHours: 8
+  rFrame:
+    serializedVersion: 2
+    x: 0.0372
+    y: 0.041
+    width: 0.9249
+    height: 0.918
+  rPlaceHead:
+    serializedVersion: 2
+    x: 0.099
+    y: 0.787
+    width: 0.2128
+    height: 0.0741
+  rPlacePic:
+    serializedVersion: 2
+    x: 0.093
+    y: 0.2857
+    width: 0.2247
+    height: 0.4868
+  rResultHead:
+    serializedVersion: 2
+    x: 0.6875
+    y: 0.787
+    width: 0.2128
+    height: 0.0741
+  rResult:
+    serializedVersion: 2
+    x: 0.6801
+    y: 0.2857
+    width: 0.2277
+    height: 0.4868
+  rHours:
+    serializedVersion: 2
+    x: 0.4613
+    y: 0.4974
+    width: 0.0744
+    height: 0.0344
+  rMinus:
+    serializedVersion: 2
+    x: 0.4412
+    y: 0.332
+    width: 0.0432
+    height: 0.0767
+  rPlus:
+    serializedVersion: 2
+    x: 0.5156
+    y: 0.332
+    width: 0.0439
+    height: 0.0767
+  rCancel:
+    serializedVersion: 2
+    x: 0.1004
+    y: 0.1058
+    width: 0.2009
+    height: 0.0741
+  rOk:
+    serializedVersion: 2
+    x: 0.6994
+    y: 0.1058
+    width: 0.2024
+    height: 0.0741
+  gaugePivot: {x: 0.4993, y: 0.5516}
+  needleLength: 0.1085
+  angleAt12: 90
+  degPerHour: 9
+  needleSpeed: 10
+  windowSize: 0.9
 --- !u!114 &1142506511
 MonoBehaviour:
   m_ObjectHideFlags: 0

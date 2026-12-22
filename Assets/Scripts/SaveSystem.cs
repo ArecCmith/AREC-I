@@ -263,6 +263,21 @@ public class SaveSystem : MonoBehaviour
         UiBlocker.Clear("save_button");
         UiBlocker.Clear("save_panel");
     }
+    // o'yinni saqlab, bosh menyuga chiqadi
+    public void GoToMenu()
+    {
+        if (!CanSave())
+        {
+            note = "Jang paytida chiqib bo'lmaydi";
+            return;
+        }
+        Save(false);
+        loaded = false;
+        UiBlocker.Clear("save_button");
+        UiBlocker.Clear("save_panel");
+        SceneManager.LoadScene("MainMenu");
+    }
+
     public void ToggleMenu()
     {
         menuOpen = !menuOpen;

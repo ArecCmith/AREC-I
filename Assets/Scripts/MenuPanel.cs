@@ -33,19 +33,20 @@ public class MenuPanel : MonoBehaviour
         // asosiy tugmalar
         mainGroup = UiKit.NewRect("Main", panel.transform).gameObject;
         UiKit.Place((RectTransform)mainGroup.transform, Vector2.zero, Vector2.one, new Vector2(60f, 110f), new Vector2(-60f, -110f));
-        string[] labels = { "Saqlash", "Yangi o'yin", "Yopish" };
+        string[] labels = { "Saqlash", "Yangi o'yin", "Bosh menyuga chiqish", "Yopish" };
         UnityEngine.Events.UnityAction[] actions =
         {
             () => saveSystem.Save(true),
             () => confirming = true,
+            () => saveSystem.GoToMenu(),
             () => saveSystem.ToggleMenu()
         };
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < 4; i++)
         {
             Image bg;
             UiKit.MakeButton(mainGroup.transform, labels[i], actions[i], 40, out bg);
-            float top = 1f - i / 3f;
-            UiKit.Place(bg.rectTransform, new Vector2(0f, top - 1f / 3f), new Vector2(1f, top),
+            float top = 1f - i / 4f;
+            UiKit.Place(bg.rectTransform, new Vector2(0f, top - 1f / 4f), new Vector2(1f, top),
                         new Vector2(0f, 12f), new Vector2(0f, -12f));
         }
 

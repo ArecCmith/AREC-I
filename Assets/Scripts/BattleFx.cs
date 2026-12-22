@@ -12,7 +12,7 @@ public class BattleFx : MonoBehaviour
     public enum HitKind { Blood, Green, Dark, Spark }
 
     static BattleFx inst;
-    static Sprite dot, soft, tracer, flash, shard;
+    static Sprite dot, soft, tracer, flash, shard, star, halo, flameOut, flameIn, bubble;
     static Transform parent;
     static Camera cam;
     static float cell = 1f;
@@ -40,6 +40,7 @@ public class BattleFx : MonoBehaviour
         cam = camera;
         cell = cellSize > 0f ? cellSize : 1f;
         shaking = false;
+        nextFloat.Clear();
         I.enabled = true;
     }
 
@@ -238,6 +239,274 @@ public class BattleFx : MonoBehaviour
         }
     }
 
+    // ---------- uchuvchi yozuvlar ----------
+
+    public static readonly Color DmgColor = new Color(1f, 0.92f, 0.6f);
+    public static readonly Color BurnColor = new Color(1f, 0.55f, 0.15f);
+    public static readonly Color PoisonColor = new Color(0.55f, 0.95f, 0.3f);
+    public static readonly Color BleedColor = new Color(1f, 0.25f, 0.25f);
+    public static readonly Color StunColor = new Color(1f, 0.9f, 0.3f);
+    public static readonly Color MissColor = new Color(0.85f, 0.85f, 0.85f);
+
+    // bir raqibga ketma-ket chiqqan yozuvlar bir-birining ustiga tushmasligi uchun navbat
+    static readonly Dictionary<Transform, float> nextFloat = new Dictionary<Transform, float>();
+
+    // Raqib boshi ustida yozuv chiqadi, 1 soniyada yuqoriga ko'tarilib so'nadi.
+    public static void Float(Transform anchor, string text, Color col)
+    {
+        if (anchor == null || string.IsNullOrEmpty(text)) return;
+        I.enabled = true;
+        float now = Time.time, at;
+        if (!nextFloat.TryGetValue(anchor, out at) || at < now) at = now;
+        nextFloat[anchor] = at + 0.28f;
+        Vector3 pos = anchor.position + Vector3.up * cell * 0.45f;
+        I.StartCoroutine(FloatRun(pos, text, col, at - now));
+    }
+
+    static IEnumerator FloatRun(Vector3 pos, string text, Color col, float delay)
+    {
+        if (delay > 0f) yield return new WaitForSeconds(delay);
+        var go = new GameObject("floatText");
+        if (parent != null) go.transform.SetParent(parent, false);
+        go.transform.position = new Vector3(pos.x, pos.y, 0f);
+        SetWorldScale(go.transform, 1f);
+
+        // qora hoshiya: 4 ta siljigan soya, ustida rangli yozuv
+        var meshes = new List<TextMesh>();
+        Vector2[] offs = { new Vector2(-1, 0), new Vector2(1, 0), new Vector2(0, -1), new Vector2(0, 1), Vector2.zero };
+        float o = cell * 0.018f;
+        for (int i = 0; i < offs.Length; i++)
+        {
+            var child = new GameObject(i < 4 ? "shadow" : "text");
+            child.transform.SetParent(go.transform, false);
+            child.transform.localPosition = new Vector3(offs[i].x * o, offs[i].y * o, 0f) / Mathf.Max(0.0001f, go.transform.lossyScale.x);
+            var tm = child.AddComponent<TextMesh>();
+            tm.font = UiKit.Font;
+            tm.text = text;
+            tm.fontSize = 64;
+            tm.characterSize = cell * 0.05f / Mathf.Max(0.0001f, go.transform.lossyScale.x);
+            tm.anchor = TextAnchor.MiddleCenter;
+            tm.alignment = TextAlignment.Center;
+            tm.fontStyle = FontStyle.Bold;
+            tm.color = i < 4 ? new Color(0f, 0f, 0f, 0.9f) : col;
+            var mr = child.GetComponent<MeshRenderer>();
+            mr.sharedMaterial = UiKit.Font.material;
+            mr.sortingOrder = Order + 10 + (i < 4 ? 0 : 1);
+            meshes.Add(tm);
+        }
+
+        const float life = 1f;
+        float t = 0f;
+        Vector3 start = go.transform.position;
+        while (t < life)
+        {
+            if (go == null) yield break;
+            t += Time.deltaTime;
+            float k = Mathf.Clamp01(t / life);
+            go.transform.position = start + Vector3.up * cell * 0.6f * (1f - (1f - k) * (1f - k));
+            float pop = k < 0.12f ? Mathf.Lerp(0.6f, 1.15f, k / 0.12f) : Mathf.Lerp(1.15f, 1f, Mathf.Clamp01((k - 0.12f) / 0.15f));
+            go.transform.localScale = Vector3.one * pop / Mathf.Max(0.0001f, go.transform.parent != null ? go.transform.parent.lossyScale.x : 1f);
+            float a = k < 0.6f ? 1f : 1f - (k - 0.6f) / 0.4f;
+            for (int i = 0; i < meshes.Count; i++)
+            {
+                var c = meshes[i].color;
+                c.a = (i < 4 ? 0.9f : 1f) * a;
+                meshes[i].color = c;
+            }
+            yield return null;
+        }
+        if (go != null) Destroy(go);
+    }
+
+    // ---------- holat belgilari ----------
+
+    // Bosh ustidagi holat belgilari. Har kadrda chaqiriladi.
+    // stun — gangigan (halqa va aylanuvchi yulduzchalar), burn — yonmoqda (alanga),
+    // poison — zaharlangan (qaynayotgan yashil pufakchalar).
+    // Kichik belgilar (alanga va keyingilari) sog'lik chizig'i ustida qator bo'lib turadi,
+    // yulduzchali halqa ulardan yuqorida.
+    public static void Marks(Transform unit, bool stun, bool burn, bool poison)
+    {
+        if (unit == null) return;
+        var t = unit.Find("marks");
+        if (t == null)
+        {
+            if (!stun && !burn && !poison) return;
+            if (dot == null) MakeSprites();
+            var go = new GameObject("marks");
+            go.transform.SetParent(unit, false);
+            go.transform.position = unit.position;
+            t = go.transform;
+            go.AddComponent<MarkSet>();
+        }
+        t.GetComponent<MarkSet>().Set(stun, burn, poison);
+    }
+
+    class MarkSet : MonoBehaviour
+    {
+        GameObject stunGo, burnGo, poisonGo;
+
+        // Belgilar boshga nisbatan qat'iy joyda turadi: raqib bilan birga yuradi,
+        // yonidagi yoki tepasidagi katakdagi raqibga qarab siljimaydi.
+        public void Set(bool stun, bool burn, bool poison)
+        {
+            if (stun && stunGo == null) stunGo = Make("stun", go => go.AddComponent<StunStars>().Build(cell));
+            if (burn && burnGo == null) burnGo = Make("burn", go => go.AddComponent<FlameMark>().Build(cell));
+            if (poison && poisonGo == null) poisonGo = Make("poison", go => go.AddComponent<PoisonMark>().Build(cell));
+
+            // kichik belgilar qatori
+            var row = new List<GameObject>();
+            if (burn) row.Add(burnGo);       // chapdan o'ngga: alanga, zahar, ...
+            if (poison) row.Add(poisonGo);
+            float y = cell * 0.7f, gap = cell * 0.3f;
+            for (int i = 0; i < row.Count; i++)
+                row[i].transform.position = transform.position + new Vector3((i - (row.Count - 1) * 0.5f) * gap, y, 0f);
+            if (burnGo != null && burnGo.activeSelf != burn) burnGo.SetActive(burn);
+            if (poisonGo != null && poisonGo.activeSelf != poison) poisonGo.SetActive(poison);
+
+            if (stunGo != null)
+            {
+                if (stunGo.activeSelf != stun) stunGo.SetActive(stun);
+                if (stun) stunGo.transform.position = transform.position + Vector3.up * (row.Count > 0 ? cell * 1.02f : cell * 0.66f);
+            }
+        }
+
+        GameObject Make(string n, System.Action<GameObject> build)
+        {
+            var go = new GameObject(n);
+            go.transform.SetParent(transform, false);
+            go.transform.position = transform.position + Vector3.up * cell * 0.66f;
+            build(go);
+            return go;
+        }
+    }
+
+    // Zahar belgisi: uchta yashil pufak qaynab turadi, ulardan mayda pufakchalar ko'tariladi
+    class PoisonMark : MonoBehaviour
+    {
+        SpriteRenderer[] bubbles;
+        Vector3[] offs;
+        float[] sizes;
+        float size, t, rise;
+
+        public void Build(float c)
+        {
+            size = c * 0.26f;
+            offs = new[] { new Vector3(0f, -0.05f, 0f), new Vector3(-0.32f, 0.22f, 0f), new Vector3(0.3f, 0.3f, 0f) };
+            sizes = new[] { 0.78f, 0.42f, 0.32f };
+            bubbles = new SpriteRenderer[3];
+            for (int i = 0; i < 3; i++)
+            {
+                bubbles[i] = Spawn(bubble, transform.position + offs[i] * size, size * sizes[i], Color.white, Order + i);
+                bubbles[i].transform.SetParent(transform, true);
+            }
+            t = Random.value * 10f;
+        }
+
+        void Update()
+        {
+            if (bubbles == null) return;
+            t += Time.deltaTime;
+            float ps = Mathf.Max(0.0001f, transform.lossyScale.x);
+            for (int i = 0; i < bubbles.Length; i++)
+            {
+                float k = 1f + 0.1f * Mathf.Sin(t * (5f + i * 1.7f) + i * 2f);
+                bubbles[i].transform.localScale = Vector3.one * size * sizes[i] * k / ps;
+                bubbles[i].transform.position = transform.position + (offs[i] + Vector3.up * 0.04f * Mathf.Sin(t * 3f + i)) * size;
+            }
+            rise -= Time.deltaTime;
+            if (rise <= 0f)
+            {
+                rise = Random.Range(0.25f, 0.45f);
+                Vector3 p = transform.position + new Vector3(Random.Range(-0.3f, 0.3f) * size, size * 0.35f, 0f);
+                var b = Spawn(bubble, p, cell * Random.Range(0.03f, 0.05f), Color.white, Order + 3);
+                Vector3 v = new Vector3(Random.Range(-0.08f, 0.08f), Random.Range(0.35f, 0.55f), 0f) * cell;
+                I.StartCoroutine(Particle(b, v, 0f, Random.Range(0.5f, 0.8f), 1.3f, 0f));
+            }
+        }
+    }
+
+    // Yonish belgisi: lipillab turgan alanga va undan ko'tariladigan uchqunlar
+    class FlameMark : MonoBehaviour
+    {
+        SpriteRenderer outer, inner;
+        float size, t, ember;
+
+        public void Build(float c)
+        {
+            size = c * 0.26f;
+            outer = Spawn(flameOut, transform.position, size, new Color(1f, 0.38f, 0.08f), Order);
+            outer.transform.SetParent(transform, true);
+            inner = Spawn(flameIn, transform.position + Vector3.down * size * 0.12f, size * 0.55f, new Color(1f, 0.9f, 0.35f), Order + 1);
+            inner.transform.SetParent(transform, true);
+            t = Random.value * 10f;
+        }
+
+        void Update()
+        {
+            if (outer == null) return;
+            t += Time.deltaTime;
+            float ps = Mathf.Max(0.0001f, transform.lossyScale.x);
+            float ox = 1f + 0.06f * Mathf.Sin(t * 13f);
+            float oy = 1f + 0.12f * Mathf.Sin(t * 9.7f) + 0.05f * Mathf.Sin(t * 23f);
+            outer.transform.localScale = new Vector3(ox, oy, 1f) * size / ps;
+            float ix = 1f + 0.08f * Mathf.Sin(t * 15f + 1f);
+            float iy = 1f + 0.15f * Mathf.Sin(t * 11f + 2f);
+            inner.transform.localScale = new Vector3(ix, iy, 1f) * size * 0.55f / ps;
+            outer.transform.localRotation = Quaternion.Euler(0f, 0f, 4f * Mathf.Sin(t * 6f));
+
+            ember -= Time.deltaTime;
+            if (ember <= 0f)
+            {
+                ember = Random.Range(0.18f, 0.35f);
+                Vector3 p = transform.position + new Vector3(Random.Range(-0.3f, 0.3f) * size, size * 0.5f, 0f);
+                var e = Spawn(dot, p, cell * Random.Range(0.025f, 0.045f), new Color(1f, Random.Range(0.5f, 0.85f), 0.2f), Order + 2);
+                Vector3 v = new Vector3(Random.Range(-0.15f, 0.15f), Random.Range(0.5f, 0.8f), 0f) * cell;
+                I.StartCoroutine(Particle(e, v, 0f, Random.Range(0.4f, 0.7f), 0.5f, 0f));
+            }
+        }
+    }
+
+    class StunStars : MonoBehaviour
+    {
+        SpriteRenderer[] stars;
+        float rx, ry, ang;
+
+        public void Build(float c)
+        {
+            rx = c * 0.26f;
+            ry = c * 0.08f;
+            var ring = Spawn(halo, transform.position, c * 0.62f, new Color(1f, 0.92f, 0.45f, 0.85f), Order - 2);
+            ring.transform.SetParent(transform, true);
+            stars = new SpriteRenderer[2];
+            for (int i = 0; i < 2; i++)
+            {
+                stars[i] = Spawn(star, transform.position, c * 0.2f, new Color(1f, 0.88f, 0.2f), Order);
+                stars[i].transform.SetParent(transform, true);
+            }
+        }
+
+        void Update()
+        {
+            if (stars == null) return;
+            ang += Time.deltaTime * 300f;
+            for (int i = 0; i < stars.Length; i++)
+            {
+                float a = (ang + i * 180f) * Mathf.Deg2Rad;
+                float front = Mathf.Sin(a);              // > 0 — halqaning oldida, < 0 — orqasida
+                var tr = stars[i].transform;
+                tr.position = transform.position + new Vector3(Mathf.Cos(a) * rx, -front * ry, 0f);
+                tr.localRotation = Quaternion.Euler(0f, 0f, ang * 0.6f);
+                float k = 0.75f + 0.25f * front;
+                tr.localScale = Vector3.one * k / Mathf.Max(0.0001f, transform.lossyScale.x) * cell * 0.2f;
+                stars[i].sortingOrder = front >= 0f ? Order : Order - 3;
+                var col = stars[i].color;
+                col.a = 0.65f + 0.35f * (front * 0.5f + 0.5f);
+                stars[i].color = col;
+            }
+        }
+    }
+
     // ---------- yordamchilar ----------
 
     static void Puff(Vector3 pos, float size, Color col, float life, float grow, Vector3 vel)
@@ -354,8 +623,61 @@ public class BattleFx : MonoBehaviour
             col.a = Mathf.Clamp01(core * 3f) * (1f - u * 0.4f);
             return col;
         });
+        // besh burchakli yulduzcha (qora chiziq bilan)
+        star = Build(48, 48, new Vector2(0.5f, 0.5f), (u, v) =>
+        {
+            float x = u - 0.5f, y = v - 0.5f;
+            float r = Mathf.Sqrt(x * x + y * y) * 2f;
+            float th = Mathf.Atan2(y, x) - Mathf.PI * 0.5f;
+            float seg = Mathf.PI * 2f / 5f;
+            float m = Mathf.Abs(Mathf.Repeat(th, seg) - seg * 0.5f) / (seg * 0.5f);   // 0 — botiqda, 1 — uchida
+            float edge = Mathf.Lerp(0.42f, 0.95f, m);
+            if (r > edge) return new Color(0f, 0f, 0f, 0f);
+            float a = Mathf.Clamp01((edge - r) * 25f);
+            return r > edge - 0.12f ? new Color(0.25f, 0.15f, 0f, a) : new Color(1f, 1f, 1f, a);
+        });
+        // yassi halqa (ellips chiziq)
+        halo = Build(64, 24, new Vector2(0.5f, 0.5f), (u, v) =>
+        {
+            float x = (u - 0.5f) * 2f, y = (v - 0.5f) * 2f;
+            float r = Mathf.Sqrt(x * x + y * y);
+            float a = Mathf.Clamp01(1f - Mathf.Abs(r - 0.82f) * 9f);
+            return new Color(1f, 1f, 1f, a);
+        });
+        // alanga: pastda dumaloq, tepaga qarab ingichkalashib uchli bo'ladi (tashqisi qora chiziqli)
+        flameOut = Build(32, 48, new Vector2(0.5f, 0.42f), (u, v) => Flame(u, v, true));
+        flameIn = Build(32, 48, new Vector2(0.5f, 0.42f), (u, v) => Flame(u, v, false));
+        // pufak: qora-yashil chiziqli doira, yuqori chap tomonida oq yaltiroq
+        bubble = Build(40, 40, new Vector2(0.5f, 0.5f), (u, v) =>
+        {
+            float x = (u - 0.5f) * 2f, y = (v - 0.5f) * 2f;
+            float r = Mathf.Sqrt(x * x + y * y);
+            if (r > 0.97f) return new Color(0f, 0f, 0f, 0f);
+            float a = Mathf.Clamp01((0.97f - r) * 25f);
+            if (r > 0.8f) return new Color(0.05f, 0.18f, 0.02f, a);
+            float hx = x + 0.32f, hy = y - 0.32f;
+            if (hx * hx + hy * hy < 0.05f) return new Color(0.95f, 1f, 0.9f, 1f);
+            return new Color(0.45f, 0.85f, 0.2f, a);
+        });
         // mayda parcha (uchqun, tuproq)
         shard = Build(8, 8, new Vector2(0.5f, 0.5f), (u, v) => Color.white);
+    }
+
+    static Color Flame(float u, float v, bool outline)
+    {
+        float x = (u - 0.5f), y = v * 1.5f;        // 1 kenglik, 1.5 balandlik
+        const float cy = 0.42f, r = 0.4f, top = 1.45f;
+        float s;
+        if (y <= cy) s = 1f - Mathf.Sqrt(x * x + (y - cy) * (y - cy)) / r;
+        else
+        {
+            float half = r * Mathf.Pow(Mathf.Clamp01((top - y) / (top - cy)), 1.4f);
+            s = half > 0.001f ? 1f - Mathf.Abs(x) / half : -1f;
+        }
+        if (s <= 0f) return new Color(0f, 0f, 0f, 0f);
+        float a = Mathf.Clamp01(s * 12f);
+        if (outline && s < 0.14f) return new Color(0.3f, 0.08f, 0f, a);
+        return new Color(1f, 1f, 1f, a);
     }
 
     static Sprite Build(int w, int h, Vector2 pivot, System.Func<float, float, Color> f)

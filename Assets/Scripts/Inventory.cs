@@ -17,7 +17,10 @@ public class Inventory : MonoBehaviour
         "fishing_rod:1;homemade_fishing_rod:1;bread:10;stale_bread:5;fat:5;rotten_food:5;" +
         "pistol:2;homemade_pistol:2;pistol_ammo:200;homemade_ammo:200;" +
         "akm:1;auto_ammo:300;svd:1;rifle_ammo:60;crossbow:1;arrow:40;grenade:10;axe:1;" +
-        "canned_meat:10;water_bottle:10;sausage:5;medkit:5;bandage:10";
+            "canned_meat:10;water_bottle:10;sausage:5;medkit:5;bandage:10";
+    [Header("Test: o'yin davomida berish")]
+    public string debugGive = "molotov:5";
+    public bool debugGiveNow;   // belgilansa, debugGive dagi narsalar darhol beriladi
 #endif
     public string startWeapon = "knife";
     public float fistDamage = 4f;
@@ -185,6 +188,24 @@ public class Inventory : MonoBehaviour
         if (Has(startWeapon)) weaponId = startWeapon;
         if (weaponId != null) AddToSlots(weaponId);
     }
+
+#if UNITY_EDITOR
+    void Update()
+    {
+        if (!debugGiveNow) return;
+        debugGiveNow = false;
+        foreach (var s in debugGive.Split(';'))
+        {
+            var p = s.Trim().Split(':');
+            if (p[0].Length == 0) continue;
+            if (ItemDatabase.Get(p[0]) == null) { Debug.LogWarning("Test: noma'lum item " + p[0]); continue; }
+            int n = 1;
+            if (p.Length > 1) int.TryParse(p[1], out n);
+            Add(p[0], n);
+            Debug.Log("Test: berildi " + p[0] + " x" + n);
+        }
+    }
+#endif
 
     void OnDestroy()
     {
