@@ -1,0 +1,17 @@
+tur;ikonka;sarlavha;matn
+qoida;item_grenade;Granata;Tushgan joyi va atrofidagi 8 ta katakka zarar beradi. Yaqindan otsangiz, o'zingizga ham tegadi.
+qoida;item_molotov;Molotov kokteyli;Raqibni bir necha raund yondiradi, lekin gangitmaydi. Gangitish uchun granata oting.
+qoida;item_akm;Buzilgan qurol;Chidamliligi tugagan qurol zararining yarmini yo'qotadi. Uni vaqtida ta'mirlab turing.
+qoida;item_water_bottle;Suv va ozuqa;Uxlab yotganda ham sarflanadi. Zaxira tugasa, dam olish o'rniga sog'ligingiz kamayadi.
+qoida;ui_icon_house;Uyda dam oling;Uyda quvvat ham, sog'liq ham ochiq joydagidan ancha tez tiklanadi.
+qoida;item_gas_mask;Protivogaz;Radiatsiyadan himoya qiladi, lekin filtr tugab boradi. Zaxira filtrni yoningizda olib yuring.
+qoida;ui_icon_inventory;Yo'qolgan sumka;Halok bo'lsangiz, narsalaringizning bir qismi o'sha joyda qoladi. Uni 30 kun ichida topib oling.
+qoida;pet_german_shepherd;Sodiq hamroh;Hayvonchangiz jangda yordam beradi, lekin yaqinidagi portlashdan gangib qoladi.
+qoida;enemy_bandit_shield;Qalqonli bandit;Oddiy o'q unga deyarli ta'sir qilmaydi. Portlovchi qurol ishlating.
+kundalik;item_tent;1-kecha;O'rmon chetida chodir tikdim. Daraxtlar orasida juft-juft sariq ko'zlar yondi. Gulxanni o'chirmadim.
+kundalik;ui_icon_day;Osmon rangi;O'sha kundan beri quyosh botishi uzoqroq cho'ziladi. Chiroyli, lekin hech kim bunga quvonmaydi.
+kundalik;ui_icon_globe;Shahar;Uzoqdan u hali ham tirik ko'rinadi. Yaqinlashsang, faqat shamol ovozini eshitasan.
+kundalik;enemy_bandit_boss;Zavoddagilar;Shimoldagi eski zavodda yana tutun chiqyapti. U yerda endi mashina emas, qo'rquv ishlab chiqarishadi.
+kundalik;enemy_mil_soldier;Eski buyruq;Askarlar hamon bazani qo'riqlaydi. Buyruq bergan odamlar esa allaqachon yo'q.
+kundalik;ui_icon_radiation;Jimjit qishloq;Uylar butun, eshiklar ochiq, stolda idishlar turibdi. Asbob chirqillay boshladi, men orqaga qaytdim.
+kundalik;item_canned_meat;Oxirgi banka;Bugun oxirgi konservani ikkiga bo'ldim. Yarmini ertaga yeyman, deb o'zimga so'z berdim.

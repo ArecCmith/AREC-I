@@ -739,6 +739,7 @@ Icons/trophy/trophy_white_wolf_boss
 Icons/trophy/trophy_yellow_scorpion_boss
 Icons/trophy/trophy_yellowjacket_queen
 Icons/ui/a round crosshair target sight
+Icons/ui/loading_scene
 Icons/ui/menu_bg
 Icons/ui/menu_scene
 Icons/ui/menu_up_1
