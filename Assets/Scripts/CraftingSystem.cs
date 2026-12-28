@@ -219,7 +219,6 @@ public class CraftingSystem : MonoBehaviour
             case "chop": return "Bolta";
             case "toolkit": return "Asboblar";
             case "dig": return "Belkurak";
-            case "hammer": return "Bolg'a";
             case "saw": return "Arra";
             case "sew": return "Igna";
         }
@@ -235,7 +234,6 @@ public class CraftingSystem : MonoBehaviour
             case "chop": return "axe";
             case "toolkit": return "tools";
             case "dig": return "shovel";
-            case "hammer": return "hammer";
             case "saw": return "hacksaw";
             case "sew": return "needle";
         }

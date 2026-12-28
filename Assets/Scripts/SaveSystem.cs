@@ -178,6 +178,12 @@ public class SaveSystem : MonoBehaviour
         }
     }
 
+    // eski saqlashdagi bolg'alar boltaga aylanadi (flint_hammer -> flint_axe, hammer -> axe, r_hammer -> r_axe)
+    static string NewNames(string json)
+    {
+        return System.Text.RegularExpressions.Regex.Replace(json, @"\b(r_)?(flint_|steel_)?hammer\b", "$1$2axe");
+    }
+
     void Load()
     {
         if (travel == null || stats == null || inventory == null)
@@ -194,7 +200,7 @@ public class SaveSystem : MonoBehaviour
         SaveData d = null;
         try
         {
-            d = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
+            d = JsonUtility.FromJson<SaveData>(NewNames(File.ReadAllText(SavePath)));
         }
         catch (Exception e)
         {

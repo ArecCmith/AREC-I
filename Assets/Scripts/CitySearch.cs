@@ -47,19 +47,6 @@ public class CitySearch
         get { var s = Cur; return s != null && memory.IsSearched(CityId, s.key); }
     }
 
-    // bosilgan nuqtadagi eng kichik shakl (markazga nisbatan, dunyo birligida)
-    public int FindAt(Vector2 local)
-    {
-        int best = -1;
-        float bestA = float.MaxValue;
-        for (int i = 0; i < interior.spots.Count; i++)
-        {
-            var sp = interior.spots[i];
-            if (sp.area < bestA && CityInterior.InPoly(sp.poly, local)) { bestA = sp.area; best = i; }
-        }
-        return best;
-    }
-
     public void Select(int i)
     {
         Selected = i;
@@ -100,11 +87,12 @@ public class CitySearch
                 if (res.Count >= maxStacks) break;
                 if (res.Exists(x => x.Key == kv.Key)) continue;
                 var d = ItemDatabase.Get(kv.Key);
-                int n = d != null && d.type == "ammo" ? Random.Range(5, 21) : Random.Range(1, 4);
+                int n = kv.Value > 0 ? Random.Range(1, kv.Value + 1)
+                      : d != null && d.type == "ammo" ? Random.Range(5, 21) : Random.Range(1, 4);
                 res.Add(new KeyValuePair<string, int>(kv.Key, n));
             }
         }
-        if (s.vehicle != null) res.Add(new KeyValuePair<string, int>(s.vehicle, 1));   // garajdagi mashina qo'shimcha
+        if (s.vehicle != null) res.Add(new KeyValuePair<string, int>(s.vehicle, 1));   // garaj yoki hovlidagi mashina qo'shimcha
         return res;
     }
 
@@ -160,7 +148,7 @@ public class CitySearch
         if (s.car)
         {
             memory.MarkSearched(city, s.key);
-            CityInterior.Dim(s);
+            interior.MarkDone(s);
             ShowHighlight();
             travel.AddDays(carSearchDays);
             if (s.vehicle == null) return "Mashina juda ezilgan, foydali hech narsa yo'q";
@@ -170,7 +158,7 @@ public class CitySearch
 
         var list = Contents(s);
         memory.MarkSearched(city, s.key);
-        CityInterior.Dim(s);
+        interior.MarkDone(s);
         ShowHighlight();
         var names = new List<string>();
         foreach (var kv in list)
@@ -182,6 +170,7 @@ public class CitySearch
         }
         travel.AddDays(s.days);
         if (stats != null) stats.NotifySearched(travel.CurrentBiome);
+        if (s.vehicle != null && s.vehicle.EndsWith("_wreck")) return "Topildi: " + string.Join(", ", names) + ". Buzilgan mashinani chap jadvaldan maydalab olishingiz mumkin";
         return names.Count > 0 ? "Topildi: " + string.Join(", ", names) : "Bino bo'sh ekan";
     }
 

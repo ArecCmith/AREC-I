@@ -19,7 +19,6 @@ public class CitySystem : MonoBehaviour
     public ProgressionSystem progression;
     public CityMapView mapView;
     public Camera cam;
-    public Texture2D cityGround;     // Assets/Art/Ground/ground_city
 
     [Header("Shahar ichi")]
     public float detailFrac = 0.12f;          // shuncha yaqinlashganda binolarni bosish mumkin
@@ -28,15 +27,9 @@ public class CitySystem : MonoBehaviour
     public float walkDaysPerRadius = 0.03f;
     public float carSearchDays = 0.1f;
     public int maxStacks = 10;
-    public string garageVehicles = "hospital.ambulance=car_ambulance;fire_station.depot=car_firetruck;police.garage=car_police;" +
-                                   "military.garage=car_army_truck;bank.garage=car_cashvan;factory.garage=car_truck;garage=car_sedan|car_pickup";
     public Color highlightColor = new Color(0.55f, 1f, 0.45f, 1f);
     public float highlightWidth = 0.004f;
-    public float buildingScale = 1.1f;   // oddiy binolar hajmi
-    public float complexScale = 1.0f;    // majmualar hajmi (1 = kvartalni to'liq egallaydi)
-    public float complexAngleOffset = 0f;   // majmua rasmiga qo'shimcha burilish (0, 45 yoki -45 ni sinab ko'ring)
-    public float decorPerKm2 = 0.25f;       // bezak zichligi (1 km² ga)
-    public float decorKm = 1.4f;            // bezak kattaligi (km)
+    public float fingerFrac = 0.03f;     // mashinani bosishda barmoq xatosi (ekran yarmiga nisbatan)
 
     [Header("Albom")]
     public float healthPerPlate = 2f;
@@ -48,6 +41,7 @@ public class CitySystem : MonoBehaviour
     CityInfo current;
     Vector3 localPos;
     bool hasLocal;
+    Coroutine building;              // shahar yig'ilayotgan paytdagi ish
 
     public int Version { get { return mapView != null ? mapView.Version : 0; } }
     public bool HasLocal { get { return hasLocal; } }
@@ -67,7 +61,7 @@ public class CitySystem : MonoBehaviour
             return;
         }
         CityData.Load();
-        interior = new CityInterior(cityGround, garageVehicles);
+        interior = new CityInterior();
         search = new CitySearch(interior, memory)
         {
             maxStacks = maxStacks,
@@ -129,35 +123,38 @@ public class CitySystem : MonoBehaviour
     void Enter(CityInfo c, Vector2 mp)
     {
         current = c;
-        Vector3 center = mapView.Center(c);
-        interior.buildingScale = buildingScale;
-        interior.complexScale = complexScale;
-        interior.complexAngleOffset = complexAngleOffset;
-        interior.decorPerKm2 = decorPerKm2;
-        interior.decorKm = decorKm;
-        interior.Build(c, center, mapView.Radius(c));
-        foreach (int k in memory.Searched(c.id))
-            foreach (var sp in interior.spots)
-                if (sp.key == k) CityInterior.Dim(sp);
-        mapView.SetInside(c);
         hasLocal = true;
-        localPos = new Vector3(mp.x, mp.y, center.z);
+        localPos = new Vector3(mp.x, mp.y, mapView.Center(c).z);
+        search.Clear();
+        building = StartCoroutine(BuildCity(c, mp));
+    }
 
-        int i = search.FindAt(mp - (Vector2)center);
+    // shahar tayyor bo'lguncha xaritadagi muqovasi ko'rinib turadi
+    IEnumerator BuildCity(CityInfo c, Vector2 mp)
+    {
+        Vector3 center = mapView.Center(c);
+        var it = interior.Build(c, center, mapView.Radius(c));
+        while (it.MoveNext()) yield return it.Current;
+        building = null;
+        if (current != c || !interior.Ready) yield break;
+
+        foreach (var sp in interior.spots)
+            if (memory.IsSearched(c.id, sp.key)) interior.MarkDone(sp);
+        mapView.SetInside(c);
+
+        int i = interior.FindAt(mp - (Vector2)center, 0f);
         if (i >= 0)
         {
             search.Select(i);
             travel.SetMessage(search.Title() + (search.CurSearched ? " (qidirilgan)" : ". «Qidirish» tugmasini bosing"));
         }
-        else
-        {
-            search.Clear();
-            travel.SetMessage(c.name + ": qidirish uchun binoni bosing");
-        }
+        else travel.SetMessage(c.name + ": qidirish uchun binoni bosing");
     }
 
     void Leave()
     {
+        if (building != null) StopCoroutine(building);
+        building = null;
         if (search != null) search.Clear();
         if (interior != null) interior.Clear();
         if (mapView != null) mapView.SetInside(null);
@@ -191,7 +188,7 @@ public class CitySystem : MonoBehaviour
         Vector2 mp = travel.MarkerPos;
         if (current != null)
         {
-            if (((Vector2)mapView.Center(current) - mp).magnitude > interior.R) Leave();   // masalan, yuklangandan keyin
+            if (((Vector2)mapView.Center(current) - mp).magnitude > mapView.Radius(current)) Leave();   // masalan, yuklangandan keyin
             return;
         }
         var c = CityAt(mp, travel.PlayerCell);
@@ -201,13 +198,13 @@ public class CitySystem : MonoBehaviour
     // shahar ichida binoni bosish: o'yinchi o'sha binoga boradi
     bool OnTap(Vector3 w)
     {
-        if (current == null || travel.locked || (stats != null && stats.IsDead)) return false;
+        if (current == null || !interior.Ready || travel.locked || (stats != null && stats.IsDead)) return false;
         float half = cam.orthographicSize;
         Vector2 center = mapView.Center(current);
         var d = (Vector2)w - center;
         if (d.magnitude > interior.R || interior.R / half <= detailFrac) return false;
 
-        int best = search.FindAt(d);
+        int best = interior.FindAt(d, half * fingerFrac);
         if (best < 0)
         {
             search.Clear();   // bo'sh joy: oddiy yurish
@@ -280,15 +277,15 @@ public class CitySystem : MonoBehaviour
 
     public string SaveString()
     {
-        return "v2;" + memory.Save() + "|" + album.Save();
+        return "v3;" + memory.Save() + "|" + album.Save();
     }
 
     public void LoadSave(string data)
     {
         if (current != null) Leave();
         string[] halves = (data ?? "").Split('|');
-        if (halves[0].StartsWith("v2")) memory.Load(halves[0].Length > 3 ? halves[0].Substring(3) : "");
-        else memory.Clear();   // eski rejadagi binolar endi boshqa joyda
+        if (halves[0].StartsWith("v3")) memory.Load(halves[0].Length > 3 ? halves[0].Substring(3) : "");
+        else memory.Clear();   // eski shaharlardagi binolar endi boshqa joyda
         album.Load(halves.Length > 1 ? halves[1] : "", progression);
     }
 }

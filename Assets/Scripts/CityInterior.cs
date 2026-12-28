@@ -1,5 +1,6 @@
+using System.Collections;
 using System.Collections.Generic;
-using System.Globalization;
+using System.Threading.Tasks;
 using UnityEngine;
 
 // bino, majmua qismi yoki mashina: bosiladigan va qidiriladigan joy
@@ -8,113 +9,55 @@ public class CitySpot
     public int key;
     public string title;
     public bool car;
-    public string vehicle;           // garajdagi yoki ko'chadagi mashina (item id)
+    public string vehicle;                          // garajdagi yoki ko'chadagi mashina (item id)
     public float days;
-    public int min, max;
-    public List<KeyValuePair<string, float>> loot;
-    public Vector2 pos;              // shahar markaziga nisbatan (dunyo birligida)
-    public Vector2[] poly;           // bosiladigan shakl (markazga nisbatan)
+    public List<KeyValuePair<string, int>> loot;    // narsa va eng ko'p soni (0 = odatdagi)
+    public Vector2 pos;                             // shahar markaziga nisbatan (dunyo birligida)
+    public Vector2[] poly;                          // bosiladigan shakl (markazga nisbatan)
     public float area;
-    public SpriteRenderer sr;
-    public Color baseColor = Color.white;
+    public float front;                             // kichigi oldinda turadi (binoning yerdagi y joyi)
+    public SpriteRenderer sr, shadow;
+    public CityArt art, doneArt;
+    public CityShape shape;
+    public bool done;
 }
 
 // ===== Shaharlar tizimi: shahar ichi =====
-// Faqat o'yinchi turgan bitta shaharni city_world.bytes dagi tayyor rejadan chizadi.
-// Chiqib ketganda hammasi o'chiriladi. O'z materiallari bor.
+// O'yinchi turgan bitta shaharni uning raqamidan yig'adi: yer, yo'llar, binolar, mashinalar, bezaklar.
+// Joylash alohida oqimda hisoblanadi (CityScatter), rasmlar orqa fonda yuklanadi. Chiqqanda hammasi o'chiriladi.
 public class CityInterior
 {
-    class BType
-    {
-        public string id, name;
-        public float days = 0.2f;
-        public int min = 1, max = 2;
-        public Color color = Color.gray;
-        public Sprite sprite;
-        public int parts = 1;   // 2 = chap va o'ng korpus, alohida qidiriladi
-        public Sprite spriteL, spriteR;   // ikki korpusli binoning chap va o'ng yarmi
-        public readonly List<KeyValuePair<string, float>> loot = new List<KeyValuePair<string, float>>();
-    }
-
-    class CPart
-    {
-        public string id, name;
-        public float days = 0.2f;
-        public int min = 1, max = 2;
-        public readonly List<KeyValuePair<string, float>> loot = new List<KeyValuePair<string, float>>();
-        public readonly List<Vector2> poly = new List<Vector2>();
-    }
-
-    class CType
-    {
-        public string id, name;
-        public Sprite sprite;
-        public readonly List<CPart> parts = new List<CPart>();
-    }
-
-    static Dictionary<string, BType> btypes;
-    static Dictionary<string, CType> ctypes;
+    const int GroundOrder = 3, ShadowOrder = 4, LowOrder = 5, HighOrder = 6;
+    const float Depth = 0.05f;      // oldinma-ketin turish uchun z oralig'i
+    public const int CarKeyBase = 100000;
 
     public CityInfo City { get; private set; }
     public Transform Root { get; private set; }
-    public float R { get; private set; }
+    public float R { get; private set; }            // shahar radiusi (dunyo birligida)
+    public bool Ready { get; private set; }         // chizilib bo'ldi
     public readonly List<CitySpot> spots = new List<CitySpot>();
 
-    public Color roadColor = new Color(0.2f, 0.2f, 0.21f, 1f);
-    public Color groundTint = Color.white;
-    public Color groundNoTex = new Color(0.55f, 0.47f, 0.36f, 1f);
-    public float groundTileKm = 6f;
-    public float carSize = 0.045f;   // radiusga nisbatan
-    public float buildingScale = 1.1f;   // oddiy binolar: uchastkaga nisbatan
-    public float complexScale = 1.0f;    // majmualar: kvartalga nisbatan (1 = kvartalni to'liq egallaydi)
-    public float complexAngleOffset = 0f;   // majmua rasmiga qo'shimcha burilish (gradus)
-    public float decorPerKm2 = 0.25f;       // bezak zichligi (1 km² ga)
-    public float decorKm = 1.4f;            // bezakning eng katta tomoni (km)
-    public int decorMax = 250;              // bitta shaharda eng ko'pi
+    readonly Material mat;
+    readonly Material groundMat;
+    readonly Dictionary<string, Texture2D> textures = new Dictionary<string, Texture2D>();
+    readonly Dictionary<string, Material> texMats = new Dictionary<string, Material>();
+    readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
+    readonly List<Mesh> meshes = new List<Mesh>();
+    Texture2D roadTex;
+    float S;        // 1 metr necha dunyo birligi
+    CityPlan plan;
+    int build;      // eski yuklash natijasi yangi shaharga tushmasligi uchun
 
-    // shahar bezaklari va nisbiy kattaligi
-    static readonly string[] DecorPaths =
-    {
-        "Icons/cdecor_rubble", "Icons/cdecor_trash", "Icons/cdecor_barricade", "Icons/cdecor_bushes",
-        "Icons/cdecor_crater", "Icons/cdecor_lamp", "Decor/decor_deadtree", "Decor/decor_stump", "Decor/decor_drybush"
-    };
-    static readonly float[] DecorSize = { 1.1f, 0.9f, 1.0f, 1.0f, 1.2f, 1.0f, 1.3f, 0.6f, 0.8f };
-    static Sprite[] decorSprites;
-    readonly List<Vector3> blockers = new List<Vector3>();   // bino, majmua, mashina: x, y, radius
-
-    readonly Dictionary<string, string[]> garageMap = new Dictionary<string, string[]>();
-    readonly Material mat, groundMat, baseMat;
-    readonly Dictionary<Texture, Material> texMats = new Dictionary<Texture, Material>();
-    readonly float baseFill = 1f;   // asos rasmda tuproq doirasi rasm eniga nisbatan qancha
-    readonly Sprite square, carFallback;
-    Mesh disc;
-
-    public CityInterior(Texture2D cityGround, string garageVehicles)
+    public CityInterior()
     {
         mat = new Material(Shader.Find("Sprites/Default")) { name = "CityInteriorMat" };
-        if (cityGround != null)
-        {
-            groundMat = new Material(mat) { name = "CityGroundMat" };
-            groundMat.mainTexture = cityGround;
-            cityGround.wrapMode = TextureWrapMode.Repeat;
-        }
-        var baseTex = Resources.Load<Texture2D>(IconIndex.Fix("Icons/city_base"));   // butun shahar uchun bitta yaxlit rasm
-        if (baseTex != null)
-        {
-            baseMat = new Material(mat) { name = "CityBaseMat" };
-            baseMat.mainTexture = baseTex;
-            baseTex.wrapMode = TextureWrapMode.Clamp;
-            baseFill = OpaqueFill(baseTex);
-        }
-        square = MakeSquare();
-        carFallback = IconDatabase.Load("Icons/car_spot");
-        if (!string.IsNullOrEmpty(garageVehicles))
-            foreach (var part in garageVehicles.Split(';'))
-            {
-                int eq = part.IndexOf('=');
-                if (eq > 0) garageMap[part.Substring(0, eq).Trim()] = part.Substring(eq + 1).Split('|');
-            }
-        LoadTypes();
+        var sh = Resources.Load<Shader>("City/CityGround");
+        if (sh == null) { Debug.LogError("City/CityGround.shader topilmadi"); return; }
+        groundMat = new Material(sh) { name = "CityGroundMat" };
+        groundMat.SetTexture("_Grass", Resources.Load<Texture2D>("City/ground_grass"));
+        groundMat.SetTexture("_Dirt", Resources.Load<Texture2D>("City/ground_dirt"));
+        groundMat.SetTexture("_Asphalt", Resources.Load<Texture2D>("City/ground_asphalt"));
+        groundMat.SetTexture("_Noise", Resources.Load<Texture2D>("City/ground_noise"));
     }
 
     public void Dispose()
@@ -122,475 +65,444 @@ public class CityInterior
         Clear();
         if (mat != null) Object.Destroy(mat);
         if (groundMat != null) Object.Destroy(groundMat);
-        if (baseMat != null) Object.Destroy(baseMat);
-        foreach (var m in texMats.Values) if (m != null) Object.Destroy(m);
-        texMats.Clear();
     }
 
-    // ---------- turlar ----------
-
-    static bool ReadCsv(string res, out List<string[]> rows, out Dictionary<string, int> map)
-    {
-        rows = new List<string[]>();
-        map = new Dictionary<string, int>(System.StringComparer.OrdinalIgnoreCase);
-        var ta = Resources.Load<TextAsset>(res);
-        if (ta == null) { Debug.LogWarning(res + " topilmadi"); return false; }
-        var lines = ta.text.Split('\n');
-        var head = lines[0].Trim().TrimStart('\uFEFF').Split(',');
-        for (int i = 0; i < head.Length; i++) map[head[i].Trim()] = i;
-        for (int li = 1; li < lines.Length; li++)
-        {
-            string line = lines[li].Trim();
-            if (line.Length == 0 || line.StartsWith("#")) continue;
-            rows.Add(line.Split(','));
-        }
-        return true;
-    }
-
-    static string S(string[] c, Dictionary<string, int> m, string key)
-    {
-        int i;
-        return m.TryGetValue(key, out i) && i < c.Length ? c[i].Trim() : "";
-    }
-
-    static float F(string s, float def)
-    {
-        float v;
-        return float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out v) ? v : def;
-    }
-
-    static void ParseList(string s, List<KeyValuePair<string, float>> outList)
-    {
-        outList.Clear();
-        if (string.IsNullOrEmpty(s)) return;
-        foreach (var part in s.Split(';'))
-        {
-            string[] kv = part.Split(':');
-            float v;
-            if (kv.Length >= 2 && float.TryParse(kv[1].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out v) &&
-                ItemDatabase.Get(kv[0].Trim()) != null)
-                outList.Add(new KeyValuePair<string, float>(kv[0].Trim(), v));
-        }
-    }
-
-    static void LoadTypes()
-    {
-        if (btypes != null) return;
-        btypes = new Dictionary<string, BType>();
-        ctypes = new Dictionary<string, CType>();
-        List<string[]> rows;
-        Dictionary<string, int> m;
-
-        if (ReadCsv("Data/buildings", out rows, out m))
-            foreach (var c in rows)
-            {
-                var t = new BType { id = S(c, m, "id"), name = S(c, m, "name") };
-                if (t.id.Length == 0) continue;
-                t.days = F(S(c, m, "days"), 0.2f);
-                t.min = (int)F(S(c, m, "min"), 1f);
-                t.max = (int)F(S(c, m, "max"), 2f);
-                Color col;
-                if (ColorUtility.TryParseHtmlString(S(c, m, "color"), out col)) t.color = col;
-                ParseList(S(c, m, "loot"), t.loot);
-                t.parts = Mathf.Clamp((int)F(S(c, m, "parts"), 1f), 1, 2);
-                t.sprite = IconDatabase.Load("Icons/bld_" + t.id);
-                if (t.parts >= 2 && t.sprite != null)
-                {
-                    var r = t.sprite.rect;
-                    float hw = r.width * 0.5f, ppu = t.sprite.pixelsPerUnit;
-                    // ikkala yarmi ham o'rtadagi chiziqdan boshlanadi: birga qo'yilganda yaxlit rasm
-                    t.spriteL = Sprite.Create(t.sprite.texture, new Rect(r.x, r.y, hw, r.height), new Vector2(1f, 0.5f), ppu);
-                    t.spriteR = Sprite.Create(t.sprite.texture, new Rect(r.x + hw, r.y, hw, r.height), new Vector2(0f, 0.5f), ppu);
-                }
-                btypes[t.id] = t;
-            }
-
-        if (ReadCsv("Data/complexes", out rows, out m))
-            foreach (var c in rows)
-            {
-                var t = new CType { id = S(c, m, "id"), name = S(c, m, "name") };
-                if (t.id.Length == 0) continue;
-                var tex = Resources.Load<Texture2D>(IconIndex.Fix("Icons/cmp_" + t.id));   // qismlar shakli to'liq rasmga nisbatan
-                if (tex != null) t.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), tex.width);
-                ctypes[t.id] = t;
-            }
-
-        if (ReadCsv("Data/complex_parts", out rows, out m))
-            foreach (var c in rows)
-            {
-                CType t;
-                if (!ctypes.TryGetValue(S(c, m, "complex"), out t)) continue;
-                var p = new CPart { id = S(c, m, "id"), name = S(c, m, "name") };
-                p.days = F(S(c, m, "days"), 0.2f);
-                p.min = (int)F(S(c, m, "min"), 1f);
-                p.max = (int)F(S(c, m, "max"), 2f);
-                ParseList(S(c, m, "loot"), p.loot);
-                foreach (var pt in S(c, m, "poly").Split(';'))
-                {
-                    var xy = pt.Split(':');
-                    if (xy.Length == 2) p.poly.Add(new Vector2(F(xy[0], 0f), F(xy[1], 0f)));
-                }
-                if (p.poly.Count >= 3) t.parts.Add(p);
-            }
-    }
-
-    static int Hash(string s)
+    // shahar nomidan raqam: har bir o'yinchida bir xil shahar
+    static uint Hash(string s)
     {
         unchecked
         {
             uint h = 2166136261;
             foreach (char ch in s) { h ^= ch; h *= 16777619; }
-            return (int)(h & 0x7fffffff);
+            return h;
         }
     }
 
-    string Vehicle(string key, string seed)
+    static string PickVehicle(List<KeyValuePair<string, int>> l, string seed)
     {
-        string[] opts;
-        if (!garageMap.TryGetValue(key, out opts) || opts.Length == 0) return null;
-        string id = opts[Hash(seed) % opts.Length].Trim();
-        return ItemDatabase.Get(id) != null ? id : null;
+        if (l == null || l.Count == 0) return null;
+        int total = 0;
+        foreach (var kv in l) total += Mathf.Max(0, kv.Value);
+        if (total <= 0) return null;
+        int r = (int)(Hash(seed) % (uint)total);
+        foreach (var kv in l)
+        {
+            r -= Mathf.Max(0, kv.Value);
+            if (r < 0) return kv.Key == "-" ? null : kv.Key;
+        }
+        return null;
     }
-    // ---------- qurish va o'chirish ----------
 
-    public void Build(CityInfo c, Vector3 center, float radius)
+    // ---------- qurish ----------
+
+    // CitySystem coroutine sifatida ishga tushiradi. Tugaganda Ready = true
+    public IEnumerator Build(CityInfo c, Vector3 center, float radius)
     {
         Clear();
+        int my = build;
         City = c;
         R = radius;
+        if (!CityAtlas.Ready || groundMat == null) yield break;
+
+        var art = CityAtlas.Art;
+        var mix = CityAtlas.Mix;
+        uint seed = Hash(c.id);
+        int size = c.size;
+        var task = Task.Run(() => CityScatter.Make(size, seed, art, mix));
+        while (!task.IsCompleted) yield return null;
+        if (my != build) yield break;
+        if (task.IsFaulted) { Debug.LogException(task.Exception); yield break; }
+        plan = task.Result;
+
+        // kerakli rasmlar
+        var need = new HashSet<string>();
+        foreach (var b in plan.buildings) Need(b.key, need);
+        foreach (var b in plan.cars) Need(b.key, need);
+        foreach (var b in plan.decor) Need(b.key, need);
+        var reqs = new List<KeyValuePair<string, ResourceRequest>>();
+        foreach (var n in need) reqs.Add(new KeyValuePair<string, ResourceRequest>(n, Resources.LoadAsync<Texture2D>("City/" + n)));
+        foreach (var q in reqs)
+        {
+            while (!q.Value.isDone) yield return null;
+            if (my != build) yield break;
+            var t = q.Value.asset as Texture2D;
+            if (t == null) Debug.LogWarning("Shahar rasmi topilmadi: City/" + q.Key);
+            else textures[q.Key] = t;
+        }
+
+        S = R / plan.R;
         Root = new GameObject("Interior_" + c.id).transform;
         Root.position = new Vector3(center.x, center.y, -0.45f);
-        var L = CityData.ReadLayout(c);
-        if (L == null) return;
+        Ground(seed);
+        Marks();
+        for (int i = 0; i < plan.buildings.Count; i++) AddBuilding(plan.buildings[i], i);
+        for (int i = 0; i < plan.cars.Count; i++) AddCar(plan.cars[i], i);
+        AddDecor();
+        Ready = true;
+    }
 
-        // tuproq
-        bool whole = baseMat != null;
-        disc = MakeDisc(c.radiusKm, whole || groundMat != null ? groundTint : groundNoTex, whole);
-        var g = new GameObject("Ground");
-        g.transform.SetParent(Root, false);
-        g.transform.localScale = new Vector3(R, R, 1f);
-        g.AddComponent<MeshFilter>().sharedMesh = disc;
-        var gr = g.AddComponent<MeshRenderer>();
-        gr.sharedMaterial = whole ? baseMat : groundMat != null ? groundMat : mat;
-        gr.sortingOrder = 3;
-
-        // asfalt ko'chalar
-        var mains = new List<Vector2[]>();
-        var streets = new List<Vector2[]>();
-        foreach (var r in L.roads) (r.main ? mains : streets).Add(new[] { r.a * R, r.b * R });
-        float kmToWorld = R / Mathf.Max(0.1f, c.radiusKm);
-        if (streets.Count > 0) LineMesh(Root, streets, CityData.StreetKm * kmToWorld, roadColor, 4, false, "Streets", mat);
-        if (mains.Count > 0) LineMesh(Root, mains, CityData.MainRoadKm * kmToWorld, roadColor, 4, false, "MainRoads", mat);
-
-        foreach (var p in L.plots)
-        {
-            if (p.type.StartsWith("b:")) AddBuilding(c, p);
-            else if (p.type.StartsWith("c:")) AddComplex(c, p);
-        }
-        foreach (var car in L.cars) AddCar(car);
-        AddDecor(c, mains, streets, kmToWorld);
+    static void Need(string key, HashSet<string> to)
+    {
+        CityArt a;
+        if (!CityAtlas.Art.TryGetValue(key, out a)) return;
+        to.Add(a.tex);
+        to.Add(a.shadowTex);
     }
 
     public void Clear()
     {
-        if (Root != null) Object.Destroy(Root.gameObject);
+        build++;
+        Ready = false;
+        if (Root != null) { Root.gameObject.SetActive(false); Object.Destroy(Root.gameObject); }
         Root = null;
         spots.Clear();
-        blockers.Clear();
-        if (disc != null) Object.Destroy(disc);
-        disc = null;
+        plan = null;
         City = null;
+        foreach (var m in meshes) if (m != null) Object.Destroy(m);
+        meshes.Clear();
+        foreach (var s in sprites.Values) if (s != null) Object.Destroy(s);
+        sprites.Clear();
+        foreach (var m in texMats.Values) if (m != null) Object.Destroy(m);
+        texMats.Clear();
+        foreach (var t in textures.Values) if (t != null) Resources.UnloadAsset(t);   // xotira bo'shaydi
+        textures.Clear();
+        if (roadTex != null) Object.Destroy(roadTex);
+        roadTex = null;
     }
 
-    float Z(Vector2 p) { return p.y / Mathf.Max(R, 1e-4f) * 0.01f; }   // pastdagilar oldinda
+    // yerdagi metr -> dunyo birligi (shahar markaziga nisbatan)
+    Vector2 W(float x, float y) { return new Vector2(x * S, y * CityScatter.Sin33 * S); }
+    float Z(float y) { return y / plan.RY * Depth; }    // pastdagilar oldinda
 
-    // uchastkaning kichik tomoni (rasm shu kattalikka moslanadi)
-    static float Fit(CityPlot p, Vector2 half)
-    {
-        return 2f * Mathf.Min(half.x, half.y);
-    }
+    // ---------- yer va yo'llar ----------
 
-    // burchakni -45..45 oralig'iga keltiradi (kvadrat kvartal uchun 90° da bir xil)
-    static float Snap90(float a) { return Mathf.Repeat(a + 45f, 90f) - 45f; }
-
-    static Vector2 Rot(Vector2 v, float deg)
+    void Ground(uint seed)
     {
-        float a = deg * Mathf.Deg2Rad, c = Mathf.Cos(a), s = Mathf.Sin(a);
-        return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c);
-    }
-    SpriteRenderer SR(Sprite sp, Color col, int order)
-    {
-        var go = new GameObject("S");
-        go.transform.SetParent(Root, false);
-        var sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = sp;
-        sr.color = col;
-        sr.sortingOrder = order;
-        sr.sharedMaterial = MatFor(sp);
-        return sr;
-    }
-
-    // har bir rasm uchun alohida material: Unity har xil rasmlarni bitta rasm qilib chizib yubormasligi uchun
-    Material MatFor(Sprite sp)
-    {
-        if (sp == null || sp.texture == null) return mat;
-        Material m;
-        if (!texMats.TryGetValue(sp.texture, out m))
+        roadTex = new Texture2D(plan.gw, plan.gh, TextureFormat.RGBA32, false, true)
         {
-            m = new Material(mat) { name = "City_" + sp.texture.name };
-            m.mainTexture = sp.texture;
-            texMats[sp.texture] = m;
+            wrapMode = TextureWrapMode.Clamp,
+            filterMode = FilterMode.Bilinear
+        };
+        var px = new Color32[plan.gw * plan.gh];
+        for (int i = 0; i < px.Length; i++) px[i] = new Color32(plan.road[i * 2], plan.road[i * 2 + 1], 0, 255);
+        roadTex.SetPixels32(px);
+        roadTex.Apply(false, true);
+        groundMat.SetTexture("_Road", roadTex);
+        groundMat.SetVector("_City", new Vector4(plan.R, plan.RY, CityScatter.Sin33, (seed % 997) / 997f));
+
+        float e = plan.R * 1.05f, w = e * S;
+        var m = new Mesh
+        {
+            vertices = new[] { new Vector3(-w, -w, 0f), new Vector3(-w, w, 0f), new Vector3(w, w, 0f), new Vector3(w, -w, 0f) },
+            uv = new[] { new Vector2(-e, -e), new Vector2(-e, e), new Vector2(e, e), new Vector2(e, -e) },
+            triangles = new[] { 0, 1, 2, 0, 2, 3 }
+        };
+        m.RecalculateBounds();
+        MeshGo("Ground", m, groundMat, GroundOrder, 0f);
+    }
+
+    // yo'l o'rtasidagi uzuq oq chiziqlar
+    void Marks()
+    {
+        var q = new Quads();
+        var col = new Color(0.72f, 0.69f, 0.59f, 0.6f);
+        foreach (var r in plan.roads)
+        {
+            if (r.w < 5f) continue;
+            float along = 0f;
+            for (int i = 0; i + 1 < r.pts.Count; i++)
+            {
+                CityPt a = r.pts[i], b = r.pts[i + 1];
+                float dx = b.x - a.x, dy = b.y - a.y, len = Mathf.Sqrt(dx * dx + dy * dy);
+                bool on = along % 6f < 2.6f;
+                along += len;
+                if (!on || len < 0.01f) continue;
+                if (new Vector2(a.x, a.y * CityScatter.Sin33).magnitude > plan.R * 0.94f) continue;
+                float nx = -dy / len * 0.13f, ny = dx / len * 0.13f;
+                q.Add(W(a.x - nx, a.y - ny), W(a.x + nx, a.y + ny), W(b.x + nx, b.y + ny), W(b.x - nx, b.y - ny), col);
+            }
         }
+        if (q.Count > 0) MeshGo("Marks", q.Make(meshes), mat, GroundOrder, -0.001f);
+    }
+
+    MeshRenderer MeshGo(string name, Mesh m, Material material, int order, float z)
+    {
+        if (!meshes.Contains(m)) meshes.Add(m);
+        var go = new GameObject(name);
+        go.transform.SetParent(Root, false);
+        go.transform.localPosition = new Vector3(0f, 0f, z);
+        go.AddComponent<MeshFilter>().sharedMesh = m;
+        var mr = go.AddComponent<MeshRenderer>();
+        mr.sharedMaterial = material;
+        mr.sortingOrder = order;
+        return mr;
+    }
+
+    // ---------- rasmlar ----------
+
+    Sprite SpriteOf(CityArt a, bool shadow)
+    {
+        string k = shadow ? a.key + "#s" : a.key;
+        Sprite s;
+        if (sprites.TryGetValue(k, out s)) return s;
+        Texture2D t;
+        if (textures.TryGetValue(shadow ? a.shadowTex : a.tex, out t))
+        {
+            Rect r = shadow ? a.shadowRect : a.rect;
+            Vector2 p = shadow ? a.shadowPivot : a.pivot;
+            s = Sprite.Create(t, r, new Vector2(p.x / r.width, p.y / r.height), shadow ? a.ppu * 0.5f : a.ppu, 0, SpriteMeshType.FullRect);
+        }
+        sprites[k] = s;
+        return s;
+    }
+
+    // har bir rasm uchun alohida material: Unity har xil rasmlarni aralashtirib yubormasligi uchun
+    Material MatFor(string tex)
+    {
+        Material m;
+        if (texMats.TryGetValue(tex, out m)) return m;
+        m = new Material(mat) { name = "City_" + tex };
+        Texture2D t;
+        if (textures.TryGetValue(tex, out t)) m.mainTexture = t;
+        texMats[tex] = m;
         return m;
     }
 
-    // rasm o'rtasidagi qatordan shaffof bo'lmagan doira chetini topadi (1 = rasm chetigacha)
-    static float OpaqueFill(Texture2D t)
+    SpriteRenderer SR(CityArt a, bool shadow, CityItem it, int order)
     {
-        if (t == null || !t.isReadable) return 1f;
-        int w = t.width, y = t.height / 2;
-        for (int x = 0; x < w / 2; x++)
-            if (t.GetPixel(x, y).a > 0.08f)
-                return Mathf.Clamp((w * 0.5f - x) / (w * 0.5f), 0.5f, 1f);
-        return 1f;
+        var go = new GameObject(shadow ? "soya" : a.key);
+        go.transform.SetParent(Root, false);
+        Vector2 p = W(it.x, it.y);
+        go.transform.localPosition = new Vector3(p.x, p.y, Z(it.y));
+        go.transform.localScale = new Vector3(S * it.scale, S * it.scale, 1f);
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = SpriteOf(a, shadow);
+        sr.sharedMaterial = MatFor(shadow ? a.shadowTex : a.tex);
+        sr.sortingOrder = order;
+        return sr;
     }
-    void AddBuilding(CityInfo c, CityPlot p)
-    {
-        BType t;
-        if (!btypes.TryGetValue(p.type.Substring(2), out t)) return;
-        Vector2 pos = p.pos * R, half = p.half * R;
-        float box = Fit(p, half);
-        var sp = t.sprite != null ? t.sprite : square;
-        var sr = SR(sp, t.sprite != null ? Color.white : t.color, 6);
-        var b = sp.bounds.size;
-        sr.transform.localScale = Vector3.one * (box * buildingScale / Mathf.Max(b.x, b.y, 1e-4f));
-        sr.transform.localPosition = new Vector3(pos.x, pos.y, Z(pos));
-        blockers.Add(new Vector3(pos.x, pos.y, box * buildingScale * 0.6f));
 
-        // eniga uzun bino
-        if (t.parts >= 2)
+    // ---------- binolar va mashinalar ----------
+
+    void AddBuilding(CityItem it, int index)
+    {
+        CityArt a;
+        if (!CityAtlas.Art.TryGetValue(it.key, out a)) return;
+        SR(a, true, it, ShadowOrder);
+        var sr = SR(a, false, it, HighOrder);
+        foreach (var sh in a.shapes)
         {
-            // rasm ikki yarmga: har bir korpus qidirilganda faqat o'z yarmi hiralashadi
-            SpriteRenderer srR = null;
-            if (t.spriteL != null)
+            var l = CityAtlas.Loot(it.id, sh.part);
+            if (l == null) { Debug.LogWarning("city_loot.csv da yo'q: " + it.id + "," + sh.part); continue; }
+            var s = NewSpot(it, sh.outline);
+            s.key = index * 64 + sh.part;
+            s.title = l.part.Length > 0 ? l.title + " — " + l.part : l.title;
+            s.days = l.days;
+            s.loot = l.items;
+            s.vehicle = PickVehicle(l.vehicles, City.id + ":" + index + ":" + sh.part);
+            s.sr = sr;
+            s.art = a;
+            s.shape = sh.part > 0 ? sh : null;
+            spots.Add(s);
+        }
+    }
+
+    void AddCar(CityItem it, int index)
+    {
+        CityArt a, done;
+        if (!CityAtlas.Art.TryGetValue(it.key, out a)) return;
+        CityAtlas.Art.TryGetValue(it.id + "_" + it.variant + "_w" + it.dir, out done);
+        var md = ItemDatabase.Get(it.id);
+        var s = NewSpot(it, a.shapes[0].outline);
+        s.key = CarKeyBase + index;
+        s.title = md != null ? md.name : "Mashina";
+        s.car = true;
+        s.vehicle = md != null ? it.id : null;
+        s.shadow = SR(a, true, it, ShadowOrder);
+        s.sr = SR(a, false, it, HighOrder);
+        s.art = a;
+        s.doneArt = done;
+        spots.Add(s);
+    }
+
+    CitySpot NewSpot(CityItem it, Vector2[] shape)
+    {
+        Vector2 c = W(it.x, it.y);
+        var poly = new Vector2[shape.Length];
+        Vector2 lo = new Vector2(float.MaxValue, float.MaxValue), hi = new Vector2(float.MinValue, float.MinValue);
+        for (int i = 0; i < poly.Length; i++)
+        {
+            poly[i] = new Vector2(c.x + shape[i].x * S, c.y + shape[i].y * S);
+            lo = Vector2.Min(lo, poly[i]);
+            hi = Vector2.Max(hi, poly[i]);
+        }
+        return new CitySpot { pos = (lo + hi) * 0.5f, poly = poly, area = PolyArea(poly), front = it.y };
+    }
+
+    // bosilgan joydagi eng oldingi bino, uning ichida esa eng kichik qism.
+    // Mashinalar kichik: barmoq biroz chetga tushsa ham tanlanadi (finger = dunyo birligida)
+    public int FindAt(Vector2 p, float finger)
+    {
+        int best = -1;
+        for (int i = 0; i < spots.Count; i++)
+        {
+            var s = spots[i];
+            if (!InPoly(s.poly, p)) continue;
+            if (best < 0 || s.front < spots[best].front || (s.front == spots[best].front && s.area < spots[best].area)) best = i;
+        }
+        if (best >= 0) return best;
+        float bd = finger;
+        for (int i = 0; i < spots.Count; i++)
+        {
+            if (!spots[i].car) continue;
+            float d = (spots[i].pos - p).magnitude;
+            if (d < bd) { bd = d; best = i; }
+        }
+        return best;
+    }
+
+    // qidirilgan joy: bino yoki qism qorayadi, mashinaning eshik va kapoti ochiladi
+    public void MarkDone(CitySpot s)
+    {
+        if (s == null || s.done || Root == null) return;
+        s.done = true;
+        if (s.car)
+        {
+            if (s.doneArt != null)
             {
-                sr.sprite = t.spriteL;
-                srR = SR(t.spriteR, Color.white, 6);
-                srR.transform.localScale = sr.transform.localScale;
-                srR.transform.localPosition = sr.transform.localPosition;
+                if (s.sr != null) s.sr.sprite = SpriteOf(s.doneArt, false);
+                if (s.shadow != null) s.shadow.sprite = SpriteOf(s.doneArt, true);
             }
-            Vector2 hh = new Vector2(half.x * 0.5f, half.y);
-            string[] side = { "chap korpus", "o'ng korpus" };
-            for (int k = 0; k < 2; k++)
-            {
-                Vector2 c2 = pos + Rot(new Vector2((k == 0 ? -1f : 1f) * hh.x, 0f), p.angle);
-                var pl = RotRect(c2, hh, p.angle);
-                spots.Add(new CitySpot
-                {
-                    key = p.key * 64 + 1 + k,
-                    title = t.name + " — " + side[k],
-                    days = t.days,
-                    min = t.min,
-                    max = t.max,
-                    loot = t.loot,
-                    pos = c2,
-                    poly = pl,
-                    area = PolyArea(pl),
-                    sr = t.spriteL != null ? (k == 0 ? sr : srR) : null,
-                    baseColor = Color.white
-                });
-            }
+            if (s.sr != null) s.sr.color = new Color(0.8f, 0.8f, 0.8f, 1f);
             return;
         }
+        if (s.sr == null) return;
+        if (s.shape == null) { s.sr.color = new Color(0.5f, 0.5f, 0.5f, 1f); return; }
 
-        var poly = RotRect(pos, half, p.angle);
-        spots.Add(new CitySpot
+        // qism: binoning o'z rasmidan shu qism kesib olinib, ustiga yarim qora qilib qo'yiladi
+        Texture2D t;
+        if (!textures.TryGetValue(s.art.tex, out t)) return;
+        var f = s.shape.fill;
+        var v = new Vector3[f.Length];
+        var uv = new Vector2[f.Length];
+        var cols = new Color[f.Length];
+        for (int i = 0; i < f.Length; i++)
         {
-            key = p.key * 64,
-            title = t.name,
-            days = t.days,
-            min = t.min,
-            max = t.max,
-            loot = t.loot,
-            pos = pos,
-            poly = poly,
-            area = PolyArea(poly),
-            sr = sr,
-            baseColor = sr.color,
-            vehicle = Vehicle(t.id, c.id + ":" + p.key)
-        });
-    }
-
-    void AddComplex(CityInfo c, CityPlot p)
-    {
-        CType t;
-        if (!ctypes.TryGetValue(p.type.Substring(2), out t) || t.sprite == null) return;
-        Vector2 pos = p.pos * R, half = p.half * R;
-        float box = Fit(p, half);
-        float lim = box * complexScale;
-        float W = lim, H = W * t.sprite.rect.height / Mathf.Max(1f, t.sprite.rect.width);
-        if (H > lim) { W *= lim / H; H = lim; }
-        var sr = SR(t.sprite, Color.white, 6);
-        sr.transform.localScale = Vector3.one * W;   // sprite eni 1 birlik
-        blockers.Add(new Vector3(pos.x, pos.y, Mathf.Max(W, H) * 0.55f));
-        sr.transform.localPosition = new Vector3(pos.x, pos.y, Z(pos));
-        float rot = Snap90(p.angle + complexAngleOffset);   // kvartal bilan bir tomonga, eng kichik burilish
-        sr.transform.localRotation = Quaternion.Euler(0f, 0f, rot);
-        for (int k = 0; k < t.parts.Count; k++)
-        {
-            var part = t.parts[k];
-            var poly = new Vector2[part.poly.Count];
-            for (int i = 0; i < poly.Length; i++)
-                poly[i] = pos + Rot(new Vector2((part.poly[i].x - 0.5f) * W, (0.5f - part.poly[i].y) * H), rot);
-            Vector2 cen = Vector2.zero;
-            foreach (var q in poly) cen += q;
-            cen /= poly.Length;
-            spots.Add(new CitySpot
-            {
-                key = p.key * 64 + k + 1,
-                title = t.name + " — " + part.name,
-                days = part.days,
-                min = part.min,
-                max = part.max,
-                loot = part.loot,
-                pos = cen,
-                poly = poly,
-                area = PolyArea(poly),
-                vehicle = Vehicle(t.id + "." + part.id, c.id + ":" + p.key + ":" + k)
-            });
+            v[i] = new Vector3(f[i].x, f[i].y, 0f);
+            uv[i] = new Vector2((s.art.rect.x + s.art.pivot.x + f[i].x * s.art.ppu) / t.width,
+                                (s.art.rect.y + s.art.pivot.y + f[i].y * s.art.ppu) / t.height);
+            cols[i] = new Color(0f, 0f, 0f, 0.5f);
         }
-    }
-
-    void AddCar(CityCar car)
-    {
-        var md = ItemDatabase.Get(car.model);
-        var sp = md != null ? IconDatabase.Item(car.model) : null;
-        if (sp == null) sp = carFallback;
-        Vector2 pos = car.pos * R;
-        float sz = CityData.CarKm * R / Mathf.Max(0.1f, City.radiusKm);
-        SpriteRenderer sr;
-        if (sp != null)
-        {
-            sr = SR(sp, Color.white, 7);
-            sr.transform.localScale = Vector3.one * (sz / Mathf.Max(sp.bounds.size.x, 1e-4f));
-            sr.flipX = Mathf.Cos(car.angle * Mathf.Deg2Rad) > 0f;   // rasm chapga qaragan
-        }
-        else
-        {
-            sr = SR(square, new Color(0.62f, 0.25f, 0.18f), 7);
-            sr.transform.localScale = new Vector3(sz, sz * 0.55f, 1f);
-        }
-        sr.transform.localPosition = new Vector3(pos.x, pos.y, Z(pos));
-        blockers.Add(new Vector3(pos.x, pos.y, sz * 0.6f));
-        var poly = Ellipse(pos, sz * 0.6f, sz * 0.4f, 12);
-        spots.Add(new CitySpot
-        {
-            key = car.key,
-            title = md != null ? md.name : "Mashina",
-            car = true,
-            vehicle = md != null ? car.model : null,
-            pos = pos,
-            poly = poly,
-            area = PolyArea(poly),
-            sr = sr,
-            baseColor = sr.color
-        });
+        var m = new Mesh { vertices = v, uv = uv, colors = cols, triangles = Triangles(f) };
+        m.RecalculateBounds();
+        var mr = MeshGo("qidirilgan", m, MatFor(s.art.tex), HighOrder, 0f);
+        var p = s.sr.transform.localPosition;
+        mr.transform.localPosition = new Vector3(p.x, p.y, p.z - 0.000003f);
+        mr.transform.localScale = s.sr.transform.localScale;
     }
 
     // ---------- bezaklar (faqat ko'rinish uchun, bosilmaydi) ----------
-    // har bir shaharda bir xil joyda chiqadi: tasodif shahar nomidan olinadi
-    void AddDecor(CityInfo c, List<Vector2[]> mains, List<Vector2[]> streets, float kmToWorld)
+
+    void AddDecor()
     {
-        if (decorSprites == null)
+        var low = new List<CityItem>();
+        var shadows = new Quads();
+        foreach (var d in plan.decor)
         {
-            decorSprites = new Sprite[DecorPaths.Length];
-            for (int i = 0; i < DecorPaths.Length; i++) decorSprites[i] = IconDatabase.Load(DecorPaths[i]);
+            CityArt a;
+            if (!CityAtlas.Art.TryGetValue(d.key, out a)) continue;
+            shadows.AddSprite(this, a, true, d);
+            if (d.id == "tree" || d.id == "lamp" || d.id == "pole") SR(a, false, d, HighOrder);   // baland: binolar bilan oldinma-ketin
+            else low.Add(d);
         }
-        var rnd = new System.Random(Hash(c.id) ^ 0x5bd1e995);
-        float areaKm2 = Mathf.PI * c.radiusKm * c.radiusKm;
-        int want = Mathf.Min(decorMax, Mathf.RoundToInt(areaKm2 * decorPerKm2));
-        float mainH = CityData.MainRoadKm * kmToWorld * 0.5f, streetH = CityData.StreetKm * kmToWorld * 0.5f;
-        var placed = new List<Vector3>();
-        for (int t = 0; t < want * 6 && placed.Count < want; t++)
+        low.Sort((p, q) => q.y.CompareTo(p.y));
+        var bodies = new Quads();
+        foreach (var d in low) bodies.AddSprite(this, CityAtlas.Art[d.key], false, d);
+        if (shadows.Count > 0) MeshGo("DecorShadows", shadows.Make(meshes), MatFor("decor"), ShadowOrder, 0f);
+        if (bodies.Count > 0) MeshGo("Decor", bodies.Make(meshes), MatFor("decor"), LowOrder, 0f);
+    }
+
+    // ko'p mayda rasm bitta meshda: telefon uchun yengil
+    class Quads
+    {
+        readonly List<Vector3> v = new List<Vector3>();
+        readonly List<Vector2> uv = new List<Vector2>();
+        readonly List<Color> c = new List<Color>();
+        readonly List<int> t = new List<int>();
+        public int Count { get { return v.Count; } }
+
+        public void Add(Vector2 a, Vector2 b, Vector2 d, Vector2 e, Color col)
         {
-            int k = rnd.Next(decorSprites.Length);
-            var sp = decorSprites[k];
-            float size = decorKm * DecorSize[k] * kmToWorld;
-            float r = size * 0.5f;
-            float rr = Mathf.Max(0f, R * 0.95f - r) * Mathf.Sqrt((float)rnd.NextDouble());
-            float a = (float)rnd.NextDouble() * Mathf.PI * 2f;
-            bool flip = rnd.NextDouble() < 0.5;
-            if (sp == null) continue;
-            var p = new Vector2(Mathf.Cos(a) * rr, Mathf.Sin(a) * rr);
-            if (!DecorFree(p, r, mains, mainH, streets, streetH, placed)) continue;
-            var sr = SR(sp, Color.white, 5);
-            var b = sp.bounds.size;
-            sr.transform.localScale = Vector3.one * (size / Mathf.Max(b.x, b.y, 1e-4f));
-            sr.transform.localPosition = new Vector3(p.x, p.y, Z(p) + 0.001f);
-            sr.flipX = flip;
-            placed.Add(new Vector3(p.x, p.y, r));
+            int n = v.Count;
+            v.Add(a); v.Add(b); v.Add(d); v.Add(e);
+            for (int i = 0; i < 4; i++) { c.Add(col); uv.Add(Vector2.one * 0.5f); }
+            t.Add(n); t.Add(n + 1); t.Add(n + 2); t.Add(n); t.Add(n + 2); t.Add(n + 3);
         }
-    }
 
-    bool DecorFree(Vector2 p, float r, List<Vector2[]> mains, float mainH, List<Vector2[]> streets, float streetH, List<Vector3> placed)
-    {
-        foreach (var o in blockers) if ((new Vector2(o.x, o.y) - p).magnitude < o.z + r) return false;
-        foreach (var l in mains) if (SegDist(p, l[0], l[1]) < mainH + r) return false;
-        foreach (var l in streets) if (SegDist(p, l[0], l[1]) < streetH + r) return false;
-        foreach (var o in placed) if ((new Vector2(o.x, o.y) - p).magnitude < o.z + r) return false;
-        return true;
-    }
+        public void AddSprite(CityInterior o, CityArt a, bool shadow, CityItem it)
+        {
+            Texture2D tex;
+            if (!o.textures.TryGetValue(a.tex, out tex)) return;
+            Rect r = shadow ? a.shadowRect : a.rect;
+            Vector2 p = shadow ? a.shadowPivot : a.pivot, w = o.W(it.x, it.y);
+            float k = o.S * it.scale / (shadow ? a.ppu * 0.5f : a.ppu);
+            float x0 = w.x - p.x * k, y0 = w.y - p.y * k, x1 = x0 + r.width * k, y1 = y0 + r.height * k;
+            int n = v.Count;
+            Add(new Vector2(x0, y0), new Vector2(x0, y1), new Vector2(x1, y1), new Vector2(x1, y0), Color.white);
+            float u0 = r.x / tex.width, u1 = (r.x + r.width) / tex.width, v0 = r.y / tex.height, v1 = (r.y + r.height) / tex.height;
+            uv[n] = new Vector2(u0, v0); uv[n + 1] = new Vector2(u0, v1); uv[n + 2] = new Vector2(u1, v1); uv[n + 3] = new Vector2(u1, v0);
+        }
 
-    static float SegDist(Vector2 p, Vector2 a, Vector2 b)
-    {
-        Vector2 ab = b - a;
-        float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / Mathf.Max(1e-12f, ab.sqrMagnitude));
-        return (p - (a + ab * t)).magnitude;
-    }
-
-    public static void Dim(CitySpot s)
-    {
-        if (s != null && s.sr != null)
-            s.sr.color = new Color(s.baseColor.r * 0.5f, s.baseColor.g * 0.5f, s.baseColor.b * 0.5f, 1f);
+        public Mesh Make(List<Mesh> owner)
+        {
+            var m = new Mesh();
+            if (v.Count > 65000) m.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+            m.SetVertices(v);
+            m.SetUVs(0, uv);
+            m.SetColors(c);
+            m.SetTriangles(t, 0);
+            m.RecalculateBounds();
+            owner.Add(m);
+            return m;
+        }
     }
 
     // ---------- yordamchilar ----------
 
-    static Sprite MakeSquare()
+    // ko'pburchakni uchburchaklarga bo'ladi
+    public static int[] Triangles(Vector2[] p)
     {
-        var tex = new Texture2D(4, 4, TextureFormat.RGBA32, false);
-        var px = new Color32[16];
-        for (int i = 0; i < 16; i++) px[i] = new Color32(255, 255, 255, 255);
-        tex.SetPixels32(px);
-        tex.Apply();
-        return Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+        var idx = new List<int>();
+        float a = 0f;
+        for (int i = 0, j = p.Length - 1; i < p.Length; j = i++) a += p[j].x * p[i].y - p[i].x * p[j].y;
+        for (int i = 0; i < p.Length; i++) idx.Add(a > 0f ? i : p.Length - 1 - i);
+        var tri = new List<int>();
+        int guard = p.Length * p.Length;
+        while (idx.Count > 3 && guard-- > 0)
+        {
+            bool cut = false;
+            for (int i = 0; i < idx.Count && !cut; i++)
+            {
+                int i0 = idx[(i + idx.Count - 1) % idx.Count], i1 = idx[i], i2 = idx[(i + 1) % idx.Count];
+                if (Cross(p[i0], p[i1], p[i2]) <= 0f) continue;
+                bool ok = true;
+                foreach (int k in idx)
+                {
+                    if (k == i0 || k == i1 || k == i2) continue;
+                    if (Cross(p[i0], p[i1], p[k]) > 0f && Cross(p[i1], p[i2], p[k]) > 0f && Cross(p[i2], p[i0], p[k]) > 0f) { ok = false; break; }
+                }
+                if (!ok) continue;
+                tri.Add(i0); tri.Add(i1); tri.Add(i2);
+                idx.RemoveAt(i);
+                cut = true;
+            }
+            if (!cut) idx.RemoveAt(0);
+        }
+        if (idx.Count == 3) tri.AddRange(idx);
+        return tri.ToArray();
     }
 
-    Mesh MakeDisc(float radiusKm, Color col, bool whole)
-    {
-        int n = 64;
-        var v = new Vector3[n + 1];
-        var uv = new Vector2[n + 1];
-        var cols = new Color[n + 1];
-        var tri = new int[n * 3];
-        float tile = radiusKm / Mathf.Max(0.1f, groundTileKm);
-        v[0] = Vector3.zero;
-        uv[0] = whole ? new Vector2(0.5f, 0.5f) : Vector2.zero;
-        for (int i = 0; i < n; i++)
-        {
-            float a = i * Mathf.PI * 2f / n;
-            v[i + 1] = new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0f);
-            uv[i + 1] = whole ? new Vector2(v[i + 1].x * 0.5f * baseFill + 0.5f, v[i + 1].y * 0.5f * baseFill + 0.5f)   // rasmdagi doira shahar doirasiga
-      : new Vector2(v[i + 1].x, v[i + 1].y) * tile;                       // eski tuproq takrorlanadi
-            tri[i * 3] = 0;
-            tri[i * 3 + 1] = (i + 1) % n + 1;
-            tri[i * 3 + 2] = i + 1;
-        }
-        for (int i = 0; i <= n; i++) cols[i] = col;
-        var m = new Mesh { vertices = v, uv = uv, colors = cols, triangles = tri };
-        m.RecalculateBounds();
-        return m;
-    }
+    static float Cross(Vector2 a, Vector2 b, Vector2 c) { return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x); }
 
     public static MeshRenderer LineMesh(Transform parent, List<Vector2[]> lines, float width, Color col, int order, bool closed, string name, Material m)
     {
@@ -604,8 +516,9 @@ public class CityInterior
             {
                 Vector2 a = pts[i], b = pts[(i + 1) % pts.Length];
                 Vector2 d = b - a;
-                if (d.sqrMagnitude < 1e-12f) continue;
-                d.Normalize();
+                float len = d.magnitude;
+                if (len < 1e-7f) continue;
+                d /= len;
                 Vector2 nrm = new Vector2(-d.y, d.x) * width * 0.5f;
                 Vector2 a2 = a - d * width * 0.5f, b2 = b + d * width * 0.5f;
                 int v0 = verts.Count;
@@ -627,30 +540,6 @@ public class CityInterior
         mr.sharedMaterial = m;
         mr.sortingOrder = order;
         return mr;
-    }
-
-    public static Vector2[] RotRect(Vector2 c, Vector2 half, float deg)
-    {
-        float a = deg * Mathf.Deg2Rad, cs = Mathf.Cos(a), sn = Mathf.Sin(a);
-        var p = new Vector2[4];
-        Vector2[] k = { new Vector2(-1, -1), new Vector2(1, -1), new Vector2(1, 1), new Vector2(-1, 1) };
-        for (int i = 0; i < 4; i++)
-        {
-            float x = k[i].x * half.x, y = k[i].y * half.y;
-            p[i] = c + new Vector2(x * cs - y * sn, x * sn + y * cs);
-        }
-        return p;
-    }
-
-    public static Vector2[] Ellipse(Vector2 c, float rx, float ry, int n)
-    {
-        var p = new Vector2[n];
-        for (int i = 0; i < n; i++)
-        {
-            float a = i * Mathf.PI * 2f / n;
-            p[i] = c + new Vector2(Mathf.Cos(a) * rx, Mathf.Sin(a) * ry);
-        }
-        return p;
     }
 
     public static float PolyArea(Vector2[] p)

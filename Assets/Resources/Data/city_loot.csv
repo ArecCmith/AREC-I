@@ -1,0 +1,109 @@
+id,no,title,part,days,loot,vehicle
+hospital,1,Kasalxona,Hovli,0.15,bandage;gauze_mask:2;rag;scrap_metal;cable;water_bottle;soap,car_ambulance_wreck:4;car_sedan_wreck:3;-:3
+hospital,2,Kasalxona,O'ng korpus,0.3,bandage;painkillers;ointment;cloth;soap;water_bottle;canned_porridge;thread;needle;matches,
+hospital,3,Kasalxona,Qabulxona va jarrohlik,0.35,medkit;bandage;antirad;antibiotics;med_spirit;painkillers;gauze_mask:2;hazmat_suit:1;battery;electronics,
+hospital,4,Kasalxona,Chap korpus,0.3,bandage;medkit:2;healing_leaf;activated_charcoal;ointment;cloth;rag;water_bottle;tea_leaves;sugar,
+hospital,5,Kasalxona,Tez yordam garaji,0.2,bandage;medkit:1;battery;tire:2;oil:60;car_parts;gasoline:30;spark_plug;painkillers;duct_tape,car_ambulance
+hospital,6,Kasalxona,Omborxona,0.2,bandage;cloth;water_bottle;canned_meat;gauze_mask:2;respirator:1;soap;antibiotics:2;med_spirit;hazmat_suit:1,
+hospital,7,Kasalxona,Laboratoriya,0.25,antirad;medkit:1;electronics;hazmat_suit:1;sulfuric_acid;activated_charcoal;antibiotics;gas_mask:1;saltpeter:8;energy_pills:2,
+military,1,Harbiy qism,Kazarma,0.3,canned_meat;water_bottle;rifle_ammo;knife:1;bandage;military_uniform:1;military_backpack:1;dry_ration;soap;matches,
+military,2,Harbiy qism,Qurolxona,0.35,rifle_ammo;auto_ammo;gunpowder:15;weapon_parts;akm:1;svd:1;simple_armor:1;military_armor:1;grenade:2;rocket:2,
+military,3,Harbiy qism,Shtab,0.3,electronics;battery;flashlight:1;rifle_ammo;bandage;canned_meat;dry_ration;military_uniform:1;encyclopedia:1;energy_pills:2,
+military,4,Harbiy qism,Oshxona,0.2,canned_meat;bread;water_bottle;stew;buckwheat;salt;sugar;tea_leaves;cooking_pot:1;dry_ration,
+military,5,Harbiy qism,Garaj,0.25,scrap_metal;oil:60;tire:2;battery;car_parts;broken_engine:1;diesel:30;tools:1;spark_plug;car_battery:1,car_army_truck
+military,6,Harbiy qism,KPP,0.1,rifle_ammo:15;auto_ammo:15;bandage;flashlight:1;battery;dry_ration;water_bottle;matches;knife:1;duct_tape,
+military,7,Harbiy qism,Maydon,0.2,scrap_metal;rifle_casing:8;auto_casing:8;rag;cable;wire_coil;duct_tape;nails:8,car_army_truck_wreck:5;btr_wreck:3;tank_wreck:1;-:1
+military,8,Harbiy qism,Tibbiyot qismi,0.2,medkit;bandage;antirad;painkillers;antibiotics;ointment;med_spirit;gauze_mask:2;respirator:1;hazmat_suit:1,
+military,9,Harbiy qism,Omborxona,0.3,cloth;rope;scrap_metal;canned_meat;dry_ration;tire:2;military_uniform:1;military_backpack:1;gas_mask:1;gasoline:30,
+university_big,1,Universitet,Hovli,0.15,rag;wood;matches;water_bottle;soda;scrap_metal,car_sedan_wreck:4;car_minibus_wreck:2;car_bus_wreck:1;-:4
+university_big,2,Universitet,O'ng korpus,0.3,encyclopedia:1;glue;battery;cable;electronics;tea_leaves;water_bottle;rag;travel_bag:1;matches,
+university_big,3,Universitet,Bosh korpus,0.35,electronics;battery;flashlight:1;coffee_beans;tea_leaves;encyclopedia:1;glue;duct_tape;cloth;bag:1,
+university_big,4,Universitet,Chap korpus,0.3,cloth;simple_uniform:1;thread;needle:1;glue;encyclopedia:1;battery;wire_coil;water_bottle;chocolate,
+university_big,5,Universitet,Laboratoriya,0.3,sulfuric_acid;saltpeter:8;sulfur:8;lead:8;activated_charcoal;med_spirit;electronics;gas_mask:1;battery;antirad:2,
+university_big,6,Universitet,Oshxona,0.2,canned_meat;bread;buckwheat;pasta;salt;sugar;tea_leaves;water_bottle;cooking_pot:1;potato,
+university_big,7,Universitet,Kutubxona,0.25,encyclopedia:2;glue;thread;rag;battery;headlamp:1;tea_leaves;matches;water_bottle;activated_charcoal,
+school,1,Maktab,Hovli,0.1,rag;wood;scrap_metal;soda;water_bottle;nails:8,car_bus_wreck:3;car_sedan_wreck:2;-:5
+school,2,Maktab,Sport zali,0.2,rope;cloth;water_bottle;simple_uniform:1;travel_bag:1;soap;rag;bandage;soda;leather,
+school,3,Maktab,Asosiy bino,0.3,cloth;rope;electronics;bread;water_bottle;encyclopedia:1;glue;thread;travel_bag:1;battery,
+school,4,Maktab,Oshxona,0.2,canned_meat;bread;water_bottle;fruit;buckwheat;pasta;salt;sugar;cooking_pot:1;milk,
+school,5,Maktab,Sport maydoni,0.15,rope;iron_pipe;scrap_metal;rag;soda;water_bottle;bone;nettle,
+school,6,Maktab,Ustaxona,0.2,wood;nails:8;screws:8;scrap_metal;rope;hacksaw:1;tools:1;axe:1;glue,
+factory,1,Zavod,Hovli,0.2,scrap_metal;iron_pipe;brick;rubber;cable;rag;oil:60;spring,car_truck_wreck:6;car_pickup_wreck:2;-:2
+factory,2,Zavod,Qozonxona,0.2,coal;wood;iron_pipe;scrap_metal;oil:60;matches;rag;diesel:30;cable;nails:8,
+factory,3,Zavod,Sex,0.35,scrap_metal;iron_pipe;wire_coil;spring;screws:8;electronics;oil:60;tools:1;iron_ingot:2;electrode,
+factory,4,Zavod,Omborxona,0.3,cloth;rope;iron_pipe;nails:8;cement;rubber;brick;simple_uniform:1;tire:2;aluminum_ingot:2,
+factory,5,Zavod,Ma'muriy bino,0.2,electronics;battery;coffee_beans;tea_leaves;water_bottle;bread;bandage;glue;encyclopedia:1;flashlight:1,
+factory,6,Zavod,Omborxona 2,0.3,scrap_metal;rope;cloth;oil:60;cable;screws:8;spring;lead:8;tire:2;sulfur:8,
+factory,7,Zavod,Garaj,0.25,scrap_metal;oil:60;tire:2;battery;car_parts;broken_engine:1;gasoline:30;tools:1;spark_plug;car_battery:1,car_truck
+factory,8,Zavod,KPP,0.1,flashlight:1;battery;matches;bread;canned_meat;water_bottle;pistol_ammo:10;bandage;knife:1;rag,
+police,1,Militsiya bo'limi,Hovli,0.15,scrap_metal;rag;pistol_casing:8;cable;duct_tape;water_bottle,car_police_wreck:6;car_sedan_wreck:2;-:2
+police,2,Militsiya bo'limi,Nazorat posti,0.1,pistol_ammo:10;flashlight:1;battery;bread;water_bottle;matches;bandage;tea_leaves,
+police,3,Militsiya bo'limi,Izolyator,0.2,cloth;rag;water_bottle;stale_bread;soap;matches;canned_porridge;simple_uniform:1;knife:1;rope,
+police,4,Militsiya bo'limi,Bo'lim binosi,0.3,pistol_ammo;rifle_ammo;bandage;electronics;flashlight:1;battery;duct_tape;coffee_beans;water_bottle;simple_uniform:1,
+police,5,Militsiya bo'limi,Garaj,0.25,scrap_metal;oil:60;tire:2;battery;car_parts;gasoline:30;tools:1;spark_plug;car_battery:1;broken_engine:1,car_police
+police,6,Militsiya bo'limi,Qurolxona,0.3,pistol:1;pistol_ammo;rifle_ammo;shotgun:1;shotgun_ammo;gunpowder:15;simple_armor:1;flash_grenade:2;weapon_parts;akm:1,
+police,7,Militsiya bo'limi,Jarima maydoni,0.2,scrap_metal;rubber;tire:2;car_parts;spark_plug;oil:60,car_sedan_wreck:4;car_pickup_wreck:3;car_minibus_wreck:2;car_truck_wreck:1
+fire_station,1,O't o'chirish bo'limi,Hovli,0.15,scrap_metal;rope;rag;rubber;cable;water_bottle,car_firetruck_wreck:5;car_pickup_wreck:2;-:3
+fire_station,2,O't o'chirish bo'limi,Depo,0.3,rope;axe:1;crowbar:1;shovel:1;scrap_metal;tire:2;oil:60;diesel:30;gas_mask:1;bandage,car_firetruck
+fire_station,3,O't o'chirish bo'limi,Kuzatuv minorasi,0.15,electronics;battery;flashlight:1;cable;wire_coil;rope;water_bottle;canned_meat;matches;scrap_metal,
+fire_station,4,O't o'chirish bo'limi,Yotoqxona,0.25,canned_meat;water_bottle;bandage;cloth;simple_uniform:1;soap;bread;matches;coffee_beans;respirator:1,
+fire_station,5,O't o'chirish bo'limi,Suv havzasi,0.1,dirty_water:12;rubber;rag;nettle;iron_pipe,
+fire_station,6,O't o'chirish bo'limi,Mashq maydoni,0.15,rope;wood;iron_pipe;tire:2;rubber;scrap_metal;cloth,
+bank,1,Bank,Hovli,0.15,scrap_metal;rag;cable;water_bottle;glue;pistol_casing:8,car_cashvan_wreck:4;car_sedan_wreck:3;-:3
+bank,2,Bank,Xazina,0.4,electronics;scrap_metal;steel_ingot:2;pistol:1;pistol_ammo;crowbar:1;tools:1;dynamite:1;battery;flashlight:1,
+bank,3,Bank,Asosiy bino,0.3,electronics;cloth;water_bottle;battery;coffee_beans;glue;cable;bread;pistol_ammo:10;flashlight:1,
+bank,4,Bank,Inkassatsiya bo'limi,0.25,rifle_ammo;electronics;bandage;water_bottle;simple_armor:1;pistol_ammo;pistol:1;battery;flashlight:1;duct_tape,
+bank,5,Bank,Inkassatorlar garaji,0.25,battery;tire:2;car_parts;gasoline:30;oil:60;spark_plug;tools:1;pistol_ammo:10;simple_armor:1;car_battery:1,car_cashvan
+bank,6,Bank,Nazorat posti,0.1,pistol_ammo:10;flashlight:1;battery;bread;water_bottle;matches;bandage;coffee_beans,
+gas_big,1,Katta yoqilg'i shoxobchasi,Hovli,0.15,scrap_metal;rag;rubber;tire:2;oil:60;soda,car_truck_wreck:4;car_sedan_wreck:3;-:3
+gas_big,2,Katta yoqilg'i shoxobchasi,Avtoservis,0.25,car_parts;tire;tools:1;car_battery:1;battery;spark_plug;oil:60;broken_engine:1;screws:8;rubber,
+gas_big,3,Katta yoqilg'i shoxobchasi,Do'kon,0.2,canned_meat;water_bottle;soda;chocolate;bread;matches;battery;coffee_beans;stale_bread;duct_tape,
+gas_big,4,Katta yoqilg'i shoxobchasi,Sisternalar,0.3,gasoline:150;diesel:150;fuel;oil:60;scrap_metal;iron_pipe;rubber,
+gas_big,5,Katta yoqilg'i shoxobchasi,Kolonkalar,0.2,fuel;gasoline:60;diesel:60;oil:60;rag;rubber;cable;iron_pipe,
+gas_big,6,Katta yoqilg'i shoxobchasi,Basseyn,0.1,dirty_water:12;rag;scrap_metal;rubber;bone;mushroom;nettle,
+supermarket,1,Supermarket,Yuk hovlisi,0.2,wood;nails:8;rope;cloth;scrap_metal;duct_tape;canned_meat;water_bottle,car_truck_wreck:6;-:4
+supermarket,2,Supermarket,Avtoturargoh,0.2,scrap_metal;rag;soda;water_bottle;oil:60;spark_plug,car_sedan_wreck:5;car_pickup_wreck:3;car_minibus_wreck:2
+supermarket,3,Supermarket,Kiyimlar bo'limi,0.25,simple_uniform:2;cloth;leather;thread;needle:1;bag:1;travel_bag:1;tourist_backpack:1;rag;gauze_mask:2,
+supermarket,4,Supermarket,Oziq-ovqat bo'limi,0.3,canned_meat;canned_porridge;rice;pasta;buckwheat;flour;sugar;salt;chocolate;water_bottle,
+supermarket,5,Supermarket,Omborxona,0.3,canned_meat;condensed_milk;flour;potato;water_bottle;soda;soap;cloth;rope;matches,
+supermarket,6,Supermarket,Asbob-anjomlar,0.25,tools:1;axe:1;hacksaw:1;crowbar:1;shovel:1;nails:8;screws:8;duct_tape;flashlight:1;battery,
+supermarket,7,Supermarket,Kimyoviy mollar,0.25,soap;glue;saltpeter:8;sulfur:8;sulfuric_acid;activated_charcoal;gas_filter:2;respirator:1;med_spirit;matches,
+polyclinic,1,Poliklinika,Dorixona,0.15,painkillers;antibiotics:2;ointment;med_spirit;activated_charcoal;gauze_mask:2;bandage;antirad:2,
+polyclinic,2,Poliklinika,Palata,0.25,bandage;medkit:2;cloth;soap;water_bottle;thread;needle:1;painkillers;tea_leaves,
+apartment3_2,1,3 qavatli uy,2-podezd,0.25,flour;salt;tea_leaves;rag;nails:8;wood;potato;matches;jam;knife:1,
+apartment3_2,2,3 qavatli uy,1-podezd,0.25,canned_meat;bread;water_bottle;cloth;sugar;soap;rope;thread;pickles;battery,
+apartment6_2,1,6 qavatli uy,2-podezd,0.35,canned_porridge;canned_meat;water_bottle;cloth;electronics;battery;soap;simple_uniform:1;bandage;chocolate,
+apartment6_2,2,6 qavatli uy,1-podezd,0.35,canned_meat;pasta;water_bottle;rag;rope;matches;coffee_beans;homemade_bag:1;painkillers;wire_coil,
+pharmacy2,0,Dorixona,,0.15,bandage;medkit:1;antirad;healing_leaf;painkillers;antibiotics;ointment;med_spirit;activated_charcoal;gauze_mask:2,
+yard_house,0,Hovli uy,,0.15,fruit;potato;wood;rope;water_bottle;matches;rag;vegetables;axe:1;jam,
+brick_house2,0,G'ishtli uy,,0.2,canned_meat;bread;water_bottle;cloth;rope;soap;jam;matches;knife:1;pickles,car_sedan:1;-:11
+villa,0,Hashamatli villa,,0.3,red_wine;whiskey;chocolate;cheese;coffee_beans;simple_uniform:1;electronics;leather;tourist_backpack:1;pistol:1,car_sedan:2;car_pickup:1;-:3
+grocery,0,Oziq-ovqat do'koni,,0.2,canned_meat;water_bottle;bread;sugar;salt;rice;pasta;chocolate;soda;matches,
+electronics2,0,Elektronika do'koni,,0.2,electronics;battery;wire_coil;cable;broken_battery;headlamp:1;flashlight:1;duct_tape;screws:8;car_battery:1,
+tools_shop,0,Asbob-uskunalar do'koni,,0.2,tools:1;axe:1;hacksaw:1;crowbar:1;shovel:1;nails:8;screws:8;rope;duct_tape;electrode,
+bookshop,0,Kitob do'koni,,0.15,encyclopedia:2;glue;rag;thread;battery;tea_leaves;matches;bag:1,
+car_dealer,0,Avtosalon,,0.25,car_parts;tire;oil:60;spark_plug;car_battery:1;gasoline:30;electronics;coffee_beans,car_sedan:3;car_pickup:2;car_minibus:1
+restaurant2,0,Restoran,,0.2,canned_meat;rice;flour;salt;cheese;red_wine;tea_leaves;water_bottle;knife:1;cooking_pot:1,
+cafe2,0,Kafe,,0.15,coffee_beans;tea_leaves;sugar;milk;bread;chocolate;fruit;water_bottle;cheese,
+canteen,0,Oshxona,,0.2,buckwheat;pasta;potato;flour;salt;canned_porridge;bread;water_bottle;cooking_pot:1;fat,
+library2,0,Kutubxona,,0.2,encyclopedia:2;glue;thread;rag;battery;headlamp:1;tea_leaves;matches;water_bottle,
+autoservice,0,Avtoservis,,0.25,car_parts;tire;tools:1;car_battery:1;battery;oil:60;spark_plug;broken_engine:1;screws:8;gasoline:30,car_sedan:2;car_pickup:1;-:3
+gas_small,0,Kichik yoqilg'i shoxobchasi,,0.2,fuel;gasoline:60;diesel:60;oil:60;water_bottle;soda;chocolate;matches;battery;rag,
+water_tower,0,Suv minorasi,,0.15,dirty_water:8;iron_pipe;rubber;water_filter:1;scrap_metal;rope,
+post_office,0,Pochta bo'limi,,0.2,glue;rope;cloth;travel_bag:1;battery;tea_leaves;cable;canned_meat;matches,car_minibus:1;-:4
+office,0,Ofis binosi,,0.3,electronics;battery;cable;coffee_beans;tea_leaves;water_bottle;glue;encyclopedia:1;flashlight:1;chocolate,
+cinema,0,Kinoteatr,,0.25,soda;chocolate;corn;electronics;cable;cloth;flashlight:1;water_bottle;battery;wire_coil,
+printing_house,0,Bosmaxona,,0.25,lead:8;glue;rag;oil:60;electronics;spring;screws:8;med_spirit;cable,
+cemetery,0,Qabriston,,0.2,bone;shovel:1;brick;wood;nettle;rag;flint,
+tailor,0,Tikuvchilik ustaxonasi,,0.15,cloth;thread;needle:1;rag;leather;simple_uniform:1;homemade_bag:1;glue;gauze_mask:2,
+granary,0,Don ombori,,0.25,buckwheat;rice;flour;corn;potato;rope;cloth;wood;vegetable_seeds;potato_seeds,
+unfinished,0,Qurilishi tugallanmagan bino,,0.3,brick;cement;iron_pipe;nails:8;wire_coil;wood;shovel:1;cable;rope;electrode,
+ruin_a,0,Qulagan panelli uy,,0.3,brick;scrap_metal;iron_pipe;nails:8;wire_coil;cement;cable;screws:8;rag;wood,
+ruin_b,0,Portlagan g'ishtli bino,,0.25,brick;scrap_metal;iron_pipe;wood;rag;spring;gunpowder:2;canned_meat:1,
+ruin_c,0,Vayron hovli uy,,0.15,brick;wood;nails:8;rag;scrap_metal;potato;matches;rope,
+ruin_d,0,Vayron sex,,0.3,scrap_metal;iron_pipe;coal;spring;cable;oil:60;electrode;iron_ingot:1;wire_coil,
+burned_a,0,Yongan uy,,0.2,coal;brick;scrap_metal;iron_pipe;nails:8;spring;cooking_pot:1,
+burned_b,0,Yongan yog'och uy,,0.15,coal;wood;nails:8;scrap_metal;brick;axe:1,
+multi_a,0,4 qavatli g'ishtli uy,,0.3,canned_meat;bread;water_bottle;bandage;cloth;rope;knife:1;battery;soap;tea_leaves,
+multi_b,0,3 qavatli rangli uy,,0.25,canned_porridge;jam;water_bottle;sugar;cloth;rag;matches;thread;potato;candy_apple,
+block_b,0,9 qavatli uy,,0.4,canned_meat;canned_porridge;water_bottle;bandage;cloth;electronics;battery;headlamp:1;simple_uniform:1;matches,

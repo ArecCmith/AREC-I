@@ -11,7 +11,7 @@ r_cloth,cloth,1,rag:10;thread:10,0.2,1,,
 r_rope,rope,1,thread:10,0.1,1,,cut
 r_torch,torch,1,wood:1;rag:1;gasoline:3,0.05,1,,
 r_flint_knife,flint_knife,1,flint:1;wood:1;@adhesive:1,0.1,1,,
-r_flint_hammer,flint_hammer,1,flint:1;wood:1;@adhesive:2,0.1,1,,
+r_flint_axe,flint_axe,1,flint:1;wood:1;@adhesive:2,0.1,1,,
 r_soap,soap,1,fat:1;water_bottle:1,0.1,2,,fire
 r_thread,thread,10,wood:1;nettle:4,0.2,2,,toolkit
 r_homemade_tools,homemade_tools,1,wood:5;scrap_metal:5;@adhesive:2;screws:1,0.3,2,,cut
@@ -37,7 +37,6 @@ r_nails,nails,5,iron_ingot:1,0.1,6,,toolkit
 r_iron_pipe,iron_pipe,1,iron_ingot:1,0.1,6,,toolkit
 r_iron_ingot,iron_ingot,5,scrap_metal:20,0.5,8,,fire|stove|toolkit
 r_tools,tools,1,iron_ingot:10;aluminum_ingot:4;wood:1;@adhesive:3;screws:2;spring:1,0.5,8,,toolkit
-r_hammer,hammer,1,iron_ingot:5;wood:1,0.3,8,,toolkit
 r_knife,knife,1,iron_ingot:3;wood:1;dried_hide:1,0.3,8,,toolkit
 r_crowbar,crowbar,1,iron_ingot:10,0.3,8,,toolkit
 r_shovel,shovel,1,iron_ingot:7;wood:1;nails:2;@adhesive:1,0.3,8,,toolkit
@@ -45,7 +44,7 @@ r_gunpowder,gunpowder,25,saltpeter:10;sulfur:10;coal:1,0.2,8,,
 r_antirad,antirad,3,berries:1;lymph:5;activated_charcoal:5;water_bottle:1;med_spirit:1,0.2,8,,
 r_heavy_crossbow,heavy_crossbow,1,wood:1;scrap_metal:4;nails:5;@adhesive:5;oil:30,0.8,8,,toolkit
 r_well,well,1,brick:20;cement:2;wood:10;nails:10;scrap_metal:5;rope:3,1,8,,dig
-r_greenhouse,greenhouse,1,brick:40;wood:20;nails:20;scrap_metal:20;@adhesive:30,1.5,10,,toolkit|dig|hammer
+r_greenhouse,greenhouse,1,brick:40;wood:20;nails:20;scrap_metal:20;@adhesive:30,1.5,10,,toolkit|dig|chop
 r_biokarm,biokarm,2,lymph:5;toothwort:5;fat:5;water_bottle:2;med_spirit:1,0.2,10,,
 r_sulfuric_acid,sulfuric_acid,3,sulfur:50;saltpeter:20;water_bottle:1,0.3,10,,fire
 r_primers,primers,20,iron_ingot:1;sulfuric_acid:1;saltpeter:50,0.3,10,,toolkit
@@ -62,7 +61,7 @@ r_car_battery,car_battery,1,broken_battery:1;sulfuric_acid:10;water_bottle:5;@ad
 r_welder,welder,1,broken_welder:1;electrode:1;cable:1,0.5,15,,toolkit|generator
 r_purification_station,purification_station,1,scrap_metal:5;iron_pipe:5;cable:5;screws:10;@adhesive:10,2,15,,toolkit|well
 r_steel_tools,steel_tools,1,steel_ingot:10;screws:2;spring:2;@adhesive:5,0.5,18,,toolkit
-r_steel_hammer,steel_hammer,1,steel_ingot:10;wood:2,0.4,18,,toolkit
+r_steel_axe,steel_axe,1,steel_ingot:10;wood:2,0.4,18,,toolkit
 r_steel_knife,steel_knife,1,steel_ingot:5;wood:1,0.4,18,,toolkit
 r_steel_crowbar,steel_crowbar,1,steel_ingot:10,0.4,18,,toolkit
 r_steel_shovel,steel_shovel,1,steel_ingot:10;nails:2;wood:1,0.4,18,,toolkit
