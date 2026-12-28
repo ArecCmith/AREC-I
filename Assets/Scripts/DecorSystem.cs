@@ -277,11 +277,7 @@ public class DecorSystem : MonoBehaviour
         float v = (p.y - (mapQuad.position.y - s.y * 0.5f)) / s.y;
         if (u < 0f || u >= 1f || v < 0f || v >= 1f) return false;
         lon = u * 360f - 180f;
-        Color32 c = idPx[(int)(v * idH) * idW + (int)(u * idW)];
-        if (c.a < 128) return false;
-        id = Mathf.Clamp(c.r / 16, 0, 8);
-        elev = c.g / 255f * 6400f;
-        return true;
+        return MapLand.Biome(u, v, out id, out elev, out radHere);
     }
     // atrofda (r radiusda) suv bormi
     bool LandWorld(Vector2 p)
@@ -304,14 +300,28 @@ public class DecorSystem : MonoBehaviour
         }
         return false;
     }
-    bool RadAtWorld(Vector2 p)
+    bool radHere;   // oxirgi BiomeAtWorld so'ragan joy radioaktivmi
+
+    // narsa turgan joy (atrofi bilan) o'z biomida va quruqlikdami
+    bool FitsBiome(Vector2 q, int id, float size, bool moved)
     {
         Vector3 s = mapQuad.lossyScale;
-        float u = (p.x - (mapQuad.position.x - s.x * 0.5f)) / s.x;
-        float v = (p.y - (mapQuad.position.y - s.y * 0.5f)) / s.y;
-        if (u < 0f || u >= 1f || v < 0f || v >= 1f) return false;
-        Color32 c = idPx[(int)(v * idH) * idW + (int)(u * idW)];
-        return c.a >= 128 && c.b > 0;
+        float u = (q.x - mapQuad.position.x) / s.x + 0.5f, v = (q.y - mapQuad.position.y) / s.y + 0.5f;
+        float water = coastMarginKm * unitsPerKm + size * 0.5f;
+        int kind = MapLand.Kind(id), id2;
+        float elev;
+        bool rad2;
+        if (moved && (!MapLand.Biome(u, v, out id2, out elev, out rad2) || MapLand.Kind(id2) != kind || rad2 != radHere)) return false;
+        if (MapLand.Uniform(u, v, water / s.x, water / s.y)) return true;
+        if (NearWater(q, water)) return false;
+        float r = size * 0.35f + 2f * unitsPerKm;      // tanasi va ildizi botqoq chetiga ham tegmasin
+        for (int k = 0; k < 8; k++)
+        {
+            float a = k * Mathf.PI * 0.25f;
+            if (MapLand.Biome(u + Mathf.Cos(a) * r / s.x, v + Mathf.Sin(a) * r / s.y, out id2, out elev, out rad2)
+                && (MapLand.Kind(id2) == 1) != (kind == 1)) return false;
+        }
+        return true;
     }
 
     Entry Pick(int t, float lon, float elev, float r)
@@ -444,7 +454,7 @@ public class DecorSystem : MonoBehaviour
                     d = isl > 1f - swampIslandAmount ? biomeDensity[3] * 3f : biomeDensity[3] * 0.06f;
                 }
                 // radioaktiv hudud: o'z narsalari (10 + biom)
-                if (RadAtWorld(p))
+                if (radHere)
                 {
                     int rt = 10 + t;
                     if (rt < table.Length && table[rt].Count > 0) t = rt;
@@ -472,7 +482,7 @@ public class DecorSystem : MonoBehaviour
                     if (inCity) continue;
                     if (RoadSystem.Instance != null && RoadSystem.Instance.NearRoad(q, size * 0.4f)) continue;
 
-                    if (NearWater(q, coastMarginKm * unitsPerKm + size * 0.5f)) continue;
+                    if (!FitsBiome(q, id, size, k > 0)) continue;
                     Place(e, q, size, Rand(h, 6 + k) > 0.5f, snow);
                 }
             }

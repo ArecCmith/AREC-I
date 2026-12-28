@@ -62,6 +62,68 @@ public static class MapLand
         return Mathf.Lerp(Mathf.Lerp(l00, l10, fx), Mathf.Lerp(l01, l11, fx), fy);
     }
 
+    // 1 = botqoqlik, 2 = o'rmon, 0 = qolgan hammasi (dasht)
+    public static int Kind(int id) { return id == 3 ? 1 : id == 2 ? 2 : 0; }
+
+    static Color32 Px(int x, int y)
+    {
+        x = ((x % W) + W) % W;
+        return px[Mathf.Clamp(y, 0, H - 1) * W + x];
+    }
+
+    // ekranda shu nuqtada qaysi biom ko'rinadi (shaderdagi bilan bir xil egri chegara). Suvda false
+    public static bool Biome(float u, float v, out int id, out float elev, out bool rad)
+    {
+        id = 0; elev = 0f; rad = false;
+        if (px == null) return false;
+        float tx = u * W, ty = v * H, wx = tx * 0.35f, wy = ty * 0.35f;
+        tx += ((VNoise(wx, wy) - 0.5f) * 2f + (VNoise(wx * 4f, wy * 4f) - 0.5f) * 0.6f) * Warp;
+        ty += ((VNoise(wx + 17.3f, wy + 17.3f) - 0.5f) * 2f + (VNoise(wx * 4f + 5.1f, wy * 4f + 5.1f) - 0.5f) * 0.6f) * Warp;
+        rad = Px(Mathf.FloorToInt(tx), Mathf.FloorToInt(ty)).b > 0;
+        int bx = Mathf.FloorToInt(tx - 0.5f), by = Mathf.FloorToInt(ty - 0.5f);
+        float fx = tx - 0.5f - bx, fy = ty - 0.5f - by;
+        float w0 = 0f, w1 = 0f, w2 = 0f;
+        for (int k = 0; k < 4; k++)
+        {
+            Color32 c = Px(bx + (k & 1), by + (k >> 1));
+            if (c.a < 128) continue;
+            float w = ((k & 1) == 1 ? fx : 1f - fx) * ((k >> 1) == 1 ? fy : 1f - fy);
+            int kd = Kind(Mathf.Min(c.r / 16, 8));
+            if (kd == 1) w1 += w; else if (kd == 2) w2 += w; else w0 += w;
+        }
+        if (w0 + w1 + w2 <= 0f) return false;
+        int kind = w1 > w0 + w2 ? 1 : w2 > w0 ? 2 : 0;
+        float best = -1f;
+        for (int k = 0; k < 4; k++)
+        {
+            Color32 c = Px(bx + (k & 1), by + (k >> 1));
+            int n = Mathf.Min(c.r / 16, 8);
+            if (c.a < 128 || Kind(n) != kind) continue;
+            float w = ((k & 1) == 1 ? fx : 1f - fx) * ((k >> 1) == 1 ? fy : 1f - fy);
+            if (w > best) { best = w; id = n; elev = c.g / 255f * 6400f; }
+        }
+        return true;
+    }
+
+    // atrof (ru, rv) butunlay bitta biommi: bo'lsa chegarani tekshirish shart emas
+    public static bool Uniform(float u, float v, float ru, float rv)
+    {
+        if (px == null) return true;
+        int m = Mathf.CeilToInt(Warp * 1.3f) + 1;
+        int x0 = Mathf.FloorToInt((u - ru) * W) - m, x1 = Mathf.CeilToInt((u + ru) * W) + m;
+        int y0 = Mathf.FloorToInt((v - rv) * H) - m, y1 = Mathf.CeilToInt((v + rv) * H) + m;
+        Color32 f = Px(x0, y0);
+        if (f.a < 128) return false;
+        int kd = Kind(f.r / 16);
+        for (int y = y0; y <= y1; y++)
+            for (int x = x0; x <= x1; x++)
+            {
+                Color32 c = Px(x, y);
+                if (c.a < 128 || Kind(c.r / 16) != kd || (c.b > 0) != (f.b > 0)) return false;
+            }
+        return true;
+    }
+
     // to'rtburchak hudud: 1 = hammasi quruqlik, -1 = hammasi suv, 0 = aralash (qirg'oq)
     public static int Area(float u0, float v0, float u1, float v1)
     {
