@@ -62,6 +62,23 @@ public static class MapLand
         return Mathf.Lerp(Mathf.Lerp(l00, l10, fx), Mathf.Lerp(l01, l11, fx), fy);
     }
 
+    // to'rtburchak hudud: 1 = hammasi quruqlik, -1 = hammasi suv, 0 = aralash (qirg'oq)
+    public static int Area(float u0, float v0, float u1, float v1)
+    {
+        if (px == null) return 1;
+        int m = Mathf.CeilToInt(Warp * 1.3f) + 1;   // qirg'oq egri-bugriligi shuncha katakka suriladi
+        int x0 = Mathf.FloorToInt(u0 * W) - m, x1 = Mathf.CeilToInt(u1 * W) + m;
+        int y0 = Mathf.FloorToInt(v0 * H) - m, y1 = Mathf.CeilToInt(v1 * H) + m;
+        bool dry = false, wet = false;
+        for (int y = y0; y <= y1; y++)
+            for (int x = x0; x <= x1; x++)
+            {
+                if (LandPx(x, y) > 0.5f) dry = true; else wet = true;
+                if (dry && wet) return 0;
+            }
+        return dry ? 1 : -1;
+    }
+
     // ekranda quruqlik ko'rinadimi
     public static bool IsLand(float u, float v) { return LandAt(u, v) > 0.45f; }
 }

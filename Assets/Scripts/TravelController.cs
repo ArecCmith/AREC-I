@@ -34,6 +34,7 @@ public class TravelController : MonoBehaviour
 
     bool ready;
     bool[] land = new bool[Cols * Rows];
+    readonly Dictionary<int, Vector2> coast = new Dictionary<int, Vector2>();   // qirg'oqdagi katak -> uning quruq nuqtasi (u, v)
     byte[] biome = new byte[Cols * Rows];
     byte[] biomeId = new byte[Cols * Rows];
     float maxSpeed = 1f;
@@ -103,6 +104,7 @@ public class TravelController : MonoBehaviour
     public bool IsLandCell(int cell) { return cell >= 0 && cell < Cols * Rows && land[cell]; }
     public bool NearWater(int cell)
     {
+        if (coast.ContainsKey(cell)) return true;
         int cx = cell % Cols, cy = cell / Cols;
         for (int dy = -1; dy <= 1; dy++)
             for (int dx = -1; dx <= 1; dx++)
@@ -141,8 +143,9 @@ public class TravelController : MonoBehaviour
     {
         if (!ready) return;
         int cell;
-        if (WorldToCell(p, out cell) && land[cell])
+        if (WorldToCell(p, out cell) && land[cell] && NearestDry(p, 60f, out p) && WorldToCell(p, out cell))
         {
+            MakeLand(cell, p);
             playerCell = cell;
             markerOverride = new Vector3(p.x, p.y, -1f);
         }
@@ -168,6 +171,7 @@ public class TravelController : MonoBehaviour
     {
         if (!ready) return;
         if (cell >= 0 && cell < Cols * Rows && land[cell]) playerCell = cell;
+        else if (cell >= 0 && cell < Cols * Rows) playerCell = FindLandCell(cell / Cols + 0.5f - 90f, cell % Cols + 0.5f - 180f);   // eng yaqin quruqlik
         else Debug.LogWarning("Saqlangan joy noto'g'ri, boshlang'ich joy qoldirildi");
 
         days = Mathf.Max(0f, d);
@@ -201,6 +205,7 @@ public class TravelController : MonoBehaviour
     {
         maxSpeed = 0.05f;
         for (int i = 0; i < biomeSpeed.Length; i++) maxSpeed = Mathf.Max(maxSpeed, biomeSpeed[i]);
+        if (biomeIdMap != null) { BuildGridFromMap(); return; }
 
         for (int cy = 0; cy < Rows; cy++)
         {
@@ -235,6 +240,146 @@ public class TravelController : MonoBehaviour
             }
         }
     }
+    // ---------- Aniq qirg'oq: yurish ekranda ko'ringan quruqlik bilan bir xil ----------
+
+    // qaysi kataklarda quruqlik bor: ekrandagi qirg'oq chizig'i bo'yicha (MapLand)
+    void BuildGridFromMap()
+    {
+        MapLand.Ensure(biomeIdMap);
+        coast.Clear();
+        for (int cy = 0; cy < Rows; cy++)
+            for (int cx = 0; cx < Cols; cx++)
+            {
+                int idx = cy * Cols + cx;
+                land[idx] = false;
+                if (cy + 0.5f - 90f >= mysteryLat) continue;
+                float u0 = cx / (float)Cols, v0 = cy / (float)Rows;
+                int area = MapLand.Area(u0, v0, u0 + 1f / Cols, v0 + 1f / Rows);
+                if (area < 0) continue;
+                Vector2 dry = new Vector2(u0 + 0.5f / Cols, v0 + 0.5f / Rows);
+                if (area == 0)
+                {
+                    bool wet;
+                    if (!DryPointIn(cx, cy, out dry, out wet)) continue;
+                    if (wet) coast[idx] = dry;
+                }
+                SetLand(idx, dry.x, dry.y);
+            }
+    }
+
+    // katak ichidagi markazga eng yaqin quruq nuqta; qirg'oqdan ichkariroqdagisi afzal
+    static bool DryPointIn(int cx, int cy, out Vector2 best, out bool wet)
+    {
+        const int N = 9;
+        best = Vector2.zero;
+        wet = false;
+        float bd = float.MaxValue;
+        for (int sy = 0; sy < N; sy++)
+            for (int sx = 0; sx < N; sx++)
+            {
+                float fx = (sx + 0.5f) / N, fy = (sy + 0.5f) / N;
+                float u = (cx + fx) / Cols, v = (cy + fy) / Rows;
+                if (!MapLand.IsLand(u, v)) { wet = true; continue; }
+                float d = (fx - 0.5f) * (fx - 0.5f) + (fy - 0.5f) * (fy - 0.5f);
+                if (d >= bd) continue;
+                const float m = 0.03f;   // taxminan 3 km
+                if (!MapLand.IsLand(u + m / Cols, v) || !MapLand.IsLand(u - m / Cols, v) ||
+                    !MapLand.IsLand(u, v + m / Rows) || !MapLand.IsLand(u, v - m / Rows)) d += 10f;
+                if (d < bd) { bd = d; best = new Vector2(u, v); }
+            }
+        return bd < float.MaxValue;
+    }
+
+    void SetLand(int idx, float u, float v)
+    {
+        int id = BiomeIdAt(u, v);
+        // qirg'oq chizig'i egri-bugri: xaritaning o'zida bu nuqta suv bo'lsa, yonidagi quruqlik biomi olinadi
+        for (int r = 1; r <= 4 && id < 0; r++)
+            for (int k = 0; k < 8 && id < 0; k++)
+            {
+                float a = k * Mathf.PI * 0.25f;
+                id = BiomeIdAt(u + Mathf.Cos(a) * r / biomeIdMap.width, v + Mathf.Sin(a) * r / biomeIdMap.height);
+            }
+        if (id < 0) id = 5;
+        land[idx] = true;
+        biomeId[idx] = (byte)id;
+        biome[idx] = IdToGroup[id];
+    }
+
+    // yurish yo'li juda kichik quruqlik ustidan o'tsa, uning katagi ham quruqlik bo'ladi
+    void MakeLand(int cell, Vector3 w)
+    {
+        if (land[cell]) return;
+        Vector2 uv = ToUV(w);
+        coast[cell] = uv;
+        if (biomeIdMap != null) SetLand(cell, uv.x, uv.y);
+        else land[cell] = true;
+    }
+
+    Vector2 ToUV(Vector3 w)
+    {
+        Vector3 s = mapQuad.lossyScale;
+        return new Vector2((w.x - mapQuad.position.x) / s.x + 0.5f, (w.y - mapQuad.position.y) / s.y + 0.5f);
+    }
+
+    float UnitsPerKm { get { return mapQuad.lossyScale.y / (180f * 111f); } }
+
+    // shu nuqta ekranda quruqlikmi
+    bool IsDry(Vector3 w)
+    {
+        Vector2 uv = ToUV(w);
+        if (uv.x < 0f || uv.x >= 1f || uv.y < 0f || uv.y >= 1f || uv.y * 180f - 90f >= mysteryLat) return false;
+        if (biomeIdMap == null) { int c; return WorldToCell(w, out c) && land[c]; }
+        return MapLand.IsLand(uv.x, uv.y);
+    }
+
+    // suvda qolgan nuqtaga eng yaqin quruq joy
+    bool NearestDry(Vector3 p, float maxKm, out Vector3 q)
+    {
+        q = p;
+        if (IsDry(p)) return true;
+        float km = UnitsPerKm;
+        for (float r = 1f; r <= maxKm; r += 1f)
+            for (int k = 0; k < 32; k++)
+            {
+                float a = k * Mathf.PI / 16f, c = Mathf.Cos(a), s = Mathf.Sin(a);
+                var w = new Vector3(p.x + c * r * km, p.y + s * r * km, p.z);
+                if (!IsDry(w)) continue;
+                var inner = new Vector3(p.x + c * (r + 1.5f) * km, p.y + s * (r + 1.5f) * km, p.z);   // sohilning o'zida, suvga tegmay
+                q = IsDry(inner) ? inner : w;
+                return true;
+            }
+        return false;
+    }
+
+    // piyoda va yer transporti: to'g'ri chiziq bo'ylab ekrandagi suvgacha
+    List<int> DryPath(Vector3 from, Vector3 to, out Vector3 end, out bool blocked)
+    {
+        blocked = false;
+        end = from;
+        var res = new List<int> { playerCell };
+        float len = ((Vector2)(to - from)).magnitude, step = 0.75f * UnitsPerKm;
+        if (len < 1e-6f) return res;
+        int n = Mathf.Max(1, Mathf.CeilToInt(len / step)), last = 0;
+        for (int i = 1; i <= n; i++)
+        {
+            if (!IsDry(Vector3.Lerp(from, to, i / (float)n))) { blocked = true; break; }
+            last = i;
+        }
+        if (blocked) last = Mathf.Max(0, last - 1);   // suvdan bir oz berida to'xtaydi
+        for (int i = 1; i <= last; i++)
+        {
+            Vector3 w = Vector3.Lerp(from, to, i / (float)n);
+            int c;
+            if (!WorldToCell(w, out c)) break;
+            end = new Vector3(w.x, w.y, -1f);
+            if (c == res[res.Count - 1]) continue;
+            MakeLand(c, w);
+            res.Add(c);
+        }
+        return res;
+    }
+
     // BiomeIdMap dan biom raqami (0..8), xaritada bo'lmasa -1
     int BiomeIdAt(float u, float v)
     {
@@ -278,6 +423,8 @@ public class TravelController : MonoBehaviour
         int cx = cell % Cols, cy = cell / Cols;
         float u = (cx + 0.5f) / Cols;
         float v = (cy + 0.5f) / Rows;
+        Vector2 dry;
+        if (coast.TryGetValue(cell, out dry)) { u = dry.x; v = dry.y; }   // markazi suvda bo'lsa: quruq nuqtasi
         Vector3 s = mapQuad.lossyScale;
         return new Vector3(mapQuad.position.x + (u - 0.5f) * s.x,
                            mapQuad.position.y + (v - 0.5f) * s.y, -1f);
@@ -665,10 +812,24 @@ public class TravelController : MonoBehaviour
         foreach (var h in TapHooks) if (h(w)) return;
         int cell;
         if (!WorldToCell(w, out cell)) { msg = "Xarita tashqarisi"; return; }
+        bool canFly = FlyVehicle() != null;
+        Vector3 from = marker.position;
+        if (!canFly && !IsDry(from))   // eski saqlashdan suv ustida qolgan bo'lsa
+        {
+            if (!NearestDry(from, 80f, out from)) from = CellToWorld(playerCell);
+            marker.position = from;
+            markerOverride = from;
+        }
         if (cell == playerCell)
         {
             ClearPreview();
-            if (land[cell] || FlyVehicle() != null) SetMarkerOverride(new Vector3(w.x, w.y, -1f));
+            if (canFly)
+            {
+                Vector3 q;
+                if (NearestDry(new Vector3(w.x, w.y, -1f), 5f, out q)) SetMarkerOverride(q);
+                else Toast.Show("Vertolyot suvga qo'na olmaydi. Quruqlikni bosing");
+            }
+            else WalkInside(from, w);
             return;
         }
 
@@ -686,7 +847,9 @@ public class TravelController : MonoBehaviour
         var flyV = FlyVehicle();
         flight = flyV != null;
         bool blocked;
-        var p = StraightPath(playerCell, cell, out blocked);
+        Vector3 end = w;
+        var p = flight ? StraightPath(playerCell, cell, out blocked) : DryPath(from, new Vector3(w.x, w.y, -1f), out end, out blocked);
+        if (p.Count < 2 && !flight) { ClearPreview(); WalkInside(from, w); return; }
         if (p.Count < 2)
         {
             ClearPreview();
@@ -699,7 +862,8 @@ public class TravelController : MonoBehaviour
         path = p;
         pathBlocked = blocked;
         startPos = marker.position;
-        goalPos = blocked ? CellToWorld(path[path.Count - 1]) : new Vector3(w.x, w.y, -1f);
+        if (!flight) goalPos = end;
+        else if (blocked || !NearestDry(new Vector3(w.x, w.y, -1f), 60f, out goalPos)) goalPos = CellToWorld(path[path.Count - 1]);
         DrawPath();
         float d, km;
         driving = !flight && DriveVehicle() != null;
@@ -747,6 +911,16 @@ public class TravelController : MonoBehaviour
         tickAcc = 0f;
     }
 
+    // bitta katak ichidagi qisqa yurish: suvgacha boradi
+    void WalkInside(Vector3 from, Vector3 w)
+    {
+        Vector3 end;
+        bool blocked;
+        DryPath(from, new Vector3(w.x, w.y, -1f), out end, out blocked);
+        SetMarkerOverride(new Vector3(end.x, end.y, -1f));
+        if (blocked) Toast.Show("Oldinda suv bor");
+    }
+
     void FlushTime()
     {
         if (tickAcc <= 0f) return;
@@ -780,6 +954,7 @@ public class TravelController : MonoBehaviour
         Vector3 w = cam.ScreenToWorldPoint(Input.mousePosition);
         bool onPlayer = ((Vector2)(w - marker.position)).magnitude <= cam.orthographicSize * 0.08f;
         if (!onPlayer && (locked || StorySystem.TravelLocked)) return;
+        if (flight && !IsDry(marker.position)) { Toast.Show("Suv ustida to'xtab bo'lmaydi"); return; }
 
         FlushTime();
         moving = false;
