@@ -184,10 +184,10 @@ public class LoadingScreen : MonoBehaviour
         kindText = NoteText("Kind", body, 24, new Vector2(0f, 0.8f), Vector2.one, FontStyle.Italic);
         kindText.color = new Color(0.55f, 0.22f, 0.08f, 1f);
         titleText = NoteText("Title", body, 38, new Vector2(0f, 0.52f), new Vector2(1f, 0.8f), FontStyle.Bold);
-        bodyText = NoteText("Text", body, 30, Vector2.zero, new Vector2(1f, 0.51f), FontStyle.Normal);
+        bodyText = NoteText("Text", body, 30, Vector2.zero, new Vector2(1f, 0.51f), FontStyle.Bold);
         bodyText.alignment = TextAnchor.UpperLeft;
 
-        var hint = NoteText("Hint", body, 22, new Vector2(0f, 0.8f), Vector2.one, FontStyle.Normal);
+        var hint = NoteText("Hint", body, 22, new Vector2(0f, 0.8f), Vector2.one, FontStyle.Bold);
         hint.alignment = TextAnchor.MiddleRight;
         hint.color = new Color(0.2f, 0.12f, 0.06f, 0.6f);
         hint.text = "Keyingisi uchun teging";

@@ -71,7 +71,7 @@ public class HudBuilder : MonoBehaviour
 
     void Start()
     {
-        font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        font = UiKit.Font;
         circle = MakeCircle();
         frameSp = IconDatabase.Load("Icons/ui_btn_frame");
         frameActiveSp = IconDatabase.Load("Icons/ui_btn_frame_active");
@@ -124,6 +124,7 @@ public class HudBuilder : MonoBehaviour
         var rt = NewRect(n, parent);
         var t = rt.gameObject.AddComponent<Text>();
         t.font = font;
+        t.fontStyle = FontStyle.Bold;
         t.fontSize = size;
         t.color = textColor;
         t.alignment = align;

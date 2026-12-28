@@ -26,7 +26,7 @@ public class CitySearch
         this.memory = memory;
         Selected = -1;
         lineMat = new Material(Shader.Find("Sprites/Default")) { name = "CityHighlightMat" };
-        font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        font = UiKit.Font;
     }
 
     public void Dispose()
@@ -213,6 +213,7 @@ public class CitySearch
         var tm = go.AddComponent<TextMesh>();
         tm.text = s.title + (done ? " (qidirilgan)" : "");
         tm.font = font;
+        tm.fontStyle = FontStyle.Bold;
         tm.fontSize = 64;
         tm.characterSize = 0.1f;
         tm.anchor = TextAnchor.LowerCenter;
