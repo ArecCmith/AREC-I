@@ -20,7 +20,7 @@ public class TravelController : MonoBehaviour
     // muz, tog', o'rmon, botqoq, tundra, dasht, quruq yer, cho'l, sahro
     public float[] biomeIdSpeed = { 0.4f, 0.5f, 0.7f, 0.5f, 0.6f, 1.0f, 0.9f, 0.75f, 0.6f };
     public static readonly string[] BiomeIdNames =
-        { "Qutb muzlari", "Tog'lar", "O'rmon", "Botqoqlik", "Tundra", "Dasht", "Quruq yer", "Cho'l", "Sahro" };
+        { "Qorli dasht", "Dasht", "O'rmon", "Botqoqlik", "Dasht", "Dasht", "Dasht", "Dasht", "Dasht" };
     static readonly byte[] IdToGroup = { 4, 3, 2, 2, 3, 1, 0, 0, 0 };   // eski 5 guruh
     public float animCellsPerSecond = 8f;
     public float gameMinutesPerSecond = 1f;   // 1 real soniya = 1 o'yin daqiqasi
@@ -73,14 +73,35 @@ public class TravelController : MonoBehaviour
     public float Days { get { return days; } }
     public bool IsMoving { get { return moving; } }
     public int PlayerCell { get { return playerCell; } }
-    public int CurrentBiome { get { return biome[playerCell]; } }
-    public int CurrentBiomeId { get { return biomeId[playerCell]; } }
-    public string CurrentBiomeName { get { return BiomeIdNames[Mathf.Clamp(biomeId[playerCell], 0, BiomeIdNames.Length - 1)]; } }
+    // o'yinchi turgan aniq nuqtadagi, ekranda ko'rinib turgan biom
+    public int CurrentBiome { get { bool rad; int id = Here(out rad); return id >= 0 ? IdToGroup[id] : biome[playerCell]; } }
+    public int CurrentBiomeId { get { bool rad; int id = Here(out rad); return id >= 0 ? id : biomeId[playerCell]; } }
+    public string CurrentBiomeName
+    {
+        get
+        {
+            bool rad;
+            int id = Here(out rad);
+            if (id < 0) id = biomeId[playerCell];
+            string n = BiomeIdNames[Mathf.Clamp(id, 0, BiomeIdNames.Length - 1)];
+            return rad ? "Radioaktiv " + n.ToLower() : n;
+        }
+    }
+
+    int Here(out bool rad)
+    {
+        rad = false;
+        if (biomeIdMap == null || marker == null) return -1;
+        Vector2 uv = ToUV(marker.position);
+        int id;
+        float elev;
+        return MapLand.Biome(uv.x, uv.y, out id, out elev, out rad) ? id : -1;
+    }
 
     public void AddDays(float d)
     {
         days += d;
-        if (TimePassed != null) TimePassed(d, biome[playerCell]);
+        if (TimePassed != null) TimePassed(d, CurrentBiome);
     }
 
     // faqat soat suriladi: ochlik, radiatsiya, buzilish va to'qnashuvlar ishlamaydi (tranzit uchun)
@@ -380,15 +401,15 @@ public class TravelController : MonoBehaviour
         return res;
     }
 
-    // BiomeIdMap dan biom raqami (0..8), xaritada bo'lmasa -1
+    // ekranda ko'rinadigan biom raqami (0..8), suvda -1
     int BiomeIdAt(float u, float v)
     {
         if (biomeIdMap == null) return -1;
-        int px = Mathf.Clamp((int)(u * biomeIdMap.width), 0, biomeIdMap.width - 1);
-        int py = Mathf.Clamp((int)(v * biomeIdMap.height), 0, biomeIdMap.height - 1);
-        Color32 c = biomeIdMap.GetPixel(px, py);
-        if (c.a < 128) return -1;
-        return Mathf.Clamp(c.r / 16, 0, BiomeIdNames.Length - 1);
+        MapLand.Ensure(biomeIdMap);
+        int id;
+        float elev;
+        bool rad;
+        return MapLand.Biome(u, v, out id, out elev, out rad) ? id : -1;
     }
 
     int BiomeAt(float u, float v)
@@ -926,7 +947,7 @@ public class TravelController : MonoBehaviour
         if (tickAcc <= 0f) return;
         float t = tickAcc;
         tickAcc = 0f;
-        if (TimePassed != null) TimePassed(t, biome[playerCell]);
+        if (TimePassed != null) TimePassed(t, CurrentBiome);
     }
 
     void Arrive()

@@ -13,8 +13,6 @@ public class RadiationSystem : MonoBehaviour
     public Inventory inventory;
     public Transform mapQuad;   // BiomeGround
     public static RadiationSystem Instance { get; private set; }
-    Color32[] idPx;
-    int idW, idH;
 
     [Header("Radioaktiv hududlar")]
     public float noiseScale = 0.09f;
@@ -53,9 +51,7 @@ public class RadiationSystem : MonoBehaviour
         Instance = this;
         if (travel != null && travel.biomeIdMap != null)
         {
-            idPx = travel.biomeIdMap.GetPixels32();
-            idW = travel.biomeIdMap.width;
-            idH = travel.biomeIdMap.height;
+            MapLand.Ensure(travel.biomeIdMap);
         }
         baseEnergy = stats != null ? stats.maxEnergy : 100f;
         baseAP = battle != null ? battle.playerAP : 8;
@@ -96,17 +92,18 @@ public class RadiationSystem : MonoBehaviour
     // xaritadagi radioaktiv zona (o'yinchi aholi punkti ichida bo'lsa, uning joyiga qarab)
     public float MapRate(int cell)
     {
-        if (!Active || idPx == null || mapQuad == null || travel == null) return 0f;
+        if (!Active || travel == null || travel.biomeIdMap == null || mapQuad == null) return 0f;
         Vector3 w;
         if (CitySystem.Instance != null && CitySystem.Instance.HasLocal && cell == travel.PlayerCell) w = CitySystem.Instance.LocalPos;
+        else if (cell == travel.PlayerCell) w = travel.MarkerPos;   // o'yinchi turgan aniq nuqta
         else w = travel.CellWorldPos(cell);
         Vector3 s = mapQuad.lossyScale;
         float u = (w.x - (mapQuad.position.x - s.x * 0.5f)) / s.x;
         float v = (w.y - (mapQuad.position.y - s.y * 0.5f)) / s.y;
         if (u < 0f || u >= 1f || v < 0f || v >= 1f) return 0f;
-        var c = idPx[(int)(v * idH) * idW + (int)(u * idW)];
-        if (c.a < 128 || c.b == 0) return 0f;
-        return Mathf.Lerp(minRate, maxRate, Mathf.Clamp01((c.b - 1) / 254f));
+        int b = MapLand.IsLand(u, v) ? MapLand.RadAt(u, v) : 0;     // ekranda ko'rinadigan radioaktiv zona
+        if (b == 0) return 0f;
+        return Mathf.Lerp(minRate, maxRate, Mathf.Clamp01((b - 1) / 254f));
     }
 
     public bool InZone(int cell) { return MapRate(cell) > 0f; }

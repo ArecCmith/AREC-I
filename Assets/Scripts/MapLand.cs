@@ -71,14 +71,31 @@ public static class MapLand
         return px[Mathf.Clamp(y, 0, H - 1) * W + x];
     }
 
+    // ekranda shu nuqtadagi radiatsiya kuchi (0 = toza)
+    public static int RadAt(float u, float v)
+    {
+        if (px == null) return 0;
+        float tx, ty;
+        Bend(u, v, out tx, out ty);
+        return Px(Mathf.FloorToInt(tx), Mathf.FloorToInt(ty)).b;
+    }
+
+    // shaderdagi egri-bugri surilish
+    static void Bend(float u, float v, out float tx, out float ty)
+    {
+        tx = u * W; ty = v * H;
+        float wx = tx * 0.35f, wy = ty * 0.35f;
+        tx += ((VNoise(wx, wy) - 0.5f) * 2f + (VNoise(wx * 4f, wy * 4f) - 0.5f) * 0.6f) * Warp;
+        ty += ((VNoise(wx + 17.3f, wy + 17.3f) - 0.5f) * 2f + (VNoise(wx * 4f + 5.1f, wy * 4f + 5.1f) - 0.5f) * 0.6f) * Warp;
+    }
+
     // ekranda shu nuqtada qaysi biom ko'rinadi (shaderdagi bilan bir xil egri chegara). Suvda false
     public static bool Biome(float u, float v, out int id, out float elev, out bool rad)
     {
         id = 0; elev = 0f; rad = false;
         if (px == null) return false;
-        float tx = u * W, ty = v * H, wx = tx * 0.35f, wy = ty * 0.35f;
-        tx += ((VNoise(wx, wy) - 0.5f) * 2f + (VNoise(wx * 4f, wy * 4f) - 0.5f) * 0.6f) * Warp;
-        ty += ((VNoise(wx + 17.3f, wy + 17.3f) - 0.5f) * 2f + (VNoise(wx * 4f + 5.1f, wy * 4f + 5.1f) - 0.5f) * 0.6f) * Warp;
+        float tx, ty;
+        Bend(u, v, out tx, out ty);
         rad = Px(Mathf.FloorToInt(tx), Mathf.FloorToInt(ty)).b > 0;
         int bx = Mathf.FloorToInt(tx - 0.5f), by = Mathf.FloorToInt(ty - 0.5f);
         float fx = tx - 0.5f - bx, fy = ty - 0.5f - by;
