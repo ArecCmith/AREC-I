@@ -296,6 +296,22 @@ public class Inventory : MonoBehaviour
             travel.SetMessage("Narsa topildi: " + string.Join(", ", found));
     }
 
+    // to'la ko'rsatkichni to'ldirib bo'lmaydi: narsa kamida bittasiga foyda bersa ishlatiladi.
+    // Foydasi bo'lmasa sababini qaytaradi, foydasi bo'lsa null
+    string WhyFull(ItemDef d)
+    {
+        if (TagValue(d, "pack") != null) return null;   // quti ochiladi, yeyilmaydi
+        var full = new List<string>();
+        if (d.food > 0f) { if (stats.MaxFood - stats.food >= 1f) return null; full.Add("ozuqa"); }
+        if (d.water > 0f) { if (stats.MaxWater - stats.water >= 1f) return null; full.Add("suv"); }
+        if (TagNum(d, "energy") > 0f) { if (stats.maxEnergy - stats.energy >= 1f) return null; full.Add("energiya"); }
+        if (d.health > 0f) { if (stats.maxHealth - stats.health >= 1f) return null; full.Add("sog'liq"); }
+        if (d.rad < 0f && stats.radiation >= 1f) return null;
+        if (full.Count == 0) return d.rad < 0f ? "Radiatsiya yo'q, " + d.name + " kerak emas" : null;
+        string s = string.Join(", ", full) + " to'la";
+        return char.ToUpper(s[0]) + s.Substring(1);
+    }
+
     public void Use(ItemDef d)
     {
         if (stats == null || stats.IsDead) return;
@@ -338,6 +354,8 @@ public class Inventory : MonoBehaviour
                     note = d.name + " ochildi: " + string.Join(", ", got);
                     break;
                 }
+                string why = WhyFull(d);
+                if (why != null) { note = why; break; }
                 float drinkBonus = d.water > 0f ? AbilityBonus.Get("drink_bonus") : 0f;         // "Chanqoqqa chidamlilik"
                 float sausageBonus = d.id == "sausage" ? AbilityBonus.Get("food_sausage") : 0f;  // "Kolbasa ishqibozi"
                 stats.Loot(d.food + sausageBonus, d.water + drinkBonus);

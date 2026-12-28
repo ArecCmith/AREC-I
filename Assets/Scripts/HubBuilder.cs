@@ -466,7 +466,7 @@ public class HudBuilder : MonoBehaviour
 
         // dam olish
         var restImg = NewImage("Rest", quickBar.transform, roundSp != null ? Color.white : buttonColor, roundSp != null ? roundSp : circle);
-        PlaceFixed(restImg.rectTransform, new Vector2(1f, 0f), new Vector2(-90f, 225f), new Vector2(130f, 130f));
+        PlaceFixed(restImg.rectTransform, new Vector2(1f, 0f), new Vector2(-90f, 210f), new Vector2(96f, 96f));
         AddButton(restImg, OnRestBtn);
         var ri = IconDatabase.Load("Icons/ui_icon_rest");
         if (ri != null)
@@ -474,7 +474,7 @@ public class HudBuilder : MonoBehaviour
             var ic = NewImage("Icon", restImg.transform, Color.white, ri);
             ic.raycastTarget = false;
             ic.preserveAspect = true;
-            Place(ic.rectTransform, Vector2.zero, Vector2.one, new Vector2(18f, 18f), new Vector2(-18f, -18f));
+            Place(ic.rectTransform, Vector2.zero, Vector2.one, new Vector2(13f, 13f), new Vector2(-13f, -13f));
         }
         else
         {
@@ -487,16 +487,16 @@ public class HudBuilder : MonoBehaviour
         for (int i = 0; i < QuickSlots.Max; i++)
         {
             var f = NewImage("Quick" + i, quickBar.transform, frameSp != null ? Color.white : buttonColor, frameSp);
-            PlaceFixed(f.rectTransform, new Vector2(1f, 0f), new Vector2(-90f, 360f + i * 115f), new Vector2(104f, 104f));
+            PlaceFixed(f.rectTransform, new Vector2(1f, 0f), new Vector2(-90f, 311f + i * 94f), new Vector2(84f, 84f));
             int idx = i;
             AddButton(f, () => UseQuick(idx));
             var ic = NewImage("Icon", f.transform, Color.white, null);
             ic.raycastTarget = false;
             ic.preserveAspect = true;
-            Place(ic.rectTransform, Vector2.zero, Vector2.one, new Vector2(16f, 16f), new Vector2(-16f, -16f));
+            Place(ic.rectTransform, Vector2.zero, Vector2.one, new Vector2(13f, 13f), new Vector2(-13f, -13f));
             var nm = NewText("Name", f.transform, 20, TextAnchor.MiddleCenter);
             Place(nm.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 6f), new Vector2(-6f, -6f));
-            var ct = NewText("Count", f.transform, 26, TextAnchor.LowerRight);
+            var ct = NewText("Count", f.transform, 22, TextAnchor.LowerRight);
             Place(ct.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 4f), new Vector2(-10f, -4f));
             AddShadow(ct);
             quickBtns[i] = new BarBtn { frame = f, icon = ic, label = nm };
@@ -767,7 +767,9 @@ public class HudBuilder : MonoBehaviour
         var d = ItemDatabase.Get(quick.Ids[i]);
         if (d == null) return;
         if (inventory.Count(d.id) <= 0) { travel.SetMessage(d.name + " tugagan"); return; }
+        int had = inventory.Count(d.id);
         inventory.Use(d);
         travel.SetMessage(inventory.Note);
+        if (inventory.Count(d.id) == had) Toast.Show(inventory.Note, 1.5f);   // yeyilmadi: sababi
     }
 }

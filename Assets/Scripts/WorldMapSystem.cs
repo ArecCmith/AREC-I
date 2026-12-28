@@ -269,7 +269,7 @@ public class WorldMapSystem : MonoBehaviour
         // globus tugmasi
         var roundSp = IconDatabase.Load("Icons/ui_round_frame");
         var gb = UiKit.NewImage("Globe", canvas.transform, roundSp != null ? Color.white : UiKit.ButtonColor, roundSp != null ? roundSp : UiKit.Circle);
-        UiKit.PlaceFixed(gb.rectTransform, Vector2.one, new Vector2(-90f, -190f), new Vector2(130f, 130f));
+        UiKit.PlaceFixed(gb.rectTransform, Vector2.one, new Vector2(-90f, -181f), new Vector2(96f, 96f));
         var btn = gb.gameObject.AddComponent<Button>();
         btn.targetGraphic = gb;
         btn.onClick.AddListener(Open);
@@ -279,7 +279,7 @@ public class WorldMapSystem : MonoBehaviour
             var ic = UiKit.NewImage("Icon", gb.transform, Color.white, gIc);
             ic.raycastTarget = false;
             ic.preserveAspect = true;
-            UiKit.Place(ic.rectTransform, Vector2.zero, Vector2.one, new Vector2(18f, 18f), new Vector2(-18f, -18f));
+            UiKit.Place(ic.rectTransform, Vector2.zero, Vector2.one, new Vector2(13f, 13f), new Vector2(-13f, -13f));
         }
         else
         {
@@ -287,8 +287,8 @@ public class WorldMapSystem : MonoBehaviour
             UiKit.Place(t.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             t.text = "Xarita";
         }
-        badge = UiKit.NewText("Badge", gb.transform, 42, TextAnchor.MiddleCenter);
-        UiKit.PlaceFixed(badge.rectTransform, Vector2.one, new Vector2(-14f, -14f), new Vector2(44f, 44f));
+        badge = UiKit.NewText("Badge", gb.transform, 32, TextAnchor.MiddleCenter);
+        UiKit.PlaceFixed(badge.rectTransform, Vector2.one, new Vector2(-10f, -10f), new Vector2(44f, 44f));
         badge.color = new Color(1f, 0.3f, 0.25f);
         badge.text = "!";
         globeBtn = gb.gameObject;

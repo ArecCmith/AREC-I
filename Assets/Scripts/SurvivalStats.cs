@@ -157,8 +157,8 @@ public class SurvivalStats : MonoBehaviour
 
     public void Loot(float f, float w)
     {
-        food = Mathf.Min(MaxFood, food + f);
-        water = Mathf.Min(MaxWater, water + w);
+        food = Mathf.Clamp(food + f, 0f, MaxFood);
+        water = Mathf.Clamp(water + w, 0f, MaxWater);
     }
 
     public void SetNote(string n) { note = n; }
