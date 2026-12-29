@@ -32,7 +32,17 @@ public static class IconDatabase
             if (e != null) return e;
         }
         string key = TagValue(d, "icon") ?? id;
-        return Load("Icons/item_" + key);
+        var sp = Load("Icons/item_" + key);
+        if (sp != null) return sp;
+        // jasad va qoldiqlar: raqibning o'z rasmi
+        string body = TagValue(d, "body");
+        if (body != null)
+        {
+            var en = EncounterDatabase.GetEnemy(body);
+            sp = Load("Icons/enemy_" + (en != null && !string.IsNullOrEmpty(en.icon) ? en.icon : body));
+            if (sp != null) return sp;
+        }
+        return Load("Icons/" + key);   // nomi "item_" siz saqlangan rasm (gold_eagle, dual_pistol)
     }
 
     public static Sprite Load(string path)

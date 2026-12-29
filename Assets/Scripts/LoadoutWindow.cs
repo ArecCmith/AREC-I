@@ -65,15 +65,15 @@ public class LoadoutWindow : MonoBehaviour
         return bg;
     }
 
-    // qurol va o'q rasmi orqasidagi och fon (sifatga qarab)
+    // qurol va o'q rasmi orqasidagi yengil fon: sifat rangi sezilar-sezilmas ko'rinadi
     static Color SlotColor(int q)
     {
         switch (q)
         {
-            case 2: return new Color(0.58f, 0.70f, 0.42f, 1f);   // ov
-            case 3: return new Color(0.50f, 0.64f, 0.80f, 1f);   // harbiy
-            case 4: return new Color(0.68f, 0.58f, 0.84f, 1f);   // noyob
-            default: return new Color(0.84f, 0.66f, 0.38f, 1f);  // oddiy
+            case 2: return new Color(0.58f, 0.70f, 0.42f, 0.3f);   // ov
+            case 3: return new Color(0.50f, 0.64f, 0.80f, 0.3f);   // harbiy
+            case 4: return new Color(0.68f, 0.58f, 0.84f, 0.3f);   // noyob
+            default: return new Color(0.84f, 0.66f, 0.38f, 0.3f);  // oddiy
         }
     }
 

@@ -89,7 +89,7 @@ cooked_mutant_meat,Pishirilgan mutant go'shti,food,28,0,0,0,0,0,0,,0,0.5,0,0,0,0
 bone,Suyak,misc,0,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,
 fat,Yog',misc,0,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,bait=2
 rotten_food,Aynigan ovqat,food,2,0,-10,0,0,0,0,,0,0.3,0,0,0,0,0,0,,bait=1
-berry_seeds,Rezavor urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=berries;yield=5
+berry_seeds,Rezavor urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=berries;yield=5;icon=raspberry_seeds
 fruit_seeds,Meva urug'i,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,seed;crop=fruit;yield=4
 snake_carcass,Ilon jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:1;leather:1;bone:1
 boar_carcass,To'ng'iz jasadi,misc,0,0,0,0,0,0,0,,0,20,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:5;leather:2;bone:2;fat:2

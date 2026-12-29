@@ -54,7 +54,7 @@ public class CraftingSystem : MonoBehaviour
     Image resIcon;
     Button craftBtn;
     readonly List<Image> catBgs = new List<Image>();
-    Sprite cardSp, parchSp, frameSp, btnGreenSp, btnLightSp, clockSp, lockSp;
+    Sprite parchSp, frameSp, btnGreenSp, btnLightSp, clockSp, lockSp;
 
     public bool IsOpen { get { return open; } }
 
@@ -520,7 +520,6 @@ public class CraftingSystem : MonoBehaviour
 
     void Build()
     {
-        cardSp = IconDatabase.Load("Icons/ui_card");
         parchSp = IconDatabase.Load("Icons/ui_paper_panel") ?? IconDatabase.Load("Icons/ui_parchment");
         frameSp = IconDatabase.Load("Icons/ui_frame_dark");
         btnGreenSp = IconDatabase.Load("Icons/ui_btn_green");
@@ -829,7 +828,7 @@ public class CraftingSystem : MonoBehaviour
         resultRt = PArea("Result", pResult);
         var iconHold = UiKit.NewRect("IconHold", resultRt);
         UiKit.Place(iconHold, new Vector2(0.03f, 0.55f), new Vector2(0.36f, 0.98f), Vector2.zero, Vector2.zero);
-        var iconBg = Panel("IconBg", iconHold, cardSp, UiKit.CardColor);
+        var iconBg = UiKit.NewImage("IconBg", iconHold, UiKit.ItemBack, null);
         var ifit = iconBg.gameObject.AddComponent<AspectRatioFitter>();
         ifit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
         ifit.aspectRatio = 1f;
@@ -975,7 +974,7 @@ public class CraftingSystem : MonoBehaviour
     void IngCell(Sprite sp, string name, string countText, Color col)
     {
         var cell = UiKit.NewRect("Ing", needRow);
-        var bg = Panel("Bg", cell, cardSp, UiKit.CardColor);
+        var bg = UiKit.NewImage("Bg", cell, UiKit.ItemBack, null);
         UiKit.Place(bg.rectTransform, new Vector2(0f, 0.3f), Vector2.one, Vector2.zero, Vector2.zero);
         if (sp != null)
         {

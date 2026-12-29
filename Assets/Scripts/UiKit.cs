@@ -8,6 +8,7 @@ public static class UiKit
     public static readonly Color ButtonColor = new Color(0.34f, 0.28f, 0.20f, 1f);
     public static readonly Color ActiveColor = new Color(0.60f, 0.48f, 0.25f, 1f);
     public static readonly Color CardColor = new Color(0.22f, 0.19f, 0.15f, 1f);
+    public static readonly Color ItemBack = new Color(0f, 0f, 0f, 0.06f);   // qog'oz ustidagi buyum rasmi orqasidagi yengil fon (hamma oynada bir xil)
     public static readonly Color TextColor = new Color(0.95f, 0.92f, 0.85f, 1f);
     static Font font;
     static Sprite circle;

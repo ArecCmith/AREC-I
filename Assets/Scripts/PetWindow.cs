@@ -39,7 +39,7 @@ public class PetWindow : MonoBehaviour
     readonly Text[] statusTexts = new Text[3];
     readonly List<Image> papers = new List<Image>();
     readonly List<LayoutElement> listItems = new List<LayoutElement>();
-    Sprite parchSp, cardSp, btnLightSp;
+    Sprite parchSp, btnLightSp;
 
     public bool IsOpen { get { return open; } }
     public void Open() { open = true; note = ""; lastSig = null; }
@@ -83,9 +83,7 @@ public class PetWindow : MonoBehaviour
 
     Image Card(string n, Transform parent)
     {
-        var img = UiKit.NewImage(n, parent, cardSp != null ? Color.white : UiKit.CardColor, cardSp);
-        if (cardSp != null && cardSp.border != Vector4.zero) img.type = Image.Type.Sliced;
-        return img;
+        return UiKit.NewImage(n, parent, UiKit.ItemBack, null);
     }
 
     Text InkText(string n, Transform parent, int size, TextAnchor a, bool bold = false)
@@ -147,7 +145,6 @@ public class PetWindow : MonoBehaviour
     void Build()
     {
         parchSp = IconDatabase.Load("Icons/ui_paper_panel") ?? IconDatabase.Load("Icons/ui_parchment");
-        cardSp = IconDatabase.Load("Icons/ui_card");
         btnLightSp = Resources.Load<Sprite>("Icons/ui_btn_light") ?? IconDatabase.Load("Icons/ui_btn_light");
         var closeSp = IconDatabase.Load("Icons/ui_icon_close");
         var winSp = IconDatabase.Load("Icons/ui_pet_window");
@@ -340,7 +337,7 @@ public class PetWindow : MonoBehaviour
                 var p = pet.Pets[i];
                 int idx = i;
                 var item = Card("Pet" + i, listRow);
-                item.color = i == pet.SelectedIndex ? new Color(1f, 0.92f, 0.6f) : Color.white;
+                item.color = i == pet.SelectedIndex ? new Color(1f, 0.85f, 0.45f, 0.4f) : UiKit.ItemBack;   // tanlangani yorishadi
                 listItems.Add(item.gameObject.AddComponent<LayoutElement>());
                 var ib = item.gameObject.AddComponent<Button>();
                 ib.targetGraphic = item;
@@ -363,7 +360,7 @@ public class PetWindow : MonoBehaviour
         for (int i = 0; i < abilitySlots; i++)
         {
             var c = Card("Ability" + i, abilityRow);
-            c.color = new Color(1f, 1f, 1f, 0.45f);
+            c.color = UiKit.ItemBack;
         }
 
         if (!has)

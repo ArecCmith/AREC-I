@@ -1819,7 +1819,7 @@ public class GroundSystem : MonoBehaviour
 
     void RowIcon(RectTransform row, Sprite sp, string name)
     {
-        var bg = UiKit.NewImage("I", row, new Color(0f, 0f, 0f, 0.06f), null);
+        var bg = UiKit.NewImage("I", row, UiKit.ItemBack, null);
         var b = bg.gameObject.AddComponent<Button>();
         b.targetGraphic = bg;
         string n = name;

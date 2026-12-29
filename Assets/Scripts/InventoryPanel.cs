@@ -76,7 +76,7 @@ public class InventoryPanel : MonoBehaviour
     GameObject root;
     RectTransform panelRt, win, content, gridVp;
     GridLayoutGroup gridLayout;
-    Sprite cardSp, btnGreenSp, btnLightSp, lockSp;
+    Sprite btnGreenSp, btnLightSp, lockSp;
     readonly List<Image> tabBgs = new List<Image>();
     readonly List<RectTransform> tabRts = new List<RectTransform>();
     RectTransform dropAllRt, weightRt, prevRt, pageRt, nextRt, titleRt, closeRt, infoRt, equipRt, pinRt, dropRt;
@@ -568,7 +568,6 @@ public class InventoryPanel : MonoBehaviour
 
     void LoadSprites()
     {
-        if (cardSp == null) cardSp = IconDatabase.Load("Icons/ui_card");
         if (btnGreenSp == null) btnGreenSp = IconDatabase.Load("Icons/ui_btn_green");
         if (btnLightSp == null) btnLightSp = IconDatabase.Load("Icons/ui_btn_light");
     }
@@ -671,8 +670,7 @@ public class InventoryPanel : MonoBehaviour
 
     void EquipSlot(Transform parent, int idx, Vector2 aMin, Vector2 aMax, string caption)
     {
-        var bg = UiKit.NewImage("Slot" + idx, parent, cardSp != null ? Color.white : UiKit.CardColor, cardSp);
-        if (cardSp != null && cardSp.border != Vector4.zero) bg.type = Image.Type.Sliced;
+        var bg = UiKit.NewImage("Slot" + idx, parent, UiKit.ItemBack, null);
         UiKit.Place(bg.rectTransform, aMin, aMax, Vector2.zero, Vector2.zero);
         var b = bg.gameObject.AddComponent<Button>();
         b.targetGraphic = bg;
