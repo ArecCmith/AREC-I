@@ -7,7 +7,7 @@ water_bottle,Suv shishasi,drink,0,25,0,0,0,0,0,,0,0.5,0.5,2,2,1,0.5,3,,,-2
 bandage,Bint,med,0,0,20,0,0,0,0,,0,0.1,0.5,1,1,0.5,0.3,2,,
 medkit,Aptechka,med,0,0,50,0,0,0,0,,0,0.5,0.2,0.3,0.3,0.2,0.1,1,,
 knife,Pichoq,weapon,0,0,0,20,30,1,1,,0,0.3,0.3,0.5,0.5,0.3,0.1,1,,class=melee;cut;bleed=20;dur=50
-axe,Bolta,weapon,0,0,0,12,18,1,3,,0,1.5,0.1,0.3,1,0.5,0.1,0.5,,class=melee;chop;antiarmor;dur=50;woodhour=8
+axe,Bolta,weapon,0,0,0,12,18,1,1,,0,1.5,0.1,0.3,1,0.5,0.1,0.5,,class=melee;chop;antiarmor;dur=50;woodhour=8
 arrow,Kamon o'qi,ammo,0,0,0,0,0,0,0,,0,0.05,0.3,0.5,0.8,0.3,0,0.2,,
 rifle_ammo,Miltiq o'qi,ammo,0,0,0,0,0,0,0,,0,0.03,0.2,0.3,0.3,0.3,0.1,1,,
 rope,Arqon,misc,0,0,0,0,0,0,0,,0,0.5,0.3,0.5,0.5,0.3,0.1,1,,
@@ -388,8 +388,8 @@ cockroach_boss_carcass,Tarakanlar qiroli jasadi,misc,0,0,0,0,0,0,0,,0,20,0,0,0,0
 gold_eagle,Oltin Desert Eagle,weapon,0,0,0,160,220,4,1,pistol_ammo,0,2.0,0,0,0,0,0,0,,class=pistol;quality=4,,
 frog_carcass,Qurbaqa jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:1;bone:1@30
 frog_mutant_carcass,Mutant qurbaqa jasadi,misc,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:1;bone:1@50;venom_gland:1@30
-turtle_carcass,Toshbaqa jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:2;bone:2
-turtle_mutant_carcass,Mutant toshbaqa jasadi,misc,0,0,0,0,0,0,0,,0,15,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:3;bone:3
+turtle_carcass,Toshbaqa jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:2;fat:1;leather:1;bone:2
+turtle_mutant_carcass,Mutant toshbaqa jasadi,misc,0,0,0,0,0,0,0,,0,15,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:3;fat:2;leather:2;bone:3
 leech_carcass,Zuluk jasadi,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:1@30
 leech_mutant_carcass,Mutant zuluk jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:1@60
 mosquito_carcass,Chivin jasadi,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,corpse;spoil=3,,lymph:1@50;chitin:1@30
