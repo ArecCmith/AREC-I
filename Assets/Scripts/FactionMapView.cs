@@ -232,13 +232,13 @@ public class FactionMapView : MonoBehaviour
 
             Vector3 bv = cam.WorldToViewportPoint(v.pos - new Vector3(0f, v.r, 0f));
             bool on = bv.x > -0.1f && bv.x < 1.1f && bv.y > -0.1f && bv.y < 1.1f;
-            if (v.label.gameObject.activeSelf != on) v.label.gameObject.SetActive(on);
-            if (!on) continue;
+            if (!on) { MapLabels.Hide(v.text); continue; }
             if (!v.asked && !loading) StartCoroutine(LoadBanner(v));
             v.label.anchorMin = v.label.anchorMax = new Vector2(bv.x, bv.y);
             v.label.anchoredPosition = new Vector2(0f, -gapPx);
             int fs = Mathf.RoundToInt(labelFont * mul);
             if (v.text.fontSize != fs) v.text.fontSize = fs;
+            MapLabels.Show(v.text, 6f);
         }
     }
 

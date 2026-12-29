@@ -156,7 +156,8 @@ public class PlaceLayer : MonoBehaviour
             bool onScreen = vp.z > 0f && vp.x > -0.05f && vp.x < 1.05f && vp.y > -0.05f && vp.y < 1.05f;
             bool cityDetail = e.def.type == "city" && CitySystem.Instance != null;   // shaharni CitySystem chizadi
             if (e.marker.gameObject.activeSelf == cityDetail) e.marker.gameObject.SetActive(!cityDetail);
-            bool show = onScreen;   // yozuvlar hech qachon yashirilmaydi
+            // shahar nomini CityMapView yozadi, bu yerda ikkinchi marta yozilmaydi
+            bool show = onScreen && !(e.def.type == "city" && CityMapView.Instance != null && CityMapView.Instance.isActiveAndEnabled);
             if (e.label.gameObject.activeSelf != show) e.label.gameObject.SetActive(show);
             if (show)
             {

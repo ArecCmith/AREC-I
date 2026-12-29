@@ -218,13 +218,13 @@ public class BossLairSystem : MonoBehaviour
 
             Vector3 bv = cam.WorldToViewportPoint(l.pos - new Vector3(0f, r, 0f));
             bool on = !globe && bv.x > -0.1f && bv.x < 1.1f && bv.y > -0.1f && bv.y < 1.1f;
-            if (l.label.gameObject.activeSelf != on) l.label.gameObject.SetActive(on);
-            if (!on) continue;
+            if (!on) { MapLabels.Hide(l.labelText); continue; }
             if (!l.asked && !loading) StartCoroutine(LoadImage(l));
             l.label.anchorMin = l.label.anchorMax = new Vector2(bv.x, bv.y);
             l.label.anchoredPosition = new Vector2(0f, places != null ? -places.labelGap : -8f);
             int fs = Mathf.RoundToInt(labelFont * mul);
             if (l.labelText.fontSize != fs) l.labelText.fontSize = fs;
+            MapLabels.Show(l.labelText, 7f);
         }
 
         // inga kirish

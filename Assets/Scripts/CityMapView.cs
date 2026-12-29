@@ -327,12 +327,18 @@ public class CityMapView : MonoBehaviour
 
             Vector3 bv = cam.WorldToViewportPoint(v.center - new Vector3(0f, v.radius * sc, 0f));
             bool on = bv.x > -0.1f && bv.x < 1.1f && bv.y > -0.1f && bv.y < 1.1f;
-            if (v.label.gameObject.activeSelf != on) v.label.gameObject.SetActive(on);
-            if (!on) continue;
+            if (!on) { MapLabels.Hide(v.text); continue; }
             v.label.anchorMin = v.label.anchorMax = new Vector2(bv.x, bv.y);
             v.label.anchoredPosition = new Vector2(0f, -gap);
             int fs = Mathf.RoundToInt((villageFont + 2 * v.c.size + (v.c.curated ? 2 : 0)) * mul);
             if (v.text.fontSize != fs) v.text.fontSize = fs;
+
+            // ustma-ust tushsa: poytaxt va yirik shaharlar qoladi, keyin inlar, fraksiyalar, mayda joylar
+            float prio = v.c.size + v.c.radiusKm * 0.001f;
+            if (inside) prio += 20f;
+            else if (v.c.curated || capitals.Contains(v.c.index)) prio += 10f;
+            else if (v.c.size >= 3) prio += 5f;
+            MapLabels.Show(v.text, prio);
         }
     }
 }
