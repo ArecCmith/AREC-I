@@ -163,6 +163,55 @@ public class RoadSystem : MonoBehaviour
         return false;
     }
 
+    // bitta yo'l: uzluksiz tasma. Burilishda chetlar tutashadi, uchlari yumaloq (chorrahada tirqish qolmaydi)
+    void Strip(Road r, float w, float doy)
+    {
+        int n = r.pts.Length;
+        float h = w * 0.5f;
+        for (int i = 0; i < n; i++)
+        {
+            Vector2 p = r.pts[i];
+            Vector2 d0 = i > 0 ? (p - r.pts[i - 1]).normalized : (r.pts[1] - p).normalized;
+            Vector2 d1 = i < n - 1 ? (r.pts[i + 1] - p).normalized : d0;
+            Vector2 d = (d0 + d1).normalized;
+            if (d == Vector2.zero) d = d1;
+            var m = new Vector2(-d.y, d.x);
+            float k = h / Mathf.Max(0.5f, Vector2.Dot(m, new Vector2(-d1.y, d1.x)));
+            Color col = Color.Lerp(asphalt, snowy, SeasonSystem.SnowAt(r.lats[i], 0f, 5, doy) * 0.8f);
+            int v = verts.Count;
+            verts.Add(new Vector3(p.x - m.x * k, p.y - m.y * k, -0.3f));
+            verts.Add(new Vector3(p.x + m.x * k, p.y + m.y * k, -0.3f));
+            cols.Add(col);
+            cols.Add(col);
+            if (i > 0)
+            {
+                tris.Add(v - 2); tris.Add(v - 1); tris.Add(v + 1);
+                tris.Add(v - 2); tris.Add(v + 1); tris.Add(v);
+            }
+        }
+        Color first = cols[cols.Count - n * 2], last = cols[cols.Count - 1];
+        Cap(r.pts[0], (r.pts[0] - r.pts[1]).normalized, h, first);
+        Cap(r.pts[n - 1], (r.pts[n - 1] - r.pts[n - 2]).normalized, h, last);
+    }
+
+    // yarim doira uch
+    void Cap(Vector2 p, Vector2 d, float h, Color col)
+    {
+        const int K = 4;
+        var s = new Vector2(-d.y, d.x);
+        int c = verts.Count;
+        verts.Add(new Vector3(p.x, p.y, -0.3f));
+        cols.Add(col);
+        for (int i = 0; i <= K; i++)
+        {
+            float a = Mathf.PI * (i / (float)K - 0.5f);
+            Vector2 q = p + (d * Mathf.Cos(a) + s * Mathf.Sin(a)) * h;
+            verts.Add(new Vector3(q.x, q.y, -0.3f));
+            cols.Add(col);
+            if (i > 0) { tris.Add(c); tris.Add(c + i + 1); tris.Add(c + i); }
+        }
+    }
+
     void LateUpdate()
     {
         if (mesh == null || cam == null) return;
@@ -193,25 +242,7 @@ public class RoadSystem : MonoBehaviour
         foreach (var r in roads)
         {
             if (!r.box.Overlaps(view)) continue;
-            for (int i = 0; i < r.pts.Length - 1; i++)
-            {
-                Vector2 a = r.pts[i], b = r.pts[i + 1];
-                if (Mathf.Max(a.x, b.x) < view.xMin || Mathf.Min(a.x, b.x) > view.xMax ||
-                    Mathf.Max(a.y, b.y) < view.yMin || Mathf.Min(a.y, b.y) > view.yMax) continue;
-                Vector2 dir = (b - a).normalized;
-                Vector2 n = new Vector2(-dir.y, dir.x) * w * 0.5f;
-                Vector2 a2 = a - dir * w * 0.5f, b2 = b + dir * w * 0.5f;   // bo'g'inlar orasida bo'shliq qolmasin
-                float snow = SeasonSystem.SnowAt((r.lats[i] + r.lats[i + 1]) * 0.5f, 0f, 5, doy);
-                Color col = Color.Lerp(asphalt, snowy, snow * 0.8f);
-                int v0 = verts.Count;
-                verts.Add(new Vector3(a2.x - n.x, a2.y - n.y, -0.3f));
-                verts.Add(new Vector3(a2.x + n.x, a2.y + n.y, -0.3f));
-                verts.Add(new Vector3(b2.x + n.x, b2.y + n.y, -0.3f));
-                verts.Add(new Vector3(b2.x - n.x, b2.y - n.y, -0.3f));
-                for (int k = 0; k < 4; k++) cols.Add(col);
-                tris.Add(v0); tris.Add(v0 + 1); tris.Add(v0 + 2);
-                tris.Add(v0); tris.Add(v0 + 2); tris.Add(v0 + 3);
-            }
+            Strip(r, w, doy);
         }
         mesh.Clear();
         mesh.SetVertices(verts);
