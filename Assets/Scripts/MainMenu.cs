@@ -14,7 +14,7 @@ using UnityEngine.UI;
 public class MainMenu : MonoBehaviour
 {
     public string gameScene = "MainMap";
-    public string gameTitle = "A.R.E.C Survival";
+    public string gameTitle = "A.R.E.C. Survival";
 
     [Header("Harakat vaqti (soniya)")]
     public float goSeconds = 9.6f;      // shuncha vaqtdan keyin ko'z yumiladi

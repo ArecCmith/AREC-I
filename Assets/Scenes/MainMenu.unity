@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   gameScene: MainMap
-  gameTitle: A.R.E.C Survival
+  gameTitle: A.R.E.C. Survival
   goSeconds: 9.6
   restSeconds: 5.4
 --- !u!4 &640997313
