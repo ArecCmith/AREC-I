@@ -24,6 +24,7 @@ public class GridBattle : MonoBehaviour
     public Color groundTint = new Color(0.93f, 0.84f, 0.68f, 1f);   // jang maydoni qog'ozi rangi
     [Range(0f, 1f)] public float armorFactor = 0.2f;   // zirhli nishonga oddiy qurol zararining qancha qismi o'tadi
     public float stepTime = 0.12f;
+    public float walkTime = 0.2f;    // yurishda bitta katakka ketadigan vaqt (qadam ko'rinishi uchun)
     public float[] obstacleDensity = { 0.08f, 0.10f, 0.18f, 0.10f, 0.08f }; // cho'l, dasht, o'rmon, tundra, muz
     public float[] decorDensity = { 0.05f, 0.12f, 0.10f, 0.06f, 0.03f };
     public float tapMaxMove = 15f;
@@ -38,6 +39,7 @@ public class GridBattle : MonoBehaviour
         public Transform tr;
         public Transform hpBg, hpFill;
         public SpriteRenderer img;   // dushman rasmi (bo'lmasa null)
+        public UnitMotion motion;    // yurish harakati
         public bool escaped;   // jang maydonidan qochib ketdi
         public int stun;          // necha raund o'tkazib yuboradi
         public int burn;          // necha raund yonadi
@@ -213,6 +215,7 @@ public class GridBattle : MonoBehaviour
     Transform playerTr;
     Transform groundTr;   // jang maydoni fon rasmi
     SpriteRenderer playerImg;
+    UnitMotion playerMotion;
     readonly List<GameObject> highlights = new List<GameObject>();
     int[] reach;
     int[] prev;
@@ -321,6 +324,7 @@ public class GridBattle : MonoBehaviour
         root = null;
         playerTr = null;
         playerImg = null;
+        playerMotion = null;
         highlights.Clear();
         units.Clear();
         RestoreCamera();
@@ -826,7 +830,7 @@ public class GridBattle : MonoBehaviour
                     boss.x = nx;
                     boss.y = ny;
                     var c2 = FreeAround(nx, ny);
-                    if (c2.Count > 0) { cells = c2; yield return MoveTo(boss.tr, CellPos(nx, ny)); }
+                    if (c2.Count > 0) { cells = c2; yield return StepTo(boss.tr, CellPos(nx, ny)); }
                     else { boss.x = ox; boss.y = oy; }
                 }
         }
@@ -1158,6 +1162,7 @@ public class GridBattle : MonoBehaviour
             playerImg.sortingOrder = 25;
             var pb = pSprite.bounds.size;
             pimg.transform.localScale = Vector3.one * (1.05f * cellSize / Mathf.Max(pb.x, pb.y, 1e-4f));
+            playerMotion = UnitMotion.Add(playerImg, UnitMotion.Kind.Human, cellSize, false);
             playerTr = holder.transform;
         }
         else
@@ -1182,6 +1187,7 @@ public class GridBattle : MonoBehaviour
                 isr.sortingOrder = 25;
                 var sb = sp.bounds.size;
                 img.transform.localScale = Vector3.one * (0.95f * cellSize / Mathf.Max(sb.x, sb.y, 1e-4f));
+                UnitMotion.Add(isr, b.ally ? UnitMotion.Kind.Human : UnitMotion.Kind.Walk, cellSize, !b.ally);
                 b.tr = holder.transform;
             }
             else if (b.ally) b.tr = MakeToken("Ally", CellPos(b.x, b.y), new Color(0.4f, 0.75f, 0.4f), new Color(0.2f, 0.35f, 0.2f), 1f);
@@ -1225,6 +1231,14 @@ public class GridBattle : MonoBehaviour
                 var b = portrait.bounds.size;
                 img.transform.localScale = Vector3.one * (size / Mathf.Max(b.x, b.y, 1e-4f));
                 u.img = sr;
+                u.motion = UnitMotion.Add(sr, UnitMotion.KindOf(u.def), cellSize, UnitMotion.FacesLeft(u.def));
+                if (UnitMotion.KindOf(u.def) == UnitMotion.Kind.Fly)
+                {
+                    // uchuvchining yerdagi soyasi
+                    var fsh = MakeSprite("shadow", circleSprite, new Color(0f, 0f, 0f, 0.28f),
+                                         CellPos(u.x, u.y) + new Vector3(0f, -0.44f * cellSize, 0f), 1f, 24, holder.transform);
+                    fsh.transform.localScale = new Vector3(0.5f, 0.14f, 1f) * cellSize * bs;
+                }
                 u.tr = holder.transform;
             }
             else
@@ -1343,25 +1357,6 @@ public class GridBattle : MonoBehaviour
 
     void RestoreCamera()
     {
-        // o'yinchi eng yaqin dushmanga qaraydi
-        if (active && playerImg != null)
-        {
-            BUnit near = null;
-            int best = int.MaxValue;
-            foreach (var u in units)
-            {
-                if (u.hp <= 0f) continue;
-                if (u.stun > 0)
-                {
-                    u.stun--;
-                    msg = u.def.name + " o'ziga kela olmayapti";
-                    continue;
-                }
-                int d = Cheb(plX, plY, u.x, u.y);
-                if (d < best) { best = d; near = u; }
-            }
-            if (near != null && near.x != plX) playerImg.flipX = near.x < plX;
-        }
         if (cam == null) return;
         cam.rect = savedRect;
         cam.backgroundColor = savedBg;
@@ -1480,7 +1475,7 @@ public class GridBattle : MonoBehaviour
                 {
                     a.x = c % W;
                     a.y = c / W;
-                    yield return MoveTo(a.tr, CellPos(a.x, a.y));
+                    yield return StepTo(a.tr, CellPos(a.x, a.y));
                 }
             }
         }
@@ -1642,7 +1637,7 @@ public class GridBattle : MonoBehaviour
                         if (bx == u.x && by == u.y) break;
                         u.x = bx;
                         u.y = by;
-                        yield return MoveTo(u.tr, CellPos(u.x, u.y));
+                        yield return StepTo(u.tr, CellPos(u.x, u.y));
                         steps--;
                         continue;
                     }
@@ -1665,7 +1660,7 @@ public class GridBattle : MonoBehaviour
 
                     u.x = bestX;
                     u.y = bestY;
-                    yield return MoveTo(u.tr, CellPos(u.x, u.y));
+                    yield return StepTo(u.tr, CellPos(u.x, u.y));
                     steps--;
                 }
             }
@@ -1917,8 +1912,9 @@ public class GridBattle : MonoBehaviour
         {
             u.x = path[i] % W;
             u.y = path[i] / W;
-            yield return MoveTo(u.tr, CellPos(u.x, u.y));
+            yield return StepTo(u.tr, CellPos(u.x, u.y));
         }
+        StopWalk(u.tr);
     }
 
     bool OnEdge(int x, int y) { return x == 0 || y == 0 || x == W - 1 || y == H - 1; }
@@ -2019,8 +2015,9 @@ public class GridBattle : MonoBehaviour
         {
             plX = c % W;
             plY = c / W;
-            yield return MoveTo(playerTr, CellPos(plX, plY));
+            yield return StepTo(playerTr, CellPos(plX, plY));
         }
+        StopWalk(playerTr);
         busy = false;
 
         if (plX == exitX && plY == exitY)
@@ -2033,14 +2030,37 @@ public class GridBattle : MonoBehaviour
              : "Ochko tugadi. Navbatni tugating";
     }
 
-    IEnumerator MoveTo(Transform t, Vector3 to)
+    static UnitMotion MotionOf(Transform t) { return t != null ? t.GetComponentInChildren<UnitMotion>() : null; }
+
+    // bitta katak yurish: yurgan tomoniga qaraydi
+    IEnumerator StepTo(Transform t, Vector3 to)
+    {
+        var m = MotionOf(t);
+        float dx = to.x - t.position.x;
+        if (m != null && Mathf.Abs(dx) > cellSize * 0.1f)
+        {
+            m.dir = dx < 0f ? -1 : 1;
+            m.Face(m.dir);
+        }
+        return MoveTo(t, to, walkTime);
+    }
+
+    static void StopWalk(Transform t)
+    {
+        var m = MotionOf(t);
+        if (m != null) m.dir = 0;
+    }
+
+    IEnumerator MoveTo(Transform t, Vector3 to) { return MoveTo(t, to, stepTime); }
+
+    IEnumerator MoveTo(Transform t, Vector3 to, float time)
     {
         Vector3 from = t.position;
         float tm = 0f;
-        while (tm < stepTime)
+        while (tm < time)
         {
             tm += Time.deltaTime;
-            t.position = Vector3.Lerp(from, to, Mathf.Clamp01(tm / stepTime));
+            t.position = Vector3.Lerp(from, to, Mathf.Clamp01(tm / time));
             yield return null;
         }
         t.position = to;
@@ -2119,8 +2139,11 @@ public class GridBattle : MonoBehaviour
     {
         Vector3 a = t.position;
         Vector3 b = Vector3.Lerp(a, toward, 0.35f);
+        var m = MotionOf(t);
+        if (m != null) m.strike = true;
         yield return MoveTo(t, b);
         yield return MoveTo(t, a);
+        if (m != null) m.strike = false;
     }
     // ---------- hayvoncha ----------
 
@@ -2230,8 +2253,9 @@ public class GridBattle : MonoBehaviour
         {
             cur.x = c % W;
             cur.y = c / W;
-            yield return MoveTo(cur.tr, CellPos(cur.x, cur.y));
+            yield return StepTo(cur.tr, CellPos(cur.x, cur.y));
         }
+        StopWalk(cur.tr);
         busy = false;
         cur.moved = true;
         if (cur.attacked) { EndTurn(); yield break; }
@@ -2269,9 +2293,26 @@ public class GridBattle : MonoBehaviour
         if (active)
             foreach (var u in units)
             {
-                if (u.img != null && u.x != plX) u.img.flipX = plX < u.x;
+                if (u.motion != null)
+                {
+                    u.motion.frozen = u.stun > 0;
+                    u.motion.Face(plX.CompareTo(u.x));
+                }
                 if (u.tr != null) BattleFx.Marks(u.tr, u.stun > 0 && u.hp > 0f, u.burn > 0 && u.hp > 0f, u.poisonR > 0 && u.hp > 0f);
             }
+        if (active && playerMotion != null)
+        {
+            // o'yinchi eng yaqin dushmanga qaraydi
+            BUnit near = null;
+            int best = int.MaxValue;
+            foreach (var u in units)
+            {
+                if (u.hp <= 0f) continue;
+                int d = Cheb(plX, plY, u.x, u.y);
+                if (d < best) { best = d; near = u; }
+            }
+            playerMotion.Face(near != null ? near.x.CompareTo(plX) : 0);
+        }
         foreach (var bp in pets)
             if (bp.tr != null) BattleFx.Marks(bp.tr, bp.stun > 0 && bp.hp > 0f, false, false);
 

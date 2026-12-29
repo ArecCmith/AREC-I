@@ -67,7 +67,7 @@ public class SeasonSystem : MonoBehaviour
 
         float lowAllow = Smooth(latMin, latFull, alat);
         bool isMountain = biomeId == 1 || elev > 1800f;
-        float mAllow = isMountain ? (alat > 25f ? 1f : Smooth(3000f, 4500f, elev)) : 0f;
+        float mAllow = isMountain ? Mathf.Lerp(Smooth(3000f, 4500f, elev), 1f, Smooth(22f, 32f, alat)) : 0f;
         return Mathf.Max(mountain * mAllow, low * lowAllow);
     }
 }

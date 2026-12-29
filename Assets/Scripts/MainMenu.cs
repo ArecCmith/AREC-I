@@ -8,46 +8,22 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 // Bosh menyu (MainMenu sahnasi). Chapda tugmalar, o'ngda gulxan yonidagi sahna.
-// Davom etish / Yangi o'yin: odam turib, qurol va sumkasini olib shaharga ketadi, keyin xarita yuklanadi.
-// Chiqish: odam sumkasini boshiga qo'yib yotadi, ekran qorayadi, o'yin yopiladi.
+// Sahnada faqat olov jonli. Davom etish / Yangi o'yin: xarita darhol yuklanadi. Chiqish: ekran qorayib, o'yin yopiladi.
 // Rasmlar: Assets/Resources/Menu. Sahna koordinatalari menu_scene rasmining piksellarida (1344x756, tepadan).
 public class MainMenu : MonoBehaviour
 {
     public string gameScene = "MainMap";
     public string gameTitle = "A.R.E.C. Survival";
 
-    [Header("Harakat vaqti (soniya)")]
-    public float goSeconds = 9.6f;      // shuncha vaqtdan keyin ko'z yumiladi
-    public float restSeconds = 5.4f;    // shuncha vaqtdan keyin ekran qorayadi
-
-    const float PicW = 1344f, PicH = 756f, ManScale = 1.27f, RestScale = 1.09f;
+    const float PicW = 1344f, PicH = 756f;
     static readonly Color Ink = new Color(0.20f, 0.12f, 0.06f, 1f);
 
-    // turish holatlari: boshlanish vaqti va oyoq joyi
-    static readonly float[] UpTime = { 0.45f, 1.0f, 1.4f, 1.85f, 2.45f, 3.05f, 3.6f, 4.05f };
-    static readonly Vector2[] UpPos =
-    {
-        new Vector2(665, 690), new Vector2(690, 690), new Vector2(700, 690), new Vector2(705, 690),
-        new Vector2(700, 702), new Vector2(712, 690), new Vector2(712, 690), new Vector2(714, 702)
-    };
-    const float WalkStart = 4.4f;
-    // yurish yo'li: x — sahnadagi joy, y — oyoq balandligi (uzoqlashgan sari kichrayadi)
-    static readonly Vector2[] Road =
-    {
-        new Vector2(737, 702), new Vector2(729, 650), new Vector2(720, 600), new Vector2(722, 520), new Vector2(745, 470),
-        new Vector2(800, 445), new Vector2(880, 425), new Vector2(930, 405), new Vector2(890, 385), new Vector2(860, 372)
-    };
-    static readonly float[] RestTime = { 0.3f, 1.5f, 2.6f, 3.6f };
-    static readonly Vector2[] RestPos = { new Vector2(331, 715), new Vector2(185, 718), new Vector2(165, 735), new Vector2(165, 738) };
-
     RectTransform canvasRt, column, area, stage;
-    CanvasGroup columnGroup;
-    Image sceneImg, bagImg, rifleImg, fireImg, shadowImg, glowImg, manA, manB, fadeImg;
-    Sprite[] upSp, walkSp, restSp, fireSp;
+    Image fireImg, glowImg, fadeImg;
+    Sprite[] fireSp;
     Sprite soft, btnLight, btnGreen;
-    GameObject continueBtn, skipBtn;
-    float hide;             // 0 — menyu ko'rinadi, 1 — sahna to'liq ekranda
-    bool busy, skip;
+    GameObject continueBtn;
+    bool busy;
 
     // ---------- saqlash fayli ----------
     static string SavePath { get { return Path.Combine(Application.persistentDataPath, "save.json"); } }
@@ -78,17 +54,10 @@ public class MainMenu : MonoBehaviour
         btnLight = IconDatabase.Load("Icons/ui_btn_light");
         btnGreen = IconDatabase.Load("Icons/ui_btn_green");
         soft = MakeSoft();
-        upSp = Cut("menu_up", 4, 2);
-        walkSp = Cut("menu_walk", 8, 2);
-        restSp = Cut("menu_rest", 2, 2);
         fireSp = Cut("menu_fire", 4, 4);
 
         BuildScene();
         BuildColumn();
-
-        skipBtn = Tap("Skip", canvasRt, () => skip = true).gameObject;
-        Fill((RectTransform)skipBtn.transform);
-        skipBtn.SetActive(false);
 
         fadeImg = UiKit.NewImage("Fade", canvasRt, Color.black, null);
         Fill(fadeImg.rectTransform);
@@ -114,31 +83,19 @@ public class MainMenu : MonoBehaviour
         stage = UiKit.NewRect("Stage", area);
         stage.sizeDelta = new Vector2(PicW, PicH);
 
-        Full("menu_bg");
-        sceneImg = Full("menu_scene");
-        rifleImg = Part("menu_rifle", 460, 475, 180, 250);
-        bagImg = Part("menu_bag", 570, 560, 160, 160);
-        shadowImg = Piece("Shadow", soft);
-        shadowImg.color = new Color(0f, 0f, 0f, 0.4f);
-        manA = Piece("ManA", null);
-        manB = Piece("ManB", null);
+        Full("menu_scene");
         fireImg = Part("menu_fire", 745, 405, 235, 205);
         glowImg = Piece("Glow", soft);
         Put(glowImg, soft, new Vector2(0.5f, 0.5f), 865, 540, 1f);
         glowImg.rectTransform.sizeDelta = new Vector2(620, 340);
 
-        rifleImg.enabled = bagImg.enabled = shadowImg.enabled = manA.enabled = manB.enabled = false;
-
         for (int i = 0; i < 12; i++) StartCoroutine(Spark(i * 0.23f));
-        for (int i = 0; i < 5; i++) StartCoroutine(Smoke(1100, 262, i * 1.6f));
-        for (int i = 0; i < 4; i++) StartCoroutine(Smoke(1160, 290, i * 2.1f + 0.7f));
     }
 
     void BuildColumn()
     {
         var panel = UiKit.NewImage("Column", canvasRt, Color.white, Whole("menu_panel"));
         column = panel.rectTransform;
-        columnGroup = panel.gameObject.AddComponent<CanvasGroup>();
 
         var title = UiKit.NewText("Title", column, 52, TextAnchor.MiddleCenter);
         Area(title.rectTransform, 90, 72, 316, 57, 496, 842);
@@ -207,11 +164,10 @@ public class MainMenu : MonoBehaviour
     {
         float w = canvasRt.rect.width, h = canvasRt.rect.height;
         float colW = Mathf.Min(620f, w * 0.29f);
-        float k = Mathf.SmoothStep(0f, 1f, hide);
-        UiKit.Place(column, Vector2.zero, new Vector2(0f, 1f), new Vector2(-colW * k, 0f), new Vector2(colW - colW * k, 0f));
-        UiKit.Place(area, Vector2.zero, Vector2.one, new Vector2((colW - 4f) * (1f - k), 0f), Vector2.zero);
+        UiKit.Place(column, Vector2.zero, new Vector2(0f, 1f), Vector2.zero, new Vector2(colW, 0f));
+        UiKit.Place(area, Vector2.zero, Vector2.one, new Vector2(colW - 4f, 0f), Vector2.zero);
 
-        float aw = w - (colW - 4f) * (1f - k);
+        float aw = w - (colW - 4f);
         float s = Mathf.Max(aw / PicW, h / PicH);
         stage.anchorMin = stage.anchorMax = stage.pivot = new Vector2(0.5f, 0f);    // pastki chet doim ko'rinadi
         stage.localScale = new Vector3(s, s, 1f);
@@ -307,7 +263,7 @@ public class MainMenu : MonoBehaviour
         return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
     }
 
-    // ---------- uchqun va tutun ----------
+    // ---------- uchqun ----------
     IEnumerator Spark(float delay)
     {
         var img = Piece("Spark", UiKit.Circle);
@@ -331,148 +287,8 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    IEnumerator Smoke(float x, float y, float delay)
-    {
-        var img = Piece("Smoke", soft);
-        img.transform.SetSiblingIndex(sceneImg.transform.GetSiblingIndex() + 1);
-        img.enabled = false;
-        yield return new WaitForSeconds(delay);
-        while (true)
-        {
-            float life = 8f, wob = UnityEngine.Random.Range(-8f, 8f);
-            for (float t = 0f; t < life; t += Time.deltaTime)
-            {
-                float k = t / life;
-                Put(img, soft, new Vector2(0.5f, 0.5f), x + 70f * k + wob * Mathf.Sin(k * 5f), y - 95f * k, 1f);
-                img.rectTransform.sizeDelta = new Vector2(24f + 80f * k, 20f + 60f * k);
-                img.color = new Color(0.32f, 0.27f, 0.30f, 0.30f * Mathf.Sin(Mathf.PI * Mathf.Sqrt(k)));
-                yield return null;
-            }
-        }
-    }
-
     // ---------- harakatlar ----------
     static float Ease(float k) { k = Mathf.Clamp01(k); return k * k * (3f - 2f * k); }
-
-    // eski holat ustiga yangisi chiqadi, keyin eskisi so'nadi
-    static void Blend(Image old, Image cur, float r)
-    {
-        cur.color = new Color(1f, 1f, 1f, Ease(r / 0.6f));
-        old.color = new Color(1f, 1f, 1f, 1f - Ease((r - 0.5f) / 0.5f));
-        old.enabled = r < 1f;
-    }
-
-    void Shadow(float x, float y, float w, float h, float a)
-    {
-        Put(shadowImg, soft, new Vector2(0.5f, 0.5f), x, y, 1f);
-        shadowImg.rectTransform.sizeDelta = new Vector2(w, h);
-        shadowImg.color = new Color(0f, 0f, 0f, a);
-    }
-
-    void PoseUp(Image img, int i) { Put(img, upSp[i], new Vector2(170f / 340f, 10f / 450f), UpPos[i].x, UpPos[i].y, ManScale); }
-    void PoseRest(Image img, int i) { Put(img, restSp[i], new Vector2(10f / 600f, 10f / 390f), RestPos[i].x, RestPos[i].y, RestScale); }
-
-    static int Index(float[] times, float t)
-    {
-        int i = -1;
-        while (i + 1 < times.Length && times[i + 1] <= t) i++;
-        return i;
-    }
-
-    static float RoadX(float y)
-    {
-        for (int i = 0; i + 1 < Road.Length; i++)
-            if (y >= Road[i + 1].y)
-                return Mathf.Lerp(Road[i + 1].x, Road[i].x, Mathf.InverseLerp(Road[i + 1].y, Road[i].y, y));
-        return Road[Road.Length - 1].x;
-    }
-
-    void GoFrame(float t)
-    {
-        int i = Index(UpTime, t);
-        if (i < 0) return;
-        if (t < WalkStart)
-        {
-            float r = (t - UpTime[i]) / 0.13f;
-            PoseUp(manA, i);
-            bagImg.enabled = i < 4;
-            if (i == 0)
-            {
-                manB.enabled = false;
-                manA.color = new Color(1f, 1f, 1f, Ease(r));
-                sceneImg.color = new Color(1f, 1f, 1f, 1f - Ease(r));
-            }
-            else
-            {
-                sceneImg.enabled = false;
-                PoseUp(manB, i - 1);
-                Blend(manB, manA, r);
-                if (i == 4) bagImg.enabled = r < 0.6f;
-            }
-            Shadow(UpPos[i].x - 25f, UpPos[i].y - 8f, 260f, 44f, 0.4f * Ease(t - UpTime[0]));
-            return;
-        }
-
-        // yurish: qadam bosib o'tilgan masofaga bog'langan, oyoq sirpanmaydi
-        sceneImg.enabled = bagImg.enabled = false;
-        float u = t - WalkStart;
-        float dist = 0.47f * (u > 0.6f ? u - 0.3f : u * u / 1.2f);
-        float d = 1f + dist;
-        float y = 345f + 357f / d, s = ManScale / d, x = RoadX(y);
-        int f = (int)Mathf.Repeat((0.3f + dist / 0.41f) * walkSp.Length, walkSp.Length) % walkSp.Length;
-        Put(manA, walkSp[f], new Vector2(108f / 230f, 15f / 460f), x, y, s);
-        PoseUp(manB, UpTime.Length - 1);
-        Blend(manB, manA, u / 0.15f);
-        Shadow(x + 4f * s, y - 6f * s, 230f * s, 38f * s, 0.4f);
-
-        // gulxandan o'tgach, odam alanganing orqasida qoladi
-        bool behind = y < 585f;
-        int fireAt = fireImg.transform.GetSiblingIndex(), manAt = manA.transform.GetSiblingIndex();
-        if (!behind && manAt < fireAt) { manB.transform.SetAsLastSibling(); manA.transform.SetAsLastSibling(); }
-        if (behind && manAt > fireAt) { manA.transform.SetSiblingIndex(fireAt); }
-    }
-
-    void RestFrame(float t)
-    {
-        int i = Index(RestTime, t);
-        if (i < 0) return;
-        float r = (t - RestTime[i]) / 0.22f;
-        rifleImg.enabled = true;
-        PoseRest(manA, i);
-        if (i == 0)
-        {
-            manA.color = new Color(1f, 1f, 1f, Ease(r));
-            sceneImg.color = new Color(1f, 1f, 1f, 1f - Ease(r));
-        }
-        else
-        {
-            sceneImg.enabled = false;
-            PoseRest(manB, i - 1);
-            Blend(manB, manA, r);
-        }
-        if (i == RestTime.Length - 1)   // yotganda sekin nafas oladi
-            manA.rectTransform.localScale = new Vector3(RestScale, RestScale * (1f + 0.008f * Mathf.Sin((t - RestTime[i]) * 2.6f)), 1f);
-        float w = i == 0 ? 330f : i == 1 ? 480f : 600f;
-        Shadow(RestPos[i].x + w * 0.5f, RestPos[i].y - 14f, w * 1.1f, 60f, 0.4f * Ease(t - RestTime[0]));
-    }
-
-    IEnumerator PlayScene(System.Action<float> frame, float length)
-    {
-        busy = true;
-        skip = false;
-        columnGroup.interactable = columnGroup.blocksRaycasts = false;
-        // odam doim alanganing oldida boshlaydi
-        manB.transform.SetAsLastSibling();
-        manA.transform.SetAsLastSibling();
-        skipBtn.SetActive(true);
-        for (float t = 0f; t < length && !skip; t += Mathf.Min(Time.deltaTime, 0.05f))
-        {
-            hide = Mathf.Clamp01(t / 0.7f);
-            columnGroup.alpha = 1f - hide;
-            frame(t);
-            yield return null;
-        }
-    }
 
     void StartGame(bool fresh)
     {
@@ -483,33 +299,23 @@ public class MainMenu : MonoBehaviour
             return;
         }
         busy = true;
-        StartCoroutine(GoRun(fresh));
-    }
-
-    IEnumerator GoRun(bool fresh)
-    {
         ClosePopup();
-        yield return PlayScene(GoFrame, goSeconds);
         if (fresh)
         {
             try { if (HasSave) File.Delete(SavePath); }
             catch (Exception e) { Debug.LogWarning("Eski saqlashni o'chirib bo'lmadi: " + e.Message); }
         }
         LoadingScreen.Open(gameScene, gameTitle);
-        // shu payt odam yurishda davom etadi (ko'z yumilib bo'lguncha)
-        if (!skip) for (float t = goSeconds; ; t += Time.deltaTime) { GoFrame(t); yield return null; }
     }
 
     IEnumerator ExitRun()
     {
         busy = true;
         ClosePopup();
-        yield return PlayScene(RestFrame, restSeconds);
         fadeImg.transform.SetAsLastSibling();
-        float len = skip ? 0.4f : 1.4f;
+        const float len = 0.6f;
         for (float t = 0f; t < len; t += Time.deltaTime)
         {
-            if (!skip) RestFrame(restSeconds + t);
             fadeImg.color = new Color(0f, 0f, 0f, Ease(t / len));
             yield return null;
         }

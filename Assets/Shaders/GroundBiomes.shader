@@ -230,7 +230,7 @@ Shader "Game/GroundBiomes"
                 float low = saturate((day - (334.0 + shift)) / 30.0) * (1.0 - saturate((day - (424.0 - shift)) / 30.0)) * smoothstep(_SnowLatMin, _SnowLatFull, alat);
                 float mount = saturate((day - 304.0) / 30.0) * (1.0 - saturate((day - 455.0) / 30.0));
                 float4 elev = float4(t0.g, t1.g, t2.g, t3.g) * 6400.0;
-                float4 mAllow = max(step(abs(ids - 1.0), 0.5), step(1800.0, elev)) * (alat > 25.0 ? 1.0 : smoothstep(3000.0, 4500.0, elev));
+                float4 mAllow = max(step(abs(ids - 1.0), 0.5), step(1800.0, elev)) * lerp(smoothstep(3000.0, 4500.0, elev), 1.0, smoothstep(22.0, 32.0, alat));
                 float4 sn = max(max(mount * mAllow, low), step(ids, 0.5)) * (1.0 - isS);
                 float snow = dot(sn, lw);
 
@@ -317,7 +317,7 @@ Shader "Game/GroundBiomes"
                     float n = vnoise(tuv * 0.25) * 0.65 + vnoise(tuv * 1.9) * 0.35;
                     float snowMask = saturate((snow * 1.25 - n) / 0.12);
                     float2 tuv2 = float2(tuv.y, -tuv.x) * 0.43 + 0.37;
-                    float3 iceCol = SAMPLE_TEXTURE2D_ARRAY_LOD(_Ground, sampler_Ground, tuv2, 0, max(lod0 - 1.2, 0.0)).rgb;
+                    float3 iceCol = SAMPLE_TEXTURE2D_ARRAY_LOD(_Ground, sampler_Ground, tuv2, 0, max(lod0 - 1.2 + 5.0 * smoothstep(0.4, 1.6, pxKm), 0.0)).rgb;     // uzoqdan takror chiziqlari ko'rinmasin
                     float landLum = dot(landCol, float3(0.3, 0.59, 0.11));
                     float3 snowCol = iceCol * _SnowBright * (0.8 + 0.5 * landLum);   // yer relyefi qor ostidan ham sezilsin
                     landCol = lerp(landCol, snowCol, snowMask * 0.92);

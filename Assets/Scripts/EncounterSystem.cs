@@ -27,6 +27,11 @@ public class EncounterSystem : MonoBehaviour
     public int huntStrongLevel = 50;     // shu darajadan keyin ovda kuchli raqiblar ham chiqadi
     public float huntEasyPower = 600f;   // undan past: to'daning jami joni+zirhi shundan oshmaydi
 
+    [Header("Raqib darajasi (encounters.csv, level ustuni)")]
+    [Range(0f, 1f)] public float normalChance = 0.72f;   // darajaga mos raqib
+    [Range(0f, 1f)] public float deadlyChance = 0.08f;   // har qanday, juda kuchlisi ham
+    public int harderLevels = 6;                         // "biroz kuchliroq" degani shuncha daraja
+
     ProgressionSystem progRef;
     int HunterLevel()
     {
@@ -150,8 +155,17 @@ public class EncounterSystem : MonoBehaviour
             bool inRad = RadiationSystem.Instance != null && RadiationSystem.Instance.InZone(travel.PlayerCell);
             bool wantMutant = Random.value < (inRad ? radMutantChance : mutantChance);
             string rid = reg != null ? reg.id : null;
-            e = EncounterDatabase.RandomEncounter(biome, rid, wantMutant ? 1 : 0);
-            if (e == null) e = EncounterDatabase.RandomEncounter(biome, rid, -1);   // mos mutant bo'lmasa
+            // ko'pincha darajaga mos raqib, ba'zan kuchliroq, kamdan-kam juda xavfli (undan qochish kerak)
+            int lv = HunterLevel();
+            float luck = Random.value;
+            int[] caps = { luck < normalChance ? lv : luck < 1f - deadlyChance ? lv + harderLevels : int.MaxValue, lv + harderLevels, int.MaxValue };
+            for (int i = 0; i < caps.Length && e == null; i++)
+            {
+                EncounterDatabase.SetLevel(lv, caps[i]);
+                e = EncounterDatabase.RandomEncounter(biome, rid, wantMutant ? 1 : 0);
+                if (e == null) e = EncounterDatabase.RandomEncounter(biome, rid, -1);   // mos mutant bo'lmasa
+            }
+            ShowLevel();
         }
 
         cur = e;
@@ -168,7 +182,11 @@ public class EncounterSystem : MonoBehaviour
         float lat = travel.PlayerCell / 360 + 0.5f - 90f;
         float snow = SeasonSystem.SnowAt(lat, sid == 1 ? 2500f : 300f, sid, SeasonSystem.DayOfYear);
         EncounterDatabase.SetContext(travel.CurrentBiomeId, rad, snow, lat);
+        ShowLevel();
     }
+
+    // "Bu yerda uchrashi mumkin" ro'yxati uchun: darajaga mos va biroz kuchliroqlar
+    void ShowLevel() { EncounterDatabase.SetLevel(HunterLevel(), HunterLevel() + harderLevels); }
 
     // ov uchun: shu joyda uchrashi mumkin bo'lgan bitta to'da (tasodifiy to'qnashuv qoidalari bilan)
     public EncounterDef RollHuntEncounter()
@@ -180,6 +198,7 @@ public class EncounterSystem : MonoBehaviour
         bool strong = HunterLevel() >= huntStrongLevel;
         bool wantMutant = strong && Random.value < (inRad ? radMutantChance : mutantChance);
         EncounterDef e = null;
+        EncounterDatabase.SetLevel(HunterLevel(), HunterLevel());     // ovda raqibni o'zi tanlaydi: faqat darajaga mosi
         for (int i = 0; i < 12; i++)
         {
             var x = EncounterDatabase.RandomEncounter(travel.CurrentBiome, rid, wantMutant ? 1 : 0)
@@ -188,6 +207,7 @@ public class EncounterSystem : MonoBehaviour
             if (strong || Power(x) <= huntEasyPower) { e = x; break; }
             if (e == null || Power(x) < Power(e)) e = x;   // yengili topilmasa, eng kuchsizi
         }
+        ShowLevel();
         return e;
     }
     Dictionary<string, string[]> roadByRegion;

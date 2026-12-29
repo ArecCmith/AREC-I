@@ -34,6 +34,7 @@ public class SurvivalStats : MonoBehaviour
     [Header("Kunlik sarf")]
     public float foodPerDay = 6f;
     public float waterPerDay = 10f;
+    public float drainScale = 1.5f;      // ovqat va suv sarfining umumiy ko'paytmasi
     public float starveDamagePerDay = 15f;
     public float regenPerDay = 5f;
 
@@ -101,6 +102,7 @@ public class SurvivalStats : MonoBehaviour
         if (dead) return;
 
         float mul = (resting ? (restInHouse ? restFoodMulHouse : restFoodMulOutside) : 1f) * LevelMul();
+        mul *= drainScale;
         food = Mathf.Max(0f, food - foodPerDay * Pick(foodUse, biome) * mul * days);
         water = Mathf.Max(0f, water - waterPerDay * Pick(waterUse, biome) * mul * days);
 
@@ -127,7 +129,7 @@ public class SurvivalStats : MonoBehaviour
     public void RestPreview(float days, int biome, bool house,
                             out float dFood, out float dWater, out float dEnergy, out float dHealth)
     {
-        float mul = (house ? restFoodMulHouse : restFoodMulOutside) * LevelMul();
+        float mul = (house ? restFoodMulHouse : restFoodMulOutside) * LevelMul() * drainScale;
         float hours = days * 24f;
         dFood = Mathf.Min(food, foodPerDay * Pick(foodUse, biome) * mul * days);
         dWater = Mathf.Min(water, waterPerDay * Pick(waterUse, biome) * mul * days);

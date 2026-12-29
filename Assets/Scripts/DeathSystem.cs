@@ -21,8 +21,7 @@ public class DeathSystem : MonoBehaviour
     [Range(0.1f, 1f)] public float respawnHealthPart = 0.5f;
     public float respawnFood = 40f;
     public float respawnWater = 40f;
-    public float respawnKm = 1000f;     // halok bo'lgan joydan shuncha km uzoqda tug'iladi
-    public float respawnSpreadKm = 100f; // ± farq
+    public float lairGapKm = 15f;       // boss ini chetidan shuncha km ichidagi shaharda tirilmaydi
 
     [Header("Yo'qotish qoidalari")]
     public int lossLevel1 = 50;
@@ -181,60 +180,59 @@ public class DeathSystem : MonoBehaviour
     {
         if (stats == null || !stats.IsDead) return;
 
-        int cell = travel.PlayerCell;
-        float lat = cell / 360 + 0.5f - 90f;
-        float lon = cell % 360 + 0.5f - 180f;
-        float nLat, nLon;
-        FindRespawnPoint(lat, lon, out nLat, out nLon);
+        float lat, lon;
+        WorldToLatLon(travel.MarkerPos, out lat, out lon);
+        CityInfo city = FindRespawnCity(lat, lon);
 
         stats.LoadState(stats.maxHealth * respawnHealthPart, respawnFood, respawnWater, false);
         stats.energy = Mathf.Max(stats.energy, stats.maxEnergy * 0.5f);
-        travel.Teleport(nLat, nLon);
+        string msg = "O'zingizga keldingiz. ";
+        if (city != null)
+        {
+            travel.TeleportWorld(LatLonToWorld(city.lat, city.lon), city.lat, city.lon);
+            int km = Mathf.RoundToInt(PlaceDatabase.DistanceKm(lat, lon, city.lat, city.lon));
+            msg = "Sizni " + city.name + (city.size == 0 ? " qishlog'ida" : " shahrida") + " davolashdi" +
+                  (km > 0 ? " (halok bo'lgan joydan " + km + " km). " : ". ");
+        }
+        else travel.Teleport(lat, lon);
         deathDone = false;
         stats.lastDamageSource = "";
         pickupArmed = hasBag && travel.PlayerCell != bagCell;
-
-        // eng yaqin shahar nomi xabar uchun
-        PlaceDef best = null;
-        float bestD = float.MaxValue;
-        foreach (var p in PlaceDatabase.All)
-        {
-            if (p.type != "city") continue;
-            float d = PlaceDatabase.DistanceKm(nLat, nLon, p.lat, p.lon);
-            if (d < bestD) { bestD = d; best = p; }
-        }
-        float km = PlaceDatabase.DistanceKm(lat, lon, nLat, nLon);
-        string where = best != null && bestD < 300f ? best.name + " atrofida" : "notanish joyda";
-        travel.SetMessage("Siz halok bo'lgan joydan " + Mathf.RoundToInt(km) + " km uzoqda, " + where + " o'zingizga keldingiz. " + lastLossNote);
+        travel.SetMessage(msg + lastLossNote);
     }
 
-    // halok bo'lgan joydan ~1000 km uzoqdagi tasodifiy quruqlik (topilmasa doira kengayadi)
-    void FindRespawnPoint(float lat, float lon, out float rLat, out float rLon)
+    // halok bo'lgan joyga eng yaqin aholi punkti (qishloq ham). Radiatsiya va boss inlari yonidagilar o'tkazib yuboriladi
+    CityInfo FindRespawnCity(float lat, float lon)
     {
-        const float R = 6371f;
-        for (int pass = 0; pass < 6; pass++)
+        CityInfo best = null, any = null;
+        float bestD = float.MaxValue, anyD = float.MaxValue;
+        var rad = RadiationSystem.Instance;
+        float cos = Mathf.Cos(lat * Mathf.Deg2Rad);
+        foreach (var c in CityData.All)
         {
-            float spread = respawnSpreadKm * (1 + pass);
-            for (int i = 0; i < 300; i++)
-            {
-                float dist = respawnKm + UnityEngine.Random.Range(-spread, spread);
-                float brg = UnityEngine.Random.Range(0f, 2f * Mathf.PI);
-                float d = dist / R, p1 = lat * Mathf.Deg2Rad, l1 = lon * Mathf.Deg2Rad;
-                float p2 = Mathf.Asin(Mathf.Sin(p1) * Mathf.Cos(d) + Mathf.Cos(p1) * Mathf.Sin(d) * Mathf.Cos(brg));
-                float l2 = l1 + Mathf.Atan2(Mathf.Sin(brg) * Mathf.Sin(d) * Mathf.Cos(p1), Mathf.Cos(d) - Mathf.Sin(p1) * Mathf.Sin(p2));
-                float la = p2 * Mathf.Rad2Deg;
-                float lo = Mathf.Repeat(l2 * Mathf.Rad2Deg + 180f, 360f) - 180f;
-                if (la < -60f || la > 80f) continue;   // Antarktida va qutbdan qochamiz
-                int c = Mathf.Clamp(Mathf.FloorToInt(la + 90f), 0, 179) * 360 + Mathf.Clamp(Mathf.FloorToInt(lo + 180f), 0, 359);
-                if (!travel.IsLandCell(c)) continue;
-                rLat = la;
-                rLon = lo;
-                return;
-            }
+            // 180-meridian atrofida ham to'g'ri: farq har doim qisqa tomondan
+            float dx = Mathf.Repeat(c.lon - lon + 180f, 360f) - 180f, dy = c.lat - lat;
+            dx *= Mathf.Lerp(cos, Mathf.Cos(c.lat * Mathf.Deg2Rad), 0.5f);
+            float d = dx * dx + dy * dy;
+            if (d < anyD) { anyD = d; any = c; }
+            if (d >= bestD) continue;
+            if (rad != null && rad.InZone(c.cell)) continue;
+            if (NearLair(c.lat, c.lon)) continue;
+            bestD = d;
+            best = c;
         }
-        rLat = lat;   // hech qayerda topilmasa (deyarli bo'lmaydi) — joyida
-        rLon = lon;
+        return best ?? any;
     }
+
+    bool NearLair(float lat, float lon)
+    {
+        var sys = BossLairSystem.Instance;
+        if (sys == null) return false;
+        foreach (var l in sys.Lairs)
+            if (PlaceDatabase.DistanceKm(lat, lon, l.lat, l.lon) < l.radiusKm + lairGapKm) return true;
+        return false;
+    }
+
     // ---------- qop ----------
 
     // o'yinchi qop ustidami (qidiruv tugmasidagi belgi uchun)

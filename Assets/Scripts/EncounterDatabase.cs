@@ -47,6 +47,7 @@ public class EncounterDef
     public bool mutant;
     public string family;   // families.csv dagi oila (bo'sh = cheklovsiz)
     public float[] weight = new float[5]; // cho'l, dasht, o'rmon, tundra, muz
+    public int level = 1;   // shu darajadan boshlab tasodifan uchraydi (level ustuni)
     public float swamp;     // botqoqlik uchun alohida vazn (weight_swamp)
     public List<string> regions = new List<string>(); // bo'sh hamma joyda
 }
@@ -322,6 +323,7 @@ public static class EncounterDatabase
             };
             for (int b = 0; b < 5; b++) e.weight[b] = F(c, m, wcols[b], "encounters.csv", line);
             e.swamp = F(c, m, "weight_swamp", "encounters.csv", line);
+            e.level = Mathf.Max(1, Mathf.RoundToInt(F(c, m, "level", "encounters.csv", line, 1f)));
             foreach (var rp in S(c, m, "regions").Split(';'))
                 if (rp.Trim().Length > 0)
                     e.regions.Add(rp.Trim());
@@ -357,9 +359,13 @@ public static class EncounterDatabase
         }
     }
 
+    // o'yinchi darajasi va shu safar chiqishi mumkin bo'lgan eng kuchli raqib darajasi
+    static int playerLevel = 1, levelCap = int.MaxValue;
+    public static void SetLevel(int now, int cap) { playerLevel = Mathf.Max(1, now); levelCap = Mathf.Max(playerLevel, cap); }
+
     static bool Allowed(EncounterDef e, string regionId)
     {
-        return e.regions.Count == 0 || (regionId != null && e.regions.Contains(regionId));
+        return e.level <= levelCap && (e.regions.Count == 0 || (regionId != null && e.regions.Contains(regionId)));
     }
 
     // shu joydagi uchrash vazni: botqoqlikda o'z ustuni ishlatiladi (biome 2 = o'rmon guruhi)
@@ -368,6 +374,7 @@ public static class EncounterDatabase
         float w = biome == 2 && ctxBiomeId == 3 ? e.swamp : e.weight[biome];
         if (w <= 0f) return 0f;
         w *= FamilyMul(e);
+        if (playerLevel - e.level > 12) w *= 0.35f;      // endi juda oson bo'lganlari kamroq uchraydi
         return w > 0f && HasArt(e) ? w : 0f;
     }
 

@@ -85,7 +85,11 @@ public class ProgressionSystem : MonoBehaviour
     }
 
     void OnSearched(int biome) { AddXp(xpSearch); }
-    void OnKill(EnemyDef d) { AddXp(d.hp * xpKillFactor); }
+    void OnKill(EnemyDef d)
+    {
+        // qobiq (himoya) ham hisobga olinadi, juda katta qobiq esa kamroq ulush beradi
+        AddXp((d.hp + (d.shell > 0f ? Mathf.Pow(d.shell, 0.85f) : 0f)) * xpKillFactor);
+    }
     void OnPlaceCleared(PlaceDef p) { AddXp(p.type == "base" ? xpBaseCaptured : xpPlaceCleared); }
 
     public void AddXp(float amount)

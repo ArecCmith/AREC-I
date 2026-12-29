@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 // Yuklanish ekrani: lagerdan shahargacha yo'l to'lib boradi.
-// 0-50% — o'rmon (sariq ko'zlar yonib-o'chadi), 50-100% — dasht (qush soyasi uchib o'tadi).
+// Ikkinchi yarmida qush soyasi uchib o'tadi.
 // Pastda kundalik varag'i: Resources/Data/tips.csv dan maslahat va hikoyalar, bosilsa keyingisi chiqadi.
 // Rasmlar: Resources/Menu/loading_*. Koordinatalar loading_scene rasmining piksellarida (1344x756, tepadan).
 public class LoadingScreen : MonoBehaviour
@@ -21,13 +21,6 @@ public class LoadingScreen : MonoBehaviour
         new Vector2(900, 514), new Vector2(1050, 520), new Vector2(1200, 512), new Vector2(1300, 506)
     };
     // o'rmondagi qorong'i joylar: x, y, kattaligi
-    static readonly Vector3[] EyeSpots =
-    {
-        new Vector3(24, 318, 1.1f), new Vector3(112, 335, 1.3f), new Vector3(186, 322, 0.8f), new Vector3(280, 312, 1.0f),
-        new Vector3(343, 372, 1.3f), new Vector3(372, 338, 0.8f), new Vector3(392, 388, 1.0f), new Vector3(414, 318, 0.7f),
-        new Vector3(440, 372, 1.3f), new Vector3(497, 345, 0.9f), new Vector3(526, 385, 1.2f), new Vector3(538, 322, 0.8f)
-    };
-
     class Tip { public bool diary; public string icon, title, text; }
     static readonly List<Tip> tips = new List<Tip>();
     static int lastTip = -1;
@@ -40,7 +33,6 @@ public class LoadingScreen : MonoBehaviour
     Sprite[] fireSp, birdSp;
     Sprite soft;
     float scale = 1f, birdTime = -1f;
-    int eyesShown;
 
     public static void Open(string scene, string title)
     {
@@ -267,11 +259,6 @@ public class LoadingScreen : MonoBehaviour
         UiKit.PlaceFixed(percentRt, new Vector2(0.5f, 0f), new Vector2(x * scale - w * 0.5f, (PicH - y) * scale + 52f), new Vector2(160f, 60f));
         noteGroup.alpha = Mathf.MoveTowards(noteGroup.alpha, 1f, dt * 3f);
 
-        // ko'zlar: chiziq o'rmon bo'ylab o'tgan sari birin-ketin
-        while (eyesShown < EyeSpots.Length && p > 0.02f + 0.42f * eyesShown / (EyeSpots.Length - 1f))
-            StartCoroutine(Eyes(EyeSpots[eyesShown++]));
-
-        // qush soyasi dasht ustidan
         if (p > 0.55f && birdTime < 0f) birdTime = 0f;
         if (birdTime >= 0f)
         {
@@ -290,36 +277,6 @@ public class LoadingScreen : MonoBehaviour
         }
     }
 
-    // bir juft ko'z: ochiladi, bir marta pirpiraydi, yumilib yo'qoladi
-    IEnumerator Eyes(Vector3 spot)
-    {
-        var im = new Image[4];
-        float gap = 5.2f * spot.z, size = 5.4f * spot.z;
-        for (int i = 0; i < 4; i++)
-        {
-            im[i] = Part("Eye", i < 2 ? soft : UiKit.Circle, 0, 0, 1, 1);
-            im[i].transform.SetSiblingIndex(1);     // chiziq va qushdan pastda
-        }
-        for (int i = 2; i < 4; i++) im[i].transform.SetSiblingIndex(4);
-        float hold = Random.Range(0.3f, 0.5f), len = hold * 2f + 0.5f;
-        for (float t = 0f; t < len; t += Mathf.Min(Time.unscaledDeltaTime, 0.05f))
-        {
-            float open = Mathf.Clamp01(t / 0.14f) * Mathf.Clamp01((len - t) / 0.14f);
-            open *= Mathf.Clamp01(Mathf.Abs(t - (0.18f + hold)) / 0.08f);       // pirpirash
-            for (int i = 0; i < 4; i++)
-            {
-                float x = spot.x + (i % 2 == 0 ? -gap : gap);
-                if (i < 2) Center(im[i], x, spot.y, size * 3.4f, size * 3.4f * open);
-                else Center(im[i], x, spot.y, size, size * 0.85f * open);
-                im[i].color = i < 2 ? new Color(1f, 0.7f, 0.1f, 0.4f * open) : new Color(1f, 0.86f, 0.25f, 1f);
-            }
-            yield return null;
-            if (im[0] == null) yield break;     // oyna yopildi, rasmlar o'chirilgan
-        }
-        for (int i = 0; i < 4; i++) Destroy(im[i].gameObject);
-    }
-
-    // ---------- yordamchi ----------
     Image Part(string n, Sprite sp, float x, float y, float w, float h)
     {
         var img = UiKit.NewImage(n, stage, Color.white, sp);

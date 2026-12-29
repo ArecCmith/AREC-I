@@ -58,7 +58,7 @@ Shader "Game/DecorSnow"
                 float low = saturate((t - (334.0 + shift)) / 30.0) * (1.0 - saturate((t - (424.0 - shift)) / 30.0));
                 float lowAllow = smoothstep(_SnowLatMin, _SnowLatFull, alat);
                 float isMt = (abs(id - 1.0) < 0.5 || elev > 1800.0) ? 1.0 : 0.0;
-                float mAllow = isMt * (alat > 25.0 ? 1.0 : smoothstep(3000.0, 4500.0, elev));
+                float mAllow = isMt * lerp(smoothstep(3000.0, 4500.0, elev), 1.0, smoothstep(22.0, 32.0, alat));
                 return max(mountain * mAllow, low * lowAllow);
             }
 

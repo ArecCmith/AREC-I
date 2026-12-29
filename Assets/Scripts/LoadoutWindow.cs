@@ -83,6 +83,7 @@ public class LoadoutWindow : MonoBehaviour
     {
         onStart = start;
         open = true;
+        AutoPick();
         cat = FirstNonEmptyCat();
         root.SetActive(true);
         lastSig = null;
@@ -111,6 +112,25 @@ public class LoadoutWindow : MonoBehaviour
             if (d.type == "weapon" && inventory.Has(d.id) && !inventory.InSlots(d.id) && CatOf(d) == c) res.Add(d);
         return res;
     }
+
+    // uyalar bo'sh bo'lsa, eng yaxshi qurollar o'zi tanlanadi: yangi o'yinchi mushtlashib qolmasin
+    void AutoPick()
+    {
+        for (int i = 0; i < Inventory.SlotCount; i++) if (inventory.SlotItem(i) != null) return;
+        var list = new List<ItemDef>();
+        foreach (var d in ItemDatabase.All)
+        {
+            if (d.type != "weapon" || !inventory.Has(d.id) || d.dmgMax <= 0f) continue;
+            if (d.ammo == d.id || Inventory.HasFlag(d, "grenade")) continue;            // otiladigan narsalarni o'yinchi o'zi tanlaydi
+            if (!string.IsNullOrEmpty(d.ammo) && inventory.Count(d.ammo) < GridBattle.AmmoPerShot(d)) continue;
+            if (Inventory.MaxDur(d) > 0 && inventory.CurrentDur(d.id) == 0) continue;
+            list.Add(d);
+        }
+        list.Sort((a, b) => Score(b).CompareTo(Score(a)));
+        for (int i = 0; i < list.Count && i < Inventory.SlotCount; i++) inventory.Equip(list[i].id);
+    }
+
+    static float Score(ItemDef d) { return (d.dmgMin + d.dmgMax) * 0.5f / Mathf.Max(1, d.ap); }
 
     int FirstNonEmptyCat()
     {
