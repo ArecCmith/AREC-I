@@ -366,6 +366,7 @@ public class Inventory : MonoBehaviour
                 else stats.health = Mathf.Min(stats.maxHealth, stats.health + d.health);
                 Remove(d.id, 1);
                 note = d.name + " ishlatildi";
+                if (d.type != "med") TaskSystem.Report("eat");
                 break;
             case "weapon":
                 note = "Qurollar jang oldidan tanlanadi";

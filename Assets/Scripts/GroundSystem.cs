@@ -512,6 +512,7 @@ public class GroundSystem : MonoBehaviour
         float h = HasStructure(cell, "stove") ? stoveFireHours : campfireHours;
         fireUntil[cell] = travel.Days + h / 24f;
         lastSig = null;
+        TaskSystem.Report("fire");
     }
 
     bool TakeWood(int n, string prefer)

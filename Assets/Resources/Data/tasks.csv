@@ -1,0 +1,11 @@
+id;hodisa;soni;ikonka;sarlavha;matn;tajriba;mukofot
+t_search;search;1;ui_icon_search;Atrofni qidiring;Pastdagi "Qidirish" tugmasini bosing va shu joyni qidirib ko'ring. Topilgan narsa yerda yotadi, uni bosib oling.;10;knife:1|canned_meat:1|water_bottle:1
+t_wood;wood;5;item_wood;Yog'och yig'ing;Gulxan uchun 5 ta yog'och kerak. O'rmonda "Qidirish" oynasidan daraxt kesing. Boltasiz ham bo'ladi, faqat sekinroq. Keyin yog'ochni yerdan oling.;10;bandage:2
+t_fire;fire;1;item_fire;Gulxan yoqing;"Ustaxona" tugmasini bosib, olovni tanlang. Olov yonib turganda suv qaynatish va ovqat pishirish mumkin.;15;dirty_water:2|raw_meat:1
+t_cook;cook;1;item_cooked_meat;Olovda tayyorlang;Iflos suvni qaynating yoki xom go'shtni qovuring. Olov o'chib qolgan bo'lsa, qaytadan yoqing.;15;bread:2
+t_eat;eat;1;item_water_bottle;Kuchingizni tiklang;Inventarni oching va biror narsa yeng yoki iching. Ovqat va suv tugasa, sog'ligingiz kamayadi.;10;flint:1|glue:2|wood:1
+t_axe;axe;1;item_flint_axe;Bolta yasang;Chaqmoqtosh, yog'och va yelim bor. Ustaxonada chaqmoqtoshli bolta yasang: u bilan daraxt tezroq kesiladi, jangda ham yordam beradi.;20;canned_meat:1|bandage:1
+t_kill;kill;1;ui_icon_swords;Birinchi g'alaba;Yo'lda uchragan yoki "Ovlash" orqali topilgan bitta raqibni yenging. Jang oldidan qurolingizni tanlashni unutmang.;25;bandage:2|water_bottle:1
+t_rest;rest;1;ui_icon_rest;Dam oling;O'ng tomondagi dam olish tugmasini bosing. Dam olganda energiya tiklanadi, lekin ovqat va suv sarflanadi.;10;cloth:5|rope:1
+t_city;city;1;ui_icon_house;Shaharni qidiring;Yaqin shaharga boring, bitta binoni tanlab qidiring. Kunduzi boring: tunda qidirish uchun chiroq kerak.;30;cloth:5|rope:1
+t_tent;house;1;item_tent;Chodir quring;Mato va arqon yetarli. Ustaxonada chodir quring: unda dam olish foydaliroq, ovqat ham sekinroq buziladi.;50;medkit:1|canned_meat:2

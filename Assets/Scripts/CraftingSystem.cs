@@ -306,6 +306,9 @@ public class CraftingSystem : MonoBehaviour
         note = (res != null ? res.name : r.result) + (r.count > 1 ? " x" + r.count : "") + (fire ? " yoqildi" : building ? " qurildi" : " yasaldi");
         note += broken;
         travel.SetMessage(note);
+        foreach (var n in r.needs) if (n.StartsWith("fire")) { TaskSystem.Report("cook"); break; }
+        if (HasTag(res, "chop")) TaskSystem.Report("axe");
+        if (HasTag(res, "house")) TaskSystem.Report("house");
     }
     // ---------- inventardagi oddiy retseptlar ----------
     // shu narsa masalliq bo'lgan, faqat olovda tayyorlanadigan, ko'pi bilan 2 masalliqli ochiq retseptlar

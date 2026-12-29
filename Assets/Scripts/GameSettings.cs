@@ -72,8 +72,8 @@ public static class GameSettings
         // (Editor'da qo'llanmaydi: aks holda URP2D asset fayli o'zgarib qoladi)
         var urp = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
         if (urp != null) urp.supportsHDR = false;     // 2D o'yinga kerak emas, telefonda bekorga vaqt oladi
-        if (urp != null) urp.renderScale = Quality == 0 ? 0.6f : Quality == 1 ? 0.8f : 1f;
 #endif
+        MapQuality.Refresh();     // xarita o'lchami shu sifat chegarasida o'zi moslashadi
         if (Changed != null) Changed();
     }
 }

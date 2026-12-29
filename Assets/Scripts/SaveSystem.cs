@@ -50,6 +50,7 @@ public class SaveData
     public string bossLairs = "";
     public string story = "";
     public string levelMedals = "";
+    public string tasks = "";
 }
 
 public class SaveSystem : MonoBehaviour
@@ -80,6 +81,12 @@ public class SaveSystem : MonoBehaviour
     string note = "";
 
     string SavePath { get { return Path.Combine(Application.persistentDataPath, "save.json"); } }
+
+    // topshiriqlar shu obyektda o'zi paydo bo'ladi
+    void Awake()
+    {
+        if (GetComponent<TaskSystem>() == null) gameObject.AddComponent<TaskSystem>();
+    }
 
     IEnumerator Start()
     {
@@ -161,6 +168,7 @@ public class SaveSystem : MonoBehaviour
         if (worldMap != null) d.waypoint = worldMap.SaveString();
         if (profile != null) d.trophies = profile.SaveString();
         if (LevelMedalSystem.Instance != null) d.levelMedals = LevelMedalSystem.Instance.SaveString();
+        if (TaskSystem.Instance != null) d.tasks = TaskSystem.Instance.SaveString();
         d.savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
 
         try
@@ -246,6 +254,7 @@ public class SaveSystem : MonoBehaviour
         if (profile != null) profile.LoadSave(d.trophies);
         if (LevelMedalSystem.Instance != null) LevelMedalSystem.Instance.LoadSave(d.levelMedals);
         if (placeLayer != null) placeLayer.LoadFromSave(d.places);
+        if (TaskSystem.Instance != null) TaskSystem.Instance.LoadSave(d.tasks);
         Debug.Log("O'yin yuklandi (" + d.savedAt + ")");
     }
     public void NewGame()

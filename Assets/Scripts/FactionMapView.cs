@@ -42,9 +42,11 @@ public class FactionMapView : MonoBehaviour
         public Vector3 pos;      // bir marta hisoblanadi
         public float r;          // ekrandagi radius (uzoqda kattalashadi)
         public bool burned;
+        public bool asked;       // rasmi so'ralgan
     }
 
     readonly List<View> views = new List<View>();
+    bool loading;
     readonly List<Material> mats = new List<Material>();
     Transform holder, labelRoot;
     float upk;
@@ -84,10 +86,11 @@ public class FactionMapView : MonoBehaviour
     IEnumerator Build()
     {
         yield return null;
-        var sh = Shader.Find("Sprites/Default");
         var placed = new List<Vector3>();   // joylangan belgilar: x, y, radius
+        var watch = System.Diagnostics.Stopwatch.StartNew();
         foreach (var f in TownFactionDatabase.All)
         {
+            if (watch.ElapsedMilliseconds > 12) { yield return null; watch.Restart(); }     // kadrlarga bo'linadi: qotmaydi
             var v = new View { f = f, city = NearestCity(f) };
             v.pos = FindSpot(f, v.city, placed);
             placed.Add(new Vector3(v.pos.x, v.pos.y, emblemKm * upk));
@@ -96,16 +99,7 @@ public class FactionMapView : MonoBehaviour
             v.tr.SetParent(holder, false);
             v.tr.position = v.pos;
             v.sr = v.tr.gameObject.AddComponent<SpriteRenderer>();
-            v.sr.sprite = IconDatabase.Load("Icons/" + f.banner);
-            v.sr.sortingOrder = sortingOrder;
-            if (v.sr.sprite != null)
-            {
-                var m = new Material(sh) { name = "Faction_" + f.id };   // har bir bayroq o'z materialida
-                m.mainTexture = v.sr.sprite.texture;
-                v.sr.sharedMaterial = m;
-                mats.Add(m);
-            }
-            else Debug.LogWarning("Fraksiya bayrog'i topilmadi: Icons/" + f.banner);
+            v.sr.sortingOrder = sortingOrder;      // rasmi ekranga birinchi chiqqanda yuklanadi
 
             var t = UiKit.NewText("F_" + f.id, labelRoot, labelFont, TextAnchor.UpperCenter);
             t.text = f.name;
@@ -123,6 +117,29 @@ public class FactionMapView : MonoBehaviour
             v.label.pivot = new Vector2(0.5f, 1f);
             views.Add(v);
         }
+    }
+
+    // bayroq rasmi: orqa fonda, bittadan
+    IEnumerator LoadBanner(View v)
+    {
+        loading = true;
+        v.asked = true;
+        string path = "Icons/" + v.f.banner;
+        var rq = Resources.LoadAsync<Texture2D>(IconIndex.Fix(path));
+        yield return rq;
+        var sp = IconDatabase.Load(path);
+        if (sp == null) Debug.LogWarning("Fraksiya bayrog'i topilmadi: " + path);
+        else if (v.sr.sprite == null) SetSprite(v, sp);
+        loading = false;
+    }
+
+    void SetSprite(View v, Sprite sp)
+    {
+        var m = new Material(Shader.Find("Sprites/Default")) { name = "Faction_" + v.f.id };   // har bir bayroq o'z materialida
+        m.mainTexture = sp.texture;
+        mats.Add(m);
+        v.sr.sprite = sp;
+        v.sr.sharedMaterial = m;
     }
 
     // radius ichidagi eng yirik shahar (poytaxt, viloyat markazi); bir xil kattalikda bo'lsa eng yaqini
@@ -217,6 +234,7 @@ public class FactionMapView : MonoBehaviour
             bool on = bv.x > -0.1f && bv.x < 1.1f && bv.y > -0.1f && bv.y < 1.1f;
             if (v.label.gameObject.activeSelf != on) v.label.gameObject.SetActive(on);
             if (!on) continue;
+            if (!v.asked && !loading) StartCoroutine(LoadBanner(v));
             v.label.anchorMin = v.label.anchorMax = new Vector2(bv.x, bv.y);
             v.label.anchoredPosition = new Vector2(0f, -gapPx);
             int fs = Mathf.RoundToInt(labelFont * mul);
@@ -236,8 +254,8 @@ public class FactionMapView : MonoBehaviour
         var sp = IconDatabase.Load("Icons/faction_" + v.f.id + "_burned");
         if (sp != null)
         {
-            v.sr.sprite = sp;
-            if (v.sr.sharedMaterial != null) v.sr.sharedMaterial.mainTexture = sp.texture;
+            v.asked = true;
+            SetSprite(v, sp);
         }
         else v.sr.color = new Color(0.35f, 0.3f, 0.28f, 1f);
         v.text.text = v.f.name + " (kul)";

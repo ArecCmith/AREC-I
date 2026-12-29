@@ -93,7 +93,7 @@ public class PerfOverlay : MonoBehaviour
               "\nQotishlar: " + hitches +
               "\n" + load +
               "\nXotira: " + (mem.Valid ? (mem.LastValue / 1048576f).ToString("0") : "?") + " / " + SystemInfo.systemMemorySize + " MB" +
-              "\n" + SystemInfo.deviceModel + "\n" + SystemInfo.graphicsDeviceName + ", " + Screen.width + "x" + Screen.height +
+              "\n" + SystemInfo.deviceModel + "\n" + SystemInfo.graphicsDeviceName + ", " + Screen.width + "x" + Screen.height + ", xarita " + Mathf.RoundToInt(MapQuality.Scale * 100f) + "%" +
               (errors > 0 ? "\n<color=#FF7060>Xatolar: " + errors + "\n" + lastError + "</color>" : "\nXatolar: 0");
     }
 
@@ -108,7 +108,7 @@ public class PerfOverlay : MonoBehaviour
         style.fontSize = Mathf.RoundToInt(24f * k);
         float w = (small ? 130f : 560f) * k;
         float h = Mathf.Max(44f * k, style.CalcHeight(new GUIContent(text), w));
-        var r = new Rect(24f * k + Screen.safeArea.x, 300f * k, w, h);
+        var r = new Rect(24f * k + Screen.safeArea.x, 380f * k, w, h);
         UiBlocker.Set("perf", r, 1f);     // ostidagi xarita bosilmasin
         if (GUI.Button(r, text, style)) small = !small;   // bosilsa kichrayadi yoki kattalashadi
     }

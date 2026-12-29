@@ -20,6 +20,7 @@ public class BossLairSystem : MonoBehaviour
         public SpriteRenderer sr;
         public RectTransform label;
         public Text labelText;
+        public bool asked;               // rasmi so'ralgan
     }
 
     public TravelController travel;
@@ -143,7 +144,6 @@ public class BossLairSystem : MonoBehaviour
 
     void Build()
     {
-        var sh = Shader.Find("Sprites/Default");
         var canvas = UiKit.MakeCanvas("BossLairLabels", 6).transform;
         foreach (var l in lairs)
         {
@@ -153,18 +153,7 @@ public class BossLairSystem : MonoBehaviour
             var img = new GameObject("Image").transform;
             img.SetParent(l.tr, false);
             l.sr = img.gameObject.AddComponent<SpriteRenderer>();
-            l.sr.sprite = IconDatabase.Load(l.image);
-            l.sr.sortingOrder = sortingOrder;
-            if (l.sr.sprite != null)
-            {
-                var b = l.sr.sprite.bounds.size;
-                img.localScale = Vector3.one * (2f / Mathf.Max(b.x, b.y, 1e-4f));
-                var mt = new Material(sh) { name = "Lair_" + l.id };
-                mt.mainTexture = l.sr.sprite.texture;
-                l.sr.sharedMaterial = mt;
-                mats.Add(mt);
-            }
-            else Debug.LogWarning("In rasmi topilmadi: " + l.image);
+            l.sr.sortingOrder = sortingOrder;      // rasmi ekranga birinchi chiqqanda yuklanadi
 
             l.labelText = UiKit.NewText("LairLabel_" + l.id, canvas, labelFont, TextAnchor.UpperCenter);
             l.labelText.text = l.name;
@@ -182,6 +171,29 @@ public class BossLairSystem : MonoBehaviour
         }
         built = true;
     }
+
+    // in rasmi: orqa fonda, bittadan
+    System.Collections.IEnumerator LoadImage(Lair l)
+    {
+        loading = true;
+        l.asked = true;
+        yield return Resources.LoadAsync<Texture2D>(IconIndex.Fix(l.image));
+        var sp = IconDatabase.Load(l.image);
+        if (sp != null)
+        {
+            var b = sp.bounds.size;
+            l.sr.transform.localScale = Vector3.one * (2f / Mathf.Max(b.x, b.y, 1e-4f));
+            var mt = new Material(Shader.Find("Sprites/Default")) { name = "Lair_" + l.id };
+            mt.mainTexture = sp.texture;
+            l.sr.sharedMaterial = mt;
+            l.sr.sprite = sp;
+            mats.Add(mt);
+        }
+        else Debug.LogWarning("In rasmi topilmadi: " + l.image);
+        loading = false;
+    }
+
+    bool loading;
 
     public bool IsCleared(Lair l)
     {
@@ -208,6 +220,7 @@ public class BossLairSystem : MonoBehaviour
             bool on = !globe && bv.x > -0.1f && bv.x < 1.1f && bv.y > -0.1f && bv.y < 1.1f;
             if (l.label.gameObject.activeSelf != on) l.label.gameObject.SetActive(on);
             if (!on) continue;
+            if (!l.asked && !loading) StartCoroutine(LoadImage(l));
             l.label.anchorMin = l.label.anchorMax = new Vector2(bv.x, bv.y);
             l.label.anchoredPosition = new Vector2(0f, places != null ? -places.labelGap : -8f);
             int fs = Mathf.RoundToInt(labelFont * mul);

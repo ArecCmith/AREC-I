@@ -41,13 +41,39 @@ public static class IconDatabase
         if (cache.TryGetValue(path, out s)) return s;
         string real = IconIndex.Fix(path);
         var tex = Resources.Load<Texture2D>(real);
-        s = tex != null ? Trimmed(tex) : Resources.Load<Sprite>(real);
+        s = tex != null ? Trimmed(tex, real) : Resources.Load<Sprite>(real);
         cache[path] = s;
         return s;
     }
 
     // Rasm atrofidagi shaffof bo'sh joyni kesib tashlaydi
-    static Sprite Trimmed(Texture2D tex)
+    // Kesish joyi oldindan hisoblangan (icon_trims.txt, IconIndexBuilder yozadi): telefonda piksellar o'qilmaydi
+    static Dictionary<string, Rect> trims;
+
+    static bool Known(string path, out Rect r)
+    {
+        if (trims == null)
+        {
+            trims = new Dictionary<string, Rect>();
+            var ta = Resources.Load<TextAsset>("icon_trims");
+            var ci = System.Globalization.CultureInfo.InvariantCulture;
+            var ns = System.Globalization.NumberStyles.Float;
+            if (ta != null)
+                foreach (var line in ta.text.Split('\n'))
+                {
+                    var c = line.Trim().Split('|');
+                    float x, y, w, h;
+                    if (c.Length < 6 || !float.TryParse(c[2], ns, ci, out x) || !float.TryParse(c[3], ns, ci, out y) ||
+                        !float.TryParse(c[4], ns, ci, out w) || !float.TryParse(c[5], ns, ci, out h)) continue;
+                    trims[c[0]] = new Rect(x, y, w, h);
+                }
+        }
+        return trims.TryGetValue(path, out r);
+    }
+
+    public static void ReloadTrims() { trims = null; }
+
+    static Sprite Trimmed(Texture2D tex, string path)
     {
         var full = new Rect(0, 0, tex.width, tex.height);
         if (!tex.isReadable)
@@ -56,7 +82,15 @@ public static class IconDatabase
             return Sprite.Create(tex, full, new Vector2(0.5f, 0.5f), 100f);
         }
 
-        // kichraytirilgan nusxasidan (mip) o'qiladi: 16 marta tez, oyna ochilganda qotmaydi
+        Rect k;
+        if (Known(path, out k))
+        {
+            int x0 = Mathf.Max(0, Mathf.FloorToInt(k.xMin * tex.width) - 2), x1 = Mathf.Min(tex.width, Mathf.CeilToInt(k.xMax * tex.width) + 2);
+            int y0 = Mathf.Max(0, Mathf.FloorToInt(k.yMin * tex.height) - 2), y1 = Mathf.Min(tex.height, Mathf.CeilToInt(k.yMax * tex.height) + 2);
+            return Sprite.Create(tex, new Rect(x0, y0, x1 - x0, y1 - y0), new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        // ro'yxatda yo'q rasm: kichraytirilgan nusxasidan (mip) o'qiladi: 16 marta tez, oyna ochilganda qotmaydi
         int mip = Mathf.Min(2, tex.mipmapCount - 1);
         Color32[] px = tex.GetPixels32(mip);
         int w = Mathf.Max(1, tex.width >> mip), h = Mathf.Max(1, tex.height >> mip);

@@ -102,6 +102,7 @@ public class RestSystem : MonoBehaviour
                    ", suv -" + Mathf.RoundToInt(w0 - stats.water);
         travel.SetMessage(m);
         open = false;
+        if (!forced) TaskSystem.Report("rest");
     }
 
     void Update()

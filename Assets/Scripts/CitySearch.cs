@@ -158,6 +158,7 @@ public class CitySearch
 
         var list = Contents(s);
         memory.MarkSearched(city, s.key);
+        TaskSystem.Report("city");
         interior.MarkDone(s);
         ShowHighlight();
         var names = new List<string>();
