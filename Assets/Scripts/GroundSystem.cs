@@ -140,7 +140,7 @@ public class GroundSystem : MonoBehaviour
     GameObject root, fishBtn, woodBtn;
     RectTransform content;
     Text leftTitle;
-    GameObject takeAllBtn;
+    GameObject takeAllBtn, parcelBtn;       // «Posilka jo'natish»
     bool insideMode;   // shahardagi bino ichi ko'rsatilmoqda
     Text titleText, findText, meetText, noteText;
     Text meetHead;
@@ -485,6 +485,30 @@ public class GroundSystem : MonoBehaviour
         }
         itemView.rt.gameObject.SetActive(true);
         invPanel.Fill(itemView, d);
+    }
+
+    // posilka uchun: o'yinchi turgan joydagi narsalar
+    public Dictionary<string, int> ItemsHere()
+    {
+        var c = CellItems(travel.PlayerCell, false);
+        return c != null ? new Dictionary<string, int>(c) : new Dictionary<string, int>();
+    }
+
+    public void RemoveFromGround(Dictionary<string, int> take)
+    {
+        int cell = travel.PlayerCell;
+        var c = CellItems(cell, false);
+        if (c == null) return;
+        foreach (var kv in take)
+        {
+            int n;
+            if (!c.TryGetValue(kv.Key, out n)) continue;
+            if (n <= kv.Value) c.Remove(kv.Key); else c[kv.Key] = n - kv.Value;
+            if (selectedItem == kv.Key) selectedItem = null;
+        }
+        if (c.Count == 0) ground.Remove(cell);
+        UpdateMarker(cell);
+        lastSig = null;
     }
 
     void TakeStack(string id)
@@ -1542,6 +1566,7 @@ public class GroundSystem : MonoBehaviour
     public float rightOffset = 0f;    // o'ng chetdan ichkariga
     public Rect sLeftTitle = new Rect(0.0930f, 0.7884f, 0.3906f, 0.0794f);
     public Rect sTakeAll = new Rect(0.4918f, 0.7989f, 0.1101f, 0.0595f);
+    public Rect sParcel = new Rect(0.3300f, 0.7989f, 0.1500f, 0.0595f);
     public Rect sGrid = new Rect(0.0811f, 0.1138f, 0.5305f, 0.5992f);
     public Rect sTitle = new Rect(0.6793f, 0.7910f, 0.1778f, 0.0794f);
     public Rect sClose = new Rect(0.8668f, 0.7923f, 0.0417f, 0.0741f);
@@ -1650,6 +1675,11 @@ public class GroundSystem : MonoBehaviour
         UiKit.Place(leftTitle.rectTransform, Vector2.zero, Vector2.one, new Vector2(18f, 0f), new Vector2(-8f, 0f));
         leftTitle.text = "Shu joyda";
         takeAllBtn = OverlayButton(pt, sTakeAll, "Hammasini olish", TakeAll, 24);
+        Text pl;
+        var pb = Btn(pt, "Posilka jo'natish", () => { if (ParcelSystem.Instance != null) ParcelSystem.Instance.Open(); }, 24, btnLightSp, out pl);
+        PlaceArea(pb.rectTransform, sParcel);
+        BestFit(pl, 12, 24);
+        parcelBtn = pb.gameObject;
 
         var gridImg = UiKit.NewImage("GridArea", pt, new Color(1f, 1f, 1f, 0f), null);   // sudrash uchun
         PlaceArea(gridImg.rectTransform, sGrid);
@@ -2136,6 +2166,7 @@ public class GroundSystem : MonoBehaviour
         HideFaction();
         leftTitle.text = insideMode ? "Bino ichida" : "Shu joyda";
         takeAllBtn.SetActive(!insideMode);
+        parcelBtn.SetActive(!insideMode);
         if (insideMode)
         {
             for (int i = 0; i < 10; i++) MakeEmptySlot();   // qidirilmaguncha ichi ko'rinmaydi
@@ -2254,6 +2285,7 @@ public class GroundSystem : MonoBehaviour
     {
         leftTitle.text = "Shu joyda";
         takeAllBtn.SetActive(false);
+        parcelBtn.SetActive(false);
         selectedBuilding = null;
         selectedItem = null;
         if (itemView != null) itemView.rt.gameObject.SetActive(false);

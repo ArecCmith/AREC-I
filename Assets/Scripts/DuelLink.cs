@@ -310,8 +310,14 @@ public class DuelInvites : MonoBehaviour
     public void Card(OnlinePlayers.Other o)
     {
         if (working || !Free) return;
-        ShowWindow(o.name, o.level + "-daraja\n\nKuch sinashish: jangda hech narsa sarflanmaydi, sog'lig'ingizga ham ta'sir qilmaydi",
-                   "Kuch sinashish", () => { CloseWindow(); if (Free && !working) StartCoroutine(Invite(o)); }, "Yopish", CloseWindow);
+        ShowWindow(o.name, o.level + "-daraja\n\nKuch sinashish: jangda hech narsa sarflanmaydi, sog'lig'ingizga ham ta'sir qilmaydi\n\nYopish uchun tashqariga bosing",
+                   "Kuch sinashish", () => { CloseWindow(); if (Free && !working) StartCoroutine(Invite(o)); },
+                   "Xabar yozish", () => { CloseWindow(); if (ChatSystem.Instance != null) ChatSystem.Instance.OpenPrivate(o.uid, o.name, o.level); });
+        // tashqariga bosilsa yopiladi
+        var shade = win.transform.GetChild(0).gameObject.AddComponent<Button>();
+        shade.transition = Selectable.Transition.None;
+        shade.onClick.AddListener(CloseWindow);
+        win.transform.GetChild(0).GetChild(0).gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
     }
 
     void Lock() { travel.locked = true; lockedByMe = true; }

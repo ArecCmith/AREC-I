@@ -67,6 +67,7 @@ public class OnlinePlayers : MonoBehaviour
     readonly List<string> gone = new List<string>();
     bool busy;
     float nextRun, lastBeat = -9999f, sentLat = 999f, sentLon = 999f;
+    float fastUntil = -1f;              // posilka oynasi ochiq: tez-tez o'qiladi
     double serverOffset;                // server vaqti - telefon vaqti (telefon soati noto'g'ri bo'lsa ham to'g'ri ishlaydi)
 
     void OnEnable() { SceneManager.sceneLoaded += OnScene; Find(); }
@@ -144,7 +145,7 @@ public class OnlinePlayers : MonoBehaviour
     IEnumerator Run()
     {
         busy = true;
-        nextRun = Time.realtimeSinceStartup + PollEvery;
+        nextRun = Time.realtimeSinceStartup + (Time.realtimeSinceStartup < fastUntil ? 10f : PollEvery);
         string token = null;
         yield return CloudSave.Token(t => token = t);
         string uid = CloudSave.UserId;
@@ -222,7 +223,8 @@ public class OnlinePlayers : MonoBehaviour
 
     public static IEnumerator Send(string method, string path, string body, string token, Action<bool, string> done)
     {
-        using (var q = new UnityWebRequest(Db + path + ".json?auth=" + token, method))
+        int mark = path.IndexOf('?');       // path?orderBy=... : tanlab o'qish
+        using (var q = new UnityWebRequest(Db + (mark < 0 ? path : path.Substring(0, mark)) + ".json?auth=" + token + (mark < 0 ? "" : "&" + path.Substring(mark + 1)), method))
         {
             q.downloadHandler = new DownloadHandlerBuffer();
             q.timeout = 15;
@@ -323,6 +325,22 @@ public class OnlinePlayers : MonoBehaviour
         sh.effectColor = new Color(0f, 0f, 0f, 0.9f);
         sh.effectDistance = new Vector2(2f, -2f);
         return v;
+    }
+
+    // atrofni hoziroq qayta o'qish (posilka oynasi ochilganda)
+    public static void RefreshNow() { if (Instance != null) { Instance.lastBeat = -9999f; Instance.nextRun = Mathf.Min(Instance.nextRun, Time.realtimeSinceStartup + 1f); Instance.fastUntil = Time.realtimeSinceStartup + 60f; } }
+
+    // shu masofadagi o'yinchilar, yaqini birinchi
+    public static List<Other> Within(float km)
+    {
+        var l = new List<Other>();
+        if (Instance == null || !Instance.Ready) return l;
+        float lat, lon;
+        Instance.Me(out lat, out lon);
+        foreach (var v in Instance.views.Values)
+            if (PlaceDatabase.DistanceKm(lat, lon, v.o.lat, v.o.lon) <= km) l.Add(v.o);
+        l.Sort((a, b) => PlaceDatabase.DistanceKm(lat, lon, a.lat, a.lon).CompareTo(PlaceDatabase.DistanceKm(lat, lon, b.lat, b.lon)));
+        return l;
     }
 
     // xaritada o'yinchi belgisiga bosildi: uning oynasi ochiladi

@@ -248,6 +248,7 @@ public class CloudSave : MonoBehaviour
         working = true;
         Say("Akkaunt o'chirilmoqda...");
         OnlinePlayers.Leave(token, Uid);
+        ChatSystem.Forget(token, Uid);
         var r = new Answer();
         yield return Send("DELETE", DocsUrl + Uid, null, token, r);
         if (r.ok || r.code == 404)
