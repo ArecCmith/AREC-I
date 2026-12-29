@@ -580,6 +580,49 @@ public class GridBattle : MonoBehaviour
         rng += Mathf.RoundToInt(AbilityBonus.Get("range_" + cls));
     }
 
+    // kuch sinashish uchun o'yinchining nusxasi: hozirgi qurollari, zirhi va qobiliyatlari bilan, sog'lig'i to'la
+    public DFighter MakeFighter(EncounterSystem o)
+    {
+        if (!active) owner = o;
+        var inv = Inv;
+        var f = new DFighter
+        {
+            apMax = MaxAP,
+            apReg = ApRegen,
+            apStart = startAP + Mathf.RoundToInt(AbilityBonus.Get("ap_start")),
+            move = Mathf.Max(1, moveRange + Mathf.RoundToInt(AbilityBonus.Get("move_range"))),
+            max = Stats != null ? Stats.maxHealth : 100f
+        };
+        if (inv != null)
+        {
+            float armor, suit;
+            inv.BattleShield(out armor, out suit);
+            f.shMax = armor + suit;
+            f.suit = inv.ArmorId ?? "";
+            for (int i = 0; i < Inventory.SlotCount; i++)
+            {
+                var d = inv.SlotItem(i);
+                if (d == null) continue;
+                string n, ammo;
+                float mn, mx;
+                int rng, cost;
+                inv.GetSlotWeapon(i, out n, out mn, out mx, out rng, out cost, out ammo);
+                ApplyWeaponBonus(d, ref mn, ref mx, ref rng);
+                f.w.Add(new DWeapon
+                {
+                    id = d.id, name = d.name, cls = WClass(d) ?? "", mn = mn, mx = mx, rng = Mathf.Max(1, rng), cost = Mathf.Max(1, cost),
+                    per = AmmoPerShot(d), useAmmo = !string.IsNullOrEmpty(ammo), gren = WTag(d, "grenade"), launch = WClass(d) == "launcher",
+                    anti = d.antiArmor, flash = WTag(d, "flash"), burn = WNum(d, "burn"), bleed = WNum(d, "bleed")
+                });
+                f.d.ammo.Add(string.IsNullOrEmpty(ammo) ? 0 : Mathf.Min(999, inv.Count(ammo)));
+            }
+        }
+        f.shMax += AbilityBonus.Get("shield");
+        f.w.Add(new DWeapon());     // musht doim bor
+        f.d.ammo.Add(0);
+        return f;
+    }
+
     // bir otishda sarflanadigan o'q: qurolning ammoPer=N tegi (bo'lmasa 1) + medallar.
     // Kasr yuqoriga yaxlitlanadi: 1.5 -> 2, 2.25 -> 3
     public static int AmmoPerShot(ItemDef w)

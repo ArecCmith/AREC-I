@@ -50,6 +50,19 @@ public class CloudSave : MonoBehaviour
     public static string Email { get { return PlayerPrefs.GetString("fb_email", ""); } }
     public static bool Busy { get { return Instance != null && (Instance.working || Instance.waitingGoogle); } }
 
+    public static string UserId { get { return Uid; } }
+
+    // online tizimlar uchun kirish kaliti (kerak bo'lsa yangilanadi); bo'lmasa null
+    public static IEnumerator Token(Action<string> got)
+    {
+        var c = Instance;
+        while (c != null && c.working) yield return null;
+        if (c == null || !SignedIn) { got(null); yield break; }
+        var r = new Answer();
+        yield return c.Fresh(r);
+        got(r.ok && SignedIn ? c.idToken : null);
+    }
+
     static string status = "";
     public static string Status { get { return status; } }
 
@@ -212,6 +225,7 @@ public class CloudSave : MonoBehaviour
         }
         catch (Exception e) { Debug.LogWarning("Google chiqish: " + e.Message); }
 #endif
+        OnlinePlayers.Leave(idToken, Uid);
         Forget();
         Say("Akkauntdan chiqdingiz. O'yin telefonda qoldi");
     }
@@ -233,6 +247,7 @@ public class CloudSave : MonoBehaviour
     {
         working = true;
         Say("Akkaunt o'chirilmoqda...");
+        OnlinePlayers.Leave(token, Uid);
         var r = new Answer();
         yield return Send("DELETE", DocsUrl + Uid, null, token, r);
         if (r.ok || r.code == 404)

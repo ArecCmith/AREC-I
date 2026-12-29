@@ -7,7 +7,7 @@ using UnityEngine.Rendering.Universal;
 public static class GameSettings
 {
     // ---------- kanallar (havola bo'sh bo'lsa, tugmada "Tez orada" chiqadi) ----------
-    public const string TelegramUrl = "";
+    public const string TelegramUrl = "https://t.me/arec_survival";
     public const string YouTubeUrl = "";
 
     public static event Action Changed;     // ovoz tizimi keyin shunga ulanadi
@@ -23,6 +23,44 @@ public static class GameSettings
     public static int Fps { get { return Get("set_fps", 30); } set { Set("set_fps", value); } }
     public static bool Shake { get { return Get("set_shake", 1) == 1; } set { Set("set_shake", value ? 1 : 0); } }
     public static bool KeepAwake { get { return Get("set_awake", 0) == 1; } set { Set("set_awake", value ? 1 : 0); } }
+
+    // telefon ekrani ko'tara oladigan eng yuqori chastota (60, 90, 120...)
+    static int maxRate;
+    public static int MaxRate
+    {
+        get
+        {
+            if (maxRate > 0) return maxRate;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            maxRate = 60;
+            try
+            {
+                using (var up = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                using (var act = up.GetStatic<AndroidJavaObject>("currentActivity"))
+                using (var sr = new AndroidJavaClass("com.arec.survival.auth.ScreenRate"))
+                    maxRate = Mathf.Max(60, sr.CallStatic<int>("max", act));
+            }
+            catch (Exception e) { Debug.LogWarning("Ekran chastotasi aniqlanmadi: " + e.Message); }
+#else
+            maxRate = 120;
+#endif
+            return maxRate;
+        }
+    }
+
+    static void SetScreenRate(int hz)
+    {
+#if UNITY_ANDROID && !UNITY_EDITOR
+        try
+        {
+            using (var up = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+            using (var act = up.GetStatic<AndroidJavaObject>("currentActivity"))
+            using (var sr = new AndroidJavaClass("com.arec.survival.auth.ScreenRate"))
+                sr.CallStatic("set", act, hz);
+        }
+        catch (Exception e) { Debug.LogWarning("Ekran chastotasi o'zgarmadi: " + e.Message); }
+#endif
+    }
 
     // ---------- til ----------
     public static string Language { get { return PlayerPrefs.GetString("set_lang", "uz"); } set { PlayerPrefs.SetString("set_lang", value); Apply(); } }
@@ -66,6 +104,7 @@ public static class GameSettings
         AudioListener.volume = SoundOn ? 1f : 0f;
         QualitySettings.vSyncCount = 0;         // aks holda kadr tezligi cheklovi ishlamaydi
         Application.targetFrameRate = Fps;
+        SetScreenRate(Mathf.Max(60, Fps));
         Screen.sleepTimeout = KeepAwake ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
 #if !UNITY_EDITOR
         // past sifatda xarita kichikroq o'lchamda chiziladi, tugma va yozuvlar tiniq qoladi

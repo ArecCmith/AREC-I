@@ -115,7 +115,10 @@ public class SettingsWindow : MonoBehaviour
     void FillGraphics()
     {
         Row("Sifat", 0, new[] { "Past", "O'rta", "Yuqori" }, GameSettings.Quality, i => GameSettings.Quality = i);
-        Row("Kadr tezligi", 1, new[] { "30", "60" }, GameSettings.Fps >= 60 ? 1 : 0, i => GameSettings.Fps = i == 1 ? 60 : 30);
+        // faqat telefon ekrani ko'tara oladiganlari chiqadi
+        var rates = new System.Collections.Generic.List<int> { 30, 60 };
+        foreach (int hz in new[] { 90, 120 }) if (GameSettings.MaxRate >= hz - 1) rates.Add(hz);
+        Row("Kadr tezligi", 1, rates.ConvertAll(hz => hz.ToString()).ToArray(), Mathf.Max(0, rates.IndexOf(GameSettings.Fps)), i => GameSettings.Fps = rates[i]);
         Row("Ekran titrashi", 2, new[] { "Yoqilgan", "O'chirilgan" }, GameSettings.Shake ? 0 : 1, i => GameSettings.Shake = i == 0);
         Row("Ekran o'chmasin", 3, new[] { "Ha", "Yo'q" }, GameSettings.KeepAwake ? 0 : 1, i => GameSettings.KeepAwake = i == 0);
         Note("Past sifat va 30 kadr batareyani tejaydi. Telefon qizisa, shularni tanlang.");
