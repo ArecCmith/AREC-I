@@ -10,6 +10,7 @@ public class SceneryDef
     public float scale = 0.6f;
     public bool blocks;
     public float[] weight = new float[5]; // cho'l, dasht, o'rmon, tundra, muz
+    public float[] field = new float[2];  // 0 botqoqlik, 1 radioaktiv botqoqlik
     public List<string> regions = new List<string>(); // bo'sh = hamma joyda
 }
 
@@ -67,6 +68,8 @@ public static class SceneryDatabase
             else Debug.LogWarning("scenery.csv " + (li + 1) + "-qator: rang noto'g'ri: " + hex);
 
             for (int b = 0; b < 5; b++) s.weight[b] = F(c, map, wcols[b], li, 0f);
+            s.field[0] = F(c, map, "weight_swamp", li, 0f);
+            s.field[1] = F(c, map, "weight_swamp_rad", li, 0f);
             foreach (var rp in S(c, map, "regions").Split(';'))
                 if (rp.Trim().Length > 0) s.regions.Add(rp.Trim());
 
@@ -94,6 +97,31 @@ public static class SceneryDatabase
     static bool Allowed(SceneryDef s, string regionId)
     {
         return s.regions.Count == 0 || (regionId != null && s.regions.Contains(regionId));
+    }
+
+    // botqoqlik maydoni (field: 1 oddiy, 2 radioaktiv): faqat o'z narsalari. Rasmlari hali yo'q bo'lsa, eskicha
+    public static SceneryDef Random(int biome, string regionId, bool blocking, int field)
+    {
+        Load();
+        if (field > 0)
+        {
+            float sum = 0f;
+            var ok = new List<SceneryDef>();
+            foreach (var s in list)
+                if (s.blocks == blocking && s.field[field - 1] > 0f && IconDatabase.Load("Icons/scn_" + s.id) != null)
+                {
+                    ok.Add(s);
+                    sum += s.field[field - 1];
+                }
+            float r = UnityEngine.Random.value * sum;
+            foreach (var s in ok)
+            {
+                r -= s.field[field - 1];
+                if (r <= 0f) return s;
+            }
+            if (ok.Count > 0) return ok[ok.Count - 1];
+        }
+        return Random(biome, regionId, blocking);
     }
 
     // blocking = true: to'siq, false: bezak

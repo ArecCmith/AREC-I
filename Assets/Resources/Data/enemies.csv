@@ -111,3 +111,4 @@ mosquito,Ulkan chivin,200,82,0,4,1,0,0,,Nina xartum,flying;dodge=30;bleed=75:2,m
 mosquito_mutant,Mutant chivin,400,100,0,4,1,0,0,,Zaharli xartum,flying;dodge=30;bleed=75:2;poison=25:2,mosquito_mutant_carcass,,80,120,0
 crocodile,Timsoh,500,300,0,3,1,0,0,,Kuchli jag',cripple=3,crocodile_carcass,,200,400,1500
 crocodile_mutant,Mutant timsoh,500,600,0,3,1,0,0,,Mutant jag',cripple=3;rage=15:5,crocodile_mutant_carcass,,400,800,3500
+crocodile_boss,Botqoqlik hukmdori,5000,750,0,3,1,0,0,medkit:1,Yirtqich jag',cripple=3;summon=crocodile_mutant:3:1;rage=15:5,crocodile_boss_carcass,,600,900,15000

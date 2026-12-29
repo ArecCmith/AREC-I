@@ -72,6 +72,7 @@ public class GridBattle : MonoBehaviour
     EncounterDef enc;
     EncounterSystem owner;
     int biome;
+    int field;                 // 0 oddiy, 1 botqoqlik, 2 radioaktiv botqoqlik
     string regionId;
     int W, H;
     bool[] blocked;
@@ -280,6 +281,9 @@ public class GridBattle : MonoBehaviour
         crippled = 0;
         biome = Mathf.Clamp(biomeIndex, 0, 4);
         regionId = region;
+        var tr = owner != null ? owner.travel : null;
+        bool swamp = (tr != null && tr.CurrentBiomeId == 3) || (e.family != null && e.family.StartsWith("swamp_"));
+        field = !swamp ? 0 : tr != null && tr.CurrentRad ? 2 : 1;
         W = e.gridW;
         H = e.gridH;
         if (cam == null) cam = Camera.main;
@@ -396,7 +400,7 @@ public class GridBattle : MonoBehaviour
                 if (x == exitX && y == exitY) continue;
                 if (Random.value < dens)
                 {
-                    var s = SceneryDatabase.Random(biome, regionId, true);
+                    var s = SceneryDatabase.Random(biome, regionId, true, field);
                     if (s == null) continue;
                     blocked[y * W + x] = true;
                     obstacleDef[y * W + x] = s;
@@ -452,7 +456,7 @@ public class GridBattle : MonoBehaviour
         {
             if (blocked[c]) continue;
             if (c == exitY * W + exitX) continue;
-            if (Random.value < decor) decorDef[c] = SceneryDatabase.Random(biome, regionId, false);
+            if (Random.value < decor) decorDef[c] = SceneryDatabase.Random(biome, regionId, false, field);
         }
         return true;
     }
@@ -1048,7 +1052,7 @@ public class GridBattle : MonoBehaviour
             sr.sprite = sp;
             sr.sortingOrder = order;
             // bezaklar xira chizma kabi, to'siqlar aniq
-            sr.color = obstacle ? Color.white : new Color(0.55f, 0.45f, 0.32f, 0.55f);
+            sr.color = obstacle || s.field[0] + s.field[1] > 0f ? Color.white : new Color(0.55f, 0.45f, 0.32f, 0.55f);
             var b = sp.bounds.size;
             float size = (obstacle ? 1.05f : 0.8f) * cellSize * Mathf.Max(0.6f, s.scale);
             go.transform.localScale = Vector3.one * (size / Mathf.Max(b.x, b.y, 1e-4f));
@@ -1076,7 +1080,9 @@ public class GridBattle : MonoBehaviour
         root = new GameObject("Battle");
         BattleFx.Setup(root.transform, cam, cellSize);
         Color g = GroundColors[biome];
-        var groundSp = IconDatabase.Load("Icons/battle_bg_" + BiomeKeys[biome]) ?? IconDatabase.Load("Icons/battle_bg");
+        Sprite fieldSp = field == 2 ? IconDatabase.Load("Icons/battle_bg_swamp_rad") : null;
+        if (field > 0 && fieldSp == null) fieldSp = IconDatabase.Load("Icons/battle_bg_swamp");
+        var groundSp = fieldSp ?? IconDatabase.Load("Icons/battle_bg_" + BiomeKeys[biome]) ?? IconDatabase.Load("Icons/battle_bg");
         if (groundSp != null)
         {
             // qog'ozga chizilgan yer: kataklar ko'rinmaydi

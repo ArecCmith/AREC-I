@@ -3,6 +3,8 @@ Icons/battle_bg_desert
 Icons/battle_bg_forest
 Icons/battle_bg_ice
 Icons/battle_bg_steppe
+Icons/battle_bg_swamp
+Icons/battle_bg_swamp_rad
 Icons/battle_bg_tundra
 Icons/binolar/bld_apartment5
 Icons/binolar/bld_apartment9
@@ -452,6 +454,7 @@ Icons/in_blue_scorpion
 Icons/in_brown_bear
 Icons/in_camel_spider
 Icons/in_cockroach
+Icons/in_crocodile
 Icons/in_dog
 Icons/in_grizzly
 Icons/in_honeybee
@@ -591,6 +594,7 @@ Icons/raqiblar/enemy_cockroach
 Icons/raqiblar/enemy_cockroach_boss
 Icons/raqiblar/enemy_cockroach_mutant
 Icons/raqiblar/enemy_crocodile
+Icons/raqiblar/enemy_crocodile_boss
 Icons/raqiblar/enemy_crocodile_mutant
 Icons/raqiblar/enemy_dog
 Icons/raqiblar/enemy_dog_boss
@@ -675,10 +679,21 @@ Icons/scn/scn_mulberry
 Icons/scn/scn_petals
 Icons/scn/scn_pine
 Icons/scn/scn_rock
+Icons/scn/scn_rs_reeds
+Icons/scn/scn_rs_root
+Icons/scn/scn_rs_skeleton
+Icons/scn/scn_rs_skull
+Icons/scn/scn_rs_tree
 Icons/scn/scn_sakura
 Icons/scn/scn_saxaul
 Icons/scn/scn_snowdrift
 Icons/scn/scn_stump
+Icons/scn/scn_sw_lily
+Icons/scn/scn_sw_log
+Icons/scn/scn_sw_reeds
+Icons/scn/scn_sw_rock
+Icons/scn/scn_sw_root
+Icons/scn/scn_sw_willow
 Icons/scn/scn_tree
 Icons/scn/scn_tulip
 Icons/shahar/cdecor_barricade
@@ -740,6 +755,7 @@ Icons/trophy/trophy_blue_scorpion_boss
 Icons/trophy/trophy_brown_bear_boss
 Icons/trophy/trophy_camel_spider_boss
 Icons/trophy/trophy_cockroach_boss
+Icons/trophy/trophy_crocodile_boss
 Icons/trophy/trophy_dog_boss
 Icons/trophy/trophy_frost_chief
 Icons/trophy/trophy_grizzly_boss

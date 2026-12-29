@@ -105,3 +105,4 @@ mosquitoes,Ulkan chivinlar,mosquito*4,7,7,0,0,0,0,0,0,,0,swamp_cold,1.5
 mosquito_mutants,Mutant chivinlar,mosquito_mutant*3,9,9,0,0,0,0,0,0,,1,swamp_cold,1.5
 crocodile,Timsoh,crocodile*1,9,9,0,0,0,0,0,0,,0,swamp_warm,2
 crocodile_mutant,Mutant timsoh,crocodile_mutant*1,11,11,0,0,0,0,0,0,,1,swamp_cold,1
+crocodile_lair,Timsohlar uyasi,crocodile_boss*1;crocodile_mutant*2;crocodile*3,15,15,1,0,0,0,0,0,,0,swamp_cold,0

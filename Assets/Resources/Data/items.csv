@@ -396,3 +396,4 @@ mosquito_carcass,Chivin jasadi,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,corpse;spo
 mosquito_mutant_carcass,Mutant chivin jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,lymph:2;chitin:1
 crocodile_carcass,Timsoh jasadi,misc,0,0,0,0,0,0,0,,0,60,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:8;leather:7;bone:5;fat:2
 crocodile_mutant_carcass,Mutant timsoh jasadi,misc,0,0,0,0,0,0,0,,0,95,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:11;leather:9;bone:7;fat:3
+crocodile_boss_carcass,Botqoqlik hukmdori jasadi,misc,0,0,0,0,0,0,0,,0,180,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,raw_meat:25;leather:20;bone:15;fat:8
