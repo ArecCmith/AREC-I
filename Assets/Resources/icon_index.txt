@@ -865,3 +865,4 @@ Icons/ui/ui_wood_window
 Icons/ui/ui_workshop_window
 Icons/xarita/death_bag
 Icons/xarita/death_token
+Icons/xarita/map_pile

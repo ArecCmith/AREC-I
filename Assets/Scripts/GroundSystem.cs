@@ -165,7 +165,10 @@ public class GroundSystem : MonoBehaviour
         int n;
         if (c == null || !c.TryGetValue(from, out n)) return;
         c.Remove(from);
+        Piles.Rename(cell, from, to);
+        keepSpot = true;
         AddToGround(cell, to, n);
+        keepSpot = false;
     }
 
     public void Toggle()
@@ -335,6 +338,22 @@ public class GroundSystem : MonoBehaviour
 
     // ---------- yerdagi narsalar ----------
 
+    // xaritada narsa qolgan joy belgilari
+    GroundPiles piles;
+    bool keepSpot, loadingSave;
+    GroundPiles Piles
+    {
+        get
+        {
+            if (piles == null)
+            {
+                piles = new GameObject("GroundPiles").AddComponent<GroundPiles>();
+                piles.Init(travel, cam);
+            }
+            return piles;
+        }
+    }
+
     Dictionary<string, int> CellItems(int cell, bool create)
     {
         Dictionary<string, int> c;
@@ -360,6 +379,8 @@ public class GroundSystem : MonoBehaviour
         int had;
         c.TryGetValue(id, out had);
         c[id] = had + n;
+        if (loadingSave) return;      // yuklashda belgi katak to'liq o'qilgach qo'yiladi
+        Piles.Note(cell, id, keepSpot);
         if (IsCorpse(ItemDatabase.Get(id)) && travel != null) corpseDay[cell + ":" + id] = travel.Days;
         UpdateMarker(cell);
         lastSig = null;
@@ -441,7 +462,9 @@ public class GroundSystem : MonoBehaviour
             int left = inventory.Count(kv.Key) - kv.Value;
             if (left <= 0 || (inventory.IsEquipped(kv.Key) && !worn.Contains(kv.Key))) continue;
             inventory.Remove(kv.Key, left);
+            keepSpot = true;
             AddToGround(cell, kv.Key, left);
+            keepSpot = false;
         }
         c = CellItems(cell, false);
         if (c != null && c.Count == 0) ground.Remove(cell);
@@ -1188,6 +1211,8 @@ public class GroundSystem : MonoBehaviour
         bool has = ground.TryGetValue(cell, out c) && c.Count > 0;
         Transform m;
         bool exists = markers.TryGetValue(cell, out m);
+        var home = has ? BestHouse(cell) : null;
+        Piles.Sync(cell, has ? c : null, home != null ? home.id : null);
 
         if (!has)
         {
@@ -1198,10 +1223,10 @@ public class GroundSystem : MonoBehaviour
             return;
         }
 
-        var house = BestHouse(cell);
+        var house = home;
         if (house == null && !showGroundDots)
         {
-            // oddiy narsalar: belgi chizilmaydi (Qidiruv oynasida baribir ko'rinadi)
+            // oddiy narsalar belgisini GroundPiles chizadi
             if (exists && m != null) Destroy(m.gameObject);
             markers.Remove(cell);
             markerKind.Remove(cell);
@@ -1232,7 +1257,9 @@ public class GroundSystem : MonoBehaviour
         }
         sr.sortingOrder = house != null ? 9 : 8;
         if (markerMaterial != null) sr.sharedMaterial = markerMaterial;
-        go.transform.position = travel.CellWorldPos(cell) + new Vector3(0f, 0f, 0.07f);
+        Vector3 at;
+        if (house != null && Piles.PosOf(cell, house.id, out at)) go.transform.position = new Vector3(at.x, at.y, travel.CellWorldPos(cell).z + 0.07f);
+        else go.transform.position = travel.CellWorldPos(cell) + new Vector3(0f, 0f, 0.07f);
         markers[cell] = go.transform;
         markerKind[cell] = key;
         markerSize[cell] = house != null ? 1.3f + 0.2f * tier : 1f;
@@ -1378,7 +1405,8 @@ public class GroundSystem : MonoBehaviour
             if (kv.Value.Count == 0) continue;
             var items = new List<string>();
             foreach (var it in kv.Value) items.Add(it.Key + ":" + it.Value);
-            parts.Add(kv.Key + "|" + string.Join(";", items));
+            string where = Piles.SaveCell(kv.Key);
+            parts.Add(kv.Key + "|" + string.Join(";", items) + (where.Length > 0 ? "|" + where : ""));
         }
         return string.Join("~", parts);
     }
@@ -1390,6 +1418,7 @@ public class GroundSystem : MonoBehaviour
         markerKind.Clear();
         markerSize.Clear();
         ground.Clear();
+        Piles.Clear();
         if (string.IsNullOrEmpty(data)) return;
         foreach (var e in data.Split('~'))
         {
@@ -1397,11 +1426,23 @@ public class GroundSystem : MonoBehaviour
             if (f.Length < 2) continue;
             int cell;
             if (!int.TryParse(f[0], out cell)) continue;
+            loadingSave = true;
             foreach (var part in f[1].Split(';'))
             {
                 string[] kv = part.Split(':');
                 int n;
-                if (kv.Length >= 2 && int.TryParse(kv[1], out n)) AddToGround(cell, kv[0], n);
+                if (kv.Length < 2 || !int.TryParse(kv[1], out n)) continue;
+                AddToGround(cell, kv[0], n);
+                var def = ItemDatabase.Get(kv[0]);
+                if (n > 0 && IsCorpse(def)) corpseDay[cell + ":" + kv[0]] = travel != null ? travel.Days : 0f;
+            }
+            loadingSave = false;
+            if (f.Length > 2) Piles.LoadCell(cell, f[2]);
+            var items = CellItems(cell, false);
+            if (items != null)
+            {
+                foreach (var id in new List<string>(items.Keys)) Piles.Note(cell, id, true);   // eski saqlash: joyi yozilmagan
+                UpdateMarker(cell);
             }
         }
     }

@@ -38,6 +38,8 @@ public class DeathSystem : MonoBehaviour
     public float mergeKm = 1f;          // shu radiusdagi o'limlar bitta jetonga yoziladi
     public float cityGapKm = 1f;        // shahar doirasidan va bir-biridan eng kam masofa
     public float hideHalfKm = 200f;     // ekran yarmi shundan katta bo'lsa yashiriladi
+    public float bagHideHalfKm = 2500f; // qop uzoqdan ham ko'rinadi (GroundPiles bilan bir xil)
+    [Range(0.01f, 0.15f)] public float bagMinScreen = 0.045f;
     public int tokenOrder = 7, bagOrder = 8;
     public float nearExtraKm = 2f;      // jeton/qop rasmi chetidan shuncha km ichida bo'lsa "ustida"
 
@@ -89,7 +91,6 @@ public class DeathSystem : MonoBehaviour
         {
             shown = vis;
             foreach (var t in tokens) if (t.marker != null) t.marker.gameObject.SetActive(vis);
-            if (bagMarker != null) bagMarker.gameObject.SetActive(vis && hasBag);
         }
 
         if (stats.IsDead)
@@ -117,6 +118,20 @@ public class DeathSystem : MonoBehaviour
             if (groundRef != null && !BagLeftOnGround(groundRef)) RemoveBag();   // hammasi olindi
         }
 
+    }
+
+    // qop belgisi yerda qolgan narsalar belgisi bilan bir xil: uzoqdan ham ko'rinadi.
+    // Ochilgach ichidagilar yerga tushadi va ularning o'z belgisi chiqadi, shuning uchun bu yashiriladi
+    void LateUpdate()
+    {
+        if (bagMarker == null || cam == null || travel == null || travel.mapQuad == null) return;
+        float half = cam.orthographicSize;
+        bool show = hasBag && !BagOpened && half / Upk <= bagHideHalfKm;
+        if (bagMarker.gameObject.activeSelf != show) bagMarker.gameObject.SetActive(show);
+        if (!show) return;
+        var sr = bagMarker.GetComponent<SpriteRenderer>();
+        float k = Mathf.Max(bagKm * Upk, half * 2f * bagMinScreen) / Mathf.Max(sr.sprite.bounds.size.y, 1e-4f);
+        bagMarker.localScale = new Vector3(k, k, 1f);
     }
 
     void ApplyDeath()
@@ -309,9 +324,9 @@ public class DeathSystem : MonoBehaviour
 
     void ShowBag()
     {
-        if (bagMarker == null) bagMarker = MakeSprite("LootBag", "Icons/death_bag", new Color(0.65f, 0.1f, 0.1f), bagOrder, bagKm);
+        if (bagMarker == null) bagMarker = MakeSprite("LootBag", "Icons/map_pile", new Color(0.65f, 0.1f, 0.1f), bagOrder, bagKm);
         bagMarker.position = bagPos;
-        bagMarker.gameObject.SetActive(shown);
+        bagMarker.gameObject.SetActive(true);
     }
 
     void RemoveBag()

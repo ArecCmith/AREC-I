@@ -603,7 +603,7 @@ public class HudBuilder : MonoBehaviour
             if (deathSys == null) deathSys = FindFirstObjectByType<DeathSystem>();
             Sprite badge = null;
             if (deathSys != null && deathSys.BagHere())
-                badge = bagIcon != null ? bagIcon : (bagIcon = IconDatabase.Load("Icons/death_bag"));
+                badge = bagIcon != null ? bagIcon : (bagIcon = IconDatabase.Load("Icons/map_pile"));
             else if (deathSys != null && deathSys.TokenHere())
                 badge = tokenIcon != null ? tokenIcon : (tokenIcon = IconDatabase.Load("Icons/death_token"));
             else if (FactionMapView.Instance != null && FactionMapView.Instance.FactionHere() != null)
