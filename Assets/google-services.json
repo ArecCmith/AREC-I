@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "736342585217",
+    "project_id": "arec-survival",
+    "storage_bucket": "arec-survival.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:736342585217:android:78d65ea3e0f3b55fd18280",
+        "android_client_info": {
+          "package_name": "com.arec.survival"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "736342585217-fskm9e2b2ojbh8ctcuu0f69mdtevp99e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.arec.survival",
+            "certificate_hash": "3cbdb17dda46971fb29e74f9bd2afb3bece9eeb9"
+          }
+        },
+        {
+          "client_id": "736342585217-dq7i5r0e6kvtf9dkprhsnsjsjqfnl9b1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC0jiWVCHnEf8Vztn5X08UqkNlHUO8xfj4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "736342585217-dq7i5r0e6kvtf9dkprhsnsjsjqfnl9b1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

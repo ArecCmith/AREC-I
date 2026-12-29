@@ -72,7 +72,7 @@ public class SaveSystem : MonoBehaviour
     public ProfilePanel profile;
     public float autosaveSeconds = 20f;
 
-    const int CurrentVersion = 1;
+    public const int CurrentVersion = 1;
 
     bool loaded;
     float timer;
@@ -108,7 +108,7 @@ public class SaveSystem : MonoBehaviour
 
     void OnApplicationPause(bool paused)
     {
-        if (paused && loaded) Save(false);
+        if (paused && loaded) { Save(false); CloudSave.Flush(); }
     }
 
     void OnApplicationQuit()
@@ -177,7 +177,8 @@ public class SaveSystem : MonoBehaviour
             File.WriteAllText(tmp, JsonUtility.ToJson(d, true));
             File.Copy(tmp, SavePath, true);
             File.Delete(tmp);
-            if (manual) note = "Saqlandi: " + d.savedAt;
+            CloudSave.LocalSaved();
+            if (manual) { note = "Saqlandi: " + d.savedAt; CloudSave.Flush(); }
         }
         catch (Exception e)
         {
@@ -257,8 +258,19 @@ public class SaveSystem : MonoBehaviour
         if (TaskSystem.Instance != null) TaskSystem.Instance.LoadSave(d.tasks);
         Debug.Log("O'yin yuklandi (" + d.savedAt + ")");
     }
+    // bulutdan yangi fayl yozildi: hozirgi o'yin uni bosib ketmasin, sahna qaytadan ochilsin
+    public static void Reload()
+    {
+        var s = FindFirstObjectByType<SaveSystem>();
+        if (s != null) s.loaded = false;
+        UiBlocker.Clear("save_button");
+        UiBlocker.Clear("save_panel");
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
     public void NewGame()
     {
+        CloudSave.NoteDeleted();
         try
         {
             if (File.Exists(SavePath)) File.Delete(SavePath);
@@ -287,6 +299,7 @@ public class SaveSystem : MonoBehaviour
             return;
         }
         Save(false);
+        CloudSave.Flush();
         loaded = false;
         UiBlocker.Clear("save_button");
         UiBlocker.Clear("save_panel");

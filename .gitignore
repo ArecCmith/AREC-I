@@ -9,3 +9,6 @@
 *.sln
 .vs/
 Assets/StreamingAssets/tiles/
+# o'yin kaliti hech qachon GitHub'ga chiqmaydi
+*.keystore
+*.jks

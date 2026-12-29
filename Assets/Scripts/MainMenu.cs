@@ -302,6 +302,7 @@ public class MainMenu : MonoBehaviour
         ClosePopup();
         if (fresh)
         {
+            CloudSave.NoteDeleted();
             try { if (HasSave) File.Delete(SavePath); }
             catch (Exception e) { Debug.LogWarning("Eski saqlashni o'chirib bo'lmadi: " + e.Message); }
         }

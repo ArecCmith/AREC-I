@@ -19,7 +19,7 @@ public class SettingsWindow : MonoBehaviour
     Action closed;
     RectTransform body;
     Image[] tabImgs;
-    bool askDelete;
+    bool askDelete, accountPage, askAccount;
 
     public static bool IsOpen { get { return inst != null; } }
 
@@ -31,7 +31,17 @@ public class SettingsWindow : MonoBehaviour
         inst = canvas.gameObject.AddComponent<SettingsWindow>();
         inst.closed = onClosed;
         inst.Build();
+        CloudSave.Changed += inst.OnCloud;
     }
+
+    // akkaunt holati o'zgardi: faqat akkaunt bo'limi ochiq bo'lsa yangilanadi
+    void OnCloud()
+    {
+        if (this == null || tab != 3 || body == null) return;
+        if (nameInput != null && nameInput.isFocused) return;    // ism yozilayotganda xalaqit bermasin
+        Fill();
+    }
+    InputField nameInput;
 
     public void Close()
     {
@@ -41,7 +51,7 @@ public class SettingsWindow : MonoBehaviour
         if (closed != null) closed();
     }
 
-    void OnDestroy() { if (inst == this) inst = null; }
+    void OnDestroy() { CloudSave.Changed -= OnCloud; if (inst == this) inst = null; }
 
     void Update() { if (Input.GetKeyDown(KeyCode.Escape)) Close(); }
 
@@ -73,7 +83,7 @@ public class SettingsWindow : MonoBehaviour
         for (int i = 0; i < Tabs.Length; i++)
         {
             int id = i;
-            tabImgs[i] = PlateUi.Button(win.transform, Tabs[i], () => { tab = id; askDelete = false; Fill(); }, 38);
+            tabImgs[i] = PlateUi.Button(win.transform, Tabs[i], () => { tab = id; askDelete = accountPage = askAccount = false; Fill(); }, 38);
             PlateUi.Area(tabImgs[i].rectTransform, 68, 164 + i * 106, 238, 94, PicW, PicH);
         }
 
@@ -134,6 +144,7 @@ public class SettingsWindow : MonoBehaviour
 
     void FillAccount()
     {
+        if (accountPage) { FillGoogle(); return; }
         // ism
         Label("O'yinchi ismi", 38, new Vector2(0f, 0.82f), new Vector2(0.4f, 1f)).fontStyle = FontStyle.Bold;
         var box = UiKit.NewImage("Name", body, new Color(1f, 1f, 1f, 0.35f), null);
@@ -149,6 +160,7 @@ public class SettingsWindow : MonoBehaviour
         input.textComponent = txt;
         input.targetGraphic = box;
         input.characterLimit = 16;
+        nameInput = input;
         input.text = GameSettings.PlayerName;
         input.onEndEdit.AddListener(s => { GameSettings.PlayerName = s; input.text = GameSettings.PlayerName; });
 
@@ -166,11 +178,16 @@ public class SettingsWindow : MonoBehaviour
 
         // Google
         Label("Google akkaunt", 38, new Vector2(0f, 0.43f), new Vector2(0.4f, 0.61f)).fontStyle = FontStyle.Bold;
-        var g = PlateUi.Button(body, "Google orqali kirish", null, 34);
-        UiKit.Place(g.rectTransform, new Vector2(0.42f, 0.43f), new Vector2(0.8f, 0.61f), Vector2.zero, Vector2.zero);
-        g.color = PlateUi.Dim;
-        g.GetComponent<Button>().interactable = false;
-        Label("Tez orada", 30, new Vector2(0.82f, 0.43f), new Vector2(1f, 0.61f)).color = PlateUi.Faded;
+        bool inGoogle = CloudSave.SignedIn;
+        var g = PlateUi.Button(body, inGoogle ? "Akkaunt sozlamasi" : "Google orqali kirish", () =>
+        {
+            if (CloudSave.SignedIn) { accountPage = true; Fill(); }
+            else if (CloudSave.Instance != null) CloudSave.Instance.SignIn();
+        }, 34);
+        UiKit.Place(g.rectTransform, new Vector2(0.42f, 0.45f), new Vector2(0.72f, 0.61f), Vector2.zero, Vector2.zero);
+        g.GetComponent<Button>().interactable = inGoogle || !CloudSave.Busy;
+        var gs = Label(CloudSave.Status.Length > 0 ? CloudSave.Status : inGoogle ? CloudSave.Email : "Kirsangiz, o'yin bulutda ham saqlanadi", 26, new Vector2(0.735f, 0.43f), new Vector2(1f, 0.62f));
+        gs.color = PlateUi.Faded;
 
         // saqlangan o'yin
         Label("Saqlangan o'yin", 38, new Vector2(0f, 0.22f), new Vector2(0.4f, 0.4f)).fontStyle = FontStyle.Bold;
@@ -194,6 +211,41 @@ public class SettingsWindow : MonoBehaviour
         UiKit.Place(yes.rectTransform, new Vector2(0.53f, 0f), new Vector2(0.76f, 0.18f), Vector2.zero, Vector2.zero);
         var no = PlateUi.Button(body, "Bekor", () => { askDelete = false; Fill(); }, 32);
         UiKit.Place(no.rectTransform, new Vector2(0.77f, 0f), new Vector2(1f, 0.18f), Vector2.zero, Vector2.zero);
+    }
+
+    // Google akkaunt sahifasi
+    void FillGoogle()
+    {
+        if (!CloudSave.SignedIn) { accountPage = askAccount = false; FillAccount(); return; }
+        var cloud = CloudSave.Instance;
+        Label("Google akkaunt", 38, new Vector2(0f, 0.82f), new Vector2(0.4f, 1f)).fontStyle = FontStyle.Bold;
+        Label(CloudSave.Email, 36, new Vector2(0.42f, 0.82f), new Vector2(1f, 1f));
+        Label("Bulut", 38, new Vector2(0f, 0.63f), new Vector2(0.4f, 0.8f)).fontStyle = FontStyle.Bold;
+        Label(CloudSave.Status, 32, new Vector2(0.42f, 0.63f), new Vector2(1f, 0.8f)).color = PlateUi.Accent;
+
+        if (askAccount)
+        {
+            Label("Akkaunt va bulutdagi o'yin butunlay o'chadi. Telefondagi o'yin qoladi. Tasdiqlash uchun Google orqali yana bir marta kirish so'raladi.",
+                  32, new Vector2(0f, 0.3f), new Vector2(1f, 0.58f));
+            var yes = PlateUi.Button(body, "Ha, o'chirish", () => { askAccount = false; cloud.DeleteAccount(); Fill(); }, 32);
+            UiKit.Place(yes.rectTransform, new Vector2(0f, 0.06f), new Vector2(0.48f, 0.24f), Vector2.zero, Vector2.zero);
+            var no = PlateUi.Button(body, "Bekor", () => { askAccount = false; Fill(); }, 32);
+            UiKit.Place(no.rectTransform, new Vector2(0.52f, 0.06f), new Vector2(1f, 0.24f), Vector2.zero, Vector2.zero);
+            return;
+        }
+        bool free = !CloudSave.Busy;
+        Cell("Hozir saqlash", 0f, 0.4f, free, CloudSave.Flush);
+        Cell("Akkauntdan chiqish", 0.52f, 0.4f, free, () => { cloud.SignOut(); accountPage = false; Fill(); });
+        Cell("Akkauntni o'chirish", 0f, 0.18f, free, () => { askAccount = true; Fill(); });
+        Cell("Orqaga", 0.52f, 0.18f, true, () => { accountPage = false; Fill(); });
+    }
+
+    void Cell(string label, float x, float y, bool on, UnityAction act)
+    {
+        var b = PlateUi.Button(body, label, act, 32);
+        UiKit.Place(b.rectTransform, new Vector2(x, y), new Vector2(x + 0.48f, y + 0.18f), Vector2.zero, Vector2.zero);
+        b.GetComponent<Button>().interactable = on;
+        if (!on) b.color = PlateUi.Dim;
     }
 
     void FillContacts()
@@ -233,6 +285,7 @@ public class SettingsWindow : MonoBehaviour
 
     static void DeleteSave()
     {
+        CloudSave.NoteDeleted();
         try { if (File.Exists(SavePath)) File.Delete(SavePath); }
         catch (Exception e) { Debug.LogWarning("Saqlashni o'chirib bo'lmadi: " + e.Message); }
     }
