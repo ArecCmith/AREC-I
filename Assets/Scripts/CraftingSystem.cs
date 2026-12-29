@@ -34,7 +34,7 @@ public class CraftingSystem : MonoBehaviour
     RectTransform needRt, midRt, resultRt, closeRt, craftRt;
 
     static readonly string[] CatIds = { "all", "build", "med", "tools", "weapon", "chem", "wear", "vehicle", "bp" };
-    static readonly string[] CatNames = { "Hammasi", "Binolar", "Dorilar", "Asboblar", "Qurollar", "Pishirish va kimyo", "Kiyimlar", "Transport", "Chizmalar" };
+    static readonly string[] CatNames = { "Hammasi", "Binolar", "Dorilar", "Asboblar", "Qurollar", "Pishirish va materiallar", "Kiyimlar", "Transport", "Chizmalar" };
     static readonly Color Ink = new Color(0.22f, 0.16f, 0.10f, 1f);    // pergamentdagi matn
     static readonly Color Good = new Color(0.22f, 0.52f, 0.18f, 1f);
     static readonly Color Bad = new Color(0.75f, 0.18f, 0.12f, 1f);
@@ -99,8 +99,8 @@ public class CraftingSystem : MonoBehaviour
         return travel == null || travel.locked || travel.IsMoving || (stats != null && stats.IsDead);
     }
 
-    // ustaxona doim ochiq: daraja va chizma talab qilinmaydi
-    bool IsUnlocked(RecipeDef r) { return true; }
+    // oddiy retseptlar boshidan ochiq (daraja talab qilinmaydi), maxsuslari chizma topilgandan keyin
+    bool IsUnlocked(RecipeDef r) { return string.IsNullOrEmpty(r.unlock) || unlocked.Contains(r.id); }
 
     string LockReason(RecipeDef r)
     {
@@ -109,9 +109,16 @@ public class CraftingSystem : MonoBehaviour
         if (r.unlock.StartsWith("boss:"))
         {
             var e = EncounterDatabase.GetEnemy(r.unlock.Substring(5));
-            return "Chizma: " + (e != null ? e.name : r.unlock.Substring(5)) + " yengilganda";
+            return "Chizma kerak: " + (e != null ? e.name : r.unlock.Substring(5)) + " yengilganda ochiladi";
         }
-        return "Yopiq";
+        switch (r.unlock)   // chizma qayerdan olinadi
+        {
+            case "faction": return "Chizma kerak: fraksiyalar magazinida sotiladi";
+            case "military": return "Chizma kerak: Sharqiy qo'mondonlik bunkerini egallang";
+            case "shop": return "Chizma kerak: Sharqiy qo'mondonlik shtabini egallang";
+            case "bandit": return "Chizma kerak: Banditlar zavodi ofisini egallang";
+        }
+        return "Chizma kerak";
     }
 
     Dictionary<string, int> Counts()
@@ -1082,9 +1089,9 @@ public class CraftingSystem : MonoBehaviour
             var res = ItemDatabase.Get(r.result);
             if (res == null) continue;
             if (CatIds[cat] == "bp") { if (string.IsNullOrEmpty(r.unlock)) continue; }   // faqat chizma bilan ochiladiganlar
-            else if (cat != 0 && CatOf(res) != CatIds[cat]) continue;
+            else if (cat != 0 && (r.cat.Length > 0 ? r.cat : CatOf(res)) != CatIds[cat]) continue;
             bool unl = IsUnlocked(r);
-            if (!unl && r.unlock == "faction") continue;   // fraksiya chizmasi: sotib olinmaguncha ko'rinmaydi
+            if (!unl && CatIds[cat] != "bp") continue;     // topilmagan chizma faqat «Chizmalar» bo'limida (qulf bilan) ko'rinadi
             MakeCell(r, res, unl, unl && CanCraft(r, counts));
             shown++;
         }

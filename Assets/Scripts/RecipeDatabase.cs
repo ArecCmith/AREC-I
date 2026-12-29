@@ -13,6 +13,7 @@ public class Ingredient
 public class RecipeDef
 {
     public string id, result, unlock, station;
+    public string cat = "";      // ustaxona bo'limi (bo'sh bo'lsa, natijaning turiga qarab)
     public int count = 1;
     public int unlockLevel = 1;
     public float time;
@@ -72,7 +73,8 @@ public static class RecipeDatabase
             {
                 id = S(c, map, "id"),
                 result = S(c, map, "result"),
-                unlock = S(c, map, "unlock")
+                unlock = S(c, map, "unlock"),
+                cat = S(c, map, "cat").ToLowerInvariant()
             };
             int n;
             if (int.TryParse(S(c, map, "count"), out n)) r.count = Mathf.Max(1, n);
