@@ -24,6 +24,10 @@ public class EnemyDef
     public bool explosive;          // granata otadi: to'siq ortidan ham yetadi
     public float resist;            // har qanday zarar shuncha % kamayadi (resist=50)
     public float blast;             // portlovchidan qo'shimcha zarar % (blast=100)
+    public bool tongue;             // qurbaqa: tili bilan o'ziga bir katak tortadi
+    public bool bladeProof;         // toshbaqa: pichoq va bolta (cut, chop) zarar bermaydi
+    public float bleedDmg; public int bleedRounds;     // qon yo'qotish: har raund shuncha
+    public int crippleRounds;       // oyoqni sindiradi: shuncha raund yurish -1
     public bool knockback;          // zarbasi o'yinchini bir katak orqaga otadi
     public List<KeyValuePair<string, float>> loot = new List<KeyValuePair<string, float>>();
 }
@@ -43,6 +47,7 @@ public class EncounterDef
     public bool mutant;
     public string family;   // families.csv dagi oila (bo'sh = cheklovsiz)
     public float[] weight = new float[5]; // cho'l, dasht, o'rmon, tundra, muz
+    public float swamp;     // botqoqlik uchun alohida vazn (weight_swamp)
     public List<string> regions = new List<string>(); // bo'sh hamma joyda
 }
 
@@ -59,19 +64,21 @@ public static class EncounterDatabase
         public int rad;              // 0 farqi yo'q, 1 faqat radioaktiv zona, 2 radioaktiv zona yoki biomes
         public int snow;             // 0 farqi yo'q, 1 faqat qorli joy, -1 faqat qorsiz joy
         public float snowMul = 1f;   // qorli joyda uchrash ko'paytmasi
+        public float latMax;         // ekvatordan shu kenglikkacha (0 = cheklovsiz)
     }
 
     static Dictionary<string, FamilyDef> families;
     static int ctxBiomeId = -1;
     static bool ctxRad;
-    static float ctxSnow;
+    static float ctxSnow, ctxLat;
 
     // EncounterSystem o'yinchi turgan joyni xabar qiladi
-    public static void SetContext(int biomeId, bool inRad, float snow)
+    public static void SetContext(int biomeId, bool inRad, float snow, float lat = 0f)
     {
         ctxBiomeId = biomeId;
         ctxRad = inRad;
         ctxSnow = snow;
+        ctxLat = lat;
     }
 
     static void LoadFamilies()
@@ -95,6 +102,7 @@ public static class EncounterDatabase
             f.rad = Mathf.RoundToInt(F(c, m, "rad", "families.csv", line));
             f.snow = Mathf.RoundToInt(F(c, m, "snow", "families.csv", line));
             f.snowMul = F(c, m, "snowMul", "families.csv", line, 1f);
+            f.latMax = F(c, m, "latMax", "families.csv", line);
             families[f.id] = f;
         }
     }
@@ -104,6 +112,7 @@ public static class EncounterDatabase
     {
         FamilyDef f;
         if (string.IsNullOrEmpty(e.family) || families == null || !families.TryGetValue(e.family, out f)) return 1f;
+        if (f.latMax > 0f && Mathf.Abs(ctxLat) > f.latMax) return 0f;
         bool inList = f.biomes.Count > 0 && f.biomes.Contains(ctxBiomeId);
         if (f.rad == 1 && !ctxRad) return 0f;
         if (f.rad == 2) { if (!ctxRad && !inList) return 0f; }
@@ -243,6 +252,8 @@ public static class EncounterDatabase
             d.vehicle = traits.Contains("vehicle");
             d.tankArmor = traits.Contains("tank_armor");
             d.explosive = traits.Contains("explosive");
+            d.tongue = traits.Contains("tongue");
+            d.bladeProof = traits.Contains("bladeproof");
             d.knockback = traits.Contains("knockback");
             foreach (var tpart in traits.Split(';'))
             {
@@ -252,6 +263,8 @@ public static class EncounterDatabase
                 switch (kv[0].Trim())
                 {
                     case "poison": d.poisonDmg = Num(p, 0); d.poisonRounds = (int)Num(p, 1, 2f); break;
+                    case "bleed": d.bleedDmg = Num(p, 0); d.bleedRounds = (int)Num(p, 1, 2f); break;
+                    case "cripple": d.crippleRounds = (int)Num(p, 0, 3f); break;
                     case "rage": d.ragePct = Num(p, 0); d.rageRounds = (int)Num(p, 1, 5f); break;
                     case "summon": d.summonId = p[0].Trim(); d.summonEvery = (int)Num(p, 1, 2f); d.summonCount = (int)Num(p, 2, 1f); break;
                     case "freeze": d.freeze = (int)Num(p, 0, 1f); break;
@@ -308,6 +321,7 @@ public static class EncounterDatabase
                 family = S(c, m, "family")
             };
             for (int b = 0; b < 5; b++) e.weight[b] = F(c, m, wcols[b], "encounters.csv", line);
+            e.swamp = F(c, m, "weight_swamp", "encounters.csv", line);
             foreach (var rp in S(c, m, "regions").Split(';'))
                 if (rp.Trim().Length > 0)
                     e.regions.Add(rp.Trim());
@@ -348,6 +362,29 @@ public static class EncounterDatabase
         return e.regions.Count == 0 || (regionId != null && e.regions.Contains(regionId));
     }
 
+    // shu joydagi uchrash vazni: botqoqlikda o'z ustuni ishlatiladi (biome 2 = o'rmon guruhi)
+    static float Weight(EncounterDef e, int biome)
+    {
+        float w = biome == 2 && ctxBiomeId == 3 ? e.swamp : e.weight[biome];
+        if (w <= 0f) return 0f;
+        w *= FamilyMul(e);
+        return w > 0f && HasArt(e) ? w : 0f;
+    }
+
+    // rasmi hali qo'yilmagan yangi botqoqlik hayvonlari o'yinda chiqmaydi
+    static readonly Dictionary<string, bool> art = new Dictionary<string, bool>();
+    static bool HasArt(EncounterDef e)
+    {
+        if (e.family == null || !e.family.StartsWith("swamp_")) return true;
+        bool ok;
+        if (art.TryGetValue(e.id, out ok)) return ok;
+        ok = true;
+        foreach (var m in e.members)
+            if (IconDatabase.Load("Icons/enemy_" + (string.IsNullOrEmpty(m.enemy.icon) ? m.enemy.id : m.enemy.icon)) == null) ok = false;
+        art[e.id] = ok;
+        return ok;
+    }
+
     // mutantMode: -1 hammasi, 0 faqat oddiy, 1 faqat mutantlar
     static bool ModeOk(EncounterDef e, int mode)
     {
@@ -360,14 +397,14 @@ public static class EncounterDatabase
         if (biome < 0 || biome > 4) return null;
         float total = 0f;
         foreach (var e in encounters)
-            if (Allowed(e, regionId) && ModeOk(e, mutantMode)) total += Mathf.Max(0f, e.weight[biome]) * FamilyMul(e);
+            if (Allowed(e, regionId) && ModeOk(e, mutantMode)) total += Weight(e, biome);
         if (total <= 0f) return null;
         float r = UnityEngine.Random.value * total;
         EncounterDef last = null;
         foreach (var e in encounters)
         {
             if (!Allowed(e, regionId) || !ModeOk(e, mutantMode)) continue;
-            float w = Mathf.Max(0f, e.weight[biome]) * FamilyMul(e);
+            float w = Weight(e, biome);
             if (w <= 0f) continue;
             last = e;
             r -= w;
@@ -383,7 +420,7 @@ public static class EncounterDatabase
         var res = new List<EncounterDef>();
         if (biome < 0 || biome > 4) return res;
         foreach (var e in encounters)
-            if (Allowed(e, regionId) && e.weight[biome] * FamilyMul(e) > 0f) res.Add(e);
+            if (Allowed(e, regionId) && Weight(e, biome) > 0f) res.Add(e);
         return res;
     }
 }

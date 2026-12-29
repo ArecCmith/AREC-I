@@ -101,3 +101,13 @@ bandit_dog,Bandit iti,300,60,0,5,1,0,0,,Tishlar,,,,50,75,0
 bandit_shield,Qalqonli bandit,100,60,0,2,4,0,0,,Desert Eagle,antiarmor_only;resist=50;blast=100,,,50,75,1000
 bandit_technical,Pulemyotli mashina,1,125,0,5,5,0,0,,Pulemyot,resist=25;blast=100,,,100,150,2000
 bandit_boss,Sardor,500,175,0,5,6,0,0,,Oltin Desert Eagle,resist=45;blast=100;dodge=50,,,150,200,8500
+frog,Qurbaqa,300,60,0,3,5,0,0,,Yopishqoq til,tongue,frog_carcass,,50,70,0
+frog_mutant,Mutant qurbaqa,500,85,0,3,5,0,0,,Zaharli til,tongue;poison=30:2,frog_mutant_carcass,,70,100,0
+turtle,Botqoq toshbaqasi,100,75,0,2,1,0,0,,O'tkir tumshuq,bladeproof,turtle_carcass,,50,100,500
+turtle_mutant,Mutant toshbaqa,100,150,0,2,1,0,0,,Tikanli tumshuq,bladeproof,turtle_mutant_carcass,,100,200,1000
+leech,Zuluk,75,25,0,2,1,0,0,,So'rg'ich og'iz,bleed=35:2,leech_carcass,,20,30,0
+leech_mutant,Mutant zuluk,150,75,0,3,1,0,0,,Tishli so'rg'ich,bleed=35:2;poison=20:2,leech_mutant_carcass,,50,100,0
+mosquito,Ulkan chivin,200,82,0,4,1,0,0,,Nina xartum,flying;dodge=30;bleed=75:2,mosquito_carcass,,75,90,0
+mosquito_mutant,Mutant chivin,400,100,0,4,1,0,0,,Zaharli xartum,flying;dodge=30;bleed=75:2;poison=25:2,mosquito_mutant_carcass,,80,120,0
+crocodile,Timsoh,500,300,0,3,1,0,0,,Kuchli jag',cripple=3,crocodile_carcass,,200,400,1500
+crocodile_mutant,Mutant timsoh,500,600,0,3,1,0,0,,Mutant jag',cripple=3;rage=15:5,crocodile_mutant_carcass,,400,800,3500

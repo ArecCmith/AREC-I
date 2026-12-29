@@ -590,9 +590,13 @@ Icons/raqiblar/enemy_camel_spider_mutant
 Icons/raqiblar/enemy_cockroach
 Icons/raqiblar/enemy_cockroach_boss
 Icons/raqiblar/enemy_cockroach_mutant
+Icons/raqiblar/enemy_crocodile
+Icons/raqiblar/enemy_crocodile_mutant
 Icons/raqiblar/enemy_dog
 Icons/raqiblar/enemy_dog_boss
 Icons/raqiblar/enemy_dog_mutant
+Icons/raqiblar/enemy_frog
+Icons/raqiblar/enemy_frog_mutant
 Icons/raqiblar/enemy_ghoul
 Icons/raqiblar/enemy_grizzly
 Icons/raqiblar/enemy_grizzly_big
@@ -605,6 +609,8 @@ Icons/raqiblar/enemy_hornet_queen
 Icons/raqiblar/enemy_hornet_warrior
 Icons/raqiblar/enemy_hornet_worker
 Icons/raqiblar/enemy_human
+Icons/raqiblar/enemy_leech
+Icons/raqiblar/enemy_leech_mutant
 Icons/raqiblar/enemy_legion_btr
 Icons/raqiblar/enemy_legion_heli
 Icons/raqiblar/enemy_legion_tank
@@ -618,6 +624,8 @@ Icons/raqiblar/enemy_mil_grenadier
 Icons/raqiblar/enemy_mil_gunner
 Icons/raqiblar/enemy_mil_sniper
 Icons/raqiblar/enemy_mil_soldier
+Icons/raqiblar/enemy_mosquito
+Icons/raqiblar/enemy_mosquito_mutant
 Icons/raqiblar/enemy_polar_bear
 Icons/raqiblar/enemy_polar_bear_big
 Icons/raqiblar/enemy_polar_bear_boss
@@ -641,6 +649,8 @@ Icons/raqiblar/enemy_termite_queen
 Icons/raqiblar/enemy_termite_soldier
 Icons/raqiblar/enemy_termite_warrior
 Icons/raqiblar/enemy_termite_worker
+Icons/raqiblar/enemy_turtle
+Icons/raqiblar/enemy_turtle_mutant
 Icons/raqiblar/enemy_white_fox
 Icons/raqiblar/enemy_white_fox_boss
 Icons/raqiblar/enemy_white_fox_mutant

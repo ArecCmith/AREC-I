@@ -505,7 +505,7 @@ MonoBehaviour:
   - 0.4
   landThreshold: 0.3
   biomeIdSpeed:
-  - 0.4
+  - 0.6
   - 0.5
   - 0.7
   - 0.5
@@ -721,6 +721,8 @@ MonoBehaviour:
   allyRange: 4
   allyDmgMin: 35
   allyDmgMax: 50
+  victoryDelay: 1
+  victoryHold: 1.3
   sideFrac: 0.24
   viewRect:
     serializedVersion: 2
@@ -878,7 +880,6 @@ MonoBehaviour:
   columns: 9
   rows: 3
   gridLine: {r: 0.35, g: 0.25, b: 0.15, a: 0.45}
-  maxRecipeRows: 2
   tabAreas:
   - serializedVersion: 2
     x: 0.0952
@@ -1121,6 +1122,10 @@ MonoBehaviour:
   mainGameLevel: 100
   bannerText: Asosiy o'yin 100-darajadan keyin boshlanadi
   bannerSeconds: 14
+  debugXp: 60
+  debugXpNow: 0
+  platePos: {x: 24, y: -136}
+  plateScale: 1.1
 --- !u!114 &1142506508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1691,21 +1696,15 @@ MonoBehaviour:
   progression: {fileID: 1142506507}
   mapView: {fileID: 0}
   cam: {fileID: 1519820420}
-  cityGround: {fileID: 2800000, guid: d04d0ba7a009c7645829f0309ffd78e3, type: 3}
   detailFrac: 0.12
   labelScale: 0.02
   walkBaseDays: 0.01
   walkDaysPerRadius: 0.03
   carSearchDays: 0.1
   maxStacks: 10
-  garageVehicles: hospital.ambulance=car_ambulance;fire_station.depot=car_firetruck;police.garage=car_police;military.garage=car_army_truck;bank.garage=car_cashvan;factory.garage=car_truck;garage=car_sedan|car_pickup
   highlightColor: {r: 0.55, g: 1, b: 0.45, a: 1}
   highlightWidth: 0.001
-  buildingScale: 1
-  complexScale: 1
-  complexAngleOffset: 2
-  decorPerKm2: 1
-  decorKm: 2.2
+  fingerFrac: 0.03
   healthPerPlate: 2
 --- !u!114 &1142506518
 MonoBehaviour:

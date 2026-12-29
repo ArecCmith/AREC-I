@@ -305,12 +305,10 @@ public class ProfilePanel : MonoBehaviour
         {
             if (!HasMember(e, id)) continue;
             any = true;
-            for (int b = 0; b < BiomeNames.Length; b++)
-            {
-                if (biomes.Contains(BiomeNames[b])) continue;
-                foreach (var p in EncounterDatabase.Possible(b, null))
-                    if (p == e) { biomes.Add(BiomeNames[b]); break; }
-            }
+            if (e.weight[1] > 0f && !biomes.Contains("Dasht")) biomes.Add("Dasht");
+            if (e.weight[2] > 0f && !biomes.Contains("O'rmon")) biomes.Add("O'rmon");
+            if (e.swamp > 0f && !biomes.Contains("Botqoqlik")) biomes.Add("Botqoqlik");
+            if (e.weight[4] > 0f && !biomes.Contains("Qorli dasht")) biomes.Add("Qorli dasht");
         }
         if (biomes.Count > 0) return "Uchraydi: " + string.Join(", ", biomes) + " hududlarida (kam uchraydi)";
         return any ? "Faqat maxsus joylarda: qarorgoh, qal'a yoki qamoqxonada" : "Hozircha o'yinda uchramaydi";

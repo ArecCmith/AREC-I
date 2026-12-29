@@ -1278,7 +1278,8 @@ public class GroundSystem : MonoBehaviour
         bool road = RoadSystem.Instance != null && RoadSystem.Instance.IsRoadCell(cell);
         float zone = radiation != null ? radiation.ZoneRate(cell) : 0f;
         var found = new List<string>();
-        if (BiomeLoot.For(bid, road).Count == 0) note = "Bu yerda hech narsa topilmaydi";
+        bool radGround = travel.CurrentRad;
+        if (BiomeLoot.For(bid, road, radGround).Count == 0) note = "Bu yerda hech narsa topilmaydi";
         else
         {
             if (Random.value < findChance)
@@ -1289,7 +1290,7 @@ public class GroundSystem : MonoBehaviour
                 n = Mathf.FloorToInt(fn) + (Random.value < fn - Mathf.Floor(fn) ? 1 : 0);
                 for (int i = 0; i < n; i++)
                 {
-                    string id = BiomeLoot.Roll(bid, road);
+                    string id = BiomeLoot.Roll(bid, road, radGround);
                     var d = ItemDatabase.Get(id);
                     if (d == null) continue;
                     AddToGround(cell, id, 1);
@@ -1312,6 +1313,7 @@ public class GroundSystem : MonoBehaviour
     void DoHunt()
     {
         if (Busy() || encounters == null) { note = "Hozir mumkin emas"; return; }
+        encounters.RefreshContext();
         var e = EncounterDatabase.RandomEncounter(travel.CurrentBiome, RegionId());
         if (e == null) { note = "Bu yerda ov qiladigan hech kim yo'q"; return; }
         travel.AddDays(huntDays);
@@ -1978,6 +1980,7 @@ public class GroundSystem : MonoBehaviour
             huntEmpty.text = "Raqib qidirish uchun\n\"Qidirish\" tugmasini bosing";
             var names = new List<string>();
             int biome = Mathf.Clamp(travel.CurrentBiome, 0, 4);
+            if (encounters != null) encounters.RefreshContext();
             foreach (var e in EncounterDatabase.Possible(biome, RegionId()))
                 foreach (var m in e.members)
                     if (!names.Contains(m.enemy.name)) names.Add(m.enemy.name);
@@ -2131,7 +2134,7 @@ public class GroundSystem : MonoBehaviour
         // topiladigan narsalar
         bool onRoad = RoadSystem.Instance != null && RoadSystem.Instance.IsRoadCell(cell);
         var findIds = new List<string>();
-        foreach (var kv in BiomeLoot.For(travel.CurrentBiomeId, onRoad))
+        foreach (var kv in BiomeLoot.For(travel.CurrentBiomeId, onRoad, travel.CurrentRad))
             if (ItemDatabase.Get(kv.Key) != null && !findIds.Contains(kv.Key) && findIds.Count < 8) findIds.Add(kv.Key);
         bool radZone = radiation != null && radiation.ZoneRate(cell) > 0f;
         ClearRow(findRow);
@@ -2139,6 +2142,7 @@ public class GroundSystem : MonoBehaviour
 
         // raqiblar (hammasi, 6 tadan qatorda)
         var enemies = new List<EnemyDef>();
+        if (encounters != null) encounters.RefreshContext();
         foreach (var e in EncounterDatabase.Possible(biome, RegionId()))
             foreach (var m in e.members)
                 if (m.enemy != null && !enemies.Contains(m.enemy)) enemies.Add(m.enemy);

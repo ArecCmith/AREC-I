@@ -88,7 +88,17 @@ public class TravelController : MonoBehaviour
         }
     }
 
-    int Here(out bool rad)
+    // ekranda o'yinchi ostidagi yer radioaktivmi
+    public bool CurrentRad { get { bool rad; Here(out rad); return rad; } }
+    // qor hisobi uchun xaritadagi asl raqam (tog'larda qor boshqacha yog'adi)
+    public int SnowBiomeId { get { bool rad; int id = RawHere(out rad); return id >= 0 ? id : CurrentBiomeId; } }
+
+    // o'yinda faqat dasht (5), o'rmon (2), botqoqlik (3) va qutbdagi qorli dasht (0) bor
+    static int Canon(int id) { return id == 0 || id == 2 || id == 3 ? id : id < 0 ? id : 5; }
+
+    int Here(out bool rad) { return Canon(RawHere(out rad)); }
+
+    int RawHere(out bool rad)
     {
         rad = false;
         if (biomeIdMap == null || marker == null) return -1;
@@ -409,7 +419,7 @@ public class TravelController : MonoBehaviour
         int id;
         float elev;
         bool rad;
-        return MapLand.Biome(u, v, out id, out elev, out rad) ? id : -1;
+        return MapLand.Biome(u, v, out id, out elev, out rad) ? Canon(id) : -1;
     }
 
     int BiomeAt(float u, float v)

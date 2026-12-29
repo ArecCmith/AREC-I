@@ -112,9 +112,9 @@ acid_gland,Kislota bezi,misc,0,0,0,0,0,0,0,,0,0.3,0,0,0,0,0,0,,
 venom_gland,Zahar bezi,misc,0,0,0,0,0,0,0,,0,0.2,0,0,0,0,0,0,,
 spider_silk,O'rgimchak ipi,misc,0,0,0,0,0,0,0,,0,0.1,0,0,0,0,0,0,,
 royal_jelly,Qirollik suti,med,0,0,100,0,0,0,0,,0,0.3,0,0,0,0,0,0,,
-black_ant_carcass,Qora chumoli jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3,,chitin:2;mutant_meat:1;acid_gland:1@30
-red_ant_carcass,Qizil chumoli jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3,,chitin:2;mutant_meat:1;acid_gland:1@60
-termite_carcass,Termit jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1;mutant_meat:1@50
+black_ant_carcass,Qora chumoli jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3,,chitin:2;mutant_meat:1;acid_gland:1@30;lymph:1
+red_ant_carcass,Qizil chumoli jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3,,chitin:2;mutant_meat:1;acid_gland:1@60;lymph:1
+termite_carcass,Termit jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1;mutant_meat:1@50;lymph:1@50
 black_wolf_carcass,Qora bo'ri jasadi,misc,0,0,0,0,0,0,0,,0,12,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:3;leather:2;bone:2;fat:1
 black_wolf_mutant_carcass,Mutant qora bo'ri jasadi,misc,0,0,0,0,0,0,0,,0,20,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:3;leather:2;bone:3;fat:1
 black_wolf_boss_carcass,Qora bo'rilar yo'lboshchisi jasadi,misc,0,0,0,0,0,0,0,,0,40,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,raw_meat:6;leather:4;bone:4;fat:2
@@ -131,35 +131,35 @@ snake_mutant_carcass,Mutant ilon jasadi,misc,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,cor
 boar_mutant_carcass,Mutant to'ng'iz jasadi,misc,0,0,0,0,0,0,0,,0,30,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:4;leather:2;bone:2;fat:2
 lynx_mutant_carcass,Mutant silovsin jasadi,misc,0,0,0,0,0,0,0,,0,15,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:2;leather:2;bone:1
 macaque_mutant_carcass,Mutant makaka jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:2;leather:1;bone:1
-honeybee_worker_carcass,Asal ari jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1@50;venom_gland:1@20
-honeybee_guard_carcass,Asal ari qo'riqchisi jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3;rank=1,,chitin:1;venom_gland:1@40
-honeybee_queen_carcass,Asal arilar qirolichasi jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:2;venom_gland:1;mutant_meat:1
-yellowjacket_worker_carcass,Sariq ari jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1@60;venom_gland:1@30
-yellowjacket_warrior_carcass,Sariq ari jangchisi jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3;rank=1,,chitin:2;venom_gland:1@60
-yellowjacket_queen_carcass,Sariq arilar qirolichasi jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:2;venom_gland:1;mutant_meat:1
-hornet_worker_carcass,Osiyo shersheni jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1;venom_gland:1@40
-hornet_warrior_carcass,Mutant shershen jasadi,misc,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:2;venom_gland:1;mutant_meat:1
-hornet_queen_carcass,Shershenlar qirolichasi jasadi,misc,0,0,0,0,0,0,0,,0,15,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;venom_gland:2;mutant_meat:2
-black_bee_female_carcass,Qora ari jasadi,misc,0,0,0,0,0,0,0,,0,6,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:2;venom_gland:1
-black_bee_male_carcass,Qora ari erkagi jasadi,misc,0,0,0,0,0,0,0,,0,15,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;venom_gland:2;mutant_meat:1
-black_widow_carcass,Qoraqurt jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,venom_gland:1@60;spider_silk:1@60
-black_widow_mutant_carcass,Mutant qoraqurt jasadi,misc,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,venom_gland:1;spider_silk:1;mutant_meat:1@40
-black_widow_boss_carcass,Qoraqurt onasi jasadi,misc,0,0,0,0,0,0,0,,0,20,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,venom_gland:2;spider_silk:3;mutant_meat:2
-tarantula_carcass,Tarantul jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3,,spider_silk:1@50;venom_gland:1@30;raw_meat:1@50
-tarantula_mutant_carcass,Mutant tarantul jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,spider_silk:1;venom_gland:1@50;mutant_meat:1
-tarantula_boss_carcass,Tarantullar qiroli jasadi,misc,0,0,0,0,0,0,0,,0,40,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,spider_silk:3;venom_gland:2;mutant_meat:3
-camel_spider_carcass,Falanga jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1@60;raw_meat:1@40
-camel_spider_mutant_carcass,Mutant falanga jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:1;mutant_meat:1
-camel_spider_boss_carcass,Sahro dahshati jasadi,misc,0,0,0,0,0,0,0,,0,35,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;mutant_meat:3
-yellow_scorpion_carcass,Sariq chayon jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1@60;venom_gland:1@40
-yellow_scorpion_mutant_carcass,Mutant sariq chayon jasadi,misc,0,0,0,0,0,0,0,,0,6,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:1;venom_gland:1@70
-yellow_scorpion_boss_carcass,Chayonlar hukmdori jasadi,misc,0,0,0,0,0,0,0,,0,30,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;venom_gland:2
-black_scorpion_carcass,Qora chayon jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1;venom_gland:1@60
-black_scorpion_mutant_carcass,Mutant qora chayon jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:2;venom_gland:1
-black_scorpion_boss_carcass,Qora o'lim jasadi,misc,0,0,0,0,0,0,0,,0,50,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;venom_gland:3
-blue_scorpion_carcass,Moviy chayon jasadi,misc,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1;venom_gland:1@40
-blue_scorpion_mutant_carcass,Mutant moviy chayon jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:2;venom_gland:1
-blue_scorpion_boss_carcass,Chayonlar xudosi jasadi,misc,0,0,0,0,0,0,0,,0,80,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:4;venom_gland:3
+honeybee_worker_carcass,Asal ari jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1@50;venom_gland:1@20;lymph:1@50
+honeybee_guard_carcass,Asal ari qo'riqchisi jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3;rank=1,,chitin:1;venom_gland:1@40;lymph:1
+honeybee_queen_carcass,Asal arilar qirolichasi jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:2;venom_gland:1;mutant_meat:1;lymph:5
+yellowjacket_worker_carcass,Sariq ari jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1@60;venom_gland:1@30;lymph:1@50
+yellowjacket_warrior_carcass,Sariq ari jangchisi jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3;rank=1,,chitin:2;venom_gland:1@60;lymph:1
+yellowjacket_queen_carcass,Sariq arilar qirolichasi jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:2;venom_gland:1;mutant_meat:1;lymph:5
+hornet_worker_carcass,Osiyo shersheni jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1;venom_gland:1@40;lymph:1
+hornet_warrior_carcass,Mutant shershen jasadi,misc,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:2;venom_gland:1;mutant_meat:1;lymph:2
+hornet_queen_carcass,Shershenlar qirolichasi jasadi,misc,0,0,0,0,0,0,0,,0,15,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;venom_gland:2;mutant_meat:2;lymph:5
+black_bee_female_carcass,Qora ari jasadi,misc,0,0,0,0,0,0,0,,0,6,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:2;venom_gland:1;lymph:2
+black_bee_male_carcass,Qora ari erkagi jasadi,misc,0,0,0,0,0,0,0,,0,15,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;venom_gland:2;mutant_meat:1;lymph:5
+black_widow_carcass,Qoraqurt jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,venom_gland:1@60;spider_silk:1@60;lymph:1
+black_widow_mutant_carcass,Mutant qoraqurt jasadi,misc,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,venom_gland:1;spider_silk:1;mutant_meat:1@40;lymph:2
+black_widow_boss_carcass,Qoraqurt onasi jasadi,misc,0,0,0,0,0,0,0,,0,20,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,venom_gland:2;spider_silk:3;mutant_meat:2;lymph:5
+tarantula_carcass,Tarantul jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3,,spider_silk:1@50;venom_gland:1@30;raw_meat:1@50;lymph:1
+tarantula_mutant_carcass,Mutant tarantul jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,spider_silk:1;venom_gland:1@50;mutant_meat:1;lymph:2
+tarantula_boss_carcass,Tarantullar qiroli jasadi,misc,0,0,0,0,0,0,0,,0,40,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,spider_silk:3;venom_gland:2;mutant_meat:3;lymph:5
+camel_spider_carcass,Falanga jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1@60;raw_meat:1@40;lymph:1
+camel_spider_mutant_carcass,Mutant falanga jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:1;mutant_meat:1;lymph:2
+camel_spider_boss_carcass,Sahro dahshati jasadi,misc,0,0,0,0,0,0,0,,0,35,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;mutant_meat:3;lymph:5
+yellow_scorpion_carcass,Sariq chayon jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1@60;venom_gland:1@40;lymph:1
+yellow_scorpion_mutant_carcass,Mutant sariq chayon jasadi,misc,0,0,0,0,0,0,0,,0,6,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:1;venom_gland:1@70;lymph:2
+yellow_scorpion_boss_carcass,Chayonlar hukmdori jasadi,misc,0,0,0,0,0,0,0,,0,30,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;venom_gland:2;lymph:5
+black_scorpion_carcass,Qora chayon jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1;venom_gland:1@60;lymph:1
+black_scorpion_mutant_carcass,Mutant qora chayon jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:2;venom_gland:1;lymph:2
+black_scorpion_boss_carcass,Qora o'lim jasadi,misc,0,0,0,0,0,0,0,,0,50,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:3;venom_gland:3;lymph:5
+blue_scorpion_carcass,Moviy chayon jasadi,misc,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,corpse;spoil=3,,chitin:1;venom_gland:1@40;lymph:1
+blue_scorpion_mutant_carcass,Mutant moviy chayon jasadi,misc,0,0,0,0,0,0,0,,0,10,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,chitin:2;venom_gland:1;lymph:2
+blue_scorpion_boss_carcass,Chayonlar xudosi jasadi,misc,0,0,0,0,0,0,0,,0,80,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,chitin:4;venom_gland:3;lymph:5
 rat_carcass,Kalamush jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:1@50;bone:1@50
 rat_mutant_carcass,Mutant kalamush jasadi,misc,0,0,0,0,0,0,0,,0,5,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:1;bone:1
 rat_boss_carcass,Kalamushlar qiroli jasadi,misc,0,0,0,0,0,0,0,,0,30,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,mutant_meat:3;bone:3;leather:1
@@ -382,7 +382,17 @@ poison_dose,Zahar dozasi,misc,0,0,0,0,0,0,0,,0,0.05,0,0,0,0,0,0,,icon=venom_glan
 dog_carcass,It jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:2;leather:1;bone:2;fat:1
 dog_mutant_carcass,Mutant it jasadi,misc,0,0,0,0,0,0,0,,0,14,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:2;leather:1;bone:2;fat:1
 dog_boss_carcass,Itlar yo'lboshchisi jasadi,misc,0,0,0,0,0,0,0,,0,30,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,raw_meat:5;leather:3;bone:4;fat:2
-cockroach_carcass,Tarakan jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,mutant_meat:1
-cockroach_mutant_carcass,Mutant tarakan jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:3
-cockroach_boss_carcass,Tarakanlar qiroli jasadi,misc,0,0,0,0,0,0,0,,0,20,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,mutant_meat:10
+cockroach_carcass,Tarakan jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,mutant_meat:1;lymph:1@50
+cockroach_mutant_carcass,Mutant tarakan jasadi,misc,0,0,0,0,0,0,0,,0,3,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:3;lymph:2
+cockroach_boss_carcass,Tarakanlar qiroli jasadi,misc,0,0,0,0,0,0,0,,0,20,0,0,0,0,0,0,,corpse;spoil=3;rank=3,,mutant_meat:10;lymph:5
 gold_eagle,Oltin Desert Eagle,weapon,0,0,0,160,220,4,1,pistol_ammo,0,2.0,0,0,0,0,0,0,,class=pistol;quality=4,,
+frog_carcass,Qurbaqa jasadi,misc,0,0,0,0,0,0,0,,0,1,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:1;bone:1@30
+frog_mutant_carcass,Mutant qurbaqa jasadi,misc,0,0,0,0,0,0,0,,0,4,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:1;bone:1@50;venom_gland:1@30
+turtle_carcass,Toshbaqa jasadi,misc,0,0,0,0,0,0,0,,0,8,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:2;bone:2
+turtle_mutant_carcass,Mutant toshbaqa jasadi,misc,0,0,0,0,0,0,0,,0,15,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:3;bone:3
+leech_carcass,Zuluk jasadi,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:1@30
+leech_mutant_carcass,Mutant zuluk jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:1@60
+mosquito_carcass,Chivin jasadi,misc,0,0,0,0,0,0,0,,0,0.5,0,0,0,0,0,0,,corpse;spoil=3,,lymph:1@50;chitin:1@30
+mosquito_mutant_carcass,Mutant chivin jasadi,misc,0,0,0,0,0,0,0,,0,2,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,lymph:2;chitin:1
+crocodile_carcass,Timsoh jasadi,misc,0,0,0,0,0,0,0,,0,60,0,0,0,0,0,0,,corpse;spoil=3,,raw_meat:8;leather:7;bone:5;fat:2
+crocodile_mutant_carcass,Mutant timsoh jasadi,misc,0,0,0,0,0,0,0,,0,95,0,0,0,0,0,0,,corpse;spoil=3;rank=2,,mutant_meat:11;leather:9;bone:7;fat:3

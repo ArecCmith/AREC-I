@@ -35,17 +35,19 @@ public static class BiomeLoot
         }
     }
 
-    public static List<KeyValuePair<string, float>> For(int biomeId, bool road)
+    // rad: radioaktiv yerda o'z ro'yxati bor (steppe_rad, forest_rad, swamp_rad)
+    public static List<KeyValuePair<string, float>> For(int biomeId, bool road, bool rad)
     {
         Load();
         string key = road ? "road" : (biomeId >= 0 && biomeId < Keys.Length ? Keys[biomeId] : "");
         List<KeyValuePair<string, float>> l;
+        if (rad && !road && table.TryGetValue(key + "_rad", out l)) return l;
         return table.TryGetValue(key, out l) ? l : Empty;
     }
 
-    public static string Roll(int biomeId, bool road)
+    public static string Roll(int biomeId, bool road, bool rad)
     {
-        var l = For(biomeId, road);
+        var l = For(biomeId, road, rad);
         float total = 0f;
         foreach (var kv in l) total += kv.Value;
         if (total <= 0f) return null;

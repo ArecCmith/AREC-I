@@ -132,11 +132,7 @@ public class EncounterSystem : MonoBehaviour
 
         var reg = travel.CurrentRegion;
         // oilalar uchun: o'yinchi turgan joyning biomi, radiatsiyasi va qori
-        bool inRadZone = RadiationSystem.Instance != null && RadiationSystem.Instance.InZone(travel.PlayerCell);
-        int bid = travel.CurrentBiomeId;
-        float plat = travel.PlayerCell / 360 + 0.5f - 90f;
-        float snowNow = SeasonSystem.SnowAt(plat, bid == 1 ? 2500f : 300f, bid, SeasonSystem.DayOfYear);
-        EncounterDatabase.SetContext(bid, inRadZone, snowNow);
+        RefreshContext();
         EncounterDef e = null;
         var fac = placeLayer != null ? placeLayer.PatrolFactionNear() : null;
         if (fac != null && !string.IsNullOrEmpty(fac.patrol) && Random.value < fac.patrolChance)
@@ -162,15 +158,24 @@ public class EncounterSystem : MonoBehaviour
         pending = true;
         if (travel.IsMoving) travel.interruptRequested = true;
     }
+
+    // o'yinchi turgan joy: biomi, radiatsiyasi, qori va kengligi (qaysi hayvon uchrashini belgilaydi)
+    public void RefreshContext()
+    {
+        if (travel == null) return;
+        bool rad = RadiationSystem.Instance != null && RadiationSystem.Instance.InZone(travel.PlayerCell);
+        int sid = travel.SnowBiomeId;
+        float lat = travel.PlayerCell / 360 + 0.5f - 90f;
+        float snow = SeasonSystem.SnowAt(lat, sid == 1 ? 2500f : 300f, sid, SeasonSystem.DayOfYear);
+        EncounterDatabase.SetContext(travel.CurrentBiomeId, rad, snow, lat);
+    }
+
     // ov uchun: shu joyda uchrashi mumkin bo'lgan bitta to'da (tasodifiy to'qnashuv qoidalari bilan)
     public EncounterDef RollHuntEncounter()
     {
         var reg = travel.CurrentRegion;
         bool inRad = RadiationSystem.Instance != null && RadiationSystem.Instance.InZone(travel.PlayerCell);
-        int bid = travel.CurrentBiomeId;
-        float plat = travel.PlayerCell / 360 + 0.5f - 90f;
-        float snowNow = SeasonSystem.SnowAt(plat, bid == 1 ? 2500f : 300f, bid, SeasonSystem.DayOfYear);
-        EncounterDatabase.SetContext(bid, inRad, snowNow);
+        RefreshContext();
         string rid = reg != null ? reg.id : null;
         bool strong = HunterLevel() >= huntStrongLevel;
         bool wantMutant = strong && Random.value < (inRad ? radMutantChance : mutantChance);
