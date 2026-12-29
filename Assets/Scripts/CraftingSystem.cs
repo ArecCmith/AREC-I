@@ -1083,7 +1083,8 @@ public class CraftingSystem : MonoBehaviour
 
         var counts = Counts();
         int shown = 0;
-        foreach (var r in RecipeDatabase.All)
+        bool mixed = cat == 0 || CatIds[cat] == "bp";   // aralash ro'yxatlar: osonidan qiyiniga
+        foreach (var r in mixed ? RecipeDatabase.ByOrder : RecipeDatabase.All)
         {
             var res = ItemDatabase.Get(r.result);
             if (res == null) continue;

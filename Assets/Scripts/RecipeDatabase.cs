@@ -16,6 +16,7 @@ public class RecipeDef
     public string cat = "";      // ustaxona bo'limi (bo'sh bo'lsa, natijaning turiga qarab)
     public int count = 1;
     public int unlockLevel = 1;
+    public int order = 9999;     // «Hammasi» va «Chizmalar»dagi o'rni: yangi o'yinchi avval yasay oladiganlari oldinda
     public float time;
     public List<Ingredient> ingredients = new List<Ingredient>();
     public List<string> needs = new List<string>();   // asboblar va stansiyalar: cut, toolkit, fire, stove...
@@ -23,11 +24,26 @@ public class RecipeDef
 
 public static class RecipeDatabase
 {
-    static List<RecipeDef> list;
+    static List<RecipeDef> list, byOrder;
 
     public static IReadOnlyList<RecipeDef> All
     {
         get { Load(); return list; }
+    }
+
+    // osonidan qiyiniga (order ustuni); All esa fayldagi tartib, bo'limlar ichida shu ishlatiladi
+    public static IReadOnlyList<RecipeDef> ByOrder
+    {
+        get
+        {
+            Load();
+            if (byOrder == null)
+            {
+                byOrder = new List<RecipeDef>(list);
+                byOrder.Sort((a, b) => a.order != b.order ? a.order.CompareTo(b.order) : list.IndexOf(a).CompareTo(list.IndexOf(b)));
+            }
+            return byOrder;
+        }
     }
 
     public static RecipeDef Get(string id)
@@ -79,6 +95,7 @@ public static class RecipeDatabase
             int n;
             if (int.TryParse(S(c, map, "count"), out n)) r.count = Mathf.Max(1, n);
             if (int.TryParse(S(c, map, "level"), out n)) r.unlockLevel = Mathf.Max(1, n);
+            if (int.TryParse(S(c, map, "order"), out n)) r.order = n;
             float t;
             if (float.TryParse(S(c, map, "time"), NumberStyles.Float, CultureInfo.InvariantCulture, out t)) r.time = Mathf.Max(0f, t);
             r.station = S(c, map, "station").ToLowerInvariant();
