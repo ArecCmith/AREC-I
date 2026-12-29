@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 
-// Daraxt, buta, tosh, tog' kabi narsalarni biom va balandlik bo'yicha ekran atrofiga sepadi
+// Daraxt, buta, tosh, tog' kabi narsalarni biom va balandlik bo'yicha ekran atrofiga sepadi.
+// Tezlik uchun: hamma narsa bitta umumiy rasmdan (Resources/Decor/decor_atlas) bitta mesh bo'lib chiziladi,
+// hisoblangan kataklar eslab qolinadi va hisob bir necha kadrga bo'linadi: xarita surilganda qotmaydi.
 public class DecorSystem : MonoBehaviour
 {
     public TravelController travel;
@@ -18,10 +20,9 @@ public class DecorSystem : MonoBehaviour
     public int maxSprites = 2200;
     public float sizeMul = 1.4f;
     public int sortingOrder = 3;
-    public bool shadows = true;
     public float cityClear = 1.15f;   // shahar radiusidan necha marta keng joyda narsa bo'lmaydi
     public float coastMarginKm = 12f;   // qirg'oqdan shuncha km ichkarida narsa bo'lmaydi
-    [Range(0f, 1f)] public float shadowAlpha = 0.6f;
+    public float budgetMs = 3f;         // bir kadrda sepish hisobiga ko'pi bilan shuncha vaqt
 
     // muz, tog', o'rmon, botqoq, tundra, dasht, quruq yer, cho'l, sahro (1 dan katta = bir nuqtaga bir nechta)
     public float[] biomeDensity = { 0.05f, 1.6f, 0.85f, 0.45f, 0.25f, 0.3f, 0.12f, 0.15f, 0.02f };
@@ -39,27 +40,40 @@ public class DecorSystem : MonoBehaviour
 
     class Entry
     {
-        public Sprite sprite;
+        public Rect uv, quad;      // atlasdagi joyi; tayanch nuqtaga nisbatan o'rni (balandlik = 1)
         public float weight, size, minLon, maxLon, minElev, maxElev;
+    }
+
+    struct Item
+    {
+        public Entry e;
+        public Vector2 pos;
+        public float size;
+        public bool flip;
     }
 
     const int HillTable = 9;
     readonly List<Entry>[] table = new List<Entry>[20];
     readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
-    readonly List<SpriteRenderer> pool = new List<SpriteRenderer>();
-    readonly List<SpriteRenderer> shadowPool = new List<SpriteRenderer>();
-    Sprite shadowSprite;
-    Color32[] idPx;
-    int idW, idH;
+    static readonly Item[] Nothing = new Item[0];
+    readonly Dictionary<long, Item[]> cells = new Dictionary<long, Item[]>();   // hisoblab bo'lingan kataklar
+    readonly List<Item> cellItems = new List<Item>();
+    readonly List<Item> drawn = new List<Item>();
+    readonly List<Vector3> verts = new List<Vector3>();
+    readonly List<Vector2> uvs = new List<Vector2>();
+    readonly List<int> tris = new List<int>();
+    readonly System.Diagnostics.Stopwatch watch = new System.Diagnostics.Stopwatch();
+    Mesh mesh;
+    MeshRenderer mr;
+    Material mat;
+    int ci0, ci1, cj0, cj1, curI, curJ;      // hozir sepilayotgan hudud va kelgan joyi
+    bool working;
     float unitsPerKm;
     Vector2 lastCenter = new Vector2(99999f, 99999f);
     float lastSpacing = -1f, lastHalf = -1f;
-    int used;
     readonly List<Vector3> cityZones = new List<Vector3>();   // x, y = markaz, z = radius
     readonly List<Vector3> nearZones = new List<Vector3>();
-    float lastDoy = -100f;
     int lastCityVer = -1;
-    Transform root;
 
     void Start()
     {
@@ -71,21 +85,56 @@ public class DecorSystem : MonoBehaviour
             enabled = false;
             return;
         }
-        idPx = idMap.GetPixels32();
         MapLand.Ensure(idMap);
-        idW = idMap.width;
-        idH = idMap.height;
         unitsPerKm = mapQuad.lossyScale.y / (180f * 111f);
-        root = new GameObject("Decor").transform;
         for (int i = 0; i < table.Length; i++) table[i] = new List<Entry>();
         LoadTable();
-        shadowSprite = MakeShadow();
+
+        var atlas = Resources.Load<Texture2D>("Decor/decor_atlas");
+        if (atlas == null) { Debug.LogWarning("DecorSystem: Resources/Decor/decor_atlas topilmadi"); enabled = false; return; }
+        var src = snowMaterial != null ? snowMaterial : spriteMaterial;
+        mat = new Material(src) { name = "DecorMat", mainTexture = atlas };
+        var go = new GameObject("Decor");
+        mesh = new Mesh { name = "Decor", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+        mesh.MarkDynamic();
+        go.AddComponent<MeshFilter>().sharedMesh = mesh;
+        mr = go.AddComponent<MeshRenderer>();
+        mr.sharedMaterial = mat;
+        mr.sortingOrder = sortingOrder;
+        mr.enabled = false;
+    }
+
+    void OnDestroy()
+    {
+        if (mesh != null) Destroy(mesh);
+        if (mat != null) Destroy(mat);
+    }
+
+    // decor_atlas_rects.txt: nom, atlasdagi o'rni (piksel), tayanch nuqtaga nisbatan o'rni
+    Dictionary<string, Entry> LoadAtlas()
+    {
+        var res = new Dictionary<string, Entry>();
+        var ta = Resources.Load<TextAsset>("Decor/decor_atlas_rects");
+        if (ta == null) return res;
+        const float w = 4096f, h = 1024f;
+        foreach (var line in ta.text.Split('\n'))
+        {
+            var c = line.Trim().Split(',');
+            if (c.Length < 9) continue;
+            res[c[0]] = new Entry
+            {
+                uv = new Rect(F(c[1], 0f) / w, F(c[2], 0f) / h, F(c[3], 0f) / w, F(c[4], 0f) / h),
+                quad = new Rect(F(c[5], 0f), F(c[6], 0f), F(c[7], 0f), F(c[8], 0f))
+            };
+        }
+        return res;
     }
 
     void LoadTable()
     {
         var ta = Resources.Load<TextAsset>("Data/decor");
         if (ta == null) { Debug.LogWarning("decor.csv topilmadi"); return; }
+        var atlasRects = LoadAtlas();
         var missing = new HashSet<string>();
         int count = 0;
         var lines = ta.text.Split('\n');
@@ -97,9 +146,9 @@ public class DecorSystem : MonoBehaviour
             if (c.Length < 4) continue;
             int b;
             if (!int.TryParse(c[0].Trim(), out b) || b < 0 || b >= table.Length) continue;
-            Sprite sp = LoadDecor(c[1].Trim());
-            if (sp == null) { missing.Add(c[1].Trim()); continue; }
-            var e = new Entry { sprite = sp };
+            Entry a;
+            if (!atlasRects.TryGetValue(c[1].Trim(), out a)) { missing.Add(c[1].Trim()); continue; }
+            var e = new Entry { uv = a.uv, quad = a.quad };
             e.weight = F(c[2], 1f);
             e.size = F(c[3], 1f);
             e.minLon = c.Length > 4 ? F(c[4], -180f) : -180f;
@@ -109,7 +158,7 @@ public class DecorSystem : MonoBehaviour
             table[b].Add(e);
             count++;
         }
-        Debug.Log("Manzara narsalari: " + count + (missing.Count > 0 ? ", topilmadi: " + string.Join(", ", missing) : ""));
+        Debug.Log("Manzara narsalari: " + count + (missing.Count > 0 ? ", atlasda yo'q: " + string.Join(", ", missing) : ""));
     }
 
     static float F(string s, float def)
@@ -225,22 +274,6 @@ public class DecorSystem : MonoBehaviour
         Debug.Log("Sirli orol: " + placed + " ta narsa qo'yildi (DecorSystem)");
     }
 
-    static Sprite MakeShadow()
-    {
-        int n = 64;
-        var tex = new Texture2D(n, n, TextureFormat.RGBA32, false);
-        var px = new Color32[n * n];
-        for (int y = 0; y < n; y++)
-            for (int x = 0; x < n; x++)
-            {
-                float dx = (x - n * 0.5f) / (n * 0.5f), dy = (y - n * 0.5f) / (n * 0.5f);
-                float a = Mathf.Clamp01(1f - Mathf.Sqrt(dx * dx + dy * dy));
-                px[y * n + x] = new Color32(0, 0, 0, (byte)(a * a * 140f));
-            }
-        tex.SetPixels32(px);
-        tex.Apply();
-        return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n);
-    }
     static uint Hash(int x, int y, int z)
     {
         unchecked
@@ -341,58 +374,14 @@ public class DecorSystem : MonoBehaviour
         return null;
     }
 
-    SpriteRenderer Get(List<SpriteRenderer> list, int i, string name, Material mat)
-    {
-        while (list.Count <= i)
-        {
-            var go = new GameObject(name);
-            go.transform.SetParent(root, false);
-            var sr = go.AddComponent<SpriteRenderer>();
-            if (mat != null) sr.sharedMaterial = mat;
-            list.Add(sr);
-        }
-        return list[i];
-    }
-
-    void HideFrom(int n)
-    {
-        for (int i = n; i < pool.Count; i++) if (pool[i].gameObject.activeSelf) pool[i].gameObject.SetActive(false);
-        for (int i = n; i < shadowPool.Count; i++) if (shadowPool[i].gameObject.activeSelf) shadowPool[i].gameObject.SetActive(false);
-    }
-
-    void Place(Entry e, Vector2 q, float size, bool flip, float snow)
-    {
-        float z = -0.5f + q.y * 0.0001f;   // pastdagilar oldinda chiziladi
-        bool useSnow = snowMaterial != null;
-        var sr = Get(pool, used, "D", useSnow ? snowMaterial : spriteMaterial);
-        sr.sprite = e.sprite;
-        sr.sortingOrder = sortingOrder;
-        sr.flipX = flip;
-        sr.color = Color.white;
-        sr.transform.position = new Vector3(q.x, q.y, z);
-        sr.transform.localScale = Vector3.one * size;
-        if (!sr.gameObject.activeSelf) sr.gameObject.SetActive(true);
-        if (shadows)
-        {
-            var sh = Get(shadowPool, used, "S", spriteMaterial);
-            sh.sprite = shadowSprite;
-            sh.sortingOrder = sortingOrder - 1;
-            sh.transform.position = new Vector3(q.x, q.y, z + 0.0005f);
-            sh.transform.localScale = new Vector3(size * 0.75f, size * 0.28f, 1f);
-            sh.color = new Color(1f, 1f, 1f, shadowAlpha * (1f - 0.5f * snow));
-            if (!sh.gameObject.activeSelf) sh.gameObject.SetActive(true);
-        }
-        used++;
-    }
-
     void LateUpdate()
     {
         float half = cam.orthographicSize;
         float halfKm = half / unitsPerKm;
         if (halfKm > maxVisibleHalfKm)
         {
-            if (used > 0) HideFrom(0);
-            used = 0;
+            if (mr.enabled) mr.enabled = false;
+            working = false;
             lastSpacing = -1f;
             return;
         }
@@ -402,90 +391,158 @@ public class DecorSystem : MonoBehaviour
         while (halfKm / spacingKm > pointsPerHalfScreen) { spacingKm *= 2f; level++; }
         float sp = spacingKm * unitsPerKm;
         Vector2 c = cam.transform.position;
-        float doy = SeasonSystem.DayOfYear;
-        bool dayChanged = Mathf.Abs(doy - lastDoy) > 0.5f;
         int cityVer = CitySystem.Instance != null ? CitySystem.Instance.Version : 0;
-        if (!dayChanged && cityVer == lastCityVer && Mathf.Approximately(sp, lastSpacing) && (c - lastCenter).magnitude < sp * 1.5f &&
-            Mathf.Abs(half - lastHalf) < half * 0.15f) return;
-        lastCityVer = cityVer;
-        lastSpacing = sp;
-        lastCenter = c;
-        lastHalf = half;
-        lastDoy = doy;
+        bool scale = !Mathf.Approximately(sp, lastSpacing);
+        if (scale || cityVer != lastCityVer || (c - lastCenter).magnitude > sp * 1.2f || Mathf.Abs(half - lastHalf) > half * 0.1f)
+        {
+            if (scale || cells.Count > 20000) cells.Clear();
+            lastCityVer = cityVer;
+            lastSpacing = sp;
+            lastCenter = c;
+            lastHalf = half;
+            float hw = half * cam.aspect * 1.12f + sp * 2.5f, hh = half * 1.12f + sp * 2.5f;
+            ci0 = Mathf.FloorToInt((c.x - hw) / sp);
+            ci1 = Mathf.CeilToInt((c.x + hw) / sp);
+            cj0 = Mathf.FloorToInt((c.y - hh) / sp);
+            cj1 = Mathf.CeilToInt((c.y + hh) / sp);
+            curI = ci0;
+            curJ = cj0;
+            working = true;
+            if (CitySystem.Instance != null) CitySystem.Instance.CollectZones(c, hw, hh, cityClear, nearZones);
+            else nearZones.Clear();
+        }
+        if (!working) return;
 
-        float hw = half * cam.aspect * 1.15f + sp * 2f, hh = half * 1.15f + sp * 2f;
-        int i0 = Mathf.FloorToInt((c.x - hw) / sp), i1 = Mathf.CeilToInt((c.x + hw) / sp);
-        int j0 = Mathf.FloorToInt((c.y - hh) / sp), j1 = Mathf.CeilToInt((c.y + hh) / sp);
-        Vector3 qs = mapQuad.lossyScale;
-        if (CitySystem.Instance != null) CitySystem.Instance.CollectZones(c, hw, hh, cityClear, nearZones);
-        else nearZones.Clear();
-
-        used = 0;
-        for (int j = j0; j <= j1 && used < maxSprites; j++)
-            for (int i = i0; i <= i1 && used < maxSprites; i++)
+        // yangi kataklar: vaqt tugasa, qolgani keyingi kadrda. Tayyor bo'lguncha oldingi manzara turadi
+        watch.Restart();
+        float limit = mr.enabled ? budgetMs : budgetMs * 5f;
+        for (; curJ <= cj1; curJ++, curI = ci0)
+            for (; curI <= ci1; curI++)
             {
-                uint h = Hash(i, j, level);
-                var p = new Vector2((i + 0.5f + (Rand(h, 1) - 0.5f) * 0.9f) * sp,
-                                    (j + 0.5f + (Rand(h, 2) - 0.5f) * 0.9f) * sp);
-                int id;
-                float lon, elev;
-                if (!BiomeAtWorld(p, out id, out lon, out elev)) continue;
-                float lat = ((p.y - (mapQuad.position.y - qs.y * 0.5f)) / qs.y) * 180f - 90f;
-                if (travel != null && lat >= travel.mysteryLat) continue;   // sirli hududga oddiy narsalar sepilmaydi
-                float snow = SeasonSystem.SnowAt(lat, elev, id, doy);
-
-                // to'plar va ochiq joylar (km bo'yicha shovqin, zoom'ga bog'liq emas)
-                float kx = p.x / unitsPerKm, ky = p.y / unitsPerKm;
-                float noise = Mathf.Lerp(0.35f, 1.35f, Mathf.PerlinNoise(kx / 60f + 3.3f, ky / 60f + 7.7f));
-                int t = id;
-                float d = biomeDensity[id] * noise;
-
-                // adirlar: baland, lekin tog' bo'lmagan joylar
-                if (id != 0 && id != 1 && elev >= hillMinM && elev < hillMaxM && table[HillTable].Count > 0)
-                {
-                    t = HillTable;
-                    d = hillDensity * noise;
-                }
-                if (id == 1) d = biomeDensity[1] * Mathf.Lerp(0.8f, 1.2f, noise);   // tog'lar doim zich
-                                                                                    // botqoq: narsalar faqat orolchalarda to'planadi, orasi bo'sh suv
-                if (id == 3)
-                {
-                    float isl = Mathf.PerlinNoise(kx / swampIslandKm + 11.1f, ky / swampIslandKm + 4.4f);
-                    d = isl > 1f - swampIslandAmount ? biomeDensity[3] * 3f : biomeDensity[3] * 0.06f;
-                }
-                // radioaktiv hudud: o'z narsalari (10 + biom)
-                if (radHere)
-                {
-                    int rt = 10 + t;
-                    if (rt < table.Length && table[rt].Count > 0) t = rt;
-                    if (t == 13) d *= radSwampDensity;   // radioaktiv botqoq: deyarli bo'sh qizil suv
-                }
-
-                int n = Mathf.FloorToInt(d) + (Rand(h, 3) < d - Mathf.Floor(d) ? 1 : 0);
-                for (int k = 0; k < n && used < maxSprites; k++)
-                {
-                    Vector2 q = p;
-                    if (k > 0) q += new Vector2(Rand(h, 10 + k) - 0.5f, Rand(h, 15 + k) - 0.5f) * sp * 0.9f;
-                    Entry e = Pick(t, lon, elev, Rand(h, 20 + k));
-                    if (e == null) continue;
-                    float size = sp * e.size * sizeMul * Mathf.Lerp(0.8f, 1.2f, Rand(h, 30 + k));
-                    if (t == 1 || t == 11) size *= 1f + peakGrow * Mathf.Clamp01((elev - 1800f) / 3000f);
-
-                    // shahar va qishloqlar: narsaning o'zi ham (o'lchami bilan) ichiga kirmasin
-                    bool inCity = false;
-                    float reach = size * 0.6f;
-                    foreach (var z in nearZones)
-                    {
-                        float lim = z.z + reach;
-                        if ((q.x - z.x) * (q.x - z.x) + (q.y - z.y) * (q.y - z.y) < lim * lim) { inCity = true; break; }
-                    }
-                    if (inCity) continue;
-                    if (RoadSystem.Instance != null && RoadSystem.Instance.NearRoad(q, size * 0.4f)) continue;
-
-                    if (!FitsBiome(q, id, size, k > 0)) continue;
-                    Place(e, q, size, Rand(h, 6 + k) > 0.5f, snow);
-                }
+                long key = ((long)curJ << 32) ^ (uint)curI;
+                if (cells.ContainsKey(key)) continue;
+                cells[key] = MakeCell(curI, curJ, level, sp);
+                if (watch.Elapsed.TotalMilliseconds > limit) { curI++; return; }
             }
-        HideFrom(used);
+        working = false;
+        BuildMesh();
+    }
+
+    // bitta katakdagi narsalar. Shaharlar bu yerda hisobga olinmaydi: ular ekranga kirib-chiqib turadi
+    Item[] MakeCell(int i, int j, int level, float sp)
+    {
+        uint h = Hash(i, j, level);
+        var p = new Vector2((i + 0.5f + (Rand(h, 1) - 0.5f) * 0.9f) * sp,
+                            (j + 0.5f + (Rand(h, 2) - 0.5f) * 0.9f) * sp);
+        int id;
+        float lon, elev;
+        if (!BiomeAtWorld(p, out id, out lon, out elev)) return Nothing;
+        Vector3 qs = mapQuad.lossyScale;
+        float lat = ((p.y - (mapQuad.position.y - qs.y * 0.5f)) / qs.y) * 180f - 90f;
+        if (travel != null && lat >= travel.mysteryLat) return Nothing;   // sirli hududga oddiy narsalar sepilmaydi
+
+        // to'plar va ochiq joylar (km bo'yicha shovqin, zoom'ga bog'liq emas)
+        float kx = p.x / unitsPerKm, ky = p.y / unitsPerKm;
+        float noise = Mathf.Lerp(0.35f, 1.35f, Mathf.PerlinNoise(kx / 60f + 3.3f, ky / 60f + 7.7f));
+        int t = id;
+        float d = biomeDensity[id] * noise;
+
+        // adirlar: baland, lekin tog' bo'lmagan joylar
+        if (id != 0 && id != 1 && elev >= hillMinM && elev < hillMaxM && table[HillTable].Count > 0)
+        {
+            t = HillTable;
+            d = hillDensity * noise;
+        }
+        if (id == 1) d = biomeDensity[1] * Mathf.Lerp(0.8f, 1.2f, noise);   // tog'lar doim zich
+        // botqoq: narsalar faqat orolchalarda to'planadi, orasi bo'sh suv
+        if (id == 3)
+        {
+            float isl = Mathf.PerlinNoise(kx / swampIslandKm + 11.1f, ky / swampIslandKm + 4.4f);
+            d = isl > 1f - swampIslandAmount ? biomeDensity[3] * 3f : biomeDensity[3] * 0.06f;
+        }
+        // radioaktiv hudud: o'z narsalari (10 + biom)
+        if (radHere)
+        {
+            int rt = 10 + t;
+            if (rt < table.Length && table[rt].Count > 0) t = rt;
+            if (t == 13) d *= radSwampDensity;   // radioaktiv botqoq: deyarli bo'sh qizil suv
+        }
+
+        int n = Mathf.FloorToInt(d) + (Rand(h, 3) < d - Mathf.Floor(d) ? 1 : 0);
+        if (n <= 0) return Nothing;
+        cellItems.Clear();
+        for (int k = 0; k < n; k++)
+        {
+            Vector2 q = p;
+            if (k > 0) q += new Vector2(Rand(h, 10 + k) - 0.5f, Rand(h, 15 + k) - 0.5f) * sp * 0.9f;
+            Entry e = Pick(t, lon, elev, Rand(h, 20 + k));
+            if (e == null) continue;
+            float size = sp * e.size * sizeMul * Mathf.Lerp(0.8f, 1.2f, Rand(h, 30 + k));
+            if (t == 1 || t == 11) size *= 1f + peakGrow * Mathf.Clamp01((elev - 1800f) / 3000f);
+            if (RoadSystem.Instance != null && RoadSystem.Instance.NearRoad(q, size * 0.4f)) continue;
+            if (!FitsBiome(q, id, size, k > 0)) continue;
+            cellItems.Add(new Item { e = e, pos = q, size = size, flip = Rand(h, 6 + k) > 0.5f });
+        }
+        return cellItems.Count > 0 ? cellItems.ToArray() : Nothing;
+    }
+
+    // shahar va qishloqlar: narsaning o'zi ham (o'lchami bilan) ichiga kirmasin
+    bool InCity(Vector2 q, float size)
+    {
+        float reach = size * 0.6f;
+        foreach (var z in nearZones)
+        {
+            float lim = z.z + reach;
+            if ((q.x - z.x) * (q.x - z.x) + (q.y - z.y) * (q.y - z.y) < lim * lim) return true;
+        }
+        return false;
+    }
+
+    static readonly System.Comparison<Item> TopFirst = (a, b) => b.pos.y.CompareTo(a.pos.y);
+
+    void BuildMesh()
+    {
+        drawn.Clear();
+        for (int j = cj0; j <= cj1; j++)
+            for (int i = ci0; i <= ci1; i++)
+            {
+                Item[] list;
+                if (!cells.TryGetValue(((long)j << 32) ^ (uint)i, out list)) continue;
+                foreach (var it in list)
+                    if (drawn.Count < maxSprites && !InCity(it.pos, it.size)) drawn.Add(it);
+            }
+        drawn.Sort(TopFirst);      // pastdagilar oldinda chiziladi
+
+        verts.Clear();
+        uvs.Clear();
+        tris.Clear();
+        const float z = -0.5f;
+        foreach (var it in drawn)
+        {
+            var r = it.e.quad;
+            float x0 = r.xMin * it.size, x1 = r.xMax * it.size;
+            if (it.flip) { x0 = -x0; x1 = -x1; }
+            x0 += it.pos.x;
+            x1 += it.pos.x;
+            float y0 = it.pos.y + r.yMin * it.size, y1 = it.pos.y + r.yMax * it.size;
+            int v = verts.Count;
+            verts.Add(new Vector3(x0, y0, z));
+            verts.Add(new Vector3(x0, y1, z));
+            verts.Add(new Vector3(x1, y1, z));
+            verts.Add(new Vector3(x1, y0, z));
+            var u = it.e.uv;
+            uvs.Add(new Vector2(u.xMin, u.yMin));
+            uvs.Add(new Vector2(u.xMin, u.yMax));
+            uvs.Add(new Vector2(u.xMax, u.yMax));
+            uvs.Add(new Vector2(u.xMax, u.yMin));
+            tris.Add(v); tris.Add(v + 1); tris.Add(v + 2);
+            tris.Add(v); tris.Add(v + 2); tris.Add(v + 3);
+        }
+        mesh.Clear();
+        mesh.SetVertices(verts);
+        mesh.SetUVs(0, uvs);
+        mesh.SetTriangles(tris, 0, false);
+        mesh.bounds = new Bounds(new Vector3(lastCenter.x, lastCenter.y, z), new Vector3(1000f, 1000f, 10f));
+        if (!mr.enabled) mr.enabled = true;
     }
 }

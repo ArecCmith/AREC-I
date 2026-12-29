@@ -56,15 +56,18 @@ public static class IconDatabase
             return Sprite.Create(tex, full, new Vector2(0.5f, 0.5f), 100f);
         }
 
-        Color32[] px = tex.GetPixels32();
-        int w = tex.width, h = tex.height;
+        // kichraytirilgan nusxasidan (mip) o'qiladi: 16 marta tez, oyna ochilganda qotmaydi
+        int mip = Mathf.Min(2, tex.mipmapCount - 1);
+        Color32[] px = tex.GetPixels32(mip);
+        int w = Mathf.Max(1, tex.width >> mip), h = Mathf.Max(1, tex.height >> mip);
+        int cut = mip > 0 ? 8 : 20;
         int minX = w, minY = h, maxX = -1, maxY = -1;
         for (int y = 0; y < h; y++)
         {
             int row = y * w;
             for (int x = 0; x < w; x++)
             {
-                if (px[row + x].a < 20) continue;
+                if (px[row + x].a < cut) continue;
                 if (x < minX) minX = x;
                 if (x > maxX) maxX = x;
                 if (y < minY) minY = y;
@@ -73,7 +76,13 @@ public static class IconDatabase
         }
         if (maxX < 0) return Sprite.Create(tex, full, new Vector2(0.5f, 0.5f), 100f);
 
-        int pad = 2;
+        minX <<= mip;
+        minY <<= mip;
+        maxX = ((maxX + 1) << mip) - 1;
+        maxY = ((maxY + 1) << mip) - 1;
+        w = tex.width;
+        h = tex.height;
+        int pad = mip > 0 ? 0 : 2;
         minX = Mathf.Max(0, minX - pad);
         minY = Mathf.Max(0, minY - pad);
         maxX = Mathf.Min(w - 1, maxX + pad);

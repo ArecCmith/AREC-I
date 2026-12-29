@@ -150,10 +150,7 @@ public class WorldMapSystem : MonoBehaviour
 
     static bool OverUi()
     {
-        var es = EventSystem.current;
-        if (es == null) return false;
-        if (Input.touchCount > 0) return es.IsPointerOverGameObject(Input.GetTouch(0).fingerId);
-        return es.IsPointerOverGameObject();
+        return UiBlocker.IsOver(Input.mousePosition);
     }
 
     void HandleMapTap()

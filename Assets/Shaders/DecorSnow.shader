@@ -27,10 +27,13 @@ Shader "Game/DecorSnow"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
+                float4 _MainTex_TexelSize;
                 float4 _SnowColor;
                 float _SnowStrength;
                 float _SnowMin;
             CBUFFER_END
+
+            TEXTURE2D(_MapNoiseN);      // MapLand beradi
 
             // SeasonSystem beradi
             TEXTURE2D(_SnowBiomeMap);
@@ -81,9 +84,10 @@ Shader "Game/DecorSnow"
             {
                 float4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv);
                 float snow = i.snow;
+                [branch] if (snow < 0.004) return c;
                 float lum = dot(c.rgb, float3(0.3, 0.59, 0.11));
                 // qor yorug' (yuqoriga qaragan) joylarga tushadi, ichki qorong'i qismlar va konturlar saqlanadi
-                float n = frac(sin(dot(floor(i.uv * 180.0), float2(12.9898, 78.233))) * 43758.5453);
+                float n = LOAD_TEXTURE2D(_MapNoiseN, ((int2)floor(i.uv * _MainTex_TexelSize.zw * 0.36)) & 255).x;
                 float mask = snow * smoothstep(_SnowMin, _SnowMin + 0.2, lum + n * 0.12);
                 float3 sc = _SnowColor.rgb * (0.8 + 0.3 * lum);
                 c.rgb = lerp(c.rgb, sc, mask * _SnowStrength);

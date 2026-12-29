@@ -12,30 +12,120 @@ public static class MapLand
     public static void Ensure(Texture2D map)
     {
         if (px != null || map == null) return;
+        Tables();
         px = map.GetPixels32();
         W = map.width;
         H = map.height;
     }
 
+    // ---------- shovqin jadvallari ----------
+    // Shader ham, bu yerdagi hisob ham bitta jadvaldan o'qiydi: qirg'oq hamma telefonda aynan bir xil chiqadi.
+    const int AW = 768, AH = 384;      // yirik egrilik: butun xaritaga yetadi
+    static byte[] nA, nN;              // (AW+1)x(AH+1) va 256x256
+    static Texture2D texA, texN;
+
     static float Frac(float x) { return x - Mathf.Floor(x); }
 
     static float Hash21(float x, float y)
     {
-        x = Frac(x * 123.34f);
-        y = Frac(y * 456.21f);
-        float d = x * (x + 45.32f) + y * (y + 45.32f);
-        x += d;
-        y += d;
-        return Frac(x * y);
+        // (float) yozuvlari shart: har qurilmada bir xil yaxlitlanadi
+        x = Frac((float)(x * 123.34f));
+        y = Frac((float)(y * 456.21f));
+        float a = (float)(x * (float)(x + 45.32f)), b = (float)(y * (float)(y + 45.32f));
+        float d = (float)(a + b);
+        return Frac((float)((float)(x + d) * (float)(y + d)));
     }
 
-    static float VNoise(float x, float y)
+    // o'yin boshida (Unity ichida esa loyiha ochilganda) jadvallarni yasab, shaderga beradi
+#if UNITY_EDITOR
+    [UnityEditor.InitializeOnLoadMethod]
+    static void InitEditor() { UnityEditor.EditorApplication.delayCall += InitNoise; }
+#endif
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void InitNoise()
     {
-        float ix = Mathf.Floor(x), iy = Mathf.Floor(y);
-        float fx = x - ix, fy = y - iy;
-        float a = Hash21(ix, iy), b = Hash21(ix + 1f, iy), c = Hash21(ix, iy + 1f), d = Hash21(ix + 1f, iy + 1f);
+        Tables();
+        if (texA == null)
+        {
+            var c = new Color32[AW * AH];
+            for (int y = 0; y < AH; y++)
+                for (int x = 0; x < AW; x++)
+                {
+                    int i = y * (AW + 1) + x;
+                    c[y * AW + x] = new Color32(nA[i], nA[i + 1], nA[i + AW + 1], nA[i + AW + 2]);
+                }
+            texA = MakeTex("MapNoiseA", AW, AH, c);
+        }
+        if (texN == null)
+        {
+            var c = new Color32[65536];
+            for (int y = 0; y < 256; y++)
+                for (int x = 0; x < 256; x++)
+                {
+                    int x1 = (x + 1) & 255, y1 = (y + 1) & 255;
+                    c[y * 256 + x] = new Color32(nN[y * 256 + x], nN[y * 256 + x1], nN[y1 * 256 + x], nN[y1 * 256 + x1]);
+                }
+            texN = MakeTex("MapNoiseN", 256, 256, c);
+        }
+        Shader.SetGlobalTexture("_MapNoiseA", texA);
+        Shader.SetGlobalTexture("_MapNoiseN", texN);
+    }
+
+    static Texture2D MakeTex(string name, int w, int h, Color32[] c)
+    {
+        var t = new Texture2D(w, h, TextureFormat.RGBA32, false, true)
+        {
+            name = name,
+            filterMode = FilterMode.Point,
+            wrapMode = TextureWrapMode.Repeat,
+            hideFlags = HideFlags.HideAndDontSave
+        };
+        t.SetPixels32(c);
+        t.Apply(false, true);
+        return t;
+    }
+
+    static void Tables()
+    {
+        if (nA != null) return;
+        var a = new byte[(AW + 1) * (AH + 1)];
+        for (int y = 0; y <= AH; y++)
+            for (int x = 0; x <= AW; x++)
+                a[y * (AW + 1) + x] = (byte)(Hash21(x, y) * 255f + 0.5f);
+        nN = new byte[65536];
+        uint s = 12345;
+        unchecked
+        {
+            for (int i = 0; i < nN.Length; i++)
+            {
+                s = s * 1664525u + 1013904223u;
+                nN[i] = (byte)(s >> 24);
+            }
+        }
+        nA = a;
+    }
+
+    static float Mix(float a, float b, float c, float d, float fx, float fy)
+    {
         float ux = fx * fx * (3f - 2f * fx), uy = fy * fy * (3f - 2f * fy);
-        return Mathf.Lerp(Mathf.Lerp(a, b, ux), Mathf.Lerp(c, d, ux), uy);
+        float p = a + (b - a) * ux, q = c + (d - c) * ux;
+        return (p + (q - p) * uy) / 255f;
+    }
+
+    static float NoiseA(float x, float y)
+    {
+        int ix = Mathf.FloorToInt(x), iy = Mathf.FloorToInt(y);
+        float fx = x - ix, fy = y - iy;
+        int i = Mathf.Clamp(iy, 0, AH - 1) * (AW + 1) + Mathf.Clamp(ix, 0, AW - 1);
+        return Mix(nA[i], nA[i + 1], nA[i + AW + 1], nA[i + AW + 2], fx, fy);
+    }
+
+    static float NoiseN(float x, float y)
+    {
+        int ix = Mathf.FloorToInt(x), iy = Mathf.FloorToInt(y);
+        float fx = x - ix, fy = y - iy;
+        int x0 = ix & 255, x1 = (ix + 1) & 255, y0 = (iy & 255) * 256, y1 = ((iy + 1) & 255) * 256;
+        return Mix(nN[y0 + x0], nN[y0 + x1], nN[y1 + x0], nN[y1 + x1], fx, fy);
     }
 
     static float LandPx(int x, int y)
@@ -49,12 +139,8 @@ public static class MapLand
     public static float LandAt(float u, float v)
     {
         if (px == null) return 1f;
-        float tx = u * W, ty = v * H;
-        float wx = tx * 0.35f, wy = ty * 0.35f;
-        tx += (VNoise(wx, wy) - 0.5f) * 2f * Warp;
-        ty += (VNoise(wx + 17.3f, wy + 17.3f) - 0.5f) * 2f * Warp;
-        tx += (VNoise(wx * 4f, wy * 4f) - 0.5f) * 0.6f * Warp;
-        ty += (VNoise(wx * 4f + 5.1f, wy * 4f + 5.1f) - 0.5f) * 0.6f * Warp;
+        float tx, ty;
+        Bend(u, v, out tx, out ty);
         float px0 = tx - 0.5f, py0 = ty - 0.5f;
         int bx = Mathf.FloorToInt(px0), by = Mathf.FloorToInt(py0);
         float fx = px0 - bx, fy = py0 - by;
@@ -85,8 +171,8 @@ public static class MapLand
     {
         tx = u * W; ty = v * H;
         float wx = tx * 0.35f, wy = ty * 0.35f;
-        tx += ((VNoise(wx, wy) - 0.5f) * 2f + (VNoise(wx * 4f, wy * 4f) - 0.5f) * 0.6f) * Warp;
-        ty += ((VNoise(wx + 17.3f, wy + 17.3f) - 0.5f) * 2f + (VNoise(wx * 4f + 5.1f, wy * 4f + 5.1f) - 0.5f) * 0.6f) * Warp;
+        tx += ((NoiseA(wx, wy) - 0.5f) * 2f + (NoiseN(wx * 4f, wy * 4f) - 0.5f) * 0.6f) * Warp;
+        ty += ((NoiseA(wx + 17.3f, wy + 17.3f) - 0.5f) * 2f + (NoiseN(wx * 4f + 5.1f, wy * 4f + 5.1f) - 0.5f) * 0.6f) * Warp;
     }
 
     // ekranda shu nuqtada qaysi biom ko'rinadi (shaderdagi bilan bir xil egri chegara). Suvda false
