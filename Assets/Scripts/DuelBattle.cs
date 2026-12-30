@@ -21,6 +21,7 @@ public class DuelBattle : MonoBehaviour
     static readonly Color MoveColor = new Color(0.4f, 1f, 0.4f, 0.35f);
     static readonly Color PaidColor = new Color(0.4f, 1f, 0.4f, 0.15f);
     static readonly Color HitColor = new Color(1f, 0.25f, 0.2f, 0.55f);
+    static readonly Color AimColor = new Color(1f, 0.08f, 0.05f, 0.8f);
     static readonly Color Cream = new Color(0.92f, 0.88f, 0.78f, 1f);
     static readonly Color HpColor = new Color(0.55f, 0.9f, 0.35f);
     static readonly Color DefColor = new Color(0.45f, 0.65f, 1f);
@@ -163,6 +164,7 @@ public class DuelBattle : MonoBehaviour
         {
             var u = who >= 0 ? core.U[who] : null;          // -1: raqiblar navbati
             var before = core.Snap();
+            var standing = core.Broken();
             acts = new List<DAct>();
             int shown = 0;
             DTurn theirs = null;
@@ -214,11 +216,13 @@ public class DuelBattle : MonoBehaviour
             {
                 // yozuv boshqa telefondan keldi: hammasi navbat boshidagi holatdan qayta ko'rsatiladi
                 core.Restore(before);
+                core.SetBroken(standing);
                 Snap();
                 if (theirs.bot && who >= 0) ShowBot(who);
                 foreach (var a in theirs.a) if (a.k == "n") core.Apply(who, a);     // chaqirilgan yordamchilar
                 yield return ShowActs(who, theirs.a, 0);
                 core.Restore(theirs.s);
+                core.SetBroken(theirs.o);
             }
             else yield return ShowActs(who, acts, shown);
             Snap();
@@ -232,7 +236,7 @@ public class DuelBattle : MonoBehaviour
 
     DTurn Pack(int n, int who, bool bot)
     {
-        return new DTurn { id = Guid.NewGuid().ToString("N"), n = n, who = who, bot = bot, a = acts, s = core.Snap() };
+        return new DTurn { id = Guid.NewGuid().ToString("N"), n = n, who = who, bot = bot, a = acts, s = core.Snap(), o = core.Broken() };
     }
 
     // o'yinchining navbati
@@ -416,11 +420,33 @@ public class DuelBattle : MonoBehaviour
         if (t >= 0)
         {
             string why = core.WhyNoHit(me, weapon, c);
+            if (aimUnit != t)                                   // birinchi bosish: nishonga olish
+            {
+                aimUnit = t;
+                aimCell = -1;
+                Refresh();
+                if (why != null) Warn(why); else if (AimMark.Hint) Warn("Nishonga olindi. Zarba uchun yana bosing");
+                return;
+            }
             if (why != null) { Warn(why); return; }
             StartCoroutine(Do(() => core.Attack(me, weapon, c)));
             return;
         }
-        if (core.blocked[c]) { Warn("U yerda to'siq bor"); return; }
+        if (core.blocked[c])                                    // daraxt, tosh: pulemyot yoki portlovchi buzadi
+        {
+            string bar = core.WhyNoHit(me, weapon, c);
+            if (bar != null) { Warn(bar); return; }
+            if (aimCell != c)
+            {
+                aimCell = c;
+                aimUnit = -1;
+                Refresh();
+                if (AimMark.Hint) Warn("Buzish uchun yana bosing");
+                return;
+            }
+            StartCoroutine(Do(() => core.Attack(me, weapon, c)));
+            return;
+        }
         string no = core.WhyNoMove(me, c, reach);
         if (no != null) { Warn(no); return; }
         var path = DuelCore.Path(prev, core.Cell(core.U[me]), c);
@@ -453,7 +479,46 @@ public class DuelBattle : MonoBehaviour
             for (int c = 0; c < reach.Length; c++)
                 if (reach[c] > 0 && reach[c] <= core.MoveOf(me)) Mark(k++, c, core.FreeMove ? MoveColor : PaidColor);
         for (int i = 0; i < core.U.Count; i++)
-            if (core.U[i].team != u.team && core.U[i].d.hp > 0f && core.WhyNoHit(me, weapon, core.Cell(core.U[i])) == null) Mark(k++, core.Cell(core.U[i]), HitColor);
+            if (core.U[i].team != u.team && core.U[i].d.hp > 0f && core.WhyNoHit(me, weapon, core.Cell(core.U[i])) == null) Mark(k++, core.Cell(core.U[i]), i == aimUnit ? AimColor : HitColor);
+        ShowAim(ref k);
+    }
+
+    // nishon: kim yoki qaysi to'siq tanlangan
+    int aimUnit = -1, aimCell = -1;
+    readonly AimMark aim = new AimMark();
+    readonly Dictionary<int, SpriteRenderer> solids = new Dictionary<int, SpriteRenderer>();
+
+    void ShowAim(ref int k)
+    {
+        if (aimUnit >= core.U.Count || (aimUnit >= 0 && core.U[aimUnit].d.hp <= 0f)) aimUnit = -1;
+        if (aimCell >= 0 && (!core.blocked[aimCell] || core.WhyNoHit(me, weapon, aimCell) != null)) aimCell = -1;
+        if (aimCell >= 0) { Mark(k++, aimCell, AimColor); return; }
+        if (aimUnit < 0) return;
+        int c = core.Cell(core.U[aimUnit]);
+        bool can = DuelCore.Cheb(core.U[me].d.x, core.U[me].d.y, c % core.W, c / core.W) <= core.U[me].w[weapon].rng;
+        var red = new List<SpriteRenderer>();
+        if (can)
+            foreach (int o in core.InWay(me, weapon, c))
+            {
+                Mark(k++, o, AimColor);
+                SpriteRenderer s;
+                if (solids.TryGetValue(o, out s)) red.Add(s);
+            }
+        aim.Show(root.transform, Pos(c), Cell1, can ? core.Chance(me, weapon, c) : -1, red);
+    }
+
+    // buzilgan to'siqlar ko'rinmaydi
+    void SyncSolids() { foreach (var s in solids) if (s.Value != null && s.Value.gameObject.activeSelf != core.cover[s.Key] > 0) s.Value.gameObject.SetActive(core.cover[s.Key] > 0); }
+
+    void BreakView(List<int> cells, Vector3 from)
+    {
+        foreach (int c in cells)
+        {
+            SpriteRenderer s;
+            if (!solids.TryGetValue(c, out s) || s == null || !s.gameObject.activeSelf) continue;
+            s.gameObject.SetActive(false);
+            BattleFx.Debris(Pos(c), from);
+        }
     }
 
     void Mark(int k, int c, Color col)
@@ -464,7 +529,7 @@ public class DuelBattle : MonoBehaviour
         marks[k].SetActive(true);
     }
 
-    void HideMarks() { foreach (var m in marks) if (m != null) m.SetActive(false); }
+    void HideMarks() { aim.Hide(); foreach (var m in marks) if (m != null) m.SetActive(false); }
 
     // ---------- harakatlarni ko'rsatish (hisoblamaydi, yozuvdagini ko'rsatadi) ----------
     IEnumerator ShowActs(int who, List<DAct> l, int from)
@@ -508,7 +573,7 @@ public class DuelBattle : MonoBehaviour
         else if (a.k == "a" && a.w >= 0 && a.w < core.U[by].w.Count)
         {
             var w = core.U[by].w[a.w];
-            Vector3 from = v.tr.position, to = Pos(a.c);
+            Vector3 from = v.tr.position, to = Pos(a.o >= 0 ? a.o : a.c);       // to'siqqa tegsa, o'q o'sha yergacha uchadi
             if (w.gren && !w.launch) yield return BattleFx.Throw(from, to, IconDatabase.Item(w.id));
             else if (w.rng > 1) yield return BattleFx.Shot(from, to, w.launch);
             else
@@ -520,7 +585,9 @@ public class DuelBattle : MonoBehaviour
                 if (v.motion != null) v.motion.strike = false;
             }
             if (w.gren) BattleFx.Explode(to, Blast(a.c), w.burn > 0f);
-            foreach (var h in a.h) Hit(h, w.gren ? to : from);
+            BreakView(a.b, w.gren ? to : from);
+            if (a.o >= 0 && a.b.Count == 0) BattleFx.Ricochet(to, from);
+            foreach (var h in a.h) Hit(h, w.gren ? to : from, w.rng > 1 && !w.gren);
             yield return new WaitForSeconds(0.45f);
         }
         else if (a.k == "s")
@@ -535,11 +602,14 @@ public class DuelBattle : MonoBehaviour
         }
     }
 
-    void Hit(DHit h, Vector3 from)
+    // bullet: o'q. Teshib o'ta olmasa (qalqon, zirh), qaytib ketadi
+    void Hit(DHit h, Vector3 from, bool bullet = false)
     {
         if (h.f >= views.Count) return;
         var v = views[h.f];
+        if (h.wall) return;                     // to'siqqa tegib qaytdi, yozuv kerak emas
         if (h.miss) { BattleFx.Float(v.tr, "Chap berdi", BattleFx.MissColor); return; }
+        if (bullet && h.dmg <= 0f) { BattleFx.Ricochet(v.tr.position, from); return; }
         if (core.U[h.f].def != null) BattleFx.Impact(v.tr.position, from, BattleFx.KindOf(core.U[h.f].def));
         else BattleFx.Impact(v.tr.position, from, h.sh > 0f ? BattleFx.HitKind.Spark : BattleFx.HitKind.Blood);
         BattleFx.Float(v.tr, "-" + Mathf.RoundToInt(h.dmg), BattleFx.DmgColor);
@@ -599,6 +669,7 @@ public class DuelBattle : MonoBehaviour
             BattleFx.Marks(views[i].tr, d.stun > 0 && d.hp > 0f, d.burn > 0 && d.hp > 0f, d.poison > 0 && d.hp > 0f);
             if (views[i].motion != null) views[i].motion.frozen = d.stun > 0;
         }
+        SyncSolids();
         Faces();
         RefreshHud(-1);
     }
@@ -715,9 +786,10 @@ public class DuelBattle : MonoBehaviour
     {
         if (c < 0 || c >= core.W * core.H) return;
         var sp = IconDatabase.Load("Icons/scn_" + id);
-        if (sp == null) { if (solid) Sprite1(id, circle, new Color(0.35f, 0.3f, 0.22f), Pos(c), 0.8f, 23, root.transform); return; }
+        if (sp == null) { if (solid) solids[c] = Sprite1(id, circle, new Color(0.35f, 0.3f, 0.22f), Pos(c), 0.8f, 23, root.transform).GetComponent<SpriteRenderer>(); return; }
         var go = Sprite1(id, sp, Color.white, Pos(c), 1f, solid ? 23 : 21, root.transform);
-        if (!solid) go.GetComponent<SpriteRenderer>().color = new Color(0.55f, 0.45f, 0.32f, 0.55f);
+        if (solid) solids[c] = go.GetComponent<SpriteRenderer>();
+        else go.GetComponent<SpriteRenderer>().color = new Color(0.55f, 0.45f, 0.32f, 0.55f);
         go.transform.localScale = Vector3.one * ((solid ? 1.05f : 0.6f) * Cell1 / Mathf.Max(sp.bounds.size.x, sp.bounds.size.y, 1e-4f));
     }
 
@@ -788,7 +860,7 @@ public class DuelBattle : MonoBehaviour
     {
         var e = core.U[by].def;
         var v = views[by];
-        Vector3 from = v.tr.position, to = Pos(a.c);
+        Vector3 from = v.tr.position, to = Pos(a.o >= 0 ? a.o : a.c);
         bool near = (to - from).magnitude < Cell1 * 1.6f;
         if (e.explosive)
         {
@@ -804,6 +876,8 @@ public class DuelBattle : MonoBehaviour
             yield return Glide(v.tr, mid, from, field.stepTime);
             if (v.motion != null) v.motion.strike = false;
         }
+        BreakView(a.b, e.explosive ? to : from);
+        if (a.o >= 0 && a.b.Count == 0) BattleFx.Ricochet(to, from);
         foreach (var h in a.h) Hit(h, e.explosive ? to : from);
         yield return new WaitForSeconds(0.3f);
     }

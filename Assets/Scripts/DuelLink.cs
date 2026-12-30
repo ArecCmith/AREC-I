@@ -319,6 +319,7 @@ public class DuelInvites : MonoBehaviour
             if (w == null) return false;
             w.id = w.id ?? "";
             w.am = w.am ?? "";
+            w.cls = w.cls ?? "";
             w.name = string.IsNullOrEmpty(w.name) ? "Musht" : w.name.Length > 40 ? w.name.Substring(0, 40) : w.name;
             w.mn = Num(w.mn, 0f, 20000f);
             w.mx = Num(w.mx, w.mn, 20000f);

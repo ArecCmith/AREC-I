@@ -194,11 +194,13 @@ public partial class DuelCore
         bool dose = w.useAmmo && u.d.dose > 0;
         if (dose) u.d.dose--;
         int n = U.Count;
+        bool wall = Walled(who, wi, cell, a);
         for (int i = 0; i < n; i++)
         {
             var t = U[i];
             if (t.d.hp <= 0f) continue;
             if (w.gren ? CDist(Cell(t), cell) > 1 : Cell(t) != cell) continue;
+            if (wall) { a.h.Add(new DHit { f = i, miss = true, wall = true, hp = t.d.hp, sh = t.d.sh }); continue; }
             if (t.def == null)
             {
                 if (u.safe) continue;                               // granata o'zinikilarga ham tegadi
@@ -250,9 +252,7 @@ public partial class DuelCore
 
     bool FoeReach(DFighter u, int from, int to)
     {
-        int d = CDist(from, to);
-        if (d > Math.Max(1, u.def.range)) return false;
-        return u.def.flying || u.def.explosive || d <= 1 || Sight(from, to);
+        return CDist(from, to) <= Math.Max(1, u.def.range);
     }
 
     bool Tick(int i, string kind, ref int rounds, float dmg, List<DAct> acts)
@@ -342,7 +342,7 @@ public partial class DuelCore
         {
             if (d[c] < 0 || d[c] > u.def.move) continue;
             int dist = CDist(c, goal);
-            bool hit = dist <= rng && (dist <= 1 || Sight(c, goal));
+            bool hit = dist <= rng;
             float s = (hit ? 100f : 0f) - Math.Abs(dist - rng) * 8f - d[c] * 0.5f + (Cover(c) ? 12f : 0f);
             if (dist <= 1 && rng > 1) s -= 40f;
             if (s > bs) { bs = s; best = c; }
@@ -437,6 +437,17 @@ public partial class DuelCore
         int goal = Cell(p), from = Cell(u);
         var a = new DAct { k = "a", u = i, w = -1, c = goal };
         acts.Add(a);
+        if (e.explosive) BreakAround(goal, a);
+        else if (!e.flying && e.range > 1 && CDist(from, goal) > 1)
+        {
+            a.o = FireLine.Stop(from, goal, W, cover, rnd.NextDouble);
+            if (a.o >= 0)
+            {
+                if (e.Breaker) Break(a.o, a);
+                a.h.Add(new DHit { f = t, miss = true, wall = true, hp = p.d.hp, sh = p.d.sh });
+                return;
+            }
+        }
         if (e.explosive)
             for (int k = 0; k < U.Count; k++)
             {
@@ -503,7 +514,6 @@ public partial class DuelCore
         int to = Cell(U[t]), dist = CDist(from, to);
         if (dist > w.rng || !HasAmmo(who, wi) || w.cost > ap) return 0f;
         if (w.rng <= 1 && U[t].def.flying) return 0f;
-        if (dist > 1 && !w.gren && !U[t].def.flying && !Sight(from, to)) return 0f;
         if (w.gren && !u.safe)
         {
             if (dist <= 1) return 0f;
@@ -511,7 +521,7 @@ public partial class DuelCore
         }
         int shots = ap / Math.Max(1, w.cost);
         if (w.useAmmo) shots = Math.Min(shots, u.d.ammo[wi] / Math.Max(1, w.per));
-        float left = U[t].d.hp + U[t].d.sh, one = Expect(who, wi, t), v = Math.Min(left, one * shots);
+        float left = U[t].d.hp + U[t].d.sh, one = Expect(who, wi, t) * (float)(Direct(from, w, to) ? FireLine.Pass(from, to, W, cover) : 1.0), v = Math.Min(left, one * shots);
         if (w.gren)
             for (int i = Players; i < U.Count; i++)
                 if (i != t && U[i].d.hp > 0f && CDist(Cell(U[i]), to) <= 1) v += Math.Min(U[i].d.hp + U[i].d.sh, Expect(who, wi, i) * shots);

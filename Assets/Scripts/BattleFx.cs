@@ -147,6 +147,40 @@ public class BattleFx : MonoBehaviour
         }
     }
 
+    // o'q teshib o'ta olmadi (tosh, daraxt, qalqon, zirh): uchqun chiqib, yonga qaytib ketadi
+    public static void Ricochet(Vector3 pos, Vector3 from)
+    {
+        I.enabled = true;
+        pos.z = 0f;
+        Vector3 dir = pos - from;
+        dir.z = 0f;
+        dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector3.right;
+        Vector3 at = pos - dir * cell * 0.3f;               // otuvchi tomondagi cheti
+        Impact(at, from, HitKind.Spark);
+        float side = Random.Range(30f, 65f) * (Random.value < 0.5f ? -1f : 1f);
+        Vector3 back = Quaternion.Euler(0f, 0f, side) * -dir;
+        var b = Spawn(tracer, at, cell * 0.45f, new Color(1f, 0.93f, 0.55f), Order + 3);
+        b.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(back.y, back.x) * Mathf.Rad2Deg);
+        I.StartCoroutine(Particle(b, back * cell * 11f, 0f, 0.32f, 0.8f, 0f));
+    }
+
+    // daraxt yoki tosh parchalanib ketdi
+    public static void Debris(Vector3 pos, Vector3 from)
+    {
+        I.enabled = true;
+        pos.z = 0f;
+        Vector3 dir = pos - from;
+        dir.z = 0f;
+        dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector3.up;
+        Puff(pos, cell * 0.8f, new Color(0.5f, 0.45f, 0.36f, 0.6f), 0.6f, 1.8f, Vector3.up * cell * 0.3f);
+        for (int i = 0; i < 14; i++)
+        {
+            Vector3 v = (Quaternion.Euler(0f, 0f, Random.Range(-80f, 80f)) * dir) * Random.Range(1f, 3.5f) * cell + Vector3.up * cell * 1.5f;
+            var s = Spawn(shard, pos + (Vector3)(Random.insideUnitCircle * cell * 0.25f), cell * Random.Range(0.06f, 0.14f), Color.Lerp(new Color(0.3f, 0.2f, 0.12f), new Color(0.5f, 0.42f, 0.3f), Random.value), Order + 3);
+            I.StartCoroutine(Particle(s, v, cell * 9f, Random.Range(0.45f, 0.75f), 1f, Random.Range(-540f, 540f)));
+        }
+    }
+
     // ---------- granata ----------
 
     // granata yoyday uchib nishonga tushadi; icon — granata rasmi (bo'lmasa oddiy dumaloq)

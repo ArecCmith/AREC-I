@@ -72,6 +72,7 @@ public class DHit
     public int f;                                   // kimga
     public float dmg, hp, sh;                       // zarar va undan keyingi holat
     public bool stun, burn, bleed, miss, poison, cripple;
+    public bool wall;                               // tegmadi: o'q to'siqqa urildi
 }
 
 [Serializable]
@@ -83,6 +84,8 @@ public class DAct
     public int w, c;                                // qurol raqami va nishon katagi
     public string t = "";                           // s uchun: burn, bleed, stun
     public List<DHit> h = new List<DHit>();
+    public int o = -1;                              // o'q shu katakdagi to'siqqa tegdi
+    public List<int> b = new List<int>();           // shu harakatda buzilgan to'siqlar
 }
 
 [Serializable]
@@ -93,18 +96,23 @@ public class DTurn
     public bool bot;
     public List<DAct> a = new List<DAct>();
     public List<DDyn> s = new List<DDyn>();
+    public List<int> o = new List<int>();           // navbat oxirigacha buzilgan hamma to'siqlar
 }
 
 public partial class DuelCore
 {
-    public const int Version = 2;
+    public const int Version = 3;
     public const int MaxTurns = 60;                 // shundan keyin sog'lig'i ko'prog'i yutadi
     public static float DmgMul = 0.5f;              // jang bir zarbada tugab qolmasin
     public static int SecondAp = 1;                 // ikkinchi bo'lib yurgan boshida shuncha ortiq ochko oladi
 
     public readonly DField F;
     public readonly List<DFighter> U;
-    public readonly bool[] blocked;
+    public readonly bool[] blocked;                 // yurib bo'lmaydi
+    public readonly int[] cover;                    // o'qni necha foiz ushlaydi (0: hech narsa yo'q)
+    readonly List<int> broken = new List<int>();    // buzilgan to'siqlar
+    public static Func<string, int> SceneCover;     // scenery.csv dan
+    public static Func<string, bool> SceneWalk;
     readonly Random rnd;
 
     public int W { get { return F.W; } }
@@ -116,10 +124,89 @@ public partial class DuelCore
         U = fighters;
         rnd = new Random(seed);
         blocked = new bool[W * H];
-        foreach (int c in f.oc) if (c >= 0 && c < blocked.Length) blocked[c] = true;
+        cover = new int[W * H];
+        Lay();
         foreach (var u in fighters) if (u.foe.Length > 0) Raid = true;
         Players = 0;
         while (Players < U.Count && U[Players].foe.Length == 0) Players++;
+    }
+
+    // ---------- to'siqlar ----------
+    void Lay()
+    {
+        Array.Clear(blocked, 0, blocked.Length);
+        Array.Clear(cover, 0, cover.Length);
+        farFor = -1;
+        for (int i = 0; i < F.oc.Count; i++)
+        {
+            int c = F.oc[i];
+            if (c < 0 || c >= blocked.Length || broken.Contains(c)) continue;
+            string id = i < F.oid.Count ? F.oid[i] : "";
+            cover[c] = SceneCover != null ? SceneCover(id) : 25;
+            blocked[c] = SceneWalk == null || !SceneWalk(id);
+        }
+    }
+
+    public List<int> Broken() { return new List<int>(broken); }
+
+    public void SetBroken(List<int> l)
+    {
+        broken.Clear();
+        broken.AddRange(l);
+        Lay();
+    }
+
+    void Break(int c, DAct a)
+    {
+        if (cover[c] <= 0) return;
+        broken.Add(c);
+        cover[c] = 0;
+        blocked[c] = false;
+        farFor = -1;
+        a.b.Add(c);
+    }
+
+    void BreakAround(int cell, DAct a)
+    {
+        for (int dy = -1; dy <= 1; dy++)
+            for (int dx = -1; dx <= 1; dx++)
+                if (In(cell % W + dx, cell / W + dy)) Break(cell + dy * W + dx, a);
+    }
+
+    static bool Bursts(DWeapon w) { return w.gren && w.burn <= 0f && !w.flash; }
+
+    // to'siqni buza oladigan qurol: pulemyot va portlovchilar
+    public static bool Breaks(DWeapon w) { return Bursts(w) || w.cls == "mg"; }
+
+    bool Direct(int from, DWeapon w, int cell) { return !w.gren && w.rng > 1 && CDist(from, cell) > 1 && !Flying(cell); }
+
+    // o'q yo'lida turgan to'siqlar
+    public List<int> InWay(int who, int wi, int cell)
+    {
+        int me = Cell(U[who]);
+        return Direct(me, U[who].w[wi], cell) ? FireLine.Covers(me, cell, W, cover) : new List<int>();
+    }
+
+    // nishonga tegish ehtimoli, foizda
+    public int Chance(int who, int wi, int cell)
+    {
+        var w = U[who].w[wi];
+        int me = Cell(U[who]), t = At(cell);
+        double p = Direct(me, w, cell) ? FireLine.Pass(me, cell, W, cover) : 1.0;
+        if (!w.gren && t >= 0 && U[t].def != null) p *= 1.0 - Math.Max(0.0, Math.Min(100.0, U[t].def.dodge - U[who].acc)) / 100.0;
+        return (int)Math.Round(p * 100.0);
+    }
+
+    // zarba oldidan: o'q to'siqqa tegdimi, portlash yoki pulemyot nimani buzdi
+    bool Walled(int who, int wi, int cell, DAct a)
+    {
+        var w = U[who].w[wi];
+        if (Bursts(w)) BreakAround(cell, a);
+        if (At(cell) < 0) { if (Breaks(w)) Break(cell, a); return false; }
+        int me = Cell(U[who]);
+        if (Direct(me, w, cell)) a.o = FireLine.Stop(me, cell, W, cover, rnd.NextDouble);
+        if (a.o >= 0 && Breaks(w)) Break(a.o, a);
+        return a.o >= 0;
     }
 
     // maydon ikkala tomonga teng: to'siqlar markazga nisbatan aks ettirilgan
@@ -178,21 +265,6 @@ public partial class DuelCore
         for (int c = to; c != from && c >= 0; c = prev[c]) p.Add(c);
         p.Reverse();
         return p;
-    }
-
-    public bool Sight(int a, int b)
-    {
-        int x0 = a % W, y0 = a / W, x1 = b % W, y1 = b / W;
-        int dx = Math.Abs(x1 - x0), dy = Math.Abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, err = dx - dy;
-        int x = x0, y = y0;
-        while (true)
-        {
-            if (x == x1 && y == y1) return true;
-            if (!(x == x0 && y == y0) && blocked[y * W + x]) return false;
-            int e2 = 2 * err;
-            if (e2 > -dy) { err -= dy; x += sx; }
-            if (e2 < dx) { err += dx; y += sy; }
-        }
     }
 
     // ---------- navbat ----------
@@ -273,11 +345,11 @@ public partial class DuelCore
         var u = U[who];
         var w = u.w[wi];
         int me = Cell(u), dist = CDist(me, cell);
+        if (At(cell) < 0 && (cover[cell] <= 0 || !Breaks(w))) return cover[cell] > 0 ? "Buni faqat pulemyot yoki portlovchi qurol buza oladi" : "U yerda nishon yo'q";
         if (Raid) { string no = FoeNo(who, wi, cell); if (no != null) return no; }
         if (dist > w.rng) return "Juda uzoq: " + w.name + " masofasi " + w.rng + " katak";
         if (!HasAmmo(who, wi)) return "O'q yetmaydi";
         if (u.d.ap < w.cost) return "Ochko yetmaydi: zarba uchun " + w.cost + " kerak";
-        if (dist > 1 && !w.gren && !Flying(cell) && !Sight(me, cell)) return "To'siq o'qni to'sib turibdi";
         return null;
     }
 
@@ -289,12 +361,14 @@ public partial class DuelCore
         if (w.useAmmo) Spend(u, wi);
         if (Raid) return Strike(who, wi, cell);
         var a = new DAct { k = "a", w = wi, c = cell };
+        bool wall = Walled(who, wi, cell, a);
         for (int i = 0; i < U.Count; i++)
         {
             var t = U[i].d;
             if (t.hp <= 0f) continue;
             bool hit = w.gren ? CDist(Cell(U[i]), cell) <= 1 : Cell(U[i]) == cell;
             if (!hit) continue;
+            if (wall) { a.h.Add(new DHit { f = i, miss = true, wall = true, hp = t.hp, sh = t.sh }); continue; }
             float raw = w.mn + (float)rnd.NextDouble() * Math.Max(0f, w.mx - w.mn);
             if (w.anti && t.sh > 0f) raw *= 2f;
             raw *= DmgMul;
@@ -335,6 +409,7 @@ public partial class DuelCore
             U[who].d.y = to / W;
         }
         if (a.k == "n") AddFoe(a.t, a.c);
+        if (a.b.Count > 0) { foreach (int c in a.b) if (!broken.Contains(c)) broken.Add(c); Lay(); }
         if (a.k == "x" && who >= 0) { U[who].d.hp = 0f; U[who].d.gone = true; }
         foreach (var h in a.h)
             if (h.f >= 0 && h.f < U.Count) { U[h.f].d.hp = h.hp; U[h.f].d.sh = h.sh; }
@@ -347,10 +422,13 @@ public partial class DuelCore
         int units = U.Count;
         foreach (var a in t.a) if (a != null && a.k == "n") { if (!Raid || FoeDef(a.t) == null || a.c < 0 || a.c >= W * H) return false; units++; }
         if (t.s.Count != units) return false;
+        if (t.o == null || t.o.Count > W * H) return false;
+        foreach (int c in t.o) if (c < 0 || c >= W * H) return false;
         foreach (var d in t.s) if (d == null || d.ammo == null || !In(d.x, d.y) || float.IsNaN(d.hp) || float.IsNaN(d.sh)) return false;
         foreach (var a in t.a)
         {
-            if (a == null || a.p == null || a.h == null) return false;
+            if (a == null || a.p == null || a.h == null || a.b == null || a.o < -1 || a.o >= W * H) return false;
+            foreach (int c in a.b) if (c < 0 || c >= W * H) return false;
             foreach (int c in a.p) if (c < 0 || c >= W * H) return false;
             int by = a.u >= 0 ? a.u : who;
             if (by >= units || (by < 0 && a.k != "n")) return false;
@@ -420,7 +498,7 @@ public partial class DuelCore
         var u = U[who];
         var w = u.w[wi];
         int to = Cell(U[target]), dist = CDist(from, to);
-        if (dist > w.rng || !HasAmmo(who, wi) || (dist > 1 && !w.gren && !Sight(from, to))) return 0f;
+        if (dist > w.rng || !HasAmmo(who, wi)) return 0f;
         if (w.gren && dist <= 1) return 0f;                                     // o'zini portlatmaydi
         if (w.gren)
             for (int i = 0; i < U.Count; i++)
@@ -430,7 +508,7 @@ public partial class DuelCore
         float one = Power(who, wi, target);
         // kuchli qurolga ochko yig'adi: mushtga bekor sarflab yubormaydi (nishonni tugatadigan bo'lsa, mayli)
         if (one / w.cost < BestRate(who, target) * 0.35f && one * shots * DmgMul < U[target].d.hp + U[target].d.sh) { shots = 0; return 0f; }
-        return one * shots;
+        return one * shots * (float)(Direct(from, w, to) ? FireLine.Pass(from, to, W, cover) : 1.0);
     }
 
     // butun navbat (Begin chaqirilgandan keyin)
@@ -490,7 +568,7 @@ public partial class DuelCore
             for (int dx = -1; dx <= 1; dx++)
             {
                 int x = c % W + dx, y = c / W + dy;
-                if (In(x, y) && blocked[y * W + x]) return true;
+                if (In(x, y) && cover[y * W + x] > 0) return true;
             }
         return false;
     }

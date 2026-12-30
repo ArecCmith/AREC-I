@@ -9,6 +9,8 @@ public class SceneryDef
     public Color color = Color.gray;
     public float scale = 0.6f;
     public bool blocks;
+    public bool walk;       // mayda narsa: ustidan yurib o'tsa bo'ladi
+    public int cover;       // o'qni necha foiz ehtimol bilan ushlab qoladi
     public float[] weight = new float[5]; // cho'l, dasht, o'rmon, tundra, muz
     public float[] field = new float[2];  // 0 botqoqlik, 1 radioaktiv botqoqlik
     public List<string> regions = new List<string>(); // bo'sh = hamma joyda
@@ -67,6 +69,8 @@ public static class SceneryDatabase
             if (ColorUtility.TryParseHtmlString(hex, out col)) s.color = col;
             else Debug.LogWarning("scenery.csv " + (li + 1) + "-qator: rang noto'g'ri: " + hex);
 
+            s.walk = F(c, map, "walk", li, 0f) > 0f;
+            s.cover = s.blocks ? Mathf.Clamp(Mathf.RoundToInt(F(c, map, "cover", li, 25f)), 1, 90) : 0;
             for (int b = 0; b < 5; b++) s.weight[b] = F(c, map, wcols[b], li, 0f);
             s.field[0] = F(c, map, "weight_swamp", li, 0f);
             s.field[1] = F(c, map, "weight_swamp_rad", li, 0f);
@@ -92,6 +96,21 @@ public static class SceneryDatabase
         if (float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out v)) return v;
         Debug.LogWarning("scenery.csv " + (line + 1) + "-qator: '" + key + "' son emas: " + s);
         return def;
+    }
+
+    public static SceneryDef Get(string id)
+    {
+        Load();
+        foreach (var s in list) if (s.id == id) return s;
+        return null;
+    }
+
+    // jang qoidalari (DuelCore) Unity ga bog'liq emas, ma'lumotni shu yerdan oladi
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void Link()
+    {
+        DuelCore.SceneCover = id => { var s = Get(id); return s != null ? Mathf.Max(1, s.cover) : 25; };
+        DuelCore.SceneWalk = id => { var s = Get(id); return s != null && s.walk; };
     }
 
     static bool Allowed(SceneryDef s, string regionId)

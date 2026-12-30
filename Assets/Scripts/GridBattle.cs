@@ -67,6 +67,7 @@ public class GridBattle : MonoBehaviour
     static readonly Color MoveColor = new Color(0.4f, 1f, 0.4f, 0.35f);
     static readonly Color PaidMoveColor = new Color(0.4f, 1f, 0.4f, 0.15f);   // yurish ochko talab qiladi
     static readonly Color HitColor = new Color(1f, 0.25f, 0.2f, 0.55f);
+    static readonly Color AimColor = new Color(1f, 0.08f, 0.05f, 0.8f);
 
     // ---------- holat ----------
     bool active;
@@ -78,6 +79,11 @@ public class GridBattle : MonoBehaviour
     int W, H;
     bool[] blocked;
     SceneryDef[] obstacleDef;
+    int[] cover;                    // o'qni necha foiz ushlaydi (0: hech narsa yo'q)
+    SpriteRenderer[] obstacleSr;
+    BUnit aim;                      // nishonga olingan raqib
+    int aimCell = -1;               // yoki buziladigan to'siq
+    readonly AimMark aimMark = new AimMark();
     SceneryDef[] decorDef;
     int plX, plY, exitX, exitY;
     int ap;
@@ -386,6 +392,10 @@ public class GridBattle : MonoBehaviour
         int n = W * H;
         blocked = new bool[n];
         obstacleDef = new SceneryDef[n];
+        cover = new int[n];
+        obstacleSr = new SpriteRenderer[n];
+        aim = null;
+        aimCell = -1;
         decorDef = new SceneryDef[n];
         units.Clear();
         plX = W / 2;
@@ -405,7 +415,8 @@ public class GridBattle : MonoBehaviour
                 {
                     var s = SceneryDatabase.Random(biome, regionId, true, field);
                     if (s == null) continue;
-                    blocked[y * W + x] = true;
+                    blocked[y * W + x] = !s.walk;
+                    cover[y * W + x] = s.cover;
                     obstacleDef[y * W + x] = s;
                 }
             }
@@ -457,7 +468,7 @@ public class GridBattle : MonoBehaviour
         float decor = Pick(decorDensity, biome, 0.05f);
         for (int c = 0; c < n; c++)
         {
-            if (blocked[c]) continue;
+            if (cover[c] > 0) continue;
             if (c == exitY * W + exitX) continue;
             if (Random.value < decor) decorDef[c] = SceneryDatabase.Random(biome, regionId, false, field);
         }
@@ -503,21 +514,52 @@ public class GridBattle : MonoBehaviour
         return true;
     }
 
-    // Ikki katak orasida to'siq bormi (o'q o'tadimi)
-    bool LineOfSight(int x0, int y0, int x1, int y1)
+    // ---------- to'siqlar: o'qni to'xtatmaydi, tegish ehtimolini kamaytiradi ----------
+
+    static double Dice() { return Random.value; }
+
+    // o'q qaysi to'siqqa tegdi (-1: o'tib ketdi)
+    int Stop(int x0, int y0, int x1, int y1) { return FireLine.Stop(y0 * W + x0, y1 * W + x1, W, cover, Dice); }
+
+    int EnemyStop(BUnit u, int tx, int ty)
     {
-        int dx = Mathf.Abs(x1 - x0), dy = Mathf.Abs(y1 - y0);
-        int sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
-        int err = dx - dy;
-        int x = x0, y = y0;
-        while (true)
-        {
-            if (x == x1 && y == y1) return true;
-            if (!(x == x0 && y == y0) && blocked[y * W + x]) return false;
-            int e2 = 2 * err;
-            if (e2 > -dy) { err -= dy; x += sx; }
-            if (e2 < dx) { err += dx; y += sy; }
-        }
+        if (u.def.flying || u.def.explosive || u.def.range <= 1 || Cheb(u.x, u.y, tx, ty) <= 1) return -1;
+        return Stop(u.x, u.y, tx, ty);
+    }
+
+    void BreakCell(int c, Vector3 from)
+    {
+        if (cover[c] <= 0) return;
+        cover[c] = 0;
+        blocked[c] = false;
+        obstacleDef[c] = null;
+        if (obstacleSr[c] != null) Destroy(obstacleSr[c].gameObject);
+        obstacleSr[c] = null;
+        BattleFx.Debris(CellPos(c % W, c / W), from);
+    }
+
+    void BreakAround(int cx, int cy)
+    {
+        for (int dy = -1; dy <= 1; dy++)
+            for (int dx = -1; dx <= 1; dx++)
+                if (In(cx + dx, cy + dy)) BreakCell((cy + dy) * W + cx + dx, CellPos(cx, cy));
+    }
+
+    // o'q to'siqqa urildi: pulemyot uni buzadi
+    void WallHit(int c, Vector3 from, bool breaks)
+    {
+        if (breaks) BreakCell(c, from);
+        else BattleFx.Ricochet(CellPos(c % W, c / W), from);
+    }
+
+    static bool Bursts(ItemDef w) { return WTag(w, "grenade") && WNum(w, "burn") <= 0f && !WTag(w, "flash"); }
+    static bool Breaks(ItemDef w) { return Bursts(w) || WClass(w) == "mg"; }
+
+    // hozir otiladigan qurol: o'qi yetmasa musht (null)
+    ItemDef ReadyWeapon()
+    {
+        var w = SlotDef();
+        return w != null && !string.IsNullOrEmpty(w.ammo) && (Inv == null || Inv.Count(w.ammo) < AmmoPerShot(w)) ? null : w;
     }
 
     int[] Bfs(int sx, int sy, bool unitsBlock, out int[] prevOut)
@@ -767,7 +809,7 @@ public class GridBattle : MonoBehaviour
         int d = Cheb(plX, plY, t.x, t.y);
         if (d > rng) return false;
         if (t.def.flying) return rng > 1;
-        return d <= 1 || LineOfSight(plX, plY, t.x, t.y);
+        return true;
     }
 
     // "Qasos" va "Shoshmay tur": ochko sarflamaydigan avtomatik o'q (o'q sarflanadi)
@@ -778,8 +820,16 @@ public class GridBattle : MonoBehaviour
         float mn = w.dmgMin, mx = w.dmgMax;
         int rng = Mathf.Max(1, w.range);
         ApplyWeaponBonus(w, ref mn, ref mx, ref rng);
-        if (rng > 1) yield return BattleFx.Shot(playerTr.position, t.tr.position, false);
+        int wall = rng > 1 && !t.def.flying && Cheb(plX, plY, t.x, t.y) > 1 ? Stop(plX, plY, t.x, t.y) : -1;
+        if (rng > 1) yield return BattleFx.Shot(playerTr.position, wall >= 0 ? CellPos(wall % W, wall / W) : t.tr.position, false);
         else yield return Lunge(playerTr, t.tr.position);
+        if (wall >= 0)
+        {
+            WallHit(wall, playerTr.position, Breaks(w));
+            msg = medal + ": o'q tegmadi";
+            yield return new WaitForSeconds(0.3f);
+            yield break;
+        }
         if (EnemyDodges(t))
         {
             if (t.tr != null) BattleFx.Float(t.tr, "Chap berdi", BattleFx.MissColor);
@@ -791,7 +841,8 @@ public class GridBattle : MonoBehaviour
         if (t.def.armored && !w.antiArmor) raw *= armorFactor;
         bool immune = (t.def.antiArmorOnly && !w.antiArmor) || !CanHurt(t, w, w.ammo, false);
         float dmg = immune ? 0f : Mathf.Max(1f, Resist(t, raw - t.def.defense, false));
-        HitUnit(t, dmg);
+        if (immune && rng > 1) BattleFx.Ricochet(t.tr.position, playerTr.position);
+        else HitUnit(t, dmg);
         if (dmg > 0f) BattleFx.Impact(t.tr.position, playerTr.position, BattleFx.KindOf(t.def));
         msg = string.Format("{0}: {1} {2} ga {3:0} zarar", medal);
         if (t.hp <= 0f)
@@ -831,7 +882,7 @@ public class GridBattle : MonoBehaviour
         int d = Cheb(plX, plY, u.x, u.y);
         if (d > rng) return false;
         if (u.def.flying) return rng > 1;   // uchayotganga faqat uzoq masofali qurol yetadi
-        return d <= 1 || WTag(SlotDef(), "grenade") || LineOfSight(plX, plY, u.x, u.y);
+        return true;
     }
 
     bool EnemyCanHit(BUnit u)
@@ -839,8 +890,7 @@ public class GridBattle : MonoBehaviour
         int rng = Mathf.Max(1, u.def.range);
         int d = Cheb(u.x, u.y, plX, plY);
         if (d > rng) return false;
-        if (u.def.flying || u.def.explosive) return true;   // yuqoridan yoki granata: to'siqlarga qaramay
-        return d <= 1 || LineOfSight(u.x, u.y, plX, plY);
+        return true;
     }
     void UpdateHpBar(BUnit u)
     {
@@ -966,7 +1016,8 @@ public class GridBattle : MonoBehaviour
             yield return new WaitForSeconds(0.5f);
         }
     }
-    IEnumerator TryAttack(BUnit u)
+    // u: raqib; null bo'lsa, (tx, ty) katakdagi to'siqqa otiladi
+    IEnumerator TryAttack(BUnit u, int tx, int ty)
     {
         if (busy) yield break;
         string wName, ammo;
@@ -977,10 +1028,10 @@ public class GridBattle : MonoBehaviour
         int shotAmmo = AmmoPerShot(w);
         bool grenade = WTag(w, "grenade");
 
-        int d = Cheb(plX, plY, u.x, u.y);
+        int d = Cheb(plX, plY, tx, ty);
         if (d > rng) { msg = string.Format("Juda uzoq: {0} masofasi {1} katak", wName, rng); yield break; }
-        if (u.def.flying && rng <= 1) { msg = "Uchayotgan nishonga yaqin qurol yetmaydi"; yield break; }
-        if (d > 1 && !u.def.flying && !grenade && !LineOfSight(plX, plY, u.x, u.y)) { msg = "To'siq o'qni to'sib turibdi"; yield break; }
+        if (u != null && u.def.flying && rng <= 1) { msg = "Uchayotgan nishonga yaqin qurol yetmaydi"; yield break; }
+        if (u == null && !Breaks(w)) { msg = "Buni faqat pulemyot yoki portlovchi qurol buza oladi"; yield break; }
         if (ap < cost) { msg = string.Format("Ochko yetmaydi: zarba uchun {0} kerak", cost); yield break; }
 
         if (ammo != null && (Inv == null || Inv.Count(ammo) < shotAmmo || !Inv.Remove(ammo, shotAmmo)))
@@ -994,21 +1045,25 @@ public class GridBattle : MonoBehaviour
         // ko'rinish: o'q uchadi / granata otiladi / yaqin zarba
         busy = true;
         Vector3 shooterPos = playerTr.position;
-        Vector3 aimPos = u.tr.position;
+        Vector3 aimPos = u != null ? u.tr.position : CellPos(tx, ty);
+        int wall = u != null && !grenade && rng > 1 && d > 1 && !u.def.flying ? Stop(plX, plY, tx, ty) : -1;
         bool rocket = WClass(w) == "launcher";
         if (grenade && !rocket)
             yield return BattleFx.Throw(shooterPos, aimPos, IconDatabase.Item(w != null ? w.id : "grenade"));
         else if (rng > 1)
-            yield return BattleFx.Shot(shooterPos, aimPos, rocket);
+            yield return BattleFx.Shot(shooterPos, wall >= 0 ? CellPos(wall % W, wall / W) : aimPos, rocket);
         else
             yield return Lunge(playerTr, aimPos);
-        if (grenade) BattleFx.Explode(aimPos, BlastCells(u.x, u.y), WNum(w, "burn") > 0f);
+        if (grenade) BattleFx.Explode(aimPos, BlastCells(tx, ty), WNum(w, "burn") > 0f);
         busy = false;
+        if (Bursts(w)) BreakAround(tx, ty);
+        else if (u == null) BreakCell(ty * W + tx, shooterPos);
+        if (wall >= 0) WallHit(wall, shooterPos, Breaks(w));
 
         // granata: nishon va uning atrofidagi 8 katak
         var targets = new List<BUnit>();
-        if (grenade) { foreach (var o in units) if (o.hp > 0f && Cheb(o.x, o.y, u.x, u.y) <= 1) targets.Add(o); }
-        else targets.Add(u);
+        if (grenade) { foreach (var o in units) if (o.hp > 0f && Cheb(o.x, o.y, tx, ty) <= 1) targets.Add(o); }
+        else if (u != null && wall < 0) targets.Add(u);
 
         bool anti = Inv != null && Inv.SlotAntiArmor(selectedSlot);
         // zaharli o'q: inventarda zahar dozasi bo'lsa, o'qli qurolning har zarbasi 1 ta ishlatadi
@@ -1026,7 +1081,8 @@ public class GridBattle : MonoBehaviour
             else if (t.def.armored) raw *= armorFactor;
             bool immune = (t.def.antiArmorOnly && !anti) || !CanHurt(t, w, ammo, grenade);
             float dmg = immune ? 0f : Mathf.Max(1f, Resist(t, raw - t.def.defense, grenade && burn <= 0f));
-            HitUnit(t, dmg);
+            if (immune && !grenade && rng > 1) BattleFx.Ricochet(t.tr.position, shooterPos);    // qalqon yoki zirhdan qaytdi
+            else HitUnit(t, dmg);
             if (dmg > 0f && t.tr != null) BattleFx.Impact(t.tr.position, grenade ? aimPos : shooterPos, BattleFx.KindOf(t.def));
             if (!immune && poisonShot) { t.poisonR = poisonShotRounds; t.poisonD = poisonShotDmg; }
             total += dmg;
@@ -1045,14 +1101,19 @@ public class GridBattle : MonoBehaviour
 
         msg = targets.Count > 1
             ? string.Format("{0}: {1} ta nishonga jami {2:0} zarar", wName, targets.Count, total)
-            : string.Format("{0}: {1} ga {2:0} zarar", wName, u.def.name, total);
-        if (u.def.armored && !anti) msg += " (zirh! zirhteshar qurol kerak)";
-        if (u.def.antiArmorOnly && !anti) msg += " (faqat zirhteshar qurol o'tadi!)";
-        if (!CanHurt(u, w, ammo, grenade))
-            msg += u.def.bladeProof ? " (kosasiga tig' o'tmaydi!)" : u.def.tankArmor ? " (tankka faqat portlovchi o'tadi!)" : " (zirhli texnika: bu qurol o'tmaydi!)";
+            : wall >= 0 ? wName + ": o'q tegmadi"
+            : targets.Count == 0 ? wName + ": to'siq buzildi"
+            : string.Format("{0}: {1} ga {2:0} zarar", wName, targets[0].def.name, total);
+        if (u != null && wall < 0)
+        {
+            if (u.def.armored && !anti) msg += " (zirh! zirhteshar qurol kerak)";
+            if (u.def.antiArmorOnly && !anti) msg += " (faqat zirhteshar qurol o'tadi!)";
+            if (!CanHurt(u, w, ammo, grenade))
+                msg += u.def.bladeProof ? " (kosasiga tig' o'tmaydi!)" : u.def.tankArmor ? " (tankka faqat portlovchi o'tadi!)" : " (zirhli texnika: bu qurol o'tmaydi!)";
+        }
         if (poisonShot) msg += " (zaharli o'q)";
-        if (burn > 0f) msg += ", yonmoqda";
-        if (bleed > 0f) msg += ", qon ketmoqda";
+        if (burn > 0f && targets.Count > 0) msg += ", yonmoqda";
+        if (bleed > 0f && targets.Count > 0) msg += ", qon ketmoqda";
         if (blindRounds > 0 && WTag(w, "flash")) msg += ", raqiblar ko'r bo'ldi";
         if (killed > 0) msg += ". O'ldi: " + killed;
         if (dodged > 0) msg = wName + ": " + u.def.name + " bo'yin tovladi, o'q tegmadi";
@@ -1062,7 +1123,7 @@ public class GridBattle : MonoBehaviour
         {
             foreach (var bp in pets)
             {
-                if (bp.ally || bp.hp <= 0f || Cheb(bp.x, bp.y, u.x, u.y) > 1) continue;
+                if (bp.ally || bp.hp <= 0f || Cheb(bp.x, bp.y, tx, ty) > 1) continue;
                 float pd = Random.Range(mn, mx);
                 bp.hp -= pd;
                 UpdatePetBar(bp);
@@ -1071,7 +1132,7 @@ public class GridBattle : MonoBehaviour
                 msg += ". " + bp.p.Name + " ham jarohatlandi: -" + Mathf.RoundToInt(pd);
                 if (bp.hp <= 0f) { bp.hp = 0f; bp.tr.gameObject.SetActive(false); msg += ", yiqildi"; }
             }
-            if (Cheb(plX, plY, u.x, u.y) <= 1)
+            if (Cheb(plX, plY, tx, ty) <= 1)
             {
                 float sd = Random.Range(mn, mx);
                 string note = "";
@@ -1150,7 +1211,7 @@ public class GridBattle : MonoBehaviour
     }
 
     // to'siq yoki bezak: rasmi bo'lsa rasm, bo'lmasa avvalgi shakl
-    void MakeScenery(SceneryDef s, Vector3 pos, int order)
+    SpriteRenderer MakeScenery(SceneryDef s, Vector3 pos, int order)
     {
         bool obstacle = order >= 23;
         var sp = IconDatabase.Load("Icons/scn_" + s.id);
@@ -1167,13 +1228,14 @@ public class GridBattle : MonoBehaviour
             var b = sp.bounds.size;
             float size = (obstacle ? 1.05f : 0.8f) * cellSize * Mathf.Max(0.6f, s.scale);
             go.transform.localScale = Vector3.one * (size / Mathf.Max(b.x, b.y, 1e-4f));
-            return;
+            return sr;
         }
         bool round = s.shape == "round";
         var g = MakeSprite(s.name, round ? circleSprite : squareSprite, s.color, pos, s.scale, order, root.transform);
         if (s.shape == "tall")
             g.transform.localScale = new Vector3(0.45f * s.scale * cellSize,
                                                  Mathf.Min(0.95f, s.scale * 1.4f) * cellSize, 1f);
+        return g.GetComponent<SpriteRenderer>();
     }
 
     Transform MakeToken(string n, Vector3 pos, Color ring, Color fill, float size)
@@ -1227,7 +1289,7 @@ public class GridBattle : MonoBehaviour
                 }
                 int c = y * W + x;
                 if (decorDef[c] != null) MakeScenery(decorDef[c], CellPos(x, y), 21);
-                if (obstacleDef[c] != null) MakeScenery(obstacleDef[c], CellPos(x, y), 23);
+                if (obstacleDef[c] != null) obstacleSr[c] = MakeScenery(obstacleDef[c], CellPos(x, y), 23);
             }
         }
 
@@ -1381,6 +1443,7 @@ public class GridBattle : MonoBehaviour
 
     void ShowReach()
     {
+        aimMark.Hide();
         if (petPhase) { ShowPetReach(); return; }
         int idx = 0;
         if (playerTurn && !busy)
@@ -1399,14 +1462,46 @@ public class GridBattle : MonoBehaviour
             {
                 foreach (var u in units)
                     if (u.hp > 0f && CanPlayerHit(u, rng))
-                        PlaceHighlight(idx++, CellPos(u.x, u.y), HitColor);
+                        PlaceHighlight(idx++, CellPos(u.x, u.y), u == aim ? AimColor : HitColor);
             }
+            ShowAim(ref idx, rng);
         }
         for (int i = idx; i < highlights.Count; i++) highlights[i].SetActive(false);
     }
 
+    // nishonga olingan raqib: ustida tegish foizi, o'q yo'lidagi to'siqlar qizil
+    void ShowAim(ref int idx, int rng)
+    {
+        if (aim != null && (aim.hp <= 0f || aim.escaped)) aim = null;
+        if (aimCell >= 0 && (!blocked[aimCell] || !Breaks(ReadyWeapon()) || Cheb(plX, plY, aimCell % W, aimCell / W) > rng)) aimCell = -1;
+        if (aimCell >= 0) { PlaceHighlight(idx++, CellPos(aimCell % W, aimCell / W), AimColor); return; }
+        if (aim == null) return;
+        int d = Cheb(plX, plY, aim.x, aim.y);
+        var red = new List<SpriteRenderer>();
+        int pct = -1;
+        if (d <= rng && !(aim.def.flying && rng <= 1))
+        {
+            bool gren = WTag(ReadyWeapon(), "grenade");
+            double p = 1.0;
+            if (!gren && rng > 1 && d > 1 && !aim.def.flying)
+            {
+                int a = plY * W + plX, b = aim.y * W + aim.x;
+                p = FireLine.Pass(a, b, W, cover);
+                foreach (int c in FireLine.Covers(a, b, W, cover))
+                {
+                    PlaceHighlight(idx++, CellPos(c % W, c / W), AimColor);
+                    red.Add(obstacleSr[c]);
+                }
+            }
+            if (!gren) p *= 1.0 - Mathf.Clamp(aim.def.dodge - AbilityBonus.Get("accuracy"), 0f, 100f) / 100.0;
+            pct = Mathf.RoundToInt((float)p * 100f);
+        }
+        aimMark.Show(root != null ? root.transform : null, CellPos(aim.x, aim.y), cellSize, pct, red);
+    }
+
     void HideReach()
     {
+        aimMark.Hide();
         foreach (var h in highlights) if (h != null) h.SetActive(false);
     }
 
@@ -1569,7 +1664,7 @@ public class GridBattle : MonoBehaviour
                 int cx = c % W, cy = c / W;
                 if ((cx == exitX && cy == exitY) || (cx == plX && cy == plY) || UnitAt(cx, cy) != null || PetAt(cx, cy) != null) continue;
                 int d = Cheb(cx, cy, target.x, target.y);
-                bool shot = d <= allyRange && (d <= 1 || LineOfSight(cx, cy, target.x, target.y));
+                bool shot = d <= allyRange;
                 int score = (shot ? 0 : 1000) + d * 10 + reach[c];
                 if (score < bestScore) { bestScore = score; best = c; }
             }
@@ -1588,12 +1683,22 @@ public class GridBattle : MonoBehaviour
             }
         }
         if (!AllyCanShoot(a, target)) yield break;
-        if (Cheb(a.x, a.y, target.x, target.y) > 1) yield return BattleFx.Shot(a.tr.position, target.tr.position, false);
+        bool farShot = Cheb(a.x, a.y, target.x, target.y) > 1;
+        int wall = farShot && !target.def.flying ? Stop(a.x, a.y, target.x, target.y) : -1;
+        if (farShot) yield return BattleFx.Shot(a.tr.position, wall >= 0 ? CellPos(wall % W, wall / W) : target.tr.position, false);
         else yield return Lunge(a.tr, target.tr.position);
+        if (wall >= 0)
+        {
+            WallHit(wall, a.tr.position, false);
+            msg = AllyName + ": o'q tegmadi";
+            yield return new WaitForSeconds(0.35f);
+            yield break;
+        }
         float raw = Random.Range(allyDmgMin, allyDmgMax);
         if (target.def.armored) raw *= armorFactor;
         float dmg = target.def.antiArmorOnly ? 0f : Mathf.Max(1f, Resist(target, raw - target.def.defense, false));
-        HitUnit(target, dmg);
+        if (dmg <= 0f && farShot) BattleFx.Ricochet(target.tr.position, a.tr.position);
+        else HitUnit(target, dmg);
         if (dmg > 0f) BattleFx.Impact(target.tr.position, a.tr.position, BattleFx.KindOf(target.def));
         msg = string.Format("{0}: {1} ga {2:0} zarar", AllyName, target.def.name, dmg);
         if (target.hp <= 0f)
@@ -1611,8 +1716,7 @@ public class GridBattle : MonoBehaviour
         if (t == null || t.hp <= 0f) return false;
         int d = Cheb(a.x, a.y, t.x, t.y);
         if (d > allyRange) return false;
-        if (t.def.flying) return true;
-        return d <= 1 || LineOfSight(a.x, a.y, t.x, t.y);
+        return true;
     }
 
     IEnumerator EnemyTurn()
@@ -1790,9 +1894,16 @@ public class GridBattle : MonoBehaviour
             if (toPet)
             {
                 bool petPull = u.def.tongue && !tp.ally && Cheb(u.x, u.y, tp.x, tp.y) > 1;
-                yield return EnemyAttackFx(u, tp.x, tp.y, tp.tr.position);
+                int wall = EnemyStop(u, tp.x, tp.y);
+                yield return EnemyAttackFx(u, tp.x, tp.y, wall >= 0 ? CellPos(wall % W, wall / W) : tp.tr.position);
                 if (blastKilledPlayer) { End("Siz halok bo'ldingiz"); yield break; }
                 if (AliveCount() == 0) break;
+                if (wall >= 0)
+                {
+                    WallHit(wall, u.tr.position, u.def.Breaker);
+                    msg = u.def.name + "ning o'qi tegmadi";
+                    continue;
+                }
                 float pd = EnemyDamage(u);
                 tp.hp -= pd;
                 UpdatePetBar(tp);
@@ -1819,8 +1930,15 @@ public class GridBattle : MonoBehaviour
             }
             else
             {
-                yield return EnemyAttackFx(u, plX, plY, playerTr.position);
+                int wall = EnemyStop(u, plX, plY);
+                yield return EnemyAttackFx(u, plX, plY, wall >= 0 ? CellPos(wall % W, wall / W) : playerTr.position);
                 if (AliveCount() == 0) break;
+                if (wall >= 0)
+                {
+                    WallHit(wall, u.tr.position, u.def.Breaker);
+                    msg = u.def.name + "ning o'qi tegmadi";
+                    continue;
+                }
                 if (blindRounds > 0)
                 {
                     msg = u.def.name + " ko'r bo'lib, mo'ljalga ola olmadi";
@@ -2034,7 +2152,7 @@ public class GridBattle : MonoBehaviour
             for (int dx = -1; dx <= 1; dx++)
             {
                 int nx = x + dx, ny = y + dy;
-                if ((dx != 0 || dy != 0) && In(nx, ny) && blocked[ny * W + nx]) return true;
+                if ((dx != 0 || dy != 0) && In(nx, ny) && cover[ny * W + nx] > 0) return true;
             }
         return false;
     }
@@ -2075,7 +2193,7 @@ public class GridBattle : MonoBehaviour
             if (d[c] < 0 || d[c] > steps) continue;
             int x = c % W, y = c / W;
             int dist = Cheb(x, y, tx, ty);
-            bool hit = dist <= rng && (dist <= 1 || LineOfSight(x, y, tx, ty));
+            bool hit = dist <= rng;
             float s = (hit ? 100f : 0f) - Mathf.Abs(dist - rng) * 8f - d[c] * 0.5f + (Cover(x, y) ? 12f : 0f);
             if (dist <= 1 && rng > 1) s -= 40f;   // otuvchi yaqin kelishni yoqtirmaydi
             if (s > bs) { bs = s; best = c; }
@@ -2182,6 +2300,7 @@ public class GridBattle : MonoBehaviour
         {
             yield return BattleFx.Throw(u.tr.position, toPos, IconDatabase.Item("grenade"));
             BattleFx.Explode(toPos, BlastCells(tx, ty), false);
+            BreakAround(tx, ty);
             if (EnemyBlastSplash(u, tx, ty)) yield return new WaitForSeconds(0.6f);
         }
         else if (u.def.tongue && d > 1)
@@ -2301,8 +2420,7 @@ public class GridBattle : MonoBehaviour
         int rng = Mathf.Max(1, u.def.range);
         int d = Cheb(u.x, u.y, tx, ty);
         if (d > rng) return false;
-        if (u.def.flying || u.def.explosive) return true;   // granata to'siq ortiga ham yetadi
-        return d <= 1 || LineOfSight(u.x, u.y, tx, ty);
+        return true;
     }
 
     void RefreshPetReach()
@@ -2452,14 +2570,39 @@ public class GridBattle : MonoBehaviour
         var target = UnitAt(cx, cy);
         if (target != null)
         {
-            StartCoroutine(TryAttack(target));
+            if (aim != target)                          // birinchi bosish: nishonga olish
+            {
+                aim = target;
+                aimCell = -1;
+                ShowReach();
+                string wn, am;
+                float mn, mx;
+                int rng, ac;
+                GetWeapon(out wn, out mn, out mx, out rng, out ac, out am);
+                int far = Cheb(plX, plY, cx, cy);
+                msg = far > rng ? string.Format("Juda uzoq: {0} masofasi {1} katak", wn, rng)
+                    : ap < ac ? string.Format("Ochko yetmaydi: zarba uchun {0} kerak", ac)
+                    : target.def.name + " nishonga olindi. Zarba uchun yana bosing";
+                return;
+            }
+            StartCoroutine(TryAttack(target, cx, cy));
             return;
         }
 
         int c = cy * W + cx;
         if (blocked[c])
         {
-            msg = "Bu yerda to'siq bor: " + (obstacleDef[c] != null ? obstacleDef[c].name : "");
+            string what = obstacleDef[c] != null ? obstacleDef[c].name : "To'siq";
+            if (!Breaks(ReadyWeapon())) { msg = what + ": buni faqat pulemyot yoki portlovchi qurol buza oladi"; return; }
+            if (aimCell != c)
+            {
+                aimCell = c;
+                aim = null;
+                ShowReach();
+                msg = aimCell < 0 ? what + ": bu qurol u yerga yetmaydi" : what + " nishonga olindi. Buzish uchun yana bosing";
+                return;
+            }
+            StartCoroutine(TryAttack(null, cx, cy));
             return;
         }
         int d = reach[c];

@@ -22,6 +22,8 @@ public class EnemyDef
     public bool vehicle;            // BTR: faqat avtomat, miltiq, pulemyot va portlovchi o'tadi
     public bool tankArmor;          // tank: faqat portlovchi o'tadi
     public bool explosive;          // granata otadi: to'siq ortidan ham yetadi
+    // pulemyot va zambarak: o'qi to'siqqa tegsa, uni buzadi
+    public bool Breaker { get { return weapon != null && (weapon == "RPK" || weapon == "To'p" || weapon.Contains("ulemyot")); } }
     public float resist;            // har qanday zarar shuncha % kamayadi (resist=50)
     public float blast;             // portlovchidan qo'shimcha zarar % (blast=100)
     public bool tongue;             // qurbaqa: tili bilan o'ziga bir katak tortadi
