@@ -283,8 +283,7 @@ public class DuelCore
             var h = Hurt(i, (float)Math.Round(Math.Max(1f, raw)), true);
             if (t.hp > 0f)
             {
-                bool stuns = (w.gren && w.burn <= 0f) || w.flash;
-                if (stuns && i != who && !t.safe && t.stun == 0) { t.stun = 1; h.stun = true; }
+                // o'yinchilar gangimaydi: gangish faqat hayvonchalar va oddiy raqiblarga ta'sir qiladi
                 if (w.burn > 0f) { t.burn = 2; t.burnD = w.burn; h.burn = true; }
                 if (w.bleed > 0f) { t.bleed = 2; t.bleedD = w.bleed; h.bleed = true; }
             }

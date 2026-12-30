@@ -810,6 +810,7 @@ Icons/ui/ui_cat_tools
 Icons/ui/ui_cat_vehicle
 Icons/ui/ui_cat_weapon
 Icons/ui/ui_cat_wear
+Icons/ui/ui_chat_window
 Icons/ui/ui_craft_popup
 Icons/ui/ui_craft_window
 Icons/ui/ui_death_window
@@ -818,6 +819,8 @@ Icons/ui/ui_fish_window
 Icons/ui/ui_frame_dark
 Icons/ui/ui_icon_ap
 Icons/ui/ui_icon_arrow
+Icons/ui/ui_icon_bot
+Icons/ui/ui_icon_chat
 Icons/ui/ui_icon_clock
 Icons/ui/ui_icon_close
 Icons/ui/ui_icon_day
@@ -849,7 +852,9 @@ Icons/ui/ui_icon_workshop
 Icons/ui/ui_inventory_window
 Icons/ui/ui_loadout_window
 Icons/ui/ui_medal_window
+Icons/ui/ui_message_window
 Icons/ui/ui_panel_bg
+Icons/ui/ui_parcel_window
 Icons/ui/ui_parchment
 Icons/ui/ui_pet_window
 Icons/ui/ui_plaque

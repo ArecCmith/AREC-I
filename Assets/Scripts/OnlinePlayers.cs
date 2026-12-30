@@ -43,6 +43,7 @@ public class OnlinePlayers : MonoBehaviour
         public RectTransform root;
         public Image dot;
         public Text text;
+        public bool mate;               // klandosh: xarita uzoqlashganda ham ko'rinadi
     }
 
     public static OnlinePlayers Instance { get; private set; }
@@ -198,6 +199,28 @@ public class OnlinePlayers : MonoBehaviour
             if (failed) break;
         }
         if (failed) { Fail(); yield break; }
+
+        // klandoshlar: qancha uzoqda bo'lsa ham ko'rinadi
+        string clan = ClanSystem.ClanId;
+        if (clan.Length > 0)
+        {
+            var ci = CultureInfo.InvariantCulture;
+            yield return Send("PUT", "cpos/" + clan + "/" + uid, "{\"x\":" + lat.ToString("0.####", ci) + ",\"y\":" + lon.ToString("0.####", ci) + ",\"t\":{\".sv\":\"timestamp\"}}", token, (ok, s) => { });
+            yield return Send("GET", "cpos/" + clan, null, token, (ok, s) =>
+            {
+                if (!ok) return;
+                foreach (Match m in Entry.Matches(s))
+                {
+                    string id = m.Groups[1].Value;
+                    var mate = ClanSystem.Mate(id);
+                    if (mate == null || id == uid) continue;
+                    var o = Parse(id, "{\"n\":\"" + mate.name + "\",\"l\":" + mate.level + "," + m.Groups[2].Value + "}");
+                    if (o == null || PhoneMs() + serverOffset - o.seen > OnlineMs) continue;
+                    Other was;
+                    if (!found.TryGetValue(id, out was) || was.seen < o.seen) found[id] = o;
+                }
+            });
+        }
         if (Ready) Apply(found, lat, lon);
         busy = false;
     }
@@ -281,7 +304,7 @@ public class OnlinePlayers : MonoBehaviour
             views.Remove(id);
         }
         var list = new List<Other>(found.Values);
-        list.Sort((a, b) => PlaceDatabase.DistanceKm(lat, lon, a.lat, a.lon).CompareTo(PlaceDatabase.DistanceKm(lat, lon, b.lat, b.lon)));
+        list.Sort((a, b) => IsClanmate(a) != IsClanmate(b) ? (IsClanmate(a) ? -1 : 1) : PlaceDatabase.DistanceKm(lat, lon, a.lat, a.lon).CompareTo(PlaceDatabase.DistanceKm(lat, lon, b.lat, b.lon)));
         foreach (var o in list)
         {
             View v;
@@ -295,12 +318,16 @@ public class OnlinePlayers : MonoBehaviour
             v.text.text = o.name + "  " + o.level;
             var col = IsClanmate(o) ? ClanColor : NearColor;
             v.text.color = col;
+            v.mate = IsClanmate(o);
             v.dot.color = col;
         }
     }
 
-    // klanlar qo'shilganda shu yerga ulanadi
-    static bool IsClanmate(Other o) { return false; }
+    // klandoshlar yashil
+    static bool IsClanmate(Other o) { return ClanSystem.IsMate(o.uid); }
+
+    // oxirgi daqiqalarda o'yinda bo'lganmi (klandoshlar ro'yxati uchun)
+    public static bool IsOnline(string uid) { return Instance != null && Instance.views.ContainsKey(uid); }
 
     View Make(Other o)
     {
@@ -366,14 +393,14 @@ public class OnlinePlayers : MonoBehaviour
         if (views.Count == 0 || !Ready) return;
         if (cam == null) cam = Camera.main;
         if (cam == null) return;
-        bool show = !travel.locked && !(worldMap != null && worldMap.IsOpen) && cam.orthographicSize / Upk <= HideHalfKm;
+        bool show = !travel.locked && !(worldMap != null && worldMap.IsOpen), close = cam.orthographicSize / Upk <= HideHalfKm;
         float k = Mathf.Clamp01(Time.deltaTime * 0.6f);
         foreach (var v in views.Values)
         {
             v.lat = Mathf.Lerp(v.lat, v.o.lat, k);
             v.lon = Mathf.Lerp(v.lon, v.o.lon, k);
             Vector3 p = cam.WorldToViewportPoint(World(v.lat, v.lon));
-            bool on = show && p.x > -0.05f && p.x < 1.05f && p.y > -0.05f && p.y < 1.05f;
+            bool on = show && (close || v.mate) && p.x > -0.05f && p.x < 1.05f && p.y > -0.05f && p.y < 1.05f;
             if (v.root.gameObject.activeSelf != on) v.root.gameObject.SetActive(on);
             if (!on) continue;
             v.root.anchorMin = v.root.anchorMax = new Vector2(p.x, p.y);

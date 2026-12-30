@@ -965,7 +965,7 @@ public class GridBattle : MonoBehaviour
             if (dmg > 0f && t.tr != null) BattleFx.Impact(t.tr.position, grenade ? aimPos : shooterPos, BattleFx.KindOf(t.def));
             if (!immune && poisonShot) { t.poisonR = poisonShotRounds; t.poisonD = poisonShotDmg; }
             total += dmg;
-            if (grenade && burn <= 0f) t.stun = Mathf.Max(t.stun, 1);   // Molotov faqat yondiradi, gangitmaydi
+            if (grenade && burn <= 0f && !t.boss) t.stun = Mathf.Max(t.stun, 1);   // Molotov faqat yondiradi; bosslar gangimaydi
             if (!immune && burn > 0f) { t.burn = burnRounds; t.burnDmg = burn; }
             if (!immune && bleed > 0f) { t.bleed = 2; t.bleedDmg = bleed; }
             if (t.hp <= 0f)
@@ -1732,7 +1732,7 @@ public class GridBattle : MonoBehaviour
                 tp.hp -= pd;
                 UpdatePetBar(tp);
                 BattleFx.Impact(tp.tr.position, u.tr.position, BattleFx.HitKind.Blood);
-                if (u.def.explosive) tp.stun = Mathf.Max(tp.stun, 1);   // portlash hayvonchani gangitadi (o'yinchini emas)
+                if (u.def.explosive && !tp.ally) tp.stun = Mathf.Max(tp.stun, 1);   // portlash hayvonchani gangitadi (o'yinchini emas)
                 msg = string.Format("{0} {1} ga {2:0} zarar berdi", u.def.name, tp.p.Name, pd);
                 if (tp.hp <= 0f)
                 {
@@ -2152,7 +2152,7 @@ public class GridBattle : MonoBehaviour
             bp.hp -= pd;
             UpdatePetBar(bp);
             BattleFx.Impact(bp.tr.position, c, BattleFx.HitKind.Blood);
-            bp.stun = Mathf.Max(bp.stun, 1);
+            if (!bp.ally) bp.stun = Mathf.Max(bp.stun, 1);      // hayvoncha gangiydi, sherik (odam) yo'q
             string pn = bp.ally ? AllyName : bp.p.Name;
             notes.Add(pn + " -" + Mathf.RoundToInt(pd));
             if (bp.hp <= 0f) { bp.hp = 0f; bp.tr.gameObject.SetActive(false); notes.Add(pn + " yiqildi"); }
@@ -2163,7 +2163,7 @@ public class GridBattle : MonoBehaviour
             if (!CanHurt(o, null, null, true)) continue;
             float od = Mathf.Max(1f, Resist(o, EnemyDamage(u) - o.def.defense, true));
             HitUnit(o, od);
-            o.stun = Mathf.Max(o.stun, 1);
+            if (!o.boss) o.stun = Mathf.Max(o.stun, 1);
             if (o.tr != null) BattleFx.Impact(o.tr.position, c, BattleFx.KindOf(o.def));
             notes.Add(o.def.name + " -" + Mathf.RoundToInt(od));
             if (o.hp <= 0f)

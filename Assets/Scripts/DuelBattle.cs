@@ -587,7 +587,7 @@ public class DuelBattle : MonoBehaviour
     public static Sprite BotIcon()
     {
         if (botSp != null) return botSp;
-        botSp = IconDatabase.Load("Icons/ui_icon_bot");
+        botSp = WindowArt.Picture("ui_icon_bot");
         if (botSp != null) return botSp;
         const int S = 64;
         var t = new Texture2D(S, S, TextureFormat.RGBA32, false);

@@ -8,8 +8,8 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 // Chat: ekranning chap chetidagi tugma bosilsa, chapdan 30% kenglikdagi oyna suriladi.
-// Uch bo'lim: Global, Klan (klanlar qo'shilganda ulanadi), Shaxsiy. Chatda faqat yozishiladi, narsa berilmaydi.
-// Bazada: chat/g — global, pm/{uid_uid} — shaxsiy, pmi/{uid} — suhbatlar ro'yxati, blk/{uid} — bloklanganlar,
+// Uch bo'lim: Global, Klan, Shaxsiy. Chatda faqat yozishiladi, narsa berilmaydi.
+// Bazada: chat/g — global, chat/c/{klan} — klan, pm/{uid_uid} — shaxsiy, pmi/{uid} — suhbatlar ro'yxati, blk/{uid} — bloklanganlar,
 // rep — shikoyatlar, clast/{uid} — oxirgi xabar vaqti (tez-tez yozib tashlashni qoida to'xtatadi).
 public class ChatSystem : MonoBehaviour
 {
@@ -19,7 +19,7 @@ public class ChatSystem : MonoBehaviour
     const float LivePoll = 3f;              // ochiq suhbat
     const float InboxOpen = 15f, InboxClosed = 45f;
     const float SendGap = 3f;
-    const double GlobalDays = 2, PrivateDays = 30;      // eskirgan xabarlar o'chiriladi
+    const double GlobalDays = 2, PrivateDays = 30, ClanDays = 7;      // eskirgan xabarlar o'chiriladi
 
     static readonly Color Ink = new Color(0.22f, 0.16f, 0.10f, 1f);
     static readonly Color Cream = new Color(0.95f, 0.9f, 0.8f, 1f);
@@ -79,7 +79,7 @@ public class ChatSystem : MonoBehaviour
     float nextLive, nextInbox, lastSend = -99f, slide;
     string owner = "";                      // ma'lumotlar qaysi akkauntniki
     string err = "";
-    Channel global;
+    Channel global, clan;
     readonly Dictionary<string, Channel> privates = new Dictionary<string, Channel>();
     readonly List<Talk> talks = new List<Talk>();
     readonly Dictionary<string, string> blocked = new Dictionary<string, string>();
@@ -114,6 +114,7 @@ public class ChatSystem : MonoBehaviour
         if (id == owner && global != null) return;
         owner = id;
         global = new Channel { path = "chat/g", days = GlobalDays };
+        clan = null;
         privates.Clear();
         talks.Clear();
         blocked.Clear();
@@ -130,6 +131,36 @@ public class ChatSystem : MonoBehaviour
         else if (id.Length > 0) StartCoroutine(LoadBlocked());
     }
 
+    // klanga kirdi, chiqdi yoki almashdi
+    void CheckClan()
+    {
+        string id = ClanSystem.ClanId, path = id.Length > 0 ? "chat/c/" + id : "";
+        if (path == (clan != null ? clan.path : "")) return;
+        clan = path.Length > 0 ? new Channel { path = path, days = ClanDays } : null;
+        if (clan != null && Preview) Sample(clan, "sinov1", "Botir", 54, "Klanga xush kelibsiz!");
+        dirty = true;
+    }
+
+    int ClanNew()
+    {
+        if (clan == null) return 0;
+        double read = ReadAt(ClanSystem.ClanId);
+        int n = 0;
+        foreach (var m in clan.list) if (m.uid != MyId && m.t > read && !blocked.ContainsKey(m.uid)) n++;
+        return n;
+    }
+
+    public void OpenClan()
+    {
+        tab = Tab.Clan;
+        with = null;
+        open = true;
+        nextLive = 0f;
+        toBottom = true;
+        dirty = true;
+        MarkRead();
+    }
+
     static void Sample(Channel c, string uid, string name, int lv, string text)
     {
         c.list.Add(new Msg { id = Guid.NewGuid().ToString("N"), uid = uid, name = name, level = lv, text = text, t = OnlinePlayers.ServerNow });
@@ -141,15 +172,17 @@ public class ChatSystem : MonoBehaviour
     {
         if (travel == null) return;
         CheckOwner();
+        CheckClan();
         bool show = !travel.locked && (stats == null || !stats.IsDead);
         if (canvas == null) Build();
         if (canvas.gameObject.activeSelf != show) canvas.gameObject.SetActive(show);
         if (!show) return;
         if (open && Input.GetKeyDown(KeyCode.Escape)) open = false;
         Slide();
-        int n = Unread();
+        int clanNew = ClanNew() + ClanSystem.Requests, n = Unread() + clanNew;
         badge.gameObject.SetActive(!open && n > 0);
         badgeText.text = n > 9 ? "9+" : n.ToString();
+        if (clanNew != shownClanNew) { shownClanNew = clanNew; dirty = true; }
         if (dirty && menuRt == null) { dirty = false; Fill(); }     // menyu ochiq turganda ro'yxat qimirlamaydi
 
         if (Preview || !CloudSave.SignedIn || !Online) return;
@@ -161,7 +194,7 @@ public class ChatSystem : MonoBehaviour
         }
     }
 
-    Channel Current { get { return tab == Tab.Global ? global : tab == Tab.Private && with != null ? PrivateOf(with.uid) : null; } }
+    Channel Current { get { return tab == Tab.Global ? global : tab == Tab.Clan ? clan : tab == Tab.Private && with != null ? PrivateOf(with.uid) : null; } }
 
     static string Pair(string other)
     {
@@ -196,10 +229,11 @@ public class ChatSystem : MonoBehaviour
 
     void MarkRead()
     {
-        if (!open || tab != Tab.Private || with == null) return;
+        if (!open || tab == Tab.Global || Current == null) return;
+        string key = tab == Tab.Clan ? ClanSystem.ClanId : with.uid;
         double t = 0;
-        foreach (var m in PrivateOf(with.uid).list) t = Math.Max(t, m.t);
-        if (t > ReadAt(with.uid)) PlayerPrefs.SetString(ReadKey(with.uid), t.ToString("0"));
+        foreach (var m in Current.list) t = Math.Max(t, m.t);
+        if (t > ReadAt(key)) PlayerPrefs.SetString(ReadKey(key), t.ToString("0"));
     }
 
     // ---------- o'qish ----------
@@ -260,6 +294,7 @@ public class ChatSystem : MonoBehaviour
         yield return DuelInvites.Ask("GET", "pmi/" + MyId, null, (ok, s) => { good = ok; text = s; });
         inboxBusy = false;
         nextInbox = Now + (!good ? 120f : open ? InboxOpen : InboxClosed);
+        if (good && clan != null && clan != Current && !polling) StartCoroutine(Load(clan));     // klan chatida yangi xabar bormi
         if (!good) yield break;
         var l = new List<Talk>();
         foreach (Match m in OnlinePlayers.Entry.Matches(text))
@@ -393,6 +428,7 @@ public class ChatSystem : MonoBehaviour
     // akkaunt o'chirilganda suhbatlar ro'yxati va bloklanganlar ham o'chadi
     public static void Forget(string token, string uid)
     {
+        ClanSystem.Forget(token);
         if (Instance == null || string.IsNullOrEmpty(token) || string.IsNullOrEmpty(uid)) return;
         foreach (var p in new[] { "pmi/", "blk/" })
             Instance.StartCoroutine(OnlinePlayers.Send("DELETE", p + uid, null, token, (ok, s) => { }));
@@ -400,15 +436,20 @@ public class ChatSystem : MonoBehaviour
 
     // ---------- oyna ----------
     Transform canvas;
-    RectTransform panel, handle, body, listRt, menuRt, inputBar, headBar;
+    RectTransform panel, handle, body, listRt, menuRt;
     Image badge;
-    Text badgeText, headText, emptyText, sendText;
-    readonly Image[] tabs = new Image[3];
+    Text hint, badgeText, headText, emptyText, sendText;
+    readonly Text[] tabs = new Text[3];
+    readonly Image[] tabMarks = new Image[3];
+    Button headBtn;
+    readonly Image[] tabBadge = new Image[3];
+    readonly Text[] tabBadgeText = new Text[3];
     ScrollRect scroll;
     InputField input;
     Image arrow;
     bool toBottom = true;
     string shownKey = "";
+    int shownClanNew;
 
     void Slide()
     {
@@ -447,14 +488,14 @@ public class ChatSystem : MonoBehaviour
     void Build()
     {
         canvas = UiKit.MakeCanvas("ChatUI", 19).transform;
-        var paper = IconDatabase.Load("Icons/ui_paper_panel") ?? IconDatabase.Load("Icons/ui_parchment");
+        var art = WindowArt.Chat;
 
         var pi = UiKit.NewImage("Panel", canvas, Dark, null);
         panel = pi.rectTransform;
         panel.anchorMin = Vector2.zero;
         panel.anchorMax = new Vector2(0f, 1f);
         panel.pivot = new Vector2(0f, 0.5f);
-        body = UiKit.NewRect("Body", panel);
+        body = art.Make(panel).rectTransform;
         UiKit.Place(body, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
 
         // bo'limlar
@@ -462,29 +503,35 @@ public class ChatSystem : MonoBehaviour
         for (int i = 0; i < 3; i++)
         {
             int idx = i;
-            var t = UiKit.MakeButton(body, names[i], () => { CloseMenu(); tab = (Tab)idx; if (idx == 2) with = null; nextLive = 0f; toBottom = true; dirty = true; }, 28, out tabs[i]);
-            Fit(t, 14, 28);
-            UiKit.Place(tabs[i].rectTransform, new Vector2(i / 3f, 1f), new Vector2((i + 1) / 3f, 1f), new Vector2(6f, -80f), new Vector2(-6f, -10f));
+            float x = 60f + i * 235.3f;
+            tabMarks[i] = UiKit.NewImage("Mark", body, new Color(1f, 0.68f, 0.25f, 0.3f), null);
+            tabMarks[i].raycastTarget = false;
+            art.Put(tabMarks[i].rectTransform, x, 56f, x + 202f, 119f);
+            tabs[i] = art.Button(body, names[i], () => { CloseMenu(); tab = (Tab)idx; if (idx == 2) with = null; nextLive = 0f; toBottom = true; dirty = true; MarkRead(); }, 28, Cream,
+                                 x, 56f, x + 202f, 119f, out Image tb);
+        }
+        // «Klan» va «Shaxsiy» burchagida yangilari soni
+        for (int i = 1; i < 3; i++)
+        {
+            tabBadge[i] = UiKit.NewImage("New", tabs[i].transform.parent, new Color(0.8f, 0.15f, 0.1f), UiKit.Circle);
+            tabBadge[i].raycastTarget = false;
+            UiKit.PlaceFixed(tabBadge[i].rectTransform, Vector2.one, new Vector2(-6f, -4f), new Vector2(34f, 34f));
+            tabBadgeText[i] = UiKit.NewText("N", tabBadge[i].transform, 21, TextAnchor.MiddleCenter);
+            UiKit.Place(tabBadgeText[i].rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         }
 
-        // suhbat boshi: orqaga va ismi
-        var hb = UiKit.NewImage("Head", body, new Color(0.3f, 0.23f, 0.15f, 1f), null);
-        headBar = hb.rectTransform;
-        UiKit.Place(headBar, new Vector2(0f, 1f), Vector2.one, new Vector2(6f, -142f), new Vector2(-6f, -88f));
-        var hbtn = hb.gameObject.AddComponent<Button>();
-        hbtn.targetGraphic = hb;
-        hbtn.onClick.AddListener(() => { CloseMenu(); with = null; dirty = true; });
-        headText = UiKit.NewText("T", headBar, 28, TextAnchor.MiddleLeft);
+        // suhbat nomi; shaxsiy suhbatda bosilsa, ro'yxatga qaytadi
+        headText = art.Button(body, "", () => { CloseMenu(); with = null; dirty = true; if (tab == Tab.Clan && ClanSystem.Instance != null) ClanSystem.Instance.Open(); }, 28, Ink, 90f, 181f, 702f, 229f, out Image hb);
         headText.supportRichText = false;
-        UiKit.Place(headText.rectTransform, Vector2.zero, Vector2.one, new Vector2(16f, 0f), new Vector2(-8f, 0f));
+        headBtn = hb.GetComponent<Button>();
 
         // xabarlar
-        var area = UiKit.NewImage("List", body, paper != null ? new Color(0.88f, 0.78f, 0.6f, 1f) : new Color(0.75f, 0.65f, 0.48f), paper);
-        if (paper != null && paper.border != Vector4.zero) area.type = Image.Type.Sliced;
+        var area = UiKit.NewImage("List", body, new Color(1f, 1f, 1f, 0f), null);
         listRt = area.rectTransform;
+        art.Put(listRt, 72f, 268f, 720f, 1018f);
         scroll = area.gameObject.AddComponent<ScrollRect>();
         var vp = UiKit.NewRect("View", listRt);
-        UiKit.Place(vp, Vector2.zero, Vector2.one, new Vector2(18f, 18f), new Vector2(-18f, -18f));
+        UiKit.Place(vp, Vector2.zero, Vector2.one, new Vector2(8f, 6f), new Vector2(-8f, -6f));
         vp.gameObject.AddComponent<RectMask2D>();
         var ct = UiKit.NewRect("Content", vp);
         ct.anchorMin = new Vector2(0f, 1f);
@@ -507,10 +554,8 @@ public class ChatSystem : MonoBehaviour
         Rel(emptyText.rectTransform, 0.08f, 0.2f, 0.92f, 0.8f);
 
         // yozish qatori
-        inputBar = UiKit.NewRect("InputBar", body);
-        UiKit.Place(inputBar, Vector2.zero, new Vector2(1f, 0f), new Vector2(6f, 8f), new Vector2(-6f, 82f));
-        var box = UiKit.NewImage("Input", inputBar, new Color(0.93f, 0.86f, 0.72f, 1f), null);
-        UiKit.Place(box.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(-138f, 0f));
+        var box = UiKit.NewImage("Input", body, new Color(1f, 1f, 1f, 0f), null);
+        art.Put(box.rectTransform, 62f, 1070f, 520f, 1125f);
         var txt = UiKit.NewText("Text", box.transform, 28, TextAnchor.MiddleLeft);
         UiKit.Place(txt.rectTransform, Vector2.zero, Vector2.one, new Vector2(14f, 4f), new Vector2(-10f, -4f));
         txt.color = Ink;
@@ -521,45 +566,42 @@ public class ChatSystem : MonoBehaviour
         UiKit.Place(ph.rectTransform, Vector2.zero, Vector2.one, new Vector2(14f, 4f), new Vector2(-10f, -4f));
         ph.color = new Color(Ink.r, Ink.g, Ink.b, 0.5f);
         ph.fontStyle = FontStyle.Italic;
-        ph.text = "Xabar...";
+        hint = ph;
         input = box.gameObject.AddComponent<InputField>();
         input.textComponent = txt;
         input.placeholder = ph;
         input.targetGraphic = box;
         input.characterLimit = MaxText;
-        Image sb;
-        sendText = UiKit.MakeButton(inputBar, "Yozish", Submit, 28, out sb);
-        DuelBattle.Skin(sb, sendText, IconDatabase.Load("Icons/ui_btn_green"));
-        Fit(sendText, 14, 28);
-        UiKit.Place(sb.rectTransform, new Vector2(1f, 0f), Vector2.one, new Vector2(-130f, 0f), Vector2.zero);
+        sendText = art.Button(body, "Yozish", Submit, 28, Cream, 552f, 1066f, 734f, 1128f, out Image sb);
 
         // chap chetdagi tugma
-        var hi = UiKit.NewImage("Handle", canvas, Dark, null);
+        bool drawn = WindowArt.Picture("ui_icon_chat") != null;
+        var hi = UiKit.NewImage("Handle", canvas, drawn ? new Color(1f, 1f, 1f, 0f) : Dark, null);
         handle = hi.rectTransform;
         handle.anchorMin = handle.anchorMax = new Vector2(0f, 0.45f);
         handle.pivot = new Vector2(0f, 0.5f);
-        handle.sizeDelta = new Vector2(68f, 116f);
+        handle.sizeDelta = new Vector2(104f, 104f);
         var hbn = hi.gameObject.AddComponent<Button>();
         hbn.targetGraphic = hi;
         hbn.onClick.AddListener(Toggle);
         arrow = UiKit.NewImage("Icon", handle, Color.white, Icon());
         arrow.preserveAspect = true;
         arrow.raycastTarget = false;
-        Rel(arrow.rectTransform, 0.1f, 0.2f, 0.9f, 0.8f);
+        Rel(arrow.rectTransform, 0.06f, 0.06f, 0.98f, 0.94f);
         badge = UiKit.NewImage("Badge", handle, new Color(0.8f, 0.15f, 0.1f), UiKit.Circle);
         badge.raycastTarget = false;
-        UiKit.PlaceFixed(badge.rectTransform, Vector2.one, new Vector2(-6f, -4f), new Vector2(40f, 40f));
+        UiKit.PlaceFixed(badge.rectTransform, Vector2.one, new Vector2(-12f, -14f), new Vector2(40f, 40f));
         badgeText = UiKit.NewText("N", badge.transform, 24, TextAnchor.MiddleCenter);
         UiKit.Place(badgeText.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         dirty = true;
     }
 
-    // suhbat pufagi: Icons/ui/ui_icon_chat bo'lsa o'sha, bo'lmasa kod bilan chiziladi
+    // suhbat pufagi: Icons/ui/ui_icon_chat rasmi bo'lsa o'sha, bo'lmasa kod bilan chiziladi
     static Sprite icon;
     static Sprite Icon()
     {
         if (icon != null) return icon;
-        icon = IconDatabase.Load("Icons/ui_icon_chat");
+        icon = WindowArt.Picture("ui_icon_chat");
         if (icon != null) return icon;
         const int S = 96;
         var tex = new Texture2D(S, S, TextureFormat.RGBA32, false);
@@ -585,19 +627,27 @@ public class ChatSystem : MonoBehaviour
     {
         CloseMenu();
         if (!open && slide <= 0f) return;
-        var on = new Color(0.62f, 0.48f, 0.26f, 1f);
-        var off = new Color(0.3f, 0.23f, 0.15f, 1f);
-        for (int i = 0; i < 3; i++) tabs[i].color = (int)tab == i ? on : off;
-        int n = Unread();
-        tabs[2].GetComponentInChildren<Text>().text = n > 0 ? "Shaxsiy (" + n + ")" : "Shaxsiy";
+        for (int i = 0; i < 3; i++)
+        {
+            bool on = (int)tab == i;
+            tabMarks[i].enabled = on;
+            tabs[i].color = on ? new Color(1f, 0.9f, 0.6f) : new Color(0.78f, 0.74f, 0.66f);
+        }
+        for (int i = 1; i < 3; i++)
+        {
+            int n = i == 1 ? shownClanNew : Unread();
+            tabBadge[i].gameObject.SetActive(n > 0);
+            tabBadgeText[i].text = n > 9 ? "9+" : n.ToString();
+        }
 
         bool signed = CloudSave.SignedIn || Preview;
         var c = signed ? Current : null;
         bool talk = tab == Tab.Private && with != null && signed;
-        headBar.gameObject.SetActive(talk);
-        if (talk) headText.text = "<  " + with.name + "  " + with.level;
-        inputBar.gameObject.SetActive(c != null);
-        UiKit.Place(listRt, Vector2.zero, Vector2.one, new Vector2(6f, c != null ? 90f : 8f), new Vector2(-6f, talk ? -148f : -88f));
+        bool inClan = tab == Tab.Clan && clan != null;
+        headBtn.interactable = talk || inClan;
+        headText.text = talk ? "<  " + with.name + "  " + with.level : tab == Tab.Global ? "Hamma o'yinchilar" : tab == Tab.Clan ? (inClan ? ClanSystem.ClanName + "  >" : "Klan") : "Yozishmalar";
+        input.interactable = c != null;
+        hint.text = c != null ? "Xabar..." : signed && tab == Tab.Private ? "Suhbatni tanlang" : "";
 
         // yangi xabar kelganda: pastda turgan bo'lsa pastda qoladi, tepani o'qiyotgan bo'lsa sakramaydi
         string key = tab + "|" + (with != null ? with.uid : "");
@@ -614,7 +664,13 @@ public class ChatSystem : MonoBehaviour
 
         string empty = "";
         if (!signed) empty = "Chat uchun Google orqali kiring:\nMenyu, Sozlamalar, Akkaunt";
-        else if (tab == Tab.Clan) empty = "Siz hali klanda emassiz.\nKlanlar tez orada qo'shiladi";
+        else if (tab == Tab.Clan && clan == null)
+        {
+            var r = Box(new Color(0.45f, 0.6f, 0.2f, 0.4f), () => { if (ClanSystem.Instance != null) ClanSystem.Instance.Open(); });
+            Line(r, "Klanlarni ko'rish", 30, Ink, FontStyle.Bold);
+            Line(r, "Qo'shilish " + ClanSystem.JoinLevel + "-darajadan, klan ochish " + ClanSystem.CreateLevel + "-darajadan", 23, Ink, FontStyle.Normal);
+            empty = "Siz hali klanda emassiz";
+        }
         else if (c != null)
         {
             int shown = 0;
@@ -713,7 +769,7 @@ public class ChatSystem : MonoBehaviour
         var t = UiKit.NewText("Name", menuRt, 34, TextAnchor.MiddleCenter);
         t.supportRichText = false;
         t.text = m.name + "  " + m.level;
-        UiKit.PlaceFixed(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 190f), new Vector2(460f, 60f));
+        UiKit.PlaceFixed(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 185f), new Vector2(440f, 60f));
         float y = 110f;
         if (tab != Tab.Private) { Item("Xabar yozish", y, () => OpenPrivate(m.uid, m.name, m.level)); y -= 90f; }
         Item("Shikoyat qilish", y, () => Report(m));

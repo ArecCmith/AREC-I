@@ -161,6 +161,14 @@ public class DuelInvites : MonoBehaviour
             }
         }
 #endif
+#if UNITY_EDITOR
+        // Unity ichida F10: jangga taklif oynasi qanday ko'rinishi (o'z personajingiz bilan)
+        if (Input.GetKeyDown(KeyCode.F10) && Free && !working && win == null)
+        {
+            var me = Fighter("men");
+            if (me != null) { ShowChallenge(me.name, me.level, me, CloseWindow, CloseWindow); winText.text = "25"; }
+        }
+#endif
         if (working || polling || !Free || !CloudSave.SignedIn || OnlinePlayers.NearCount == 0 || Time.realtimeSinceStartup < nextPoll) return;
         nextPoll = Time.realtimeSinceStartup + PollEvery;
         StartCoroutine(Poll());
@@ -310,14 +318,9 @@ public class DuelInvites : MonoBehaviour
     public void Card(OnlinePlayers.Other o)
     {
         if (working || !Free) return;
-        ShowWindow(o.name, o.level + "-daraja\n\nKuch sinashish: jangda hech narsa sarflanmaydi, sog'lig'ingizga ham ta'sir qilmaydi\n\nYopish uchun tashqariga bosing",
+        ShowWindow(o.name, o.level + "-daraja\n\nKuch sinashish: jangda hech narsa sarflanmaydi, sog'lig'ingizga ham ta'sir qilmaydi",
                    "Kuch sinashish", () => { CloseWindow(); if (Free && !working) StartCoroutine(Invite(o)); },
-                   "Xabar yozish", () => { CloseWindow(); if (ChatSystem.Instance != null) ChatSystem.Instance.OpenPrivate(o.uid, o.name, o.level); });
-        // tashqariga bosilsa yopiladi
-        var shade = win.transform.GetChild(0).gameObject.AddComponent<Button>();
-        shade.transition = Selectable.Transition.None;
-        shade.onClick.AddListener(CloseWindow);
-        win.transform.GetChild(0).GetChild(0).gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
+                   "Xabar yozish", () => { CloseWindow(); if (ChatSystem.Instance != null) ChatSystem.Instance.OpenPrivate(o.uid, o.name, o.level); }, CloseWindow);
     }
 
     void Lock() { travel.locked = true; lockedByMe = true; }
@@ -338,7 +341,7 @@ public class DuelInvites : MonoBehaviour
         cancel = false;
         Halt();
         Lock();
-        ShowWindow(o.name, "Taklif yuborilmoqda...", "Bekor qilish", () => cancel = true, null, null);
+        ShowWindow(o.name, "Taklif yuborilmoqda...", "Bekor qilish", () => cancel = true, null, null, () => cancel = true);
         string me = CloudSave.UserId, id = Guid.NewGuid().ToString("N");
         var a = Fighter(me);
         var f = a != null ? MakeField() : null;
@@ -424,11 +427,16 @@ public class DuelInvites : MonoBehaviour
         seen.Add(r.d);
         int answer = 0;
         string name = OnlinePlayers.Clean(r.n);
-        ShowWindow(name, "", "Qabul qilish", () => answer = 1, "Rad etish", () => answer = 2);
+        // chaqirayotgan o'yinchining jihozlangan personaji jang yozuvidan olinadi
+        bool got = false;
+        DFighter who = null;
+        yield return Ask("GET", "duels/" + r.d + "/pa", null, (ok, s) => { got = ok; if (ok) who = DuelLink.Read<DFighter>(DuelLink.Unquote(s)); });
+        if (!got || !Fix(who) || !Free) { working = false; yield break; }       // taklif bekor qilingan
+        ShowChallenge(name, Mathf.Max(1, r.l), who, () => answer = 1, () => answer = 2);
         float end = Time.realtimeSinceStartup + PopupSeconds;
         while (answer == 0 && Time.realtimeSinceStartup < end && Free)
         {
-            winText.text = name + " (" + Mathf.Max(1, r.l) + "-daraja) sizni kuch sinashishga chaqirmoqda.\nHech narsa sarflanmaydi.\n\n" + Mathf.CeilToInt(end - Time.realtimeSinceStartup);
+            winText.text = Mathf.CeilToInt(end - Time.realtimeSinceStartup).ToString();
             yield return null;
         }
         string me = CloudSave.UserId, path = "duels/" + r.d;
@@ -491,31 +499,91 @@ public class DuelInvites : MonoBehaviour
         winText = null;
     }
 
-    void ShowWindow(string title, string text, string b1, UnityEngine.Events.UnityAction a1, string b2, UnityEngine.Events.UnityAction a2)
+    void ShowWindow(string title, string text, string b1, UnityEngine.Events.UnityAction a1, string b2, UnityEngine.Events.UnityAction a2, UnityEngine.Events.UnityAction onX = null, float width = 900f)
     {
         CloseWindow();
         win = UiKit.MakeCanvas("DuelWindow", 60).gameObject;
         var back = UiKit.NewImage("Back", win.transform, new Color(0f, 0f, 0f, 0.55f), null);
         UiKit.Place(back.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        var paper = IconDatabase.Load("Icons/ui_paper_panel") ?? IconDatabase.Load("Icons/ui_parchment");
-        var p = UiKit.NewImage("Window", back.transform, paper != null ? new Color(0.88f, 0.78f, 0.6f, 1f) : UiKit.PanelColor, paper);
-        if (paper != null && paper.border != Vector4.zero) p.type = Image.Type.Sliced;
-        UiKit.PlaceFixed(p.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(820f, 520f));
-        var ink = paper != null ? new Color(0.22f, 0.16f, 0.10f) : UiKit.TextColor;
+        var art = WindowArt.Message;
+        var p = art.Make(back.transform);
+        UiKit.PlaceFixed(p.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, art.Size(width));
         var t = UiKit.NewText("Title", p.transform, 44, TextAnchor.MiddleCenter);
-        t.color = ink;
+        t.color = WindowArt.Ink;
         t.fontStyle = FontStyle.Bold;
         t.supportRichText = false;
         t.text = title;
-        UiKit.Place(t.rectTransform, new Vector2(0.08f, 0.8f), new Vector2(0.92f, 0.95f), Vector2.zero, Vector2.zero);
-        winText = UiKit.NewText("Text", p.transform, 32, TextAnchor.MiddleCenter);
-        winText.color = ink;
+        art.Put(t.rectTransform, 80f, 66f, 948f, 142f);
+        winText = UiKit.NewText("Text", p.transform, 34, TextAnchor.MiddleCenter);
+        winText.color = WindowArt.Ink;
         winText.supportRichText = false;
         winText.text = text;
-        UiKit.Place(winText.rectTransform, new Vector2(0.08f, 0.3f), new Vector2(0.92f, 0.79f), Vector2.zero, Vector2.zero);
+        art.Put(winText.rectTransform, 90f, 240f, 1064f, 554f);
+        if (onX != null) art.Button(p.transform, "", onX, 20, WindowArt.Ink, 1000f, 52f, 1106f, 154f, out Image xb);
         bool two = b1 != null && b2 != null;
-        if (b1 != null) Btn(p.transform, b1, a1, "Icons/ui_btn_green", two ? 0.52f : 0.28f, two ? 0.92f : 0.72f);
-        if (b2 != null) Btn(p.transform, b2, a2, "Icons/ui_btn_light", 0.08f, 0.48f);
+        if (b1 != null) Btn(p.transform, b1, a1, "Icons/ui_btn_green", two ? 610f : 398f, two ? 1010f : 758f);
+        if (b2 != null) Btn(p.transform, b2, a2, "Icons/ui_btn_light", 146f, 546f);
+    }
+
+    // kim chaqiryapti: chapda jihozlangan personaji, o'ngda darajasi, kuchi va qurollari
+    void ShowChallenge(string name, int level, DFighter f, UnityEngine.Events.UnityAction yes, UnityEngine.Events.UnityAction no)
+    {
+        ShowWindow(name + "   " + level + "-daraja", "", "Qabul qilish", yes, "Rad etish", no, no, 1120f);
+        var art = WindowArt.Message;
+        Transform p = win.transform.GetChild(0).GetChild(0);
+
+        var front = (f.suit.Length > 0 ? IconDatabase.Load("Icons/player_front_" + f.suit) ?? IconDatabase.Load("Icons/player_" + f.suit) : null)
+                    ?? IconDatabase.Load("Icons/player_front_base") ?? IconDatabase.Load("Icons/player_base");
+        var shade = UiKit.NewImage("Back", p, new Color(0f, 0f, 0f, 0.1f), null);
+        shade.raycastTarget = false;
+        art.Put(shade.rectTransform, 82f, 246f, 300f, 548f);
+        var pic = UiKit.NewImage("Fighter", p, Color.white, front);
+        pic.preserveAspect = true;
+        pic.raycastTarget = false;
+        art.Put(pic.rectTransform, 88f, 250f, 294f, 544f);
+
+        Line(p, "Sizni kuch sinashishga chaqirmoqda", 34, TextAnchor.MiddleLeft, 330f, 248f, 1070f, 304f);
+        Stat(p, "ui_icon_health", new Color(0.75f, 0.12f, 0.08f), Mathf.CeilToInt(f.max), 330f);
+        Stat(p, "ui_icon_shield", new Color(0.18f, 0.32f, 0.62f), Mathf.CeilToInt(f.shMax), 560f);
+        float x = 330f;
+        foreach (var w in f.w)
+        {
+            if (w.id.Length == 0 || x > 700f) continue;      // musht ko'rsatilmaydi
+            var bg = UiKit.NewImage("Weapon", p, new Color(0f, 0f, 0f, 0.1f), null);
+            bg.raycastTarget = false;
+            art.Put(bg.rectTransform, x, 380f, x + 112f, 492f);
+            var ic = UiKit.NewImage("Icon", bg.transform, Color.white, IconDatabase.Item(w.id));
+            ic.enabled = ic.sprite != null;
+            ic.preserveAspect = true;
+            ic.raycastTarget = false;
+            UiKit.Place(ic.rectTransform, Vector2.zero, Vector2.one, new Vector2(8f, 8f), new Vector2(-8f, -8f));
+            x += 122f;
+        }
+        Line(p, "Jangda hech narsa sarflanmaydi", 24, TextAnchor.MiddleLeft, 330f, 502f, 900f, 548f);
+        winText.fontSize = 60;                                // qolgan soniyalar
+        art.Put(winText.rectTransform, 910f, 400f, 1070f, 520f);
+    }
+
+    static Text Line(Transform p, string s, int size, TextAnchor a, float x0, float y0, float x1, float y1)
+    {
+        var t = UiKit.NewText("T", p, size, a);
+        t.color = WindowArt.Ink;
+        t.supportRichText = false;
+        t.resizeTextForBestFit = true;
+        t.resizeTextMinSize = 14;
+        t.resizeTextMaxSize = size;
+        t.text = s;
+        WindowArt.Message.Put(t.rectTransform, x0, y0, x1, y1);
+        return t;
+    }
+
+    static void Stat(Transform p, string icon, Color c, int value, float x)
+    {
+        var i = UiKit.NewImage("I", p, c, IconDatabase.Load("Icons/" + icon) ?? UiKit.Circle);
+        i.preserveAspect = true;
+        i.raycastTarget = false;
+        WindowArt.Message.Put(i.rectTransform, x, 314f, x + 52f, 366f);
+        Line(p, value.ToString(), 36, TextAnchor.MiddleLeft, x + 64f, 312f, x + 220f, 368f);
     }
 
     static void Btn(Transform parent, string label, UnityEngine.Events.UnityAction act, string skin, float x0, float x1)
@@ -523,6 +591,6 @@ public class DuelInvites : MonoBehaviour
         Image bg;
         var t = UiKit.MakeButton(parent, label, act, 34, out bg);
         DuelBattle.Skin(bg, t, IconDatabase.Load(skin));
-        UiKit.Place(bg.rectTransform, new Vector2(x0, 0.08f), new Vector2(x1, 0.26f), Vector2.zero, Vector2.zero);
+        WindowArt.Message.Put(bg.rectTransform, x0, 632f, x1, 718f);
     }
 }

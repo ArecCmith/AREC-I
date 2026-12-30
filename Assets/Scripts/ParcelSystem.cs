@@ -235,11 +235,16 @@ public class ParcelSystem : MonoBehaviour
     void ShowGift(string id, Raw r)
     {
         var d = Unpack(r.i);
-        Transform p = Window("ParcelGift", 46, new Vector2(820f, 560f), OnlinePlayers.Clean(r.n) + " sizga posilka jo'natdi", out gift);
-        var grid = Grid(p, 0.07f, 0.28f, 0.93f, 0.8f, 8);
+        var art = WindowArt.Message;
+        Transform p = Window("ParcelGift", 46, art, 900f, out gift);
+        var h = Label(p, OnlinePlayers.Clean(r.n) + " sizga posilka jo'natdi", 40);
+        art.Put(h.rectTransform, 80f, 72f, 948f, 136f);
+        var grid = Grid(p, art, 76f, 240f, 1080f, 554f, 8);
         foreach (var kv in d) Icon(grid, kv.Key, kv.Value, true, null);
         string me = CloudSave.UserId;
-        Button(p, "Olish", true, 0.3f, 0.7f, () =>
+        // yopilsa, posilka yo'qolmaydi: bir daqiqadan keyin yana taklif qilinadi
+        art.Button(p, "", () => { if (id.Length == 0) Drop(d); Destroy(gift); gift = null; nextPoll = Now + 60f; }, 20, Ink, 1000f, 52f, 1106f, 154f, out Image xb);
+        UnityEngine.Events.UnityAction take = () =>
         {
             if (ground.Busy()) return;
             if (id.Length > 0)
@@ -256,7 +261,11 @@ public class ParcelSystem : MonoBehaviour
             gift = null;
             nextPoll = Now + 2f;
             Toast.Show("Narsalar yoningizda, yerda turibdi", 3f);
-        });
+        };
+        Image tb;
+        var tt = UiKit.MakeButton(p, "Olish", take, 34, out tb);
+        DuelBattle.Skin(tb, tt, IconDatabase.Load("Icons/ui_btn_green"));
+        art.Put(tb.rectTransform, 398f, 632f, 758f, 718f);
     }
 
     // ---------- jo'natish oynasi ----------
@@ -285,17 +294,17 @@ public class ParcelSystem : MonoBehaviour
         listSig = "";
         OnlinePlayers.RefreshNow();
 
-        Transform p = Window("ParcelUI", 34, new Vector2(1180f, 760f), "Posilka jo'natish", out win);
-        var h1 = Label(p, "Jo'natiladigan narsalar (bosib olib tashlash mumkin)", 24);
-        UiKit.Place(h1.rectTransform, new Vector2(0.05f, 0.77f), new Vector2(0.53f, 0.84f), Vector2.zero, Vector2.zero);
-        var h2 = Label(p, "10 km gacha yaqin o'yinchilar", 24);
-        UiKit.Place(h2.rectTransform, new Vector2(0.57f, 0.77f), new Vector2(0.95f, 0.84f), Vector2.zero, Vector2.zero);
-        itemsRt = Grid(p, 0.05f, 0.2f, 0.53f, 0.76f, 5);
-        playersRt = Column(p, 0.57f, 0.2f, 0.95f, 0.76f);
-        playersNote = Label(p, "", 26);
-        UiKit.Place(playersNote.rectTransform, new Vector2(0.59f, 0.3f), new Vector2(0.93f, 0.66f), Vector2.zero, Vector2.zero);
-        Button(p, "Yopish", false, 0.1f, 0.45f, Close);
-        Button(p, "Jo'natish", true, 0.55f, 0.9f, SendNow);
+        var art = WindowArt.Parcel;
+        Transform p = Window("ParcelUI", 34, art, 1300f, out win);
+        art.Put(Label(p, "Posilka jo'natish", 44).rectTransform, 325f, 46f, 832f, 108f);
+        art.Put(Label(p, "Jo'natiladi (bosilsa, qoladi)", 28).rectTransform, 92f, 190f, 542f, 236f);
+        art.Put(Label(p, "10 km gacha o'yinchilar", 28).rectTransform, 758f, 190f, 1066f, 236f);
+        itemsRt = Grid(p, art, 62f, 272f, 572f, 596f, 5);
+        playersRt = Column(p, art, 728f, 272f, 1096f, 596f);
+        playersNote = Label(p, "", 28);
+        art.Put(playersNote.rectTransform, 745f, 300f, 1080f, 570f);
+        art.Button(p, "Yopish", Close, 34, Cream, 184f, 672f, 448f, 725f, out Image cb);
+        art.Button(p, "Jo'natish", SendNow, 34, Cream, 781f, 672f, 1043f, 725f, out Image sb);
         FillItems();
         FillPlayers();
     }
@@ -362,19 +371,16 @@ public class ParcelSystem : MonoBehaviour
     }
 
     // ---------- oyna qismlari ----------
-    static readonly Color Ink = new Color(0.22f, 0.16f, 0.10f, 1f);
+    static readonly Color Ink = WindowArt.Ink, Cream = WindowArt.Cream;
 
-    static Transform Window(string name, int order, Vector2 size, string title, out GameObject go)
+    static Transform Window(string name, int order, WindowArt art, float width, out GameObject go)
     {
         go = UiKit.MakeCanvas(name, order).gameObject;
+        Canvas.ForceUpdateCanvases();
         var back = UiKit.NewImage("Back", go.transform, new Color(0f, 0f, 0f, 0.6f), null);
         UiKit.Place(back.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        var paper = IconDatabase.Load("Icons/ui_paper_panel") ?? IconDatabase.Load("Icons/ui_parchment");
-        var p = UiKit.NewImage("Window", back.transform, paper != null ? new Color(0.88f, 0.78f, 0.6f, 1f) : new Color(0.75f, 0.65f, 0.48f), paper);
-        if (paper != null && paper.border != Vector4.zero) p.type = Image.Type.Sliced;
-        UiKit.PlaceFixed(p.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, size);
-        var t = Label(p.transform, title, 40);
-        UiKit.Place(t.rectTransform, new Vector2(0.05f, 0.85f), new Vector2(0.95f, 0.96f), Vector2.zero, Vector2.zero);
+        var p = art.Make(back.transform);
+        UiKit.PlaceFixed(p.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, art.Size(width));
         return p.transform;
     }
 
@@ -390,18 +396,10 @@ public class ParcelSystem : MonoBehaviour
         return t;
     }
 
-    static void Button(Transform p, string label, bool green, float x0, float x1, UnityEngine.Events.UnityAction act)
+    static RectTransform Scroll(Transform p, WindowArt art, float x0, float y0, float x1, float y1)
     {
-        Image bg;
-        var t = UiKit.MakeButton(p, label, act, 34, out bg);
-        DuelBattle.Skin(bg, t, IconDatabase.Load(green ? "Icons/ui_btn_green" : "Icons/ui_btn_light"));
-        UiKit.Place(bg.rectTransform, new Vector2(x0, 0.05f), new Vector2(x1, 0.17f), Vector2.zero, Vector2.zero);
-    }
-
-    static RectTransform Scroll(Transform p, float x0, float y0, float x1, float y1)
-    {
-        var a = UiKit.NewImage("Area", p, new Color(0f, 0f, 0f, 0.06f), null);
-        UiKit.Place(a.rectTransform, new Vector2(x0, y0), new Vector2(x1, y1), Vector2.zero, Vector2.zero);
+        var a = UiKit.NewImage("Area", p, new Color(1f, 1f, 1f, 0f), null);
+        art.Put(a.rectTransform, x0, y0, x1, y1);
         a.gameObject.AddComponent<RectMask2D>();
         var c = UiKit.NewRect("Content", a.transform);
         c.anchorMin = new Vector2(0f, 1f);
@@ -418,11 +416,11 @@ public class ParcelSystem : MonoBehaviour
         return c;
     }
 
-    static RectTransform Grid(Transform p, float x0, float y0, float x1, float y1, int cols)
+    static RectTransform Grid(Transform p, WindowArt art, float x0, float y0, float x1, float y1, int cols)
     {
-        var c = Scroll(p, x0, y0, x1, y1);
+        var c = Scroll(p, art, x0, y0, x1, y1);
         var g = c.gameObject.AddComponent<GridLayoutGroup>();
-        float w = ((RectTransform)p).rect.width * (x1 - x0);
+        float w = ((RectTransform)c.parent).rect.width;
         g.spacing = new Vector2(6f, 6f);
         g.padding = new RectOffset(6, 6, 6, 6);
         float s = Mathf.Floor((w - 12f - 6f * (cols - 1)) / cols);
@@ -432,9 +430,9 @@ public class ParcelSystem : MonoBehaviour
         return c;
     }
 
-    static RectTransform Column(Transform p, float x0, float y0, float x1, float y1)
+    static RectTransform Column(Transform p, WindowArt art, float x0, float y0, float x1, float y1)
     {
-        var c = Scroll(p, x0, y0, x1, y1);
+        var c = Scroll(p, art, x0, y0, x1, y1);
         var v = c.gameObject.AddComponent<VerticalLayoutGroup>();
         v.spacing = 6f;
         v.padding = new RectOffset(6, 6, 6, 6);
