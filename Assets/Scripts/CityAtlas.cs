@@ -31,7 +31,6 @@ public class CityArt
 public class CityLoot
 {
     public string title, part;
-    public float days = 0.2f;
     public readonly List<KeyValuePair<string, int>> items = new List<KeyValuePair<string, int>>();      // narsa, eng ko'pi (0 = odatdagi)
     public readonly List<KeyValuePair<string, int>> vehicles = new List<KeyValuePair<string, int>>();   // mashina yoki "-", vazni
 }
@@ -152,15 +151,15 @@ public static class CityAtlas
         }
     }
 
-    // id,no,title,part,days,loot,vehicle
+    // id,no,title,part,loot,vehicle
     static void ReadLoot(string text)
     {
         foreach (var c in Rows(text))
         {
-            if (c.Length < 6) continue;
-            var l = new CityLoot { title = c[2].Trim(), part = c[3].Trim(), days = F(c[4].Trim(), 0.2f) };
-            ParseList(c[5], l.items, 0);
-            if (c.Length > 6) ParseList(c[6], l.vehicles, 1);
+            if (c.Length < 5) continue;
+            var l = new CityLoot { title = c[2].Trim(), part = c[3].Trim() };
+            ParseList(c[4], l.items, 0);
+            if (c.Length > 5) ParseList(c[5], l.vehicles, 1);
             loot[c[0].Trim() + "#" + c[1].Trim()] = l;
         }
     }

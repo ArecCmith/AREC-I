@@ -79,6 +79,7 @@ public class WorldMapSystem : MonoBehaviour
         playMax = playMaxKm * unitsPerKm;
         ApplyPlayZoom();
         BuildUi();
+        StartCoroutine(PreloadPaint());
     }
 
     void ApplyPlayZoom()
@@ -127,38 +128,41 @@ public class WorldMapSystem : MonoBehaviour
         cam.orthographicSize = Mathf.Min(worldMaxSize, playMax * 8f);
         
         mapUi.SetActive(true);
-        StartCoroutine(ShowPaint());
+        // juda erta ochilsa ham kutib turiladi, eski xarita ko'rsatilmaydi
+        for (int i = 0; i < 2; i++) if (paint[i] == null) MakePaint(i, Resources.Load<Texture2D>(PaintNames[i]));
+        SetPaint(true);
     }
 
     // ---------- chizilgan xarita: ikki yarmi alohida rasm (Resources/Map) ----------
+    // Rasm o'yin yuklanayotgan paytda oldindan tayyorlanadi: globus ochilganda ostidagi eski yer ko'rinmaydi
+    static readonly string[] PaintNames = { "Map/world_w", "Map/world_e" };
     readonly GameObject[] paint = new GameObject[2];
-    bool painting;
 
-    System.Collections.IEnumerator ShowPaint()
+    System.Collections.IEnumerator PreloadPaint()
     {
-        if (painting) yield break;
-        painting = true;
-        string[] names = { "Map/world_w", "Map/world_e" };
         for (int i = 0; i < 2; i++)
         {
-            if (paint[i] != null) continue;
-            var rq = Resources.LoadAsync<Texture2D>(names[i]);
+            var rq = Resources.LoadAsync<Texture2D>(PaintNames[i]);
             yield return rq;
-            var tex = rq.asset as Texture2D;
-            if (tex == null) { Debug.LogWarning("Dunyo xaritasi rasmi topilmadi: " + names[i]); continue; }
-            var go = new GameObject("WorldPaint" + i);
-            var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
-            sr.sharedMaterial = new Material(Shader.Find("Sprites/Default")) { name = "WorldPaint" + i, mainTexture = tex };
-            sr.sortingOrder = 3;
-            Vector3 s = mapQuad.lossyScale, p = mapQuad.position;
-            go.transform.position = new Vector3(p.x + (i == 0 ? -0.25f : 0.25f) * s.x, p.y, -0.35f);
-            go.transform.localScale = new Vector3(s.x * 0.5003f / (tex.width / 100f), s.y / (tex.height / 100f), 1f);
-            go.SetActive(false);
-            paint[i] = go;
+            MakePaint(i, rq.asset as Texture2D);
         }
-        painting = false;
         SetPaint(open);
+    }
+
+    void MakePaint(int i, Texture2D tex)
+    {
+        if (paint[i] != null) return;
+        if (tex == null) { Debug.LogWarning("Dunyo xaritasi rasmi topilmadi: " + PaintNames[i]); return; }
+        var go = new GameObject("WorldPaint" + i);
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+        sr.sharedMaterial = new Material(Shader.Find("Sprites/Default")) { name = "WorldPaint" + i, mainTexture = tex };
+        sr.sortingOrder = 3;
+        Vector3 s = mapQuad.lossyScale, p = mapQuad.position;
+        go.transform.position = new Vector3(p.x + (i == 0 ? -0.25f : 0.25f) * s.x, p.y, -0.35f);
+        go.transform.localScale = new Vector3(s.x * 0.5003f / (tex.width / 100f), s.y / (tex.height / 100f), 1f);
+        go.SetActive(false);
+        paint[i] = go;
     }
 
     void SetPaint(bool on)

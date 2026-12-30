@@ -53,6 +53,7 @@ public class SaveData
     public string tasks = "";
     public string convoy = "";
     public string marks = "";
+    public string wild = "";
 }
 
 public class SaveSystem : MonoBehaviour
@@ -164,6 +165,7 @@ public class SaveSystem : MonoBehaviour
         if (groundSystem != null) d.fires = groundSystem.FireString();
         if (groundSystem != null) d.corpses = groundSystem.CorpseString();
         if (groundSystem != null) d.plantings = groundSystem.PlantString();
+        if (groundSystem != null) d.wild = groundSystem.Wild.Save();
         if (spoilage != null) d.spoil = spoilage.SaveString();
         
         if (citySystem != null) d.cities = citySystem.SaveString();
@@ -252,6 +254,7 @@ public class SaveSystem : MonoBehaviour
         if (groundSystem != null) groundSystem.LoadFire(d.fires);
         if (groundSystem != null) groundSystem.LoadCorpses(d.corpses);
         if (groundSystem != null) groundSystem.LoadPlantings(d.plantings);
+        if (groundSystem != null) groundSystem.Wild.Load(d.wild);
         if (spoilage != null) spoilage.LoadSave(d.spoil);
         
         if (citySystem != null) citySystem.LoadSave(d.cities);

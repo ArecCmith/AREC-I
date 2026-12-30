@@ -33,7 +33,34 @@ public class GroundSystem : MonoBehaviour
     public float startHour = 8f;        // o'yin 08:00 da boshlanadi
     public float nightStart = 20f;
     public float nightEnd = 6f;
-    public float nightSearchMul = 2f;   // tunda qidiruv vaqti necha baravar ko'p
+    // har qanday qidiruv (bino, mashina, jasad, tabiat, ov izi) shuncha o'yin daqiqasi oladi
+    public const float SearchMinutes = 15f, NightMinutes = 30f, NightAbilityMinutes = 25f;     // oxirgisi: "Tunda qidirish" qobiliyati bilan
+
+    public float SearchNow { get { return !IsNight() ? SearchMinutes : AbilityBonus.Get("night_search") > 0f ? NightAbilityMinutes : NightMinutes; } }
+    float SearchDaysNow { get { return SearchNow / 1440f; } }
+
+    // ---------- bo'shab qoladigan joylar (faqat shu oyna uchun) ----------
+    public readonly WildMemory Wild = new WildMemory();
+    int Today { get { return Mathf.FloorToInt(travel.Days + startHour / 24f); } }      // yarim tunda yangi kun
+
+    // o'yinchi turgan joy, km da
+    Vector2 KmPos
+    {
+        get
+        {
+            Vector3 s = travel.mapQuad.lossyScale, p = travel.MarkerPos - travel.mapQuad.position;
+            return new Vector2(p.x / s.x * 360f * 111f, p.y / s.y * 180f * 111f);
+        }
+    }
+
+    bool WildEmpty(char kind)
+    {
+        if (travel == null || travel.mapQuad == null) return false;
+        var k = KmPos;
+        return Wild.Empty(kind, k.x, k.y, Today);
+    }
+
+    void WildAdd(char kind, Vector2 km, int day) { Wild.Add(kind, km.x, km.y, day); lastSig = null; }
 
     public bool IsNight()
     {
@@ -47,7 +74,6 @@ public class GroundSystem : MonoBehaviour
     [Header("Ovlash va baliqchilik")]
     public float huntDays = 0.1f;
     [Header("Ov oynasi: bir qidiruv narxi")]
-    public float huntSearchHours = 1f;
     public float huntSearchEnergy = 5f;
 
     [Header("Oyna ko'rinishi")]
@@ -732,7 +758,7 @@ public class GroundSystem : MonoBehaviour
                 AddToGround(cell, iid, k);
                 got.Add(it.name + " x" + k);
             }
-        travel.AddDays(butcherDays);
+        travel.AddDays(SearchDaysNow);
         note = d.name + " qidirildi: " + (got.Count > 0 ? string.Join(", ", got) : "hech narsa");
         UpdateMarker(cell);
         lastSig = null;
@@ -822,7 +848,7 @@ public class GroundSystem : MonoBehaviour
         if (v == null || v.loot.Count == 0) return "-";
         var sb = new System.Text.StringBuilder();
         foreach (var kv in v.loot) sb.Append(ItemDatabase.Get(kv.Key).name + "  " + Mathf.RoundToInt(kv.Value) + "%\n");
-        sb.Append("Vaqt: " + Mathf.Max(1, Mathf.RoundToInt(v.days * 24f)) + " soat");
+        sb.Append("Vaqt: " + Mathf.RoundToInt(SearchNow) + " daqiqa");
         return sb.ToString();
     }
 
@@ -874,7 +900,7 @@ public class GroundSystem : MonoBehaviour
             AddToGround(cell, id, 1);
             names.Add(ItemDatabase.Get(id).name);
         }
-        travel.AddDays(v != null ? v.days : 0.1f);
+        travel.AddDays(SearchDaysNow);
         selectedBuilding = wreck;
         note = names.Count > 0 ? "Mashinadan topildi: " + string.Join(", ", names) : "Mashina ichi bo'sh ekan";
         UpdateMarker(cell);
@@ -1311,10 +1337,9 @@ public class GroundSystem : MonoBehaviour
                 return;
             }
             bool wasSearched = city.SpotSearched;
-            note = city.SearchSpot();
+            note = city.SearchSpot(SearchDaysNow);
             if (night && !wasSearched)
             {
-                travel.AddDays(searchDays * (nightSearchMul - 1f));   // tunda sekinroq
                 if (!ability)
                 {
                     string l = inventory.UseLampCharge();
@@ -1324,6 +1349,13 @@ public class GroundSystem : MonoBehaviour
             lastSig = null;
             return;
         }
+        if (WildEmpty(WildMemory.Items))
+        {
+            note = "Bu atrofda hech narsa qolmadi. Boshqa joyga boring";
+            Toast.Show(note, 3f);
+            return;
+        }
+        WildAdd(WildMemory.Items, KmPos, Today);
         int biome = travel.CurrentBiome;
         int cell = travel.PlayerCell;
         int bid = travel.CurrentBiomeId;
@@ -1351,11 +1383,12 @@ public class GroundSystem : MonoBehaviour
             }
             note = found.Count > 0 ? "Topildi: " + string.Join(", ", found) : "Hech narsa topilmadi";
         }
-        travel.AddDays(searchDays);
+        float spent = SearchDaysNow;
+        travel.AddDays(spent);
         // uy dam olishda himoya qiladi, qidiruvda emas
         if (zone > 0f && radiation != null && stats != null && IsRadProtected(cell))
         {
-            float dose = radiation.NetRate(cell) * searchDays * 24f;
+            float dose = radiation.NetRate(cell) * spent * 24f;
             stats.radiation += dose;
             if (dose > 0f) note += "\nRadiatsiya +" + dose.ToString("0.#");
         }
@@ -1365,11 +1398,12 @@ public class GroundSystem : MonoBehaviour
     void DoHunt()
     {
         if (Busy() || encounters == null) { note = "Hozir mumkin emas"; return; }
+        if (WildEmpty(WildMemory.Animals)) { note = "Bu atrofda ov qiladigan hech kim qolmadi"; return; }
         encounters.RefreshContext();
         var e = EncounterDatabase.RandomEncounter(travel.CurrentBiome, RegionId());
         if (e == null) { note = "Bu yerda ov qiladigan hech kim yo'q"; return; }
         travel.AddDays(huntDays);
-        note = encounters.StartEncounterById(e.id, null) ? "Iz topdingiz: " + e.name : "Ov natija bermadi";
+        note = encounters.StartEncounterById(e.id, HuntDone()) ? "Iz topdingiz: " + e.name : "Ov natija bermadi";
     }
 
     public bool CanChopHere()
@@ -1894,18 +1928,49 @@ public class GroundSystem : MonoBehaviour
         UiKit.Place(panelRt, Vector2.zero, Vector2.one, new Vector2(leftOffset, bottomOffset), new Vector2(-rightOffset, -topOffset));
     }
 
+    // Panjara qog'ozni to'liq egallaydi va hamma holatda bir xil: bino ichida ham, qidirilgandan keyin ham
+    int gridRows = 5, cellsMade;
+
     void FitGrid()
     {
         if (gridLayout == null || gridVp == null || columns <= 0) return;
-        int cols = insideMode ? 5 : columns;
-        float c = Mathf.Floor(gridVp.rect.width / cols);
-        if (insideMode) c = Mathf.Floor(Mathf.Min(c, gridVp.rect.height / 2f));   // 2 qator to'liq ko'rinsin
-        if (c > 20f && (Mathf.Abs(gridLayout.cellSize.x - c) > 0.5f || gridLayout.constraintCount != cols))
+        float w = gridVp.rect.width / columns, h = gridVp.rect.height;
+        if (w < 20f || h < 20f) return;
+        int rows = Mathf.Max(1, Mathf.RoundToInt(h / w));
+        var size = new Vector2(w, h / rows);
+        if (rows != gridRows) { gridRows = rows; lastSig = null; }
+        if ((gridLayout.cellSize - size).sqrMagnitude > 0.01f || gridLayout.constraintCount != columns)
         {
-            gridLayout.cellSize = new Vector2(c, c);
-            gridLayout.constraintCount = cols;
+            gridLayout.cellSize = size;
+            gridLayout.constraintCount = columns;
         }
     }
+
+    // katak chiziqlari uzluksiz: har katak o'ng va pastki chizig'ini, chetdagilari tashqi chiziqni ham chizadi
+    void CellLines(Transform cell)
+    {
+        int i = cellsMade++;
+        const float T = 2f;
+        CellLine(cell, new Vector2(1f, 0f), Vector2.one, new Vector2(-T, 0f), Vector2.zero);
+        CellLine(cell, Vector2.zero, new Vector2(1f, 0f), Vector2.zero, new Vector2(-T, T));
+        if (i % columns == 0) CellLine(cell, Vector2.zero, new Vector2(0f, 1f), new Vector2(0f, T), new Vector2(T, 0f));
+        if (i < columns) CellLine(cell, new Vector2(0f, 1f), Vector2.one, new Vector2(i == 0 ? T : 0f, -T), new Vector2(-T, 0f));
+    }
+
+    void CellLine(Transform cell, Vector2 aMin, Vector2 aMax, Vector2 oMin, Vector2 oMax)
+    {
+        var l = UiKit.NewImage("Line", cell, gridLine, null);
+        l.raycastTarget = false;
+        UiKit.Place(l.rectTransform, aMin, aMax, oMin, oMax);
+    }
+
+    // qolgan joy bo'sh kataklar bilan to'ldiriladi
+    void FillGrid()
+    {
+        int total = Mathf.Max(columns * gridRows, (cellsMade + columns - 1) / columns * columns);
+        while (cellsMade < total) MakeEmptySlot();
+    }
+
     // ---------- ov oynasi ----------
 
     void BuildHunt(Transform canvas)
@@ -2006,6 +2071,7 @@ public class GroundSystem : MonoBehaviour
     void HuntSearch()
     {
         if (Busy()) huntNote = "Hozir mumkin emas";
+        else if (WildEmpty(WildMemory.Animals)) huntNote = "Bu atrofda hech kim qolmadi. Boshqa joyga boring";
         else if (stats != null && stats.energy < huntSearchEnergy) huntNote = "Energiya yetarli emas";
         else
         {
@@ -2014,7 +2080,7 @@ public class GroundSystem : MonoBehaviour
             else
             {
                 if (stats != null) stats.energy = Mathf.Max(0f, stats.energy - huntSearchEnergy);
-                travel.AddDays(huntSearchHours / 24f);
+                travel.AddDays(SearchDaysNow);
                 huntFound = e;
                 huntNote = "Iz topdingiz!";
             }
@@ -2022,10 +2088,18 @@ public class GroundSystem : MonoBehaviour
         RefreshHunt();
     }
 
+    // ov jangi tugadi: faqat o'ldirgan bo'lsa shu kun hisobga olinadi
+    System.Action<bool> HuntDone()
+    {
+        var km = KmPos;
+        int day = Today;
+        return win => { if (win) WildAdd(WildMemory.Animals, km, day); };
+    }
+
     void HuntGo()
     {
         if (huntFound == null) return;
-        if (encounters.StartEncounterById(huntFound.id, null))
+        if (encounters.StartEncounterById(huntFound.id, HuntDone()))
         {
             huntFound = null;
             huntPopup.SetActive(false);
@@ -2041,7 +2115,7 @@ public class GroundSystem : MonoBehaviour
     void RefreshHunt()
     {
         for (int i = huntRow.childCount - 1; i >= 0; i--) Destroy(huntRow.GetChild(i).gameObject);
-        huntTime.text = FormatHours(huntSearchHours);
+        huntTime.text = FormatHours(SearchNow / 60f);
         huntCost.text = "-" + Mathf.RoundToInt(huntSearchEnergy);
         huntNoteText.text = huntNote;
         huntGoBtn.interactable = huntFound != null;
@@ -2053,6 +2127,7 @@ public class GroundSystem : MonoBehaviour
             var names = new List<string>();
             int biome = Mathf.Clamp(travel.CurrentBiome, 0, 4);
             if (encounters != null) encounters.RefreshContext();
+            if (!WildEmpty(WildMemory.Animals))
             foreach (var e in EncounterDatabase.Possible(biome, RegionId()))
                 foreach (var m in e.members)
                     if (!names.Contains(m.enemy.name)) names.Add(m.enemy.name);
@@ -2093,17 +2168,12 @@ public class GroundSystem : MonoBehaviour
         huntInfo.text = sb.ToString();
     }
 
-    // bo'sh katak (bino ichida 10 tadan kam narsa bo'lsa)
+    // bo'sh katak
     void MakeEmptySlot()
     {
         var bg = UiKit.NewImage("Empty", content, Color.clear, null);
         bg.raycastTarget = false;
-        var lr = UiKit.NewImage("LineR", bg.transform, gridLine, null);
-        lr.raycastTarget = false;
-        UiKit.Place(lr.rectTransform, new Vector2(1f, 0f), Vector2.one, new Vector2(-1f, 8f), new Vector2(1f, -8f));
-        var lb = UiKit.NewImage("LineB", bg.transform, gridLine, null);
-        lb.raycastTarget = false;
-        UiKit.Place(lb.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(8f, -1f), new Vector2(-8f, 1f));
+        CellLines(bg.transform);
     }
     void MakeCard(ItemDef d, int n)
     {
@@ -2121,12 +2191,7 @@ public class GroundSystem : MonoBehaviour
         string id = d.id;
         b.onClick.AddListener(() => Take(id));
 
-        var lr = UiKit.NewImage("LineR", bg.transform, gridLine, null);
-        lr.raycastTarget = false;
-        UiKit.Place(lr.rectTransform, new Vector2(1f, 0f), Vector2.one, new Vector2(-1f, 8f), new Vector2(1f, -8f));
-        var lb = UiKit.NewImage("LineB", bg.transform, gridLine, null);
-        lb.raycastTarget = false;
-        UiKit.Place(lb.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(8f, -1f), new Vector2(-8f, 1f));
+        CellLines(bg.transform);
 
         IconDatabase.AddRankBadge(bg.transform, IconDatabase.Rank(d));
         string bodyKey = TagValue(d, "body");
@@ -2154,25 +2219,23 @@ public class GroundSystem : MonoBehaviour
 
     void Rebuild()
     {
+        cellsMade = 0;
         for (int i = content.childCount - 1; i >= 0; i--) Destroy(content.GetChild(i).gameObject);
 
         int cell = travel.PlayerCell;
         var c = CellItems(cell, false);
 
-        // shahardagi tanlangan bino: ichidagi narsalar 2 qator x 5 ustun
+        // shahardagi tanlangan bino: qidirilgandan keyin narsalar shu kataklarga tushadi
         var inside = city != null && city.HasSpot ? city.SpotContents() : null;
         insideMode = inside != null;
-        if (facHere != null && !insideMode) { ShowFaction(); return; }
+        if (facHere != null && !insideMode) { ShowFaction(); FillGrid(); return; }
         HideFaction();
         leftTitle.text = insideMode ? "Bino ichida" : "Shu joyda";
         takeAllBtn.SetActive(!insideMode);
         parcelBtn.SetActive(!insideMode);
-        if (insideMode)
-        {
-            for (int i = 0; i < 10; i++) MakeEmptySlot();   // qidirilmaguncha ichi ko'rinmaydi
-        }
+        // bino ichi qidirilmaguncha ko'rinmaydi: faqat bo'sh kataklar
         // yonayotgan olov: olib bo'lmaydigan kartochka, birinchi bo'lib turadi
-        else if (FireAt(cell))
+        if (!insideMode && FireAt(cell))
         {
             var fd = ItemDatabase.Get("fire");
             if (fd != null) MakeCard(fd, 1);
@@ -2192,6 +2255,7 @@ public class GroundSystem : MonoBehaviour
                 if (d != null && !IsBuilding(d)) MakeCard(d, kv.Value);
             }
         }
+        FillGrid();
 
         int biome = Mathf.Clamp(travel.CurrentBiome, 0, 4);
         var reg = travel.CurrentRegion;
@@ -2207,6 +2271,8 @@ public class GroundSystem : MonoBehaviour
         // topiladigan narsalar
         bool onRoad = RoadSystem.Instance != null && RoadSystem.Instance.IsRoadCell(cell);
         var findIds = new List<string>();
+        bool noItems = WildEmpty(WildMemory.Items), noAnimals = WildEmpty(WildMemory.Animals);      // qidirilaverib bo'shagan joy
+        if (!noItems)
         foreach (var kv in BiomeLoot.For(travel.CurrentBiomeId, onRoad, travel.CurrentRad))
             if (ItemDatabase.Get(kv.Key) != null && !findIds.Contains(kv.Key) && findIds.Count < 8) findIds.Add(kv.Key);
         bool radZone = radiation != null && radiation.ZoneRate(cell) > 0f;
@@ -2216,10 +2282,11 @@ public class GroundSystem : MonoBehaviour
         // raqiblar (hammasi, 6 tadan qatorda)
         var enemies = new List<EnemyDef>();
         if (encounters != null) encounters.RefreshContext();
+        if (!noAnimals)
         foreach (var e in EncounterDatabase.Possible(biome, RegionId()))
             foreach (var m in e.members)
                 if (m.enemy != null && !enemies.Contains(m.enemy)) enemies.Add(m.enemy);
-        meetHead.text = "Bu yerda uchrashi mumkin:" + (enemies.Count == 0 ? " -" : "");
+        meetHead.text = "Bu yerda uchrashi mumkin:" + (noAnimals ? " hech kim qolmadi" : enemies.Count == 0 ? " -" : "");
         ClearRow(meetRow);
         foreach (var en in enemies)
         {
@@ -2239,7 +2306,7 @@ public class GroundSystem : MonoBehaviour
         titleText.text = "<b>" + travel.CurrentBiomeName + "</b>" +
                          (status.Count > 0 ? " (" + string.Join(", ", status) + ")" : "");
         findHead.text = "Bu yerda topish mumkin" + (radZone && findIds.Count > 0 ? " (radioaktiv: 2 baravar ko'p)" : "") +
-                        ":" + (findIds.Count == 0 ? " hech narsa" : "");
+                        ":" + (noItems ? " hech narsa qolmadi" : findIds.Count == 0 ? " hech narsa" : "");
         findHead.gameObject.SetActive(rows);
 
         findRow.gameObject.SetActive(rows);
@@ -2269,7 +2336,7 @@ public class GroundSystem : MonoBehaviour
             ClearRow(lootGrid);
             if (loot != null)
                 foreach (var id in loot) RowIcon(lootGrid, IconDatabase.Item(id), ItemDatabase.Get(id).name);
-            spotText.text = city.SpotInfo();
+            spotText.text = city.SpotInfo(SearchNow);
             spotText.rectTransform.anchorMax = new Vector2(0.96f, loot != null ? 0.40f : 0.82f);   // mashinada matn yuqoridan
         }
         if (itemDef != null)
@@ -2383,7 +2450,7 @@ public class GroundSystem : MonoBehaviour
             if (le != null && Mathf.Abs(le.preferredWidth - bw) > 0.5f) le.preferredWidth = bw;
         }
         string sig = travel.PlayerCell + "|" + SaveString() + "|" + Mathf.CeilToInt(FireHoursLeft(travel.PlayerCell)) + "|" +
-             selectedBuilding + "|" + PlantSig(travel.PlayerCell) + "|" + seedIndex + "|" + inventory.SaveString() + "|" + (city != null ? city.SpotSig() : "") + "|" + (facHere != null ? facHere.id : "") + "|" + selectedItem;
+             selectedBuilding + "|" + PlantSig(travel.PlayerCell) + "|" + seedIndex + "|" + inventory.SaveString() + "|" + (city != null ? city.SpotSig() : "") + (IsNight() ? "n" : "d") + (WildEmpty(WildMemory.Items) ? "0" : "1") + (WildEmpty(WildMemory.Animals) ? "0" : "1") + "|" + (facHere != null ? facHere.id : "") + "|" + selectedItem;
         if (selectedItem != null)
             sig += "|" + inventory.EquipString() + "|" + inventory.WearString() + "|" + (itemView != null ? itemView.RecipeSel : 0);
         if (sig != lastSig)

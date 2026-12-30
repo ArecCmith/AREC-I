@@ -10,7 +10,6 @@ public class CitySpot
     public string title;
     public bool car;
     public string vehicle;                          // garajdagi yoki ko'chadagi mashina (item id)
-    public float days;
     public List<KeyValuePair<string, int>> loot;    // narsa va eng ko'p soni (0 = odatdagi)
     public Vector2 pos;                             // shahar markaziga nisbatan (dunyo birligida)
     public Vector2[] poly;                          // bosiladigan shakl (markazga nisbatan)
@@ -297,7 +296,6 @@ public class CityInterior
             var s = NewSpot(it, sh.outline);
             s.key = index * 64 + sh.part;
             s.title = l.part.Length > 0 ? l.title + " — " + l.part : l.title;
-            s.days = l.days;
             s.loot = l.items;
             s.vehicle = PickVehicle(l.vehicles, City.id + ":" + index + ":" + sh.part);
             s.sr = sr;

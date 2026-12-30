@@ -25,7 +25,6 @@ public class CitySystem : MonoBehaviour
     public float labelScale = 0.012f;
     public float walkBaseDays = 0.01f;
     public float walkDaysPerRadius = 0.03f;
-    public float carSearchDays = 0.1f;
     public int maxStacks = 10;
     public Color highlightColor = new Color(0.55f, 1f, 0.45f, 1f);
     public float highlightWidth = 0.004f;
@@ -65,7 +64,6 @@ public class CitySystem : MonoBehaviour
         search = new CitySearch(interior, memory)
         {
             maxStacks = maxStacks,
-            carSearchDays = carSearchDays,
             highlightColor = highlightColor,
             highlightWidth = highlightWidth
         };
@@ -229,16 +227,16 @@ public class CitySystem : MonoBehaviour
     public bool HasSpot { get { return search != null && search.Cur != null; } }
     public string SpotTitle() { return search != null ? search.Title() : ""; }
     public string SpotSig() { return current == null || search == null ? "-" : search.Sig(); }
-    public string SpotInfo() { return search != null ? search.Info() : ""; }
+    public string SpotInfo(float minutes) { return search != null ? search.Info(minutes) : ""; }
     public List<KeyValuePair<string, int>> SpotContents() { return search != null ? search.ContentsForUi() : null; }
     public bool SpotSearched { get { return search != null && search.CurSearched; } }
     public List<string> SpotLoot() { return search != null ? search.LootIds() : null; }
 
-    public string SearchSpot()
+    public string SearchSpot(float days)
     {
         if (search == null || ground == null) return "";
         if (travel.locked || (stats != null && stats.IsDead)) return "Hozir mumkin emas";
-        return search.Search(ground, travel, stats);
+        return search.Search(ground, travel, stats, days);
     }
 
     // ---------- xarita (PlaceLayer, DecorSystem) ----------

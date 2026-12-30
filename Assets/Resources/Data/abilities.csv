@@ -12,7 +12,7 @@ ant_shell,Chumoli qobig'i,silver,red_ant_queen,shield,250,Jangda qo'shimcha qalq
 termite_will,Termit irodasi,gold,termite_queen,ap_regen,1,Har raundda ochko: +{0}
 bee_wings,Ari qanoti,bronze,honeybee_queen,travel_speed,5,Yurish tezligi: +{0}%
 wasp_sting,Ari nishi,silver,yellowjacket_queen,dmg_auto,10,Avtomatlar zarari: +{0}%
-hornet_eyes,Shershen ko'zi,silver,hornet_queen,night_search,1,Tunda ham qidirish mumkin (sekinroq)
+hornet_eyes,Shershen ko'zi,silver,hornet_queen,night_search,1,Tunda chiroqsiz qidirish mumkin va qidiruv 30 emas 25 daqiqa oladi
 black_bee_heart,Qora ari yuragi,gold,black_bee_male,ap_max,3,Ochko uyalari: +{0}
 widow_bite,Qoraqurt chaqishi,bronze,black_widow_boss,dmg_pistol,5,To'pponchalar zarari: +{0}%
 tarantula_aim,Tarantul nigohi,silver,tarantula_boss,range_pistol,1,To'pponchalar masofasi: +{0}

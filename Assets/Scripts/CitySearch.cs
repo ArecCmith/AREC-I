@@ -8,7 +8,6 @@ public class CitySearch
     readonly CityInterior interior;
     readonly CityMemory memory;
     public int maxStacks = 10;
-    public float carSearchDays = 0.1f;
     public Color highlightColor = new Color(0.55f, 1f, 0.45f, 1f);
     public Color doneColor = new Color(0.7f, 0.7f, 0.7f, 1f);
     public float highlightWidth = 0.004f;
@@ -104,7 +103,7 @@ public class CitySearch
 
     public string Sig() { return CityId + ":" + Selected + ":" + CurSearched; }
 
-    public string Info()
+    public string Info(float minutes)
     {
         var s = Cur;
         if (s == null) return "";
@@ -114,9 +113,9 @@ public class CitySearch
             var vd = s.vehicle != null ? ItemDatabase.Get(s.vehicle) : null;
             return "Asfaltda tashlab ketilgan " + (vd != null ? vd.name.ToLower() : "mashina") +
                    ".\nQidirsangiz, uni yaqindan ko'rib chiqasiz: yoqilg'i, ichidagi narsalar va ehtiyot qismlar." +
-                   "\n\nQidirish vaqti: " + Mathf.Max(1, Mathf.RoundToInt(carSearchDays * 24f)) + " soat";
+                   "\n\nQidirish vaqti: " + Mathf.RoundToInt(minutes) + " daqiqa";
         }
-        return "Qidirish vaqti: " + Mathf.Max(1, Mathf.RoundToInt(s.days * 24f)) + " soat";
+        return "Qidirish vaqti: " + Mathf.RoundToInt(minutes) + " daqiqa";
     }
 
     // binodan topilishi mumkin bo'lgan narsalar (ko'pi bilan 10 ta; mashina uchun null)
@@ -137,7 +136,7 @@ public class CitySearch
         return Contents(s);
     }
 
-    public string Search(GroundSystem ground, TravelController travel, SurvivalStats stats)
+    public string Search(GroundSystem ground, TravelController travel, SurvivalStats stats, float days)
     {
         var s = Cur;
         if (s == null || ground == null || travel == null) return "";
@@ -150,7 +149,7 @@ public class CitySearch
             memory.MarkSearched(city, s.key);
             interior.MarkDone(s);
             ShowHighlight();
-            travel.AddDays(carSearchDays);
+            travel.AddDays(days);
             if (s.vehicle == null) return "Mashina juda ezilgan, foydali hech narsa yo'q";
             ground.AddToGround(cell, s.vehicle, 1);
             return ItemDatabase.Get(s.vehicle).name + " topildi! Uni chap jadvalda bosing";
@@ -169,7 +168,7 @@ public class CitySearch
             ground.AddToGround(cell, kv.Key, kv.Value);
             names.Add(d.name + (kv.Value > 1 ? " x" + kv.Value : ""));
         }
-        travel.AddDays(s.days);
+        travel.AddDays(days);
         if (stats != null) stats.NotifySearched(travel.CurrentBiome);
         if (s.vehicle != null && s.vehicle.EndsWith("_wreck")) return "Topildi: " + string.Join(", ", names) + ". Buzilgan mashinani chap jadvaldan maydalab olishingiz mumkin";
         return names.Count > 0 ? "Topildi: " + string.Join(", ", names) : "Bino bo'sh ekan";
