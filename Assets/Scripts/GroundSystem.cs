@@ -131,6 +131,7 @@ public class GroundSystem : MonoBehaviour
     readonly Dictionary<int, float> markerSize = new Dictionary<int, float>();
     readonly Dictionary<int, float> fireUntil = new Dictionary<int, float>();
     string selectedBuilding;
+    int shownPile = -1;                     // oynada qaysi joyning narsalari turibdi
     string selectedItem;                    // tanlangan oddiy narsa: o'ngda ma'lumoti va amallari
     InventoryPanel invPanel;
     InventoryPanel.DetailView itemView;
@@ -193,7 +194,7 @@ public class GroundSystem : MonoBehaviour
         c.Remove(from);
         Piles.Rename(cell, from, to);
         keepSpot = true;
-        AddToGround(cell, to, n);
+        AddAt(cell, to, n);
         keepSpot = false;
     }
 
@@ -317,7 +318,7 @@ public class GroundSystem : MonoBehaviour
         foreach (var cell in done)
         {
             fireUntil.Remove(cell);
-            AddToGround(cell, coalItem, coalPerFire);
+            AddAt(cell, coalItem, coalPerFire);
             if (cell == travel.PlayerCell)
             {
                 var cd = ItemDatabase.Get(coalItem);
@@ -375,6 +376,7 @@ public class GroundSystem : MonoBehaviour
             {
                 piles = new GameObject("GroundPiles").AddComponent<GroundPiles>();
                 piles.Init(travel, cam);
+                piles.HereKey = () => Here;
             }
             return piles;
         }
@@ -398,7 +400,37 @@ public class GroundSystem : MonoBehaviour
         return c != null && c.TryGetValue(id, out n) && n > 0;
     }
 
+    // ---------- shahar binolari ----------
+    // Yerdagi narsalar katta katak (1 gradus) bo'yicha saqlanadi. Shaharda esa har bino, uning har qismi va har mashinaning
+    // o'z ro'yxati bor: bankdan chiqqan narsa boshqa binoda ko'rinmaydi. Bunday ro'yxat raqami SpotBase dan katta bo'ladi.
+    public const int SpotBase = 1 << 30;
+
+    // o'yinchi hozir qaysi ro'yxat ustida turibdi
+    public int Here
+    {
+        get
+        {
+            string k = city != null ? city.SpotKey : null;
+            if (k == null) return travel.PlayerCell;
+            uint h = 2166136261;
+            unchecked { foreach (char ch in k) h = (h ^ ch) * 16777619; }
+            return SpotBase | (int)(h & (SpotBase - 1));
+        }
+    }
+
     public void AddToGround(int cell, string id, int n)
+    {
+        // o'yinchi binoda turgan bo'lsa, narsa shu binoda qoladi; qurilgan inshootlar (uy, pech...) esa joyning o'zida
+        if (travel != null && cell == travel.PlayerCell)
+        {
+            var d = ItemDatabase.Get(id);
+            bool movable = d != null && (HasTag(d, "car") || HasTag(d, "wreck") || TagValue(d, "contents") != null || IsCorpse(d));
+            if (d != null && (movable || !IsBuilding(d))) cell = Here;
+        }
+        AddAt(cell, id, n);
+    }
+
+    void AddAt(int cell, string id, int n)
     {
         if (n <= 0 || ItemDatabase.Get(id) == null) return;
         var c = CellItems(cell, true);
@@ -458,7 +490,7 @@ public class GroundSystem : MonoBehaviour
     // o'yinchi turgan joyda shu narsadan nechta bor
     public int CountHere(string id)
     {
-        var c = CellItems(travel.PlayerCell, false);
+        var c = CellItems(Here, false);
         int n;
         return c != null && c.TryGetValue(id, out n) ? n : 0;
     }
@@ -468,7 +500,7 @@ public class GroundSystem : MonoBehaviour
     public bool WithGround(Dictionary<string, int> take, System.Action act)
     {
         if (Busy()) return false;
-        int cell = travel.PlayerCell;
+        int cell = Here;
         var before = new Dictionary<string, int>();
         var worn = new HashSet<string>();       // amaldan oldin ham kiyilgan bo'lganlar
         var c = CellItems(cell, false);
@@ -516,13 +548,13 @@ public class GroundSystem : MonoBehaviour
     // posilka uchun: o'yinchi turgan joydagi narsalar
     public Dictionary<string, int> ItemsHere()
     {
-        var c = CellItems(travel.PlayerCell, false);
+        var c = CellItems(Here, false);
         return c != null ? new Dictionary<string, int>(c) : new Dictionary<string, int>();
     }
 
     public void RemoveFromGround(Dictionary<string, int> take)
     {
-        int cell = travel.PlayerCell;
+        int cell = Here;
         var c = CellItems(cell, false);
         if (c == null) return;
         foreach (var kv in take)
@@ -539,7 +571,7 @@ public class GroundSystem : MonoBehaviour
 
     void TakeStack(string id)
     {
-        int cell = travel.PlayerCell;
+        int cell = Here;
         var c = CellItems(cell, false);
         int n;
         if (c == null || !c.TryGetValue(id, out n)) return;
@@ -555,7 +587,7 @@ public class GroundSystem : MonoBehaviour
 
     void TakeAll()
     {
-        var c = CellItems(travel.PlayerCell, false);
+        var c = CellItems(Here, false);
         if (c == null) return;
         foreach (var id in new List<string>(c.Keys))
             if (!IsBuilding(ItemDatabase.Get(id))) TakeStack(id);
@@ -737,7 +769,7 @@ public class GroundSystem : MonoBehaviour
     // odam jasadi: qidirilsa narsalari yerga tushadi, jasad yo'qoladi
     void SearchBody(string id)
     {
-        int cell = travel.PlayerCell;
+        int cell = Here;
         var c = CellItems(cell, false);
         int n;
         if (c == null || !c.TryGetValue(id, out n) || n <= 0) return;
@@ -776,7 +808,7 @@ public class GroundSystem : MonoBehaviour
 
     void ButcherOnGround(string id)
     {
-        int cell = travel.PlayerCell;
+        int cell = Here;
         var c = CellItems(cell, false);
         int n;
         if (c == null || !c.TryGetValue(id, out n) || n <= 0) return;
@@ -854,7 +886,7 @@ public class GroundSystem : MonoBehaviour
 
     void TakeFuel(ItemDef car)
     {
-        int cell = travel.PlayerCell;
+        int cell = Here;
         var c = CellItems(cell, false);
         int n;
         if (c == null || !c.TryGetValue(car.id, out n) || n <= 0) return;
@@ -875,7 +907,7 @@ public class GroundSystem : MonoBehaviour
 
     void SearchVehicle(ItemDef car)
     {
-        int cell = travel.PlayerCell;
+        int cell = Here;
         var c = CellItems(cell, false);
         int n;
         if (c == null || !c.TryGetValue(car.id, out n) || n <= 0) return;
@@ -923,7 +955,7 @@ public class GroundSystem : MonoBehaviour
             if (c == null) continue;
             c.Remove(id);
             if (c.Count == 0) ground.Remove(cell);
-            if (selectedBuilding == id && cell == travel.PlayerCell) selectedBuilding = null;
+            if (selectedBuilding == id && cell == Here) selectedBuilding = null;
             UpdateMarker(cell);
             lastSig = null;
         }
@@ -1057,7 +1089,7 @@ public class GroundSystem : MonoBehaviour
         plantings.Remove(cell);
         if (crop == null) return;
         int total = p.count * Yield(sd);
-        AddToGround(cell, crop.id, total);
+        AddAt(cell, crop.id, total);
         note = "Hosil yig'ildi: " + crop.name + " x" + total;
     }
 
@@ -1137,7 +1169,7 @@ public class GroundSystem : MonoBehaviour
                 if (IsCorpse(d))
                 {
                     float day;
-                    float left = corpseDay.TryGetValue(travel.PlayerCell + ":" + id, out day)
+                    float left = corpseDay.TryGetValue(Here + ":" + id, out day)
                         ? Mathf.Max(0f, corpseRotDays - (travel.Days - day)) : corpseRotDays;
                     return n + "\n\nMaydalasangiz: " + YieldText(d) +
                            "\nVaqt: " + Mathf.RoundToInt(butcherDays * 24f) + " soat" +
@@ -1263,6 +1295,7 @@ public class GroundSystem : MonoBehaviour
         bool exists = markers.TryGetValue(cell, out m);
         var home = has ? BestHouse(cell) : null;
         Piles.Sync(cell, has ? c : null, home != null ? home.id : null);
+        if (cell >= SpotBase) return;       // bino ichi: xaritada alohida belgisi yo'q
 
         if (!has)
         {
@@ -1546,7 +1579,7 @@ public class GroundSystem : MonoBehaviour
                 string[] kv = part.Split(':');
                 int n;
                 if (kv.Length < 2 || !int.TryParse(kv[1], out n)) continue;
-                AddToGround(cell, kv[0], n);
+                AddAt(cell, kv[0], n);
                 var def = ItemDatabase.Get(kv[0]);
                 if (n > 0 && IsCorpse(def)) corpseDay[cell + ":" + kv[0]] = travel != null ? travel.Days : 0f;
             }
@@ -2264,7 +2297,7 @@ public class GroundSystem : MonoBehaviour
         var cnt = InkText("Count", bg.transform, 24, TextAnchor.UpperRight);
         cnt.fontStyle = FontStyle.Bold;
         UiKit.Place(cnt.rectTransform, Vector2.zero, Vector2.one, new Vector2(8f, 8f), new Vector2(-10f, -6f));
-        float left = spoilage != null ? spoilage.GroundLeft(travel.PlayerCell, d.id) : -1f;
+        float left = spoilage != null ? spoilage.GroundLeft(Here, d.id) : -1f;
         cnt.text = d.id == "fire"
             ? Mathf.CeilToInt(FireHoursLeft(travel.PlayerCell)) + " soat"
                         : (wreck ? "buzilgan  " : bodyKey != null ? "jasad  " : building ? "bino  " : "") + (left >= 0f ? left.ToString("0.0") + "k  " : "") + "x" + n;
@@ -2273,25 +2306,44 @@ public class GroundSystem : MonoBehaviour
         name.text = sprite != null ? "" : d.name;
     }
 
+    // shu joydagi narsalar o'zgarganini bilish uchun (butun dunyodagini emas: tez ishlaydi)
+    readonly System.Text.StringBuilder pileSb = new System.Text.StringBuilder();
+    string PileSig()
+    {
+        pileSb.Length = 0;
+        var c = CellItems(Here, false);
+        if (c != null) foreach (var kv in c) pileSb.Append(kv.Key).Append(':').Append(kv.Value).Append(';');
+        return pileSb.ToString();
+    }
+
     void Rebuild()
     {
         cellsMade = 0;
         for (int i = content.childCount - 1; i >= 0; i--) Destroy(content.GetChild(i).gameObject);
 
         int cell = travel.PlayerCell;
-        var c = CellItems(cell, false);
+        int here = Here;
+        if (here != shownPile)          // boshqa joyga o'tildi: oldingi tanlov bekor
+        {
+            shownPile = here;
+            selectedBuilding = null;
+            selectedItem = null;
+        }
+        var c = CellItems(here, false);
+        bool inSpot = city != null && city.HasSpot;     // shahardagi bino (yoki mashina) ustida
 
         // shahardagi tanlangan bino: qidirilgandan keyin narsalar shu kataklarga tushadi
         var inside = city != null && city.HasSpot ? city.SpotContents() : null;
         insideMode = inside != null;
-        if (facHere != null && !insideMode) { ShowFaction(); FillGrid(); return; }
+        if (facHere != null && !inSpot) { ShowFaction(); FillGrid(); return; }
         HideFaction();
-        leftTitle.text = insideMode ? "Bino ichida" : "Shu joyda";
+        huntGo.SetActive(!inSpot);          // bino ichida ov qilinmaydi
+        leftTitle.text = inSpot && !city.SpotIsCar ? "Bino ichida" : "Shu joyda";
         takeAllBtn.SetActive(!insideMode);
         parcelBtn.SetActive(!insideMode);
         // bino ichi qidirilmaguncha ko'rinmaydi: faqat bo'sh kataklar
         // yonayotgan olov: olib bo'lmaydigan kartochka, birinchi bo'lib turadi
-        if (!insideMode && FireAt(cell))
+        if (!inSpot && FireAt(cell))
         {
             var fd = ItemDatabase.Get("fire");
             if (fd != null) MakeCard(fd, 1);
@@ -2351,7 +2403,7 @@ public class GroundSystem : MonoBehaviour
         }
 
         bool sel = selectedBuilding != null &&
-           ((c != null && c.ContainsKey(selectedBuilding)) || (selectedBuilding == "fire" && FireAt(cell)));
+           ((c != null && c.ContainsKey(selectedBuilding)) || (selectedBuilding == "fire" && !inSpot && FireAt(cell)));
         if (!sel) selectedBuilding = null;
         if (selectedItem != null && (insideMode || c == null || !c.ContainsKey(selectedItem))) selectedItem = null;
         var itemDef = selectedItem != null ? ItemDatabase.Get(selectedItem) : null;
@@ -2380,6 +2432,7 @@ public class GroundSystem : MonoBehaviour
         bTakeText.text = second;
         bActionText.text = label;
         if (sel) findText.text = BuildingInfo(selectedBuilding);
+        if (sel && inSpot) titleText.text = "<b>" + city.SpotTitle() + "</b>";      // biom emas, binoning nomi
         var loot = spot ? city.SpotLoot() : null;
         lootGrid.gameObject.SetActive(loot != null);
         spotText.gameObject.SetActive(spot);
@@ -2494,8 +2547,8 @@ public class GroundSystem : MonoBehaviour
         // qop: qidiruv oynasi ochilganda ichidagilar chap tomonga ("Shu joyda") tushadi
         if (open && Death != null && Death.BagHere()) Death.EmptyBagTo(this);
         bool tokOn = facHere == null && Death != null && Death.TokenHere();
-        bool fishOn = facHere == null && !tokOn && travel.NearWater(travel.PlayerCell);
-        bool woodOn = facHere == null && !tokOn && CanChopHere();
+        bool fishOn = facHere == null && !tokOn && !(city != null && city.HasSpot) && travel.NearWater(travel.PlayerCell);
+        bool woodOn = facHere == null && !tokOn && !(city != null && city.HasSpot) && CanChopHere();
         if (tokenBtn.activeSelf != tokOn) tokenBtn.SetActive(tokOn);
         fishBtn.SetActive(fishOn);
         woodBtn.SetActive(woodOn);
@@ -2505,7 +2558,7 @@ public class GroundSystem : MonoBehaviour
             var le = ch.GetComponent<LayoutElement>();
             if (le != null && Mathf.Abs(le.preferredWidth - bw) > 0.5f) le.preferredWidth = bw;
         }
-        string sig = travel.PlayerCell + "|" + SaveString() + "|" + Mathf.CeilToInt(FireHoursLeft(travel.PlayerCell)) + "|" +
+        string sig = Here + "|" + PileSig() + "|" + Mathf.CeilToInt(FireHoursLeft(travel.PlayerCell)) + "|" +
              selectedBuilding + "|" + PlantSig(travel.PlayerCell) + "|" + seedIndex + "|" + inventory.SaveString() + "|" + (city != null ? city.SpotSig() : "") + (IsNight() ? "n" : "d") + (WildEmpty(WildMemory.Items) ? "0" : "1") + (WildEmpty(WildMemory.Animals) ? "0" : "1") + "|" + (facHere != null ? facHere.id : "") + "|" + selectedItem;
         if (selectedItem != null)
             sig += "|" + inventory.EquipString() + "|" + inventory.WearString() + "|" + (itemView != null ? itemView.RecipeSel : 0);

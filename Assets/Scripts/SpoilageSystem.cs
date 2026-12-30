@@ -101,7 +101,7 @@ public class SpoilageSystem : MonoBehaviour
         if (travel == null) return;
         var inow = InvCounts();
         var gnow = GroundCounts();
-        int pc = travel.PlayerCell;
+        int pc = ground != null ? ground.Here : travel.PlayerCell;      // shaharda: o'yinchi turgan bino
 
         // ko'chirilgan narsalar qolgan muddatini saqlab qoladi
         var fromInv = new Dictionary<string, float>();
@@ -230,4 +230,4 @@ public class SpoilageSystem : MonoBehaviour
             if (life > 0f && !IsCorpse(d) && !groundLeft.ContainsKey(kv.Key)) groundLeft[kv.Key] = life;
         }
     }
-}
+}

@@ -225,6 +225,9 @@ public class CitySystem : MonoBehaviour
     // ---------- qidiruv oynasi uchun (GroundSystem) ----------
 
     public bool HasSpot { get { return search != null && search.Cur != null; } }
+    // tanlangan bino (yoki uning qismi, mashina) ning o'zgarmas nomi: "shahar#raqam"
+    public string SpotKey { get { return HasSpot && current != null ? current.id + "#" + search.Cur.key : null; } }
+    public bool SpotIsCar { get { return HasSpot && search.Cur.car; } }
     public string SpotTitle() { return search != null ? search.Title() : ""; }
     public string SpotSig() { return current == null || search == null ? "-" : search.Sig(); }
     public string SpotInfo(float minutes) { return search != null ? search.Info(minutes) : ""; }

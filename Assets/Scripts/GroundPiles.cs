@@ -28,6 +28,9 @@ public class GroundPiles : MonoBehaviour
     Sprite sp;
     readonly Dictionary<int, List<Spot>> spots = new Dictionary<int, List<Spot>>();
 
+    public System.Func<int> HereKey;        // o'yinchi turgan bino ro'yxatining raqami
+    public float cityPileKm = 1f, cityHideHalfKm = 30f;     // binodagi narsalar belgisi: kichik va faqat yaqinda
+
     public void Init(TravelController t, Camera c) { travel = t; cam = c; }
 
     bool Ready { get { return travel != null && travel.mapQuad != null; } }
@@ -52,7 +55,9 @@ public class GroundPiles : MonoBehaviour
         if (!Ready) return;
         List<Spot> l;
         if (!spots.TryGetValue(cell, out l)) spots[cell] = l = new List<Spot>();
-        bool here = cell == travel.PlayerCell;
+        bool spot = cell >= GroundSystem.SpotBase;                  // shahar binosi
+        bool here = spot ? HereKey != null && HereKey() == cell : cell == travel.PlayerCell;
+        if (spot && !here) return;                                  // joyi saqlashda yozilgan
         if (keep || !here)
             foreach (var s in l) if (s.ids.Contains(id)) return;
         if (!here && l.Count > 0) { l[0].ids.Add(id); return; }
@@ -129,13 +134,19 @@ public class GroundPiles : MonoBehaviour
         bool show = half / Upk <= hideHalfKm;
         float h = Mathf.Max(pileKm * Upk, half * 2f * minScreen);
         float k = h / Mathf.Max(sp.bounds.size.y, 1e-4f);
-        foreach (var l in spots.Values)
-            foreach (var s in l)
+        bool showCity = half / Upk <= cityHideHalfKm;
+        float kc = Mathf.Max(cityPileKm * Upk, half * 2f * minScreen * 0.7f) / Mathf.Max(sp.bounds.size.y, 1e-4f);
+        foreach (var kv in spots)
+        {
+            bool inCity = kv.Key >= GroundSystem.SpotBase, on = inCity ? showCity : show;
+            float size = inCity ? kc : k;
+            foreach (var s in kv.Value)
             {
                 if (s.tr == null) continue;
-                if (s.tr.gameObject.activeSelf != show) s.tr.gameObject.SetActive(show);
-                if (show && Mathf.Abs(s.tr.localScale.x - k) > k * 0.001f) s.tr.localScale = new Vector3(k, k, 1f);
+                if (s.tr.gameObject.activeSelf != on) s.tr.gameObject.SetActive(on);
+                if (on && Mathf.Abs(s.tr.localScale.x - size) > size * 0.001f) s.tr.localScale = new Vector3(size, size, 1f);
             }
+        }
     }
 
     void OnDestroy() { if (mat != null) Destroy(mat); }

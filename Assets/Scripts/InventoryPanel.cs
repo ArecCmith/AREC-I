@@ -283,7 +283,7 @@ public class InventoryPanel : MonoBehaviour
         int md = Inventory.MaxDur(d);
         if (md > 0) sb.Append("Chidamlilik: " + inventory.CurrentDur(d.id) + " / " + md + "\n");
         if (d.rad != 0f) sb.Append("Radiatsiya " + (d.rad > 0f ? "+" : "") + Num(d.rad) + "\n");
-        float left = spoilage == null ? -1f : onGround ? spoilage.GroundLeft(ground.travel.PlayerCell, d.id) : spoilage.InventoryLeft(d.id);
+        float left = spoilage == null ? -1f : onGround ? spoilage.GroundLeft(ground.Here, d.id) : spoilage.InventoryLeft(d.id);
         if (left >= 0f) sb.Append("Aynishiga: " + left.ToString("0.0") + " kun\n");
         if (onGround)
         {
