@@ -238,20 +238,25 @@ public class FactionMapView : MonoBehaviour
         {
             if (!v.burned && Burned.Contains(v.f.id)) BurnView(v);
             // joy o'zgarmaydi
-            v.r = Mathf.Max(emblemKm * upk, emblemMinPx * px);
+            bool world = WorldMapSystem.WorldOpen, show = WorldMapSystem.Shown(WorldMapSystem.Layer.Faction);
+            v.r = world ? WorldMapSystem.Px(9f, 24f) * px : Mathf.Max(emblemKm * upk, emblemMinPx * px);
+            // dunyo xaritasida shahar rasmi tepada, bayroq pastda turadi: bir-birini yopmaydi
+            Vector3 at = world ? v.pos - new Vector3(0f, v.r, 0f) : v.pos;
+            if (v.tr.position != at) v.tr.position = at;
+            if (v.sr.enabled != show) v.sr.enabled = show;
             if (v.sr.sprite != null)
             {
                 var b = v.sr.sprite.bounds.size;
                 v.tr.localScale = Vector3.one * (v.r * 2f / Mathf.Max(b.x, b.y, 1e-4f));
             }
 
-            Vector3 bv = cam.WorldToViewportPoint(v.pos - new Vector3(0f, v.r, 0f));
-            bool on = bv.x > -0.1f && bv.x < 1.1f && bv.y > -0.1f && bv.y < 1.1f;
+            Vector3 bv = cam.WorldToViewportPoint(at - new Vector3(0f, v.r, 0f));
+            bool on = show && bv.x > -0.1f && bv.x < 1.1f && bv.y > -0.1f && bv.y < 1.1f;
             if (!on) { MapLabels.Hide(v.text); continue; }
             if (!v.asked && !loading) StartCoroutine(LoadBanner(v));
             v.label.anchorMin = v.label.anchorMax = new Vector2(bv.x, bv.y);
-            v.label.anchoredPosition = new Vector2(0f, -gapPx);
-            int fs = Mathf.RoundToInt(labelFont * mul);
+            v.label.anchoredPosition = new Vector2(0f, world ? -2f : -gapPx);
+            int fs = world ? WorldMapSystem.FontSize(12, 22) : Mathf.RoundToInt(labelFont * mul);
             if (v.text.fontSize != fs) v.text.fontSize = fs;
             MapLabels.Show(v.text, 6f);
         }

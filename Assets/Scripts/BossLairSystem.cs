@@ -210,19 +210,21 @@ public class BossLairSystem : MonoBehaviour
 
         foreach (var l in lairs)
         {
-            if (l.tr.gameObject.activeSelf == globe) l.tr.gameObject.SetActive(!globe);
-            float r = Mathf.Max(l.radiusKm * upk, minPx * px);
+            // dunyo xaritasida faqat yaqinlashganda va uyasi yoqilgan bo'lsa
+            bool show = !globe || (WorldMapSystem.Near && WorldMapSystem.Shown(WorldMapSystem.Layer.Lair));
+            if (l.tr.gameObject.activeSelf != show) l.tr.gameObject.SetActive(show);
+            float r = globe ? WorldMapSystem.Px(12f, 28f) * px : Mathf.Max(l.radiusKm * upk, minPx * px);
             l.tr.localScale = new Vector3(r, r, 1f);
             Color want = IsCleared(l) ? clearedTint : Color.white;
             if (l.sr.color != want) l.sr.color = want;
 
             Vector3 bv = cam.WorldToViewportPoint(l.pos - new Vector3(0f, r, 0f));
-            bool on = !globe && bv.x > -0.1f && bv.x < 1.1f && bv.y > -0.1f && bv.y < 1.1f;
+            bool on = show && bv.x > -0.1f && bv.x < 1.1f && bv.y > -0.1f && bv.y < 1.1f;
             if (!on) { MapLabels.Hide(l.labelText); continue; }
             if (!l.asked && !loading) StartCoroutine(LoadImage(l));
             l.label.anchorMin = l.label.anchorMax = new Vector2(bv.x, bv.y);
             l.label.anchoredPosition = new Vector2(0f, places != null ? -places.labelGap : -8f);
-            int fs = Mathf.RoundToInt(labelFont * mul);
+            int fs = globe ? WorldMapSystem.FontSize(13, 22) : Mathf.RoundToInt(labelFont * mul);
             if (l.labelText.fontSize != fs) l.labelText.fontSize = fs;
             MapLabels.Show(l.labelText, 7f);
         }

@@ -31,6 +31,7 @@ public class CityMapView : MonoBehaviour
         public CityInfo c;
         public Transform root;
         public SpriteRenderer cover, ring;
+        public SpriteRenderer mini;      // dunyo xaritasidagi kichik shahar rasmi
         public RectTransform label;
         public Text text;
         public Vector3 center;
@@ -47,7 +48,7 @@ public class CityMapView : MonoBehaviour
     float unitsPerKm, refreshT;
     int insideIndex = -1;
     readonly HashSet<int> capitals = new HashSet<int>();
-    bool lastWorld;
+    bool lastWorld, lastCities = true;
 
     public float UnitsPerKm { get { return unitsPerKm; } }
     public int Version { get; private set; }
@@ -77,6 +78,27 @@ public class CityMapView : MonoBehaviour
         LoadCapitals();
         foreach (var c in CityData.All) if (c.size >= 2 || c.curated || capitals.Contains(c.index)) big.Add(c);
         big.Sort((a, b) => b.size.CompareTo(a.size));   // uzoqdan avval yiriklar
+        Thin(3.4f, 0);
+        Thin(1.8f, 1);
+    }
+
+    // dunyo xaritasidagi yirik shaharlar: ustma-ust tushmasligi uchun siyraklashtiriladi (0: avval chiqadi, 1: yana yaqinlashganda)
+    readonly Dictionary<int, int> worldBig = new Dictionary<int, int>();
+
+    void Thin(float gapDeg, int tier)
+    {
+        foreach (var c in CityData.All)         // ro'yxat boshida aholisi ko'plari turadi
+        {
+            if (c.size < 3 || capitals.Contains(c.index) || worldBig.ContainsKey(c.index)) continue;
+            bool free = true;
+            foreach (var o in big)
+            {
+                if (!capitals.Contains(o.index) && !worldBig.ContainsKey(o.index)) continue;
+                float dx = o.lon - c.lon, dy = o.lat - c.lat;
+                if (dx * dx + dy * dy < gapDeg * gapDeg) { free = false; break; }
+            }
+            if (free) worldBig[c.index] = tier;
+        }
     }
 
     // capitals.csv: har bir poytaxt koordinatasiga eng yaqin eng yirik shahar poytaxt hisoblanadi
@@ -210,7 +232,10 @@ public class CityMapView : MonoBehaviour
         if (want.Count >= maxShown) return;
         if (worldMap != null && worldMap.IsOpen)
         {
-            if (!capitals.Contains(c.index)) return;   // dunyo xaritasi: faqat poytaxtlar
+            // dunyo xaritasi: uzoqdan faqat poytaxtlar, yaqinroqdan yirik shaharlar ham
+            if (!WorldMapSystem.Shown(WorldMapSystem.Layer.City)) return;
+            int tier;
+            if (!capitals.Contains(c.index) && !(WorldMapSystem.Near && worldBig.TryGetValue(c.index, out tier) && (tier == 0 || halfKm < 3300f))) return;
         }
         else if (!c.curated && halfKm > showMaxHalfKm[c.size]) return;
         Vector3 p = Center(c);
@@ -270,9 +295,36 @@ public class CityMapView : MonoBehaviour
         return v;
     }
 
+    // dunyo xaritasida shahar o'rnida kichik vayrona shahar rasmi turadi
+    readonly Dictionary<Sprite, Material> miniMats = new Dictionary<Sprite, Material>();
+    Sprite capSp, bigSp;
+
+    float Mini(View v, bool capital, float px)
+    {
+        if (v.mini == null)
+        {
+            if (capSp == null) { capSp = Resources.Load<Sprite>("Icons/xarita/map_city_capital"); bigSp = Resources.Load<Sprite>("Icons/xarita/map_city_big"); }
+            var sp = capital ? capSp : bigSp;
+            if (sp == null) return 0f;
+            v.mini = new GameObject("Mini").AddComponent<SpriteRenderer>();
+            v.mini.transform.SetParent(holder, false);
+            v.mini.sprite = sp;
+            v.mini.sortingOrder = 7;
+            Material m;
+            if (!miniMats.TryGetValue(sp, out m)) miniMats[sp] = m = new Material(Shader.Find("Sprites/Default")) { name = sp.name, mainTexture = sp.texture };
+            v.mini.sharedMaterial = m;
+        }
+        if (!v.mini.enabled) v.mini.enabled = true;
+        float h = (capital ? WorldMapSystem.Px(17f, 46f) : WorldMapSystem.Px(12f, 34f)) * px;
+        v.mini.transform.localScale = Vector3.one * (h / Mathf.Max(v.mini.sprite.bounds.size.y, 1e-4f));
+        v.mini.transform.position = v.center + new Vector3(0f, h * 0.5f, 0f);
+        return h;
+    }
+
     static void Despawn(View v)
     {
         if (v.root != null) Destroy(v.root.gameObject);
+        if (v.mini != null) Destroy(v.mini.gameObject);
         if (v.label != null) Destroy(v.label.gameObject);
     }
 
@@ -304,7 +356,8 @@ public class CityMapView : MonoBehaviour
     {
         if (cam == null || mapQuad == null) return;
         bool world = worldMap != null && worldMap.IsOpen;
-        if (world != lastWorld) { lastWorld = world; refreshT = 0f; }
+        bool cities = WorldMapSystem.Shown(WorldMapSystem.Layer.City);
+        if (world != lastWorld || cities != lastCities) { lastWorld = world; lastCities = cities; refreshT = 0f; }
         refreshT -= Time.deltaTime;
         if (refreshT <= 0f)
         {
@@ -323,7 +376,24 @@ public class CityMapView : MonoBehaviour
             if (Mathf.Abs(v.root.localScale.x - sc) > 0.0001f) v.root.localScale = Vector3.one * sc;
 
             bool inside = v.c.index == insideIndex;
-            if (v.cover.enabled == inside) v.cover.enabled = !inside;
+            if (v.cover.enabled == (inside || world)) v.cover.enabled = !(inside || world);
+            if (v.ring.enabled == world) v.ring.enabled = !world;
+
+            if (world)
+            {
+                bool cap = capitals.Contains(v.c.index);
+                float h = Mini(v, cap, px);
+                Vector3 tv = cam.WorldToViewportPoint(v.center + new Vector3(0f, h, 0f));
+                bool vis = WorldMapSystem.Shown(WorldMapSystem.Layer.City) && tv.x > -0.05f && tv.x < 1.05f && tv.y > -0.05f && tv.y < 1.05f;
+                if (!vis) { MapLabels.Hide(v.text); continue; }
+                int ws = cap ? WorldMapSystem.FontSize(15, 27) : WorldMapSystem.FontSize(13, 23);
+                if (v.text.fontSize != ws) v.text.fontSize = ws;
+                v.label.anchorMin = v.label.anchorMax = new Vector2(tv.x, tv.y);
+                v.label.anchoredPosition = new Vector2(0f, ws * 1.25f);         // nomi rasmining tepasida: pastida fraksiya bayrog'i
+                MapLabels.Show(v.text, v.c.size + (cap ? 10f : 0f));
+                continue;
+            }
+            if (v.mini != null && v.mini.enabled) v.mini.enabled = false;
 
             Vector3 bv = cam.WorldToViewportPoint(v.center - new Vector3(0f, v.radius * sc, 0f));
             bool on = bv.x > -0.1f && bv.x < 1.1f && bv.y > -0.1f && bv.y < 1.1f;

@@ -332,6 +332,7 @@ public class ProgressionSystem : MonoBehaviour
         float t = 0f;
         while (t < bannerSeconds)
         {
+            bannerRt.GetComponent<Text>().enabled = !WorldMapSystem.WorldOpen;      // dunyo xaritasi ustiga chiqmaydi
             t += Time.deltaTime;
             float x = Mathf.Lerp(w, -bannerRt.sizeDelta.x, t / bannerSeconds);
             bannerRt.anchoredPosition = new Vector2(x, -262f);

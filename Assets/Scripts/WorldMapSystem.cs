@@ -42,8 +42,31 @@ public class WorldMapSystem : MonoBehaviour
 
     public bool IsOpen { get { return open; } }
 
+    // ---------- dunyo xaritasidagi qatlamlar (chap pastdagi uyalar) ----------
+    public enum Layer { City, Faction, Lair, Base, Mark }
+    static readonly string[] LayerNames = { "Shaharlar", "Fraksiyalar", "Kuchli\nraqiblar", "Bazalar", "Belgilar" };
+    static readonly string[] LayerIcons = { "ui_filter_city", "ui_filter_faction", "ui_filter_lair", "ui_filter_base", "ui_filter_mark" };
+    public const float NearHalfKm = 6500f;      // shundan yaqinda yirik shaharlar, inlar va bazalar ham chiqadi
+    static WorldMapSystem inst;
+    static int off;                             // o'chirilgan qatlamlar
+
+    public static bool WorldOpen { get { return inst != null && inst.open; } }
+    // oddiy xaritada hammasi ko'rinadi, uyalar faqat dunyo xaritasiga ta'sir qiladi
+    public static bool Shown(Layer l) { return !WorldOpen || (off >> (int)l & 1) == 0; }
+    static float HalfKm { get { return inst.cam.orthographicSize / (inst.mapQuad.lossyScale.y / (180f * 111f)); } }
+    public static bool Near { get { return WorldOpen && HalfKm < NearHalfKm; } }
+    // 0: eng uzoq, 1: eng yaqin
+    static float Detail { get { return Mathf.InverseLerp(9000f, 2500f, HalfKm); } }
+    // dunyo xaritasidagi rasm (ekran pikselida) va yozuv o'lchami: uzoqda kichik
+    public static float Px(float far, float near) { return Mathf.Lerp(far, near, Detail) * Mathf.Max(1f, Screen.height / 1080f); }
+    public static int FontSize(int far, int near) { return Mathf.RoundToInt(Mathf.Lerp(far, near, Detail)); }
+
+    void OnDestroy() { if (inst == this) inst = null; }
+
     void Start()
     {
+        inst = this;
+        off = PlayerPrefs.GetInt("map_layers_off", 0);
         if (cam == null) cam = Camera.main;
         if (travel == null || mapQuad == null || camCtrl == null)
         {
@@ -104,17 +127,58 @@ public class WorldMapSystem : MonoBehaviour
         cam.orthographicSize = Mathf.Min(worldMaxSize, playMax * 8f);
         
         mapUi.SetActive(true);
+        StartCoroutine(ShowPaint());
+    }
+
+    // ---------- chizilgan xarita: ikki yarmi alohida rasm (Resources/Map) ----------
+    readonly GameObject[] paint = new GameObject[2];
+    bool painting;
+
+    System.Collections.IEnumerator ShowPaint()
+    {
+        if (painting) yield break;
+        painting = true;
+        string[] names = { "Map/world_w", "Map/world_e" };
+        for (int i = 0; i < 2; i++)
+        {
+            if (paint[i] != null) continue;
+            var rq = Resources.LoadAsync<Texture2D>(names[i]);
+            yield return rq;
+            var tex = rq.asset as Texture2D;
+            if (tex == null) { Debug.LogWarning("Dunyo xaritasi rasmi topilmadi: " + names[i]); continue; }
+            var go = new GameObject("WorldPaint" + i);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+            sr.sharedMaterial = new Material(Shader.Find("Sprites/Default")) { name = "WorldPaint" + i, mainTexture = tex };
+            sr.sortingOrder = 3;
+            Vector3 s = mapQuad.lossyScale, p = mapQuad.position;
+            go.transform.position = new Vector3(p.x + (i == 0 ? -0.25f : 0.25f) * s.x, p.y, -0.35f);
+            go.transform.localScale = new Vector3(s.x * 0.5003f / (tex.width / 100f), s.y / (tex.height / 100f), 1f);
+            go.SetActive(false);
+            paint[i] = go;
+        }
+        painting = false;
+        SetPaint(open);
+    }
+
+    void SetPaint(bool on)
+    {
+        on &= paint[0] != null && paint[1] != null;
+        foreach (var g in paint) if (g != null && g.activeSelf != on) g.SetActive(on);
+        var ground = mapQuad.GetComponent<Renderer>();      // ostidagi yer chizilmaydi: telefon qizimaydi
+        if (ground != null && ground.enabled == on) ground.enabled = !on;
     }
 
     public void Close()
     {
         if (!open) return;
         open = false;
+        SetPaint(false);
         travel.locked = false;
         camCtrl.topLat = 90f;
         ApplyPlayZoom();
         cam.orthographicSize = Mathf.Clamp(savedSize, playMin, playMax);
-        var p = travel.CellWorldPos(travel.PlayerCell);
+        var p = travel.MarkerPos;
         cam.transform.position = new Vector3(p.x, p.y, cam.transform.position.z);
         mapUi.SetActive(false);
         foreach (var t in lairLabels.Values) t.gameObject.SetActive(false);
@@ -134,8 +198,9 @@ public class WorldMapSystem : MonoBehaviour
             var ic = IconDatabase.Load("Icons/ui_icon_waypoint");
             sr.sprite = ic != null ? ic : UiKit.Circle;
             sr.color = ic != null ? Color.white : new Color(1f, 0.82f, 0.3f);
-            sr.sortingOrder = 12;
-            if (markerMaterial != null) sr.sharedMaterial = markerMaterial;
+            sr.sortingOrder = 13;
+            // o'z materiali: umumiy materialda rasmi o'yinchi nuqtasiniki bilan almashib qolardi
+            sr.sharedMaterial = new Material(Shader.Find("Sprites/Default")) { name = "Waypoint", mainTexture = sr.sprite.texture };
             wpMarker = go.transform;
         }
         wpMarker.gameObject.SetActive(true);
@@ -180,7 +245,11 @@ public class WorldMapSystem : MonoBehaviour
             return;
         }
         float lat, lon;
-        if (WorldToLatLon(w, out lat, out lon)) SetWaypoint(lat, lon);
+        if (WorldToLatLon(w, out lat, out lon))
+        {
+            if (!Shown(Layer.Mark)) Toggle((int)Layer.Mark);     // belgi qo'yilsa, qatlami ham yoqiladi
+            SetWaypoint(lat, lon);
+        }
     }
     // ---------- yangilanish ----------
 
@@ -193,7 +262,14 @@ public class WorldMapSystem : MonoBehaviour
         bool newMaps = false;
         if (badge.gameObject.activeSelf != newMaps) badge.gameObject.SetActive(newMaps);
 
-        if (wpMarker != null) wpMarker.localScale = Vector3.one * cam.orthographicSize * 0.06f;
+        if (wpMarker != null && hasWaypoint)
+        {
+            bool vis = Shown(Layer.Mark);
+            if (wpMarker.gameObject.activeSelf != vis) wpMarker.gameObject.SetActive(vis);
+            float k = cam.orthographicSize * 0.06f;
+            wpMarker.localScale = Vector3.one * k;
+            wpMarker.position = LatLonToWorld(wpLat, wpLon) + new Vector3(0f, 1.45f * k, 0f);      // uchi aynan joyni ko'rsatadi
+        }
 
         if (open)
         {
@@ -322,22 +398,67 @@ public class WorldMapSystem : MonoBehaviour
         UiKit.Place(mapRoot, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         mapUi = mapRoot.gameObject;
 
-        var top = UiKit.NewImage("MapTop", mapRoot, new Color(0.1f, 0.09f, 0.08f, 0.85f), null);
-        UiKit.Place(top.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(0f, -110f), Vector2.zero);
-        var title = UiKit.NewText("Title", top.transform, 40, TextAnchor.MiddleLeft);
-        UiKit.Place(title.rectTransform, Vector2.zero, Vector2.one, new Vector2(30f, 0f), new Vector2(-600f, 0f));
-        title.text = "Dunyo xaritasi";
-        var hint = UiKit.NewText("Hint", top.transform, 26, TextAnchor.MiddleRight);
-        UiKit.Place(hint.rectTransform, Vector2.zero, Vector2.one, new Vector2(400f, 0f), new Vector2(-30f, 0f));
-        hint.text = "Belgi qo'yish uchun xaritani bosing, o'chirish uchun belgini yana bosing";
-
         Image cb, xb;
-        UiKit.MakeButton(mapRoot, "Belgini o'chirish", ClearWaypoint, 32, out xb);
-        UiKit.PlaceFixed(xb.rectTransform, new Vector2(0.5f, 0f), new Vector2(-220f, 70f), new Vector2(400f, 100f));
-        UiKit.MakeButton(mapRoot, "Yopish", Close, 34, out cb);
-        UiKit.PlaceFixed(cb.rectTransform, new Vector2(0.5f, 0f), new Vector2(220f, 70f), new Vector2(400f, 100f));
+        var light = IconDatabase.Load("Icons/ui_btn_light");
+        var xt = UiKit.MakeButton(mapRoot, "Belgini o'chirish", ClearWaypoint, 32, out xb);
+        DuelBattle.Skin(xb, xt, light);
+        UiKit.PlaceFixed(xb.rectTransform, new Vector2(0.5f, 0f), new Vector2(-130f, 66f), new Vector2(310f, 92f));
+        var ct = UiKit.MakeButton(mapRoot, "Yopish", Close, 34, out cb);
+        DuelBattle.Skin(cb, ct, light);
+        UiKit.PlaceFixed(cb.rectTransform, new Vector2(0.5f, 0f), new Vector2(200f, 66f), new Vector2(310f, 92f));
+        for (int i = 0; i < LayerNames.Length; i++) LayerSlot(mapRoot, i);
         mapUi.SetActive(false);
         }
+    // ---------- filtr uyalari ----------
+    readonly List<Image> slotBg = new List<Image>(), slotIcon = new List<Image>();
+    readonly List<Text> slotText = new List<Text>();
+    static readonly Color SlotOn = new Color(0.86f, 0.68f, 0.32f, 1f), SlotOff = new Color(0.32f, 0.3f, 0.27f, 0.9f);
+
+    void LayerSlot(Transform parent, int i)
+    {
+        var edge = UiKit.NewImage("Layer" + i, parent, SlotOn, null);           // hoshiyasi: yoqilgan bo'lsa oltinrang
+        UiKit.PlaceFixed(edge.rectTransform, Vector2.zero, new Vector2(74f + i * 116f, 84f), new Vector2(108f, 132f));
+        var b = edge.gameObject.AddComponent<Button>();
+        b.targetGraphic = edge;
+        b.transition = Selectable.Transition.None;
+        int k = i;
+        b.onClick.AddListener(() => Toggle(k));
+        var bg = UiKit.NewImage("Bg", edge.transform, new Color(0.13f, 0.11f, 0.08f, 1f), null);
+        bg.raycastTarget = false;
+        UiKit.Place(bg.rectTransform, Vector2.zero, Vector2.one, new Vector2(4f, 4f), new Vector2(-4f, -4f));
+        var ic = UiKit.NewImage("Icon", edge.transform, Color.white, WindowArt.Picture(LayerIcons[i]));
+        ic.enabled = ic.sprite != null;
+        ic.preserveAspect = true;
+        ic.raycastTarget = false;
+        UiKit.Place(ic.rectTransform, Vector2.zero, Vector2.one, new Vector2(12f, 44f), new Vector2(-12f, -8f));
+        var t = UiKit.NewText("Name", edge.transform, 18, TextAnchor.MiddleCenter);
+        t.text = LayerNames[i];
+        t.raycastTarget = false;
+        t.resizeTextForBestFit = true;
+        t.resizeTextMinSize = 11;
+        t.resizeTextMaxSize = 18;
+        UiKit.Place(t.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(6f, 6f), new Vector2(-6f, 44f));
+        slotBg.Add(edge);
+        slotIcon.Add(ic);
+        slotText.Add(t);
+        PaintSlot(i);
+    }
+
+    void Toggle(int i)
+    {
+        off ^= 1 << i;
+        PlayerPrefs.SetInt("map_layers_off", off);
+        PaintSlot(i);
+    }
+
+    void PaintSlot(int i)
+    {
+        bool on = (off >> i & 1) == 0;
+        slotBg[i].color = on ? SlotOn : SlotOff;
+        slotIcon[i].color = on ? Color.white : new Color(0.45f, 0.45f, 0.45f, 0.45f);
+        slotText[i].color = on ? new Color(0.95f, 0.9f, 0.78f) : new Color(0.55f, 0.52f, 0.47f);
+    }
+
     // ---------- saqlash ----------
 
     public string SaveString()

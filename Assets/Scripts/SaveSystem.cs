@@ -52,6 +52,7 @@ public class SaveData
     public string levelMedals = "";
     public string tasks = "";
     public string convoy = "";
+    public string marks = "";
 }
 
 public class SaveSystem : MonoBehaviour
@@ -88,6 +89,7 @@ public class SaveSystem : MonoBehaviour
     {
         if (GetComponent<TaskSystem>() == null) gameObject.AddComponent<TaskSystem>();
         if (GetComponent<ConvoySystem>() == null) gameObject.AddComponent<ConvoySystem>();
+        if (GetComponent<MapMarks>() == null) gameObject.AddComponent<MapMarks>();
     }
 
     IEnumerator Start()
@@ -172,6 +174,7 @@ public class SaveSystem : MonoBehaviour
         if (LevelMedalSystem.Instance != null) d.levelMedals = LevelMedalSystem.Instance.SaveString();
         if (TaskSystem.Instance != null) d.tasks = TaskSystem.Instance.SaveString();
         if (ConvoySystem.Instance != null) d.convoy = ConvoySystem.Instance.SaveString();
+        if (MapMarks.Instance != null) d.marks = MapMarks.Instance.SaveString();
         d.savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
 
         try
@@ -260,6 +263,7 @@ public class SaveSystem : MonoBehaviour
         if (placeLayer != null) placeLayer.LoadFromSave(d.places);
         if (TaskSystem.Instance != null) TaskSystem.Instance.LoadSave(d.tasks);
         if (ConvoySystem.Instance != null) ConvoySystem.Instance.LoadSave(d.convoy);
+        if (MapMarks.Instance != null) MapMarks.Instance.LoadSave(d.marks);
         Debug.Log("O'yin yuklandi (" + d.savedAt + ")");
     }
     // bulutdan yangi fayl yozildi: hozirgi o'yin uni bosib ketmasin, sahna qaytadan ochilsin

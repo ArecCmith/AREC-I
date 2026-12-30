@@ -257,6 +257,7 @@ public class ConvoySystem : MonoBehaviour
         label.gameObject.SetActive(on);
         if (!on) return;
         markerSr.sprite = Picture(kind);
+        if (markerSr.sprite != null) markerSr.sharedMaterial = new Material(Shader.Find("Sprites/Default")) { name = "Convoy", mainTexture = markerSr.sprite.texture };     // rasmi boshqasi bilan almashmasin
         label.text = kind == "heavy" ? "Og'ir karvon" : "Yengil karvon";
         marker.position = World(City.lat, City.lon);
         inside = true;                      // yaqinida turgan bo'lsa, oyna o'zi ochilib ketmasin
@@ -298,11 +299,11 @@ public class ConvoySystem : MonoBehaviour
         if (state == State.None && now >= next && !travel.locked && !dead) Appear();
 
         if (marker == null || state != State.Accepted) return;
-        bool vis = !travel.locked || globe;
+        bool vis = globe ? WorldMapSystem.Shown(WorldMapSystem.Layer.Mark) : !travel.locked;
         if (marker.gameObject.activeSelf != vis) { marker.gameObject.SetActive(vis); label.gameObject.SetActive(vis); }
         if (!vis) return;
         float px = 2f * cam.orthographicSize / Mathf.Max(1, Screen.height);
-        float w = Mathf.Max(imageKm * Upk, minPx * px * Mathf.Max(1f, Screen.height / 1080f));
+        float w = globe ? WorldMapSystem.Px(60f, 100f) * px : Mathf.Max(imageKm * Upk, minPx * px * Mathf.Max(1f, Screen.height / 1080f));
         var b = markerSr.sprite != null ? markerSr.sprite.bounds.size : Vector3.one;
         marker.localScale = Vector3.one * (w / Mathf.Max(b.x, 1e-4f));
         Vector3 v = cam.WorldToViewportPoint(marker.position - new Vector3(0f, w * 0.38f, 0f));
@@ -384,7 +385,7 @@ public class ConvoySystem : MonoBehaviour
         var cv = UiKit.MakeCanvas("MissionUI", 12).transform;
         var round = IconDatabase.Load("Icons/ui_round_frame");
         var bg = UiKit.NewImage("Missions", cv, round != null ? Color.white : UiKit.ButtonColor, round != null ? round : UiKit.Circle);
-        UiKit.PlaceFixed(bg.rectTransform, Vector2.one, new Vector2(-196f, -181f), new Vector2(96f, 96f));     // globusning chap yonida
+        UiKit.PlaceFixed(bg.rectTransform, Vector2.one, new Vector2(-302f, -181f), new Vector2(96f, 96f));     // globus va belgilar tugmasining chap yonida
         var b = bg.gameObject.AddComponent<Button>();
         b.targetGraphic = bg;
         b.onClick.AddListener(Open);

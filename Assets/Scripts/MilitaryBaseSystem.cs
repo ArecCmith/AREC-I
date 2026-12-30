@@ -398,17 +398,19 @@ public const string HQ = "hq";
     {
         float half = cam.orthographicSize;
         float px = 2f * half / Mathf.Max(1, Screen.height);
-        float r = Mathf.Max(radiusKm * upk, minPx * px);
+        bool world = WorldMapSystem.WorldOpen, show = !world || (WorldMapSystem.Near && WorldMapSystem.Shown(WorldMapSystem.Layer.Base));
+        if (root.gameObject.activeSelf != show) root.gameObject.SetActive(show);
+        float r = world ? WorldMapSystem.Px(16f, 38f) * px : Mathf.Max(radiusKm * upk, minPx * px);
         root.localScale = new Vector3(r, r, 1f);
 
         Vector3 bv = cam.WorldToViewportPoint(center - new Vector3(0f, r, 0f));
-        bool on = bv.x > -0.1f && bv.x < 1.1f && bv.y > -0.1f && bv.y < 1.1f;
+        bool on = show && bv.x > -0.1f && bv.x < 1.1f && bv.y > -0.1f && bv.y < 1.1f;
         if (label.gameObject.activeSelf != on) label.gameObject.SetActive(on);
         if (!on) return;
         float mul = places != null ? places.LabelScaleFor(half) : 1f;
         label.anchorMin = label.anchorMax = new Vector2(bv.x, bv.y);
         label.anchoredPosition = new Vector2(0f, places != null ? -places.labelGap : -8f);
-        int fs = Mathf.RoundToInt(labelFont * mul);
+        int fs = world ? WorldMapSystem.FontSize(14, 24) : Mathf.RoundToInt(labelFont * mul);
         if (labelText.fontSize != fs) labelText.fontSize = fs;
     }
 
