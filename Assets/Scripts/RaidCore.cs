@@ -162,7 +162,7 @@ public partial class DuelCore
 
     static bool CanHurt(EnemyDef e, DWeapon w)
     {
-        if (e.antiArmorOnly && !w.anti) return false;
+        if (e.Stops(w.anti, Boom(w) && !w.flash)) return false;
         if (e.bladeProof && !w.gren && w.cut) return false;
         if (e.tankArmor) return Boom(w);
         if (e.vehicle) return Boom(w) || w.heavy;
@@ -454,7 +454,7 @@ public partial class DuelCore
                 var o = U[k];
                 if (k == t || k == i || o.d.hp <= 0f || CDist(Cell(o), goal) > 1) continue;
                 if (o.def == null) a.h.Add(Hurt(k, (float)Math.Round(FoeDmg(u)), true));
-                else if (!o.def.antiArmorOnly)
+                else if (!o.def.Stops(false, true))
                 {
                     var h = Hurt(k, (float)Math.Round(Math.Max(1f, Resist(o.def, FoeDmg(u) - o.def.defense, true))), true);
                     if (!o.boss && o.d.hp > 0f) { o.d.stun = Math.Max(o.d.stun, 1); h.stun = true; }

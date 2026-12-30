@@ -155,6 +155,7 @@ public class ConvoySystem : MonoBehaviour
             if (c.size < 1) continue;
             float d = PlaceDatabase.DistanceKm(lat, lon, c.lat, c.lon);
             if (d < minKm || d > maxKm) continue;
+            if (!MapLand.IsLand((c.lon + 180f) / 360f, (c.lat + 90f) / 180f)) continue;     // karvon suvda turmasin
             any.Add(c);
             if (land.Contains(c.cell)) near.Add(c);
         }

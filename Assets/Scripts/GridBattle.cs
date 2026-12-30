@@ -1079,7 +1079,7 @@ public class GridBattle : MonoBehaviour
             float raw = Random.Range(mn, mx);
             if (anti && (t.shell > 0f || t.def.armored)) raw *= 2f;   // zirhteshar: zirh bor paytda +100%
             else if (t.def.armored) raw *= armorFactor;
-            bool immune = (t.def.antiArmorOnly && !anti) || !CanHurt(t, w, ammo, grenade);
+            bool immune = t.def.Stops(anti, Bursts(w)) || !CanHurt(t, w, ammo, grenade);
             float dmg = immune ? 0f : Mathf.Max(1f, Resist(t, raw - t.def.defense, grenade && burn <= 0f));
             if (immune && !grenade && rng > 1) BattleFx.Ricochet(t.tr.position, shooterPos);    // qalqon yoki zirhdan qaytdi
             else HitUnit(t, dmg);
@@ -1107,7 +1107,7 @@ public class GridBattle : MonoBehaviour
         if (u != null && wall < 0)
         {
             if (u.def.armored && !anti) msg += " (zirh! zirhteshar qurol kerak)";
-            if (u.def.antiArmorOnly && !anti) msg += " (faqat zirhteshar qurol o'tadi!)";
+            if (u.def.Stops(anti, Bursts(w))) msg += " (faqat zirhteshar qurol o'tadi!)";
             if (!CanHurt(u, w, ammo, grenade))
                 msg += u.def.bladeProof ? " (kosasiga tig' o'tmaydi!)" : u.def.tankArmor ? " (tankka faqat portlovchi o'tadi!)" : " (zirhli texnika: bu qurol o'tmaydi!)";
         }

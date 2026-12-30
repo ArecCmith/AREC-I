@@ -19,6 +19,8 @@ public class FactionMapView : MonoBehaviour
     public float emblemKm = 12f;         // belgi radiusi
     public float gapKm = 3f;             // belgi bilan shahar doirasi orasidagi eng kam bo'sh joy
     public float searchMaxKm = 400f;     // bo'sh joy shu masofagacha qidiriladi
+    const float MinLand = 0.1f;          // belgining kamida shuncha qismi quruqlikda bo'lsa, joyi o'zgarmaydi
+    const float GoodLand = 0.75f;        // suvga tushib qolsa, ko'chiriladigan joyda kamida shuncha quruqlik bo'ladi
     public float cityMatchDeg = 1f;      // fraksiya shu radiusdagi eng yirik shaharga bog'lanadi
     public float nearKm = 120f;          // (endi ishlatilmaydi)
     public float enterKm = 15f;          // o'yinchi belgidan shuncha km ichida bo'lsa fraksiya hududida
@@ -86,6 +88,7 @@ public class FactionMapView : MonoBehaviour
     IEnumerator Build()
     {
         yield return null;
+        MapLand.Ensure(travel.biomeIdMap);
         var placed = new List<Vector3>();   // joylangan belgilar: x, y, radius
         var watch = System.Diagnostics.Stopwatch.StartNew();
         foreach (var f in TownFactionDatabase.All)
@@ -188,18 +191,30 @@ public class FactionMapView : MonoBehaviour
         var angles = new List<float>(Preferred);
         for (float a = 0f; a < 360f; a += 15f) if (!angles.Contains(a)) angles.Add(a);
 
-        float step = er;
+        float step = er, need = MinLand, bestLand = 0f;
+        Vector3 bestPos = c;
         for (float d = own + gap + er; d <= own + searchMaxKm * upk; d += step)
         {
             foreach (float a in angles)
             {
                 float rad = a * Mathf.Deg2Rad;
                 var p = new Vector3(c.x + Mathf.Cos(rad) * d, c.y + Mathf.Sin(rad) * d, -0.4f);
-                if (Free(p, er, gap, avoid, placed)) return p;
+                if (!Free(p, er, gap, avoid, placed)) continue;
+                float land = LandShare(p);
+                if (land >= need) return p;
+                need = GoodLand;                        // eng qulay joyi suvda ekan: quruqroq joy qidiriladi
+                if (land > bestLand) { bestLand = land; bestPos = p; }
             }
         }
+        if (bestLand > 0f) return bestPos;
         Debug.LogWarning(f.name + ": atrofda bo'sh joy topilmadi, shahar pastiga qo'yildi");
         return new Vector3(c.x, c.y - own - gap - er, -0.4f);
+    }
+
+    float LandShare(Vector3 p)
+    {
+        Vector3 s = mapView.mapQuad.lossyScale, o = mapView.mapQuad.position;
+        return MapLand.Share(((p.y - o.y) / s.y + 0.5f) * 180f - 90f, ((p.x - o.x) / s.x + 0.5f) * 360f - 180f, emblemKm);
     }
 
     static bool Free(Vector3 p, float er, float gap, List<Vector3> avoid, List<Vector3> placed)

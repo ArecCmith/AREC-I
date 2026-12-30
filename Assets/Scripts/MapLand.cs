@@ -244,6 +244,22 @@ public static class MapLand
         return dry ? 1 : -1;
     }
 
+    // doira ichida ekranda ko'rinadigan quruqlik ulushi, 0..1 (km: radius)
+    public static float Share(float lat, float lon, float km)
+    {
+        const int N = 8;
+        int all = 0, dry = 0;
+        float r = km / 111f;
+        for (int y = -N; y <= N; y++)
+            for (int x = -N; x <= N; x++)
+            {
+                if (x * x + y * y > N * N) continue;
+                all++;
+                if (IsLand((lon + r * x / N + 180f) / 360f, (lat + r * y / N + 90f) / 180f)) dry++;
+            }
+        return (float)dry / all;
+    }
+
     // ekranda quruqlik ko'rinadimi
     public static bool IsLand(float u, float v) { return LandAt(u, v) > 0.45f; }
 }
