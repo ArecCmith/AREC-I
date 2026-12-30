@@ -10,6 +10,7 @@ public class CitySpot
     public string title;
     public bool car;
     public string vehicle;                          // garajdagi yoki ko'chadagi mashina (item id)
+    public string vehicle2;                         // ko'chadagi mashina: ba'zan yonida yana bittasi topiladi
     public List<KeyValuePair<string, int>> loot;    // narsa va eng ko'p soni (0 = odatdagi)
     public Vector2 pos;                             // shahar markaziga nisbatan (dunyo birligida)
     public Vector2[] poly;                          // bosiladigan shakl (markazga nisbatan)
@@ -76,6 +77,8 @@ public class CityInterior
             return h;
         }
     }
+
+    const int SecondCar = 25;       // ikkinchi mashina topilish ehtimoli, %
 
     static string PickVehicle(List<KeyValuePair<string, int>> l, string seed)
     {
@@ -311,11 +314,19 @@ public class CityInterior
         if (!CityAtlas.Art.TryGetValue(it.key, out a)) return;
         CityAtlas.Art.TryGetValue(it.id + "_" + it.variant + "_w" + it.dir, out done);
         var md = ItemDatabase.Get(it.id);
-        var s = NewSpot(it, a.shapes[0].outline);
+        var s = NewSpot(it, a.shapes[0].outline, it.scale);
         s.key = CarKeyBase + index;
-        s.title = md != null ? md.name : "Mashina";
+        s.title = "Tashlandiq mashina";
         s.car = true;
         s.vehicle = md != null ? it.id : null;
+        // ko'rinib turgan mashina aynan topilishi shart emas: ro'yxatdan tasodifiy, 4 martadan 1 marta ikkita
+        var street = CityAtlas.Loot("street_car", 0);
+        if (street != null && street.vehicles.Count > 0)
+        {
+            string seed = City.id + ":car:" + index;
+            s.vehicle = PickVehicle(street.vehicles, seed);
+            if (Hash(seed + ":second?") % 100 < SecondCar) s.vehicle2 = PickVehicle(street.vehicles, seed + ":second");
+        }
         s.shadow = SR(a, true, it, ShadowOrder);
         s.sr = SR(a, false, it, HighOrder);
         s.art = a;
@@ -323,14 +334,14 @@ public class CityInterior
         spots.Add(s);
     }
 
-    CitySpot NewSpot(CityItem it, Vector2[] shape)
+    CitySpot NewSpot(CityItem it, Vector2[] shape, float k = 1f)
     {
         Vector2 c = W(it.x, it.y);
         var poly = new Vector2[shape.Length];
         Vector2 lo = new Vector2(float.MaxValue, float.MaxValue), hi = new Vector2(float.MinValue, float.MinValue);
         for (int i = 0; i < poly.Length; i++)
         {
-            poly[i] = new Vector2(c.x + shape[i].x * S, c.y + shape[i].y * S);
+            poly[i] = new Vector2(c.x + shape[i].x * S * k, c.y + shape[i].y * S * k);
             lo = Vector2.Min(lo, poly[i]);
             hi = Vector2.Max(hi, poly[i]);
         }

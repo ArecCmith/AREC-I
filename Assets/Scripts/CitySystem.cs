@@ -230,7 +230,6 @@ public class CitySystem : MonoBehaviour
     public bool SpotIsCar { get { return HasSpot && search.Cur.car; } }
     public string SpotTitle() { return search != null ? search.Title() : ""; }
     public string SpotSig() { return current == null || search == null ? "-" : search.Sig(); }
-    public string SpotInfo(float minutes) { return search != null ? search.Info(minutes) : ""; }
     public List<KeyValuePair<string, int>> SpotContents() { return search != null ? search.ContentsForUi() : null; }
     public bool SpotSearched { get { return search != null && search.CurSearched; } }
     public List<string> SpotLoot() { return search != null ? search.LootIds() : null; }

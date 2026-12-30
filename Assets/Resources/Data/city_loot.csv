@@ -107,3 +107,4 @@ burned_b,0,Yongan yog'och uy,,coal;wood;nails:8;scrap_metal;brick;axe:1,
 multi_a,0,4 qavatli g'ishtli uy,,canned_meat;bread;water_bottle;bandage;cloth;rope;knife:1;battery;soap;tea_leaves,
 multi_b,0,3 qavatli rangli uy,,canned_porridge;jam;water_bottle;sugar;cloth;rag;matches;thread;potato;candy_apple,
 block_b,0,9 qavatli uy,,canned_meat;canned_porridge;water_bottle;bandage;cloth;electronics;battery;headlamp:1;simple_uniform:1;matches,
+street_car,0,Tashlandiq mashina,,,car_sedan:30;car_pickup:20;car_minibus:16;car_truck:12;car_bus:7;car_police:5;car_ambulance:4;car_firetruck:2;car_army_truck:2;car_cashvan:2

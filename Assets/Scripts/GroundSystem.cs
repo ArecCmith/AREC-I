@@ -2435,7 +2435,7 @@ public class GroundSystem : MonoBehaviour
         if (sel && inSpot) titleText.text = "<b>" + city.SpotTitle() + "</b>";      // biom emas, binoning nomi
         var loot = spot ? city.SpotLoot() : null;
         lootGrid.gameObject.SetActive(loot != null);
-        spotText.gameObject.SetActive(spot);
+        spotText.gameObject.SetActive(false);       // binoda ham, mashinada ham faqat rasmlar
         if (spot)
         {
             findText.gameObject.SetActive(false);
@@ -2445,8 +2445,6 @@ public class GroundSystem : MonoBehaviour
             ClearRow(lootGrid);
             if (loot != null)
                 foreach (var id in loot) RowIcon(lootGrid, IconDatabase.Item(id), ItemDatabase.Get(id).name);
-            spotText.text = city.SpotInfo(SearchNow);
-            spotText.rectTransform.anchorMax = new Vector2(0.96f, loot != null ? 0.40f : 0.82f);   // mashinada matn yuqoridan
         }
         if (itemDef != null)
         {

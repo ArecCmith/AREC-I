@@ -103,27 +103,21 @@ public class CitySearch
 
     public string Sig() { return CityId + ":" + Selected + ":" + CurSearched; }
 
-    public string Info(float minutes)
-    {
-        var s = Cur;
-        if (s == null) return "";
-        if (memory.IsSearched(CityId, s.key)) return "";   // qidirilgan: o'ng oyna bo'sh
-        if (s.car)
-        {
-            var vd = s.vehicle != null ? ItemDatabase.Get(s.vehicle) : null;
-            return "Asfaltda tashlab ketilgan " + (vd != null ? vd.name.ToLower() : "mashina") +
-                   ".\nQidirsangiz, uni yaqindan ko'rib chiqasiz: yoqilg'i, ichidagi narsalar va ehtiyot qismlar." +
-                   "\n\nQidirish vaqti: " + Mathf.RoundToInt(minutes) + " daqiqa";
-        }
-        return "Qidirish vaqti: " + Mathf.RoundToInt(minutes) + " daqiqa";
-    }
-
     // binodan topilishi mumkin bo'lgan narsalar (ko'pi bilan 10 ta; mashina uchun null)
     public List<string> LootIds()
     {
         var s = Cur;
-        if (s == null || s.car || s.loot == null || memory.IsSearched(CityId, s.key)) return null;
+        if (s == null || memory.IsSearched(CityId, s.key)) return null;
         var l = new List<string>();
+        if (s.car)
+        {
+            // aynan shu joyda topiladigan mashina (yoki ikkitasi)
+            if (s.vehicle == null) return null;
+            l.Add(s.vehicle);
+            if (s.vehicle2 != null) l.Add(s.vehicle2);
+            return l;
+        }
+        if (s.loot == null) return null;
         foreach (var kv in s.loot) if (l.Count < 10 && !l.Contains(kv.Key)) l.Add(kv.Key);
         return l;
     }
@@ -152,7 +146,13 @@ public class CitySearch
             travel.AddDays(days);
             if (s.vehicle == null) return "Mashina juda ezilgan, foydali hech narsa yo'q";
             ground.AddToGround(cell, s.vehicle, 1);
-            return ItemDatabase.Get(s.vehicle).name + " topildi! Uni chap jadvalda bosing";
+            string got = ItemDatabase.Get(s.vehicle).name;
+            if (s.vehicle2 != null)
+            {
+                ground.AddToGround(cell, s.vehicle2, 1);
+                got = s.vehicle2 == s.vehicle ? got + " x2" : got + " va " + ItemDatabase.Get(s.vehicle2).name;
+            }
+            return got + " topildi! Uni chap jadvalda bosing";
         }
 
         var list = Contents(s);

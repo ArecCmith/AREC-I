@@ -116,6 +116,7 @@ public class CityScatter
         s.Fill();
         s.Cars();
         s.Decor();
+        s.Grow();
         return s.P;
     }
 
@@ -518,6 +519,42 @@ public class CityScatter
             P.cars.Add(new CityItem { key = key, id = CarIds[c], variant = v, dir = dir, x = x, y = y });
         }
         foot.AddRange(boxes);
+    }
+
+    // mashinalar telefonda ko'rinarli bo'lishi uchun haqiqiysidan kattaroq chiziladi (faqat rasmi: joylari o'zgarmaydi).
+    // Bino yoki boshqa mashinaga tegib qoladigan bo'lsa, sig'gunicha kichrayadi
+    static readonly float[] CarGrow = { 1.85f, 1.75f, 1.75f, 1.5f, 1.35f };     // sedan, pikap, mikroavtobus, yuk, avtobus
+
+    static CityPt[] Scaled(CityArt m, CityItem it, float k)
+    {
+        var c = Corners(m, 0f, 0f, 0f);
+        for (int i = 0; i < 4; i++) c[i] = new CityPt(it.x + c[i].x * k, it.y + c[i].y * k);
+        return c;
+    }
+
+    void Grow()
+    {
+        var walls = new List<CityPt[]>();
+        CityArt m;
+        foreach (var b in P.buildings) if (art.TryGetValue(b.key, out m)) walls.Add(Corners(m, b.x, b.y, 0f));
+        foreach (var it in P.cars)
+        {
+            m = art[it.key];
+            float k = CarGrow[Math.Max(0, Array.IndexOf(CarIds, it.id))];
+            for (; k > 1f; k -= 0.05f)
+            {
+                var C = Scaled(m, it, k);
+                bool ok = true;
+                foreach (var w in walls) if (Hit(w, C)) { ok = false; break; }
+                for (int i = 0; i < P.cars.Count && ok; i++)
+                {
+                    var o = P.cars[i];
+                    if (o != it && Hit(Scaled(art[o.key], o, o.scale), C)) ok = false;
+                }
+                if (ok) break;
+            }
+            it.scale = Math.Max(1f, k);
+        }
     }
 
     // ---------- bezaklar ----------
