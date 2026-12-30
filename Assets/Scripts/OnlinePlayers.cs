@@ -370,6 +370,17 @@ public class OnlinePlayers : MonoBehaviour
         return l;
     }
 
+    // jangga chaqirsa bo'ladiganlar: shu masofadagi har kim va o'yindagi hamma klandoshlar
+    public static List<Other> ForRaid(float km)
+    {
+        var l = Within(km);
+        if (Instance == null) return l;
+        foreach (var v in Instance.views.Values)
+            if (IsClanmate(v.o) && !l.Exists(o => o.uid == v.o.uid)) l.Add(v.o);
+        l.Sort((a, b) => IsClanmate(a) != IsClanmate(b) ? (IsClanmate(a) ? -1 : 1) : 0);
+        return l;
+    }
+
     // xaritada o'yinchi belgisiga bosildi: uning oynasi ochiladi
     bool OnTap(Vector3 w)
     {

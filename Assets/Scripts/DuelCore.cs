@@ -14,6 +14,8 @@ public class DWeapon
     public bool useAmmo;                    // o'q sanaladi
     public bool gren, launch, anti, flash;
     public float burn, bleed;
+    public string am = "";                  // o'q turi: bir xil o'qli qurollar bitta zaxiradan oladi
+    public bool cut, heavy;                 // tig'li; texnika zirhidan o'tadi (avtomat, miltiq o'qi)
 }
 
 // navbatdan navbatga o'zgaradigan holat
@@ -26,6 +28,10 @@ public class DDyn
     public bool began;                      // birinchi navbati o'tdi
     public bool safe;                       // endigina gangigan: ketma-ket gangitib bo'lmaydi
     public List<int> ammo = new List<int>();
+    // guruh jangi uchun
+    public int poison, cripple, frost, blind, turns, dose;
+    public float poisonD, rage = 1f;
+    public bool gone;                       // qochdi yoki g'oyib bo'ldi
 
     public DDyn Copy()
     {
@@ -43,6 +49,11 @@ public class DFighter
     public float max = 100f, shMax;
     public List<DWeapon> w = new List<DWeapon>();
     public DDyn d = new DDyn();
+    // guruh jangi uchun
+    public string foe = "";                 // raqib turi (enemies.csv); o'yinchida bo'sh
+    public bool boss, summoned, safe;       // safe: o'z granatasi o'zinikilarga tegmaydi
+    public float start, dodge, acc;         // jang boshidagi sog'lig'i, chap berish va mo'ljal bonuslari
+    [NonSerialized] public EnemyDef def;
 }
 
 [Serializable]
@@ -60,14 +71,15 @@ public class DHit
 {
     public int f;                                   // kimga
     public float dmg, hp, sh;                       // zarar va undan keyingi holat
-    public bool stun, burn, bleed;
+    public bool stun, burn, bleed, miss, poison, cripple;
 }
 
 [Serializable]
 public class DAct
 {
-    public string k = "";                           // m yurish, a hujum, s holat (yonish, qon, gangish)
+    public string k = "";                           // m yurish, a hujum, s holat (yonish, qon, gangish), g siljitish, n yordamchi, x ketdi
     public List<int> p = new List<int>();           // yurilgan kataklar
+    public int u = -1;                              // kim (raqiblar navbatida); -1: navbat egasi
     public int w, c;                                // qurol raqami va nishon katagi
     public string t = "";                           // s uchun: burn, bleed, stun
     public List<DHit> h = new List<DHit>();
@@ -83,9 +95,9 @@ public class DTurn
     public List<DDyn> s = new List<DDyn>();
 }
 
-public class DuelCore
+public partial class DuelCore
 {
-    public const int Version = 1;
+    public const int Version = 2;
     public const int MaxTurns = 60;                 // shundan keyin sog'lig'i ko'prog'i yutadi
     public static float DmgMul = 0.5f;              // jang bir zarbada tugab qolmasin
     public static int SecondAp = 1;                 // ikkinchi bo'lib yurgan boshida shuncha ortiq ochko oladi
@@ -105,6 +117,9 @@ public class DuelCore
         rnd = new Random(seed);
         blocked = new bool[W * H];
         foreach (int c in f.oc) if (c >= 0 && c < blocked.Length) blocked[c] = true;
+        foreach (var u in fighters) if (u.foe.Length > 0) Raid = true;
+        Players = 0;
+        while (Players < U.Count && U[Players].foe.Length == 0) Players++;
     }
 
     // maydon ikkala tomonga teng: to'siqlar markazga nisbatan aks ettirilgan
@@ -191,9 +206,10 @@ public class DuelCore
         var u = U[who];
         var d = u.d;
         freeUsed = false;
-        d.ap = Math.Min(u.apMax, d.began ? d.ap + u.apReg : u.apStart + (Started() ? SecondAp : 0));
+        d.ap = Math.Min(u.apMax, d.began ? d.ap + u.apReg : u.apStart + (!Raid && Started() ? SecondAp : 0));
         d.began = true;
         if (d.burn > 0) { d.burn--; Status(who, "burn", d.burnD, acts); }
+        if (d.hp > 0f && d.poison > 0) { d.poison--; Status(who, "poison", d.poisonD, acts); }
         if (d.hp > 0f && d.bleed > 0) { d.bleed--; Status(who, "bleed", d.bleedD, acts); }
         if (d.hp <= 0f) return false;
         if (d.stun > 0)
@@ -213,7 +229,7 @@ public class DuelCore
     void Status(int who, string kind, float dmg, List<DAct> acts)
     {
         var a = new DAct { k = "s", t = kind, c = who };
-        a.h.Add(Hurt(who, dmg, false));
+        a.h.Add(Hurt(who, dmg, Raid));
         acts.Add(a);
     }
 
@@ -230,7 +246,7 @@ public class DuelCore
     {
         var u = U[who];
         if (cell < 0 || dist[cell] <= 0) return "U yerga yo'l yo'q";
-        if (dist[cell] > u.move) return "Bir yurishda ko'pi bilan " + u.move + " katak yurish mumkin";
+        if (dist[cell] > MoveOf(who)) return "Bir yurishda ko'pi bilan " + MoveOf(who) + " katak yurish mumkin";
         if (u.d.ap < MoveCost) return "Ochko yetmaydi: yurish uchun 1 ochko kerak";
         return null;
     }
@@ -257,10 +273,11 @@ public class DuelCore
         var u = U[who];
         var w = u.w[wi];
         int me = Cell(u), dist = CDist(me, cell);
+        if (Raid) { string no = FoeNo(who, wi, cell); if (no != null) return no; }
         if (dist > w.rng) return "Juda uzoq: " + w.name + " masofasi " + w.rng + " katak";
         if (!HasAmmo(who, wi)) return "O'q yetmaydi";
         if (u.d.ap < w.cost) return "Ochko yetmaydi: zarba uchun " + w.cost + " kerak";
-        if (dist > 1 && !w.gren && !Sight(me, cell)) return "To'siq o'qni to'sib turibdi";
+        if (dist > 1 && !w.gren && !Flying(cell) && !Sight(me, cell)) return "To'siq o'qni to'sib turibdi";
         return null;
     }
 
@@ -269,7 +286,8 @@ public class DuelCore
         var u = U[who];
         var w = u.w[wi];
         u.d.ap -= w.cost;
-        if (w.useAmmo) u.d.ammo[wi] -= w.per;
+        if (w.useAmmo) Spend(u, wi);
+        if (Raid) return Strike(who, wi, cell);
         var a = new DAct { k = "a", w = wi, c = cell };
         for (int i = 0; i < U.Count; i++)
         {
@@ -302,18 +320,22 @@ public class DuelCore
 
     public void Restore(List<DDyn> s)
     {
+        while (U.Count > s.Count) U.RemoveAt(U.Count - 1);      // qaytarilgan navbatda chaqirilgan yordamchilar
         for (int i = 0; i < U.Count && i < s.Count; i++) U[i].d = s[i].Copy();
     }
 
     // boshqa telefondan kelgan bitta harakat (oxirida baribir Restore bilan to'liq tenglashtiriladi)
     public void Apply(int who, DAct a)
     {
-        if (a.k == "m" && a.p.Count > 0)
+        if (a.u >= 0 && a.u < U.Count) who = a.u;
+        if ((a.k == "m" || a.k == "g") && a.p.Count > 0 && who >= 0)
         {
             int to = a.p[a.p.Count - 1];
             U[who].d.x = to % W;
             U[who].d.y = to / W;
         }
+        if (a.k == "n") AddFoe(a.t, a.c);
+        if (a.k == "x" && who >= 0) { U[who].d.hp = 0f; U[who].d.gone = true; }
         foreach (var h in a.h)
             if (h.f >= 0 && h.f < U.Count) { U[h.f].d.hp = h.hp; U[h.f].d.sh = h.sh; }
     }
@@ -321,14 +343,19 @@ public class DuelCore
     // yozuv buzilgan yoki soxta bo'lsa, o'yin yiqilmasin
     public bool Valid(DTurn t, int n, int who)
     {
-        if (t == null || t.n != n || t.who != who || t.s == null || t.s.Count != U.Count || t.a == null || t.a.Count > 60) return false;
+        if (t == null || t.n != n || t.who != who || t.s == null || t.a == null || t.a.Count > (Raid ? 400 : 60)) return false;
+        int units = U.Count;
+        foreach (var a in t.a) if (a != null && a.k == "n") { if (!Raid || FoeDef(a.t) == null || a.c < 0 || a.c >= W * H) return false; units++; }
+        if (t.s.Count != units) return false;
         foreach (var d in t.s) if (d == null || d.ammo == null || !In(d.x, d.y) || float.IsNaN(d.hp) || float.IsNaN(d.sh)) return false;
         foreach (var a in t.a)
         {
             if (a == null || a.p == null || a.h == null) return false;
             foreach (int c in a.p) if (c < 0 || c >= W * H) return false;
-            if (a.k == "a" && (a.w < 0 || a.w >= U[who].w.Count || a.c < 0 || a.c >= W * H)) return false;
-            foreach (var h in a.h) if (h == null || h.f < 0 || h.f >= U.Count) return false;
+            int by = a.u >= 0 ? a.u : who;
+            if (by >= units || (by < 0 && a.k != "n")) return false;
+            if (a.k == "a" && (a.c < 0 || a.c >= W * H || (by < Players && (a.w < 0 || a.w >= U[by].w.Count)))) return false;
+            foreach (var h in a.h) if (h == null || h.f < 0 || h.f >= units || float.IsNaN(h.hp) || float.IsNaN(h.sh)) return false;
         }
         return true;
     }
@@ -336,6 +363,7 @@ public class DuelCore
     // -1 davom etadi, -2 durang, aks holda yutgan jamoa
     public int Winner(int turn)
     {
+        if (Raid) return RaidWinner(turn);
         float s0 = 0f, s1 = 0f;
         foreach (var u in U) if (u.d.hp > 0f) { float k = (u.d.hp + u.d.sh) / Math.Max(1f, u.max + u.shMax); if (u.team == 0) s0 += k; else s1 += k; }
         if (s0 <= 0f && s1 <= 0f) return -2;
@@ -408,6 +436,7 @@ public class DuelCore
     // butun navbat (Begin chaqirilgandan keyin)
     public void Bot(int who, List<DAct> acts)
     {
+        if (Raid) { RaidBot(who, acts); return; }
         var u = U[who];
         int t = Target(who);
         if (t < 0) return;

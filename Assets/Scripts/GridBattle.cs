@@ -591,8 +591,18 @@ public class GridBattle : MonoBehaviour
             apReg = ApRegen,
             apStart = startAP + Mathf.RoundToInt(AbilityBonus.Get("ap_start")),
             move = Mathf.Max(1, moveRange + Mathf.RoundToInt(AbilityBonus.Get("move_range"))),
-            max = Stats != null ? Stats.maxHealth : 100f
+            max = Stats != null ? Stats.maxHealth : 100f,
+            start = Stats != null ? Stats.health : 100f,
+            dodge = AbilityBonus.Get("dodge"),
+            acc = AbilityBonus.Get("accuracy"),
+            safe = AbilityBonus.Get("friendly_safe") > 0f
         };
+        DuelCore.ArmorFactor = armorFactor;
+        DuelCore.BurnRounds = burnRounds;
+        DuelCore.DoseDmg = poisonShotDmg;
+        DuelCore.DoseRounds = poisonShotRounds;
+        DuelCore.MaxSummoned = maxSummoned;
+        DuelCore.FleeHp = fleeHp;
         if (inv != null)
         {
             float armor, suit;
@@ -612,15 +622,70 @@ public class GridBattle : MonoBehaviour
                 {
                     id = d.id, name = d.name, cls = WClass(d) ?? "", mn = mn, mx = mx, rng = Mathf.Max(1, rng), cost = Mathf.Max(1, cost),
                     per = AmmoPerShot(d), useAmmo = !string.IsNullOrEmpty(ammo), gren = WTag(d, "grenade"), launch = WClass(d) == "launcher",
-                    anti = d.antiArmor, flash = WTag(d, "flash"), burn = WNum(d, "burn"), bleed = WNum(d, "bleed")
+                    anti = d.antiArmor, flash = WTag(d, "flash"), burn = WNum(d, "burn"), bleed = WNum(d, "bleed"),
+                    am = ammo ?? "", cut = WTag(d, "cut") || WTag(d, "chop"), heavy = ammo == "auto_ammo" || ammo == "rifle_ammo"
                 });
                 f.d.ammo.Add(string.IsNullOrEmpty(ammo) ? 0 : Mathf.Min(999, inv.Count(ammo)));
             }
         }
+        if (inv != null) f.d.dose = Mathf.Min(999, inv.Count("poison_dose"));
         f.shMax += AbilityBonus.Get("shield");
+        raidStart = f.d.Copy();
         f.w.Add(new DWeapon());     // musht doim bor
         f.d.ammo.Add(0);
         return f;
+    }
+
+    DDyn raidStart;         // guruh jangi boshidagi o'qlar
+
+    // guruh jangi tugadi: o'q, zirh, qurol chidamliligi va sog'liq haqiqiy sarflanadi
+    public string ApplyRaid(EncounterSystem o, DFighter f, HashSet<int> used, string source)
+    {
+        owner = o;
+        var inv = Inv;
+        var notes = new List<string>();
+        if (inv != null && raidStart != null)
+        {
+            var done = new HashSet<string>();
+            for (int i = 0; i < f.w.Count && i < raidStart.ammo.Count && i < f.d.ammo.Count; i++)
+            {
+                string am = f.w[i].am;
+                if (string.IsNullOrEmpty(am) || !done.Add(am)) continue;
+                int spent = Mathf.Min(inv.Count(am), raidStart.ammo[i] - f.d.ammo[i]);
+                if (spent > 0) inv.Remove(am, spent);
+            }
+            int dose = Mathf.Min(inv.Count("poison_dose"), raidStart.dose - f.d.dose);
+            if (dose > 0) inv.Remove("poison_dose", dose);
+
+            // zarar avval zirhga, keyin kostyumga tushadi
+            float armor, suit;
+            inv.BattleShield(out armor, out suit);
+            float lost = Mathf.Max(0f, f.shMax - f.d.sh), a = Mathf.Min(armor, lost), s = Mathf.Min(suit, lost - a);
+            if (armor + suit > 0f)
+            {
+                string wear = inv.ApplyBattleResult(armor - a, suit - s, s > 0f);
+                if (wear.Length > 0) notes.Add(wear);
+            }
+            foreach (int i in used)
+            {
+                if (i < 0 || i >= f.w.Count || f.w[i].id.Length == 0) continue;
+                string b = inv.UseDurability(f.w[i].id);
+                if (b != null) notes.Add(b);
+            }
+        }
+        raidStart = null;
+        var st = Stats;
+        if (st != null && !st.IsDead)
+        {
+            float hurt = f.d.hp <= 0f ? st.health : Mathf.Max(0f, f.start - f.d.hp);
+            if (hurt > 0f)
+            {
+                foreach (var x in EncounterDatabase.All) if (x.id == source) source = x.name;
+                st.lastDamageSource = source;
+                st.Damage(hurt);
+            }
+        }
+        return string.Join("\n", notes.ToArray());
     }
 
     // bir otishda sarflanadigan o'q: qurolning ammoPer=N tegi (bo'lmasa 1) + medallar.

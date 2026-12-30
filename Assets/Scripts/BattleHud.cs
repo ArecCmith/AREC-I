@@ -32,7 +32,7 @@ public class BattleHud : MonoBehaviour
         public RectTransform costRow;
         public int costShown = -1;
     }
-    class EnemyUi { public Image bg; public CanvasGroup group; public Text hp, def, dmg; }
+    class EnemyUi { public Image bg; public CanvasGroup group; public Text hp, def; }
 
     GameObject root;
     RectTransform weaponContent, enemyContent;
@@ -143,7 +143,7 @@ public class BattleHud : MonoBehaviour
     }
 
     // siljitiladigan ro'yxat
-    RectTransform ScrollList(Transform parent, Vector2 aMin, Vector2 aMax, Vector2 offMin, Vector2 offMax)
+    public RectTransform ScrollList(Transform parent, Vector2 aMin, Vector2 aMax, Vector2 offMin, Vector2 offMax)
     {
         var box = UiKit.NewRect("Scroll", parent);
         UiKit.Place(box, aMin, aMax, offMin, offMax);
@@ -321,25 +321,32 @@ public class BattleHud : MonoBehaviour
             bool boss;
             battle.GetEnemy(i, out def, out hp, out boss);
 
-            RectTransform body;
-            var bg = UnitCard(enemyContent, def.name + (boss ? "  (BOSS)" : ""), out body);
-            if (boss) bg.color = new Color(0.85f, 0.75f, 1f);
-            bg.gameObject.AddComponent<LayoutElement>().preferredHeight = unitCardHeight;
-            var ui = new EnemyUi { bg = bg, group = bg.gameObject.AddComponent<CanvasGroup>() };
-
-            string key = string.IsNullOrEmpty(def.icon) ? def.id : def.icon;
-            SideSquare(body, IconDatabase.Load("Icons/enemy_" + key), Color.white);
-            ui.hp = StatRow(body, 0.36f, 0.66f, 1f, 1f, "ui_icon_health", HpColor, 28);
-            ui.def = StatRow(body, 0.36f, 0.34f, 1f, 0.66f, "ui_icon_shield", DefColor, 28);
-            ui.dmg = StatRow(body, 0.36f, 0.02f, 1f, 0.34f, "ui_icon_swords", Cream, 24);
-            string traits = (def.armored ? "  zirhli" : "") + (def.flying ? "  uchadi" : "");
+            var ui = new EnemyUi();
+            ui.bg = FoeCard(enemyContent, def, boss, out ui.hp, out ui.def);
+            ui.group = ui.bg.gameObject.AddComponent<CanvasGroup>();
             ui.def.text = Mathf.CeilToInt(battle.EnemyShell(i)).ToString();
-            string dmgTxt = def.dmgMax > 0f ? Mathf.RoundToInt(def.dmgMin) + "-" + Mathf.RoundToInt(def.dmgMax)
-                                            : Mathf.RoundToInt(def.attack).ToString();
-            ui.dmg.text = dmgTxt + "   masofa " + Mathf.Max(1, def.range) + traits;
             enemyUis.Add(ui);
         }
         builtEnemyCount = battle.EnemyCount;
+    }
+
+    // raqib kartochkasi: sog'lig'i, zirhi, zarari (guruh jangi ham shuni ishlatadi)
+    public Image FoeCard(Transform parent, EnemyDef def, bool boss, out Text hp, out Text shell)
+    {
+        RectTransform body;
+        var bg = UnitCard(parent, def.name + (boss ? "  (BOSS)" : ""), out body);
+        if (boss) bg.color = new Color(0.85f, 0.75f, 1f);
+        bg.gameObject.AddComponent<LayoutElement>().preferredHeight = unitCardHeight;
+        string key = string.IsNullOrEmpty(def.icon) ? def.id : def.icon;
+        SideSquare(body, IconDatabase.Load("Icons/enemy_" + key), Color.white);
+        hp = StatRow(body, 0.36f, 0.66f, 1f, 1f, "ui_icon_health", HpColor, 28);
+        shell = StatRow(body, 0.36f, 0.34f, 1f, 0.66f, "ui_icon_shield", DefColor, 28);
+        var dmg = StatRow(body, 0.36f, 0.02f, 1f, 0.34f, "ui_icon_swords", Cream, 24);
+        string traits = (def.armored ? "  zirhli" : "") + (def.flying ? "  uchadi" : "");
+        string dmgTxt = def.dmgMax > 0f ? Mathf.RoundToInt(def.dmgMin) + "-" + Mathf.RoundToInt(def.dmgMax)
+                                        : Mathf.RoundToInt(def.attack).ToString();
+        dmg.text = dmgTxt + "   masofa " + Mathf.Max(1, def.range) + traits;
+        return bg;
     }
 
     // ---------- yangilash ----------

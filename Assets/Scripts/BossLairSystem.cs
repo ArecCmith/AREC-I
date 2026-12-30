@@ -256,13 +256,24 @@ public class BossLairSystem : MonoBehaviour
         if (battleLair != null || encounters == null) return;
         if (travel.IsMoving) travel.TeleportWorld(travel.MarkerPos, l.lat, l.lon);
         battleLair = l;
-        Toast.Show(l.name + ". Jang!");
-        if (!encounters.StartEncounterById(l.encounter, OnBattleEnd))
-        {
-            battleLair = null;
-            PushBack(l);
-        }
+        // avval raqiblar oynasi: yakka yoki sheriklar bilan
+        EncounterDef enc = null;
+        foreach (var x in EncounterDatabase.All) if (x.id == l.encounter) { enc = x; break; }
+        if (RaidSystem.Instance != null && RaidSystem.Instance.Open(enc, l.name, l.id, () => StartFight(l), () => OnBattleEnd(false), OnRaidEnd)) return;
+        StartFight(l);
     }
+
+    void StartFight(Lair l)
+    {
+        Toast.Show(l.name + ". Jang!");
+        if (encounters.StartEncounterById(l.encounter, OnBattleEnd)) return;
+        battleLair = null;
+        PushBack(l);
+    }
+
+    // guruh jangi: o'lja allaqachon bo'lingan
+    void OnRaidEnd(bool win) { shared = true; OnBattleEnd(win); shared = false; }
+    bool shared;
 
     void OnBattleEnd(bool win)
     {
@@ -280,9 +291,13 @@ public class BossLairSystem : MonoBehaviour
         l.everCleared = true;
         string m = l.name + " tozalandi!";
         if (first && !string.IsNullOrEmpty(l.title)) m += "\nYangi titul: " + l.title;
-        m += GiveLoot(l);
-        if (stats != null) stats.SetNote(m);
-        Toast.Show(l.name + " tozalandi! O'lja Qidirish oynasida", 4f);
+        if (!shared)
+        {
+            m += GiveLoot(l);
+            if (stats != null) stats.SetNote(m);
+            Toast.Show(l.name + " tozalandi! O'lja Qidirish oynasida", 4f);
+        }
+        else if (first && !string.IsNullOrEmpty(l.title)) Toast.Show("Yangi titul: " + l.title, 4f);
         var save = FindFirstObjectByType<SaveSystem>();
         if (save != null) save.Save(false);
     }

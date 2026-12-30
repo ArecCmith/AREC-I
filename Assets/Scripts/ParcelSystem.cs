@@ -326,7 +326,7 @@ public class ParcelSystem : MonoBehaviour
 
     static List<OnlinePlayers.Other> Near()
     {
-        if (Preview) return new List<OnlinePlayers.Other> { new OnlinePlayers.Other { uid = "sinov1", name = "Botir (sinov)", level = 14 } };
+        if (Preview) return new List<OnlinePlayers.Other> { new OnlinePlayers.Other { uid = "sinov1", name = "Botir (sinov)", level = 14 }, new OnlinePlayers.Other { uid = "sinov2", name = "Malika (sinov)", level = 9 } };
         return OnlinePlayers.Within(MaxKm);
     }
 
@@ -349,7 +349,7 @@ public class ParcelSystem : MonoBehaviour
     {
         var l = Near();
         string sig = chosen != null ? chosen.uid : "";
-        foreach (var o in l) sig += "|" + o.uid + o.name + o.level;
+        foreach (var o in l) sig += "|" + o.uid + o.name + o.level + ClanSystem.IsMate(o.uid);
         if (sig == listSig) return;
         listSig = sig;
         if (chosen != null && !l.Exists(o => o.uid == chosen.uid)) chosen = null;
@@ -364,9 +364,8 @@ public class ParcelSystem : MonoBehaviour
             var b = bg.gameObject.AddComponent<Button>();
             b.targetGraphic = bg;
             b.onClick.AddListener(() => { chosen = who; FillPlayers(); });
-            var t = Label(bg.transform, o.name + "   " + o.level, 30);
-            t.alignment = TextAnchor.MiddleLeft;
-            UiKit.Place(t.rectTransform, Vector2.zero, Vector2.one, new Vector2(18f, 0f), new Vector2(-10f, 0f));
+            var t = WindowArt.NameTag(bg.transform, o.name + "   " + o.level, ClanSystem.IsMate(o.uid) || (Preview && o.uid == "sinov1"), 30);
+            UiKit.Place(t, Vector2.zero, Vector2.one, new Vector2(18f, 0f), new Vector2(-10f, 0f));
         }
     }
 

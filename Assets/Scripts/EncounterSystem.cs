@@ -78,6 +78,7 @@ public class EncounterSystem : MonoBehaviour
     public System.Action<EnemyDef> EnemyKilled;
     public void ReportKill(EnemyDef d) { if (EnemyKilled != null && d != null) EnemyKilled(d); }
     System.Action<bool> encounterCallback;
+    [System.NonSerialized] public bool skipLoadout;     // qurol raqiblar oynasida tanlab bo'lingan
     bool lastWin;
 
     // Joylar uchun: aniq to'qnashuvni boshlash (g'alaba/yengilishni xabar qiladi)
@@ -249,7 +250,9 @@ public class EncounterSystem : MonoBehaviour
                 var enc = cur;
                 int biome = travel.CurrentBiome;
                 string rid = reg != null ? reg.id : null;
-                if (loadout != null) loadout.Open(enc.name, () => gridBattle.Begin(enc, biome, this, rid));
+                bool skip = skipLoadout;
+                skipLoadout = false;
+                if (loadout != null && !skip) loadout.Open(enc.name, () => gridBattle.Begin(enc, biome, this, rid));
                 else gridBattle.Begin(enc, biome, this, rid);
             }
             else
@@ -406,6 +409,52 @@ public class EncounterSystem : MonoBehaviour
         stats.SetNote(m);
         return m;
     }
+    // Guruh jangi o'ljasi: jami hamma telefonda bir xil hisoblanadi (seed), o'yinchilar soniga bo'linadi, qoldiq berilmaydi.
+    // Hammasi o'yinchi turgan joyga, yerga tushadi
+    // fallen: jangda yiqilgan, lekin jamoasi yutgan o'yinchi ulushining yarmini oladi
+    public string ShareLoot(List<EnemyDef> defeated, string extra, int people, int seed, bool fallen)
+    {
+        people = Mathf.Max(1, people);
+        var rnd = new System.Random(seed);
+        var total = new SortedDictionary<string, int>(System.StringComparer.Ordinal);
+        System.Action<string, int> add = (id, n) =>
+        {
+            if (n <= 0 || ItemDatabase.Get(id) == null) return;
+            int had;
+            total.TryGetValue(id, out had);
+            total[id] = had + n;
+        };
+        float food = 0f, water = 0f;
+        foreach (var d in defeated)
+        {
+            food += d.food;
+            water += d.water;
+            if (!string.IsNullOrEmpty(d.corpse)) add(d.corpse, 1);
+            foreach (var kv in d.loot) if (rnd.NextDouble() < kv.Value) add(kv.Key, 1);
+        }
+        foreach (var part in (extra ?? "").Split(';'))
+        {
+            var kv = part.Split(':');
+            if (kv.Length < 2) continue;
+            var r = kv[1].Trim().Split('-');
+            int a, b;
+            if (!int.TryParse(r[0], out a)) continue;
+            if (r.Length < 2 || !int.TryParse(r[1], out b)) b = a;
+            add(kv[0].Trim(), rnd.Next(a, Mathf.Max(a, b) + 1));
+        }
+        var got = new List<string>();
+        foreach (var kv in total)
+        {
+            int n = kv.Value / people;
+            if (fallen) n /= 2;
+            if (n <= 0) continue;
+            if (ground != null) ground.AddToGround(travel.PlayerCell, kv.Key, n);
+            got.Add(ItemDatabase.Get(kv.Key).name + " x" + n);
+        }
+        if (!fallen) stats.Loot(food / people, water / people);
+        return "G'alaba! " + (people > 1 ? people + " kishiga bo'lindi. " : "") + (got.Count > 0 ? "Ulushingiz: " + string.Join(", ", got.ToArray()) : "Ulushingizga narsa tegmadi");
+    }
+
     void EndCombat(string m)
     {
         inCombat = false;

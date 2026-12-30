@@ -56,4 +56,36 @@ public class WindowArt
         Put(bg.rectTransform, x0, y0, x1, y1);
         return t;
     }
+
+    // ism; klandosh bo'lsa, oxirida yashil qalqon belgisi va «klan» yozuvi
+    public static RectTransform NameTag(Transform parent, string name, bool mate, int size)
+    {
+        var row = UiKit.NewRect("Name", parent);
+        var h = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+        h.childAlignment = TextAnchor.MiddleLeft;
+        h.spacing = 10f;
+        h.childControlWidth = h.childControlHeight = true;
+        h.childForceExpandWidth = false;
+        h.childForceExpandHeight = true;
+        var t = UiKit.NewText("T", row, size, TextAnchor.MiddleLeft);
+        t.color = Ink;
+        t.supportRichText = false;
+        t.horizontalOverflow = HorizontalWrapMode.Overflow;
+        t.verticalOverflow = VerticalWrapMode.Overflow;
+        t.text = name;
+        if (!mate) return row;
+        var green = new Color(0.12f, 0.48f, 0.10f);
+        var ic = UiKit.NewImage("Clan", row, green, IconDatabase.Load("Icons/ui_icon_shield") ?? UiKit.Circle);
+        ic.preserveAspect = true;
+        ic.raycastTarget = false;
+        var le = ic.gameObject.AddComponent<LayoutElement>();
+        le.preferredWidth = le.minWidth = size * 1.05f;
+        le.preferredHeight = size;
+        var k = UiKit.NewText("K", row, Mathf.RoundToInt(size * 0.75f), TextAnchor.MiddleLeft);
+        k.color = green;
+        k.horizontalOverflow = HorizontalWrapMode.Overflow;
+        k.verticalOverflow = VerticalWrapMode.Overflow;
+        k.text = "klan";
+        return row;
+    }
 }

@@ -322,7 +322,9 @@ public class ChatSystem : MonoBehaviour
     }
 
     // ---------- yozish ----------
-    static string CleanText(string s)
+    public static bool IsBlocked(string uid) { return Instance != null && Instance.blocked.ContainsKey(uid); }
+
+    public static string CleanText(string s)
     {
         var sb = new StringBuilder();
         foreach (char ch in s ?? "")

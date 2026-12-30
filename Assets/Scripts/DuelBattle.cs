@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Kuch sinashish jangining ekrani: maydon, personajlar, chap va o'ng ustunlar, 30 soniyalik navbat.
+// Kuch sinashish va guruh jangining ekrani: maydon, personajlar, chap va o'ng ustunlar, 30 soniyalik navbat.
 // Qoidalar DuelCore da, internet aloqasi DuelLink da. O'yinchining sog'lig'i, o'qi va buyumlariga hech narsa bo'lmaydi.
 //
 // Navbat: 30 soniya. Hech narsa qilinmasa, navbatni kompyuter o'ynaydi. Ketma-ket ikkinchi marta ham javob bo'lmasa,
@@ -35,7 +35,7 @@ public class DuelBattle : MonoBehaviour
         public GameObject bot;          // bosh o'rnidagi kompyuter belgisi
         public float hp, sh;            // ekranda ko'rsatilayotgan qiymatlar
         public Text hpText, shText;
-        public GameObject cardBot;
+        public GameObject cardBot, row;     // row: guruh jangida raqibning o'ng ustundagi kartochkasi
     }
 
     static DuelBattle inst;
@@ -48,7 +48,12 @@ public class DuelBattle : MonoBehaviour
     Camera cam;
     MapCameraController camCtrl;
     int me;
-    int silent;                         // raqib telefoni ketma-ket necha navbat jim turdi
+    readonly Dictionary<int, int> silent = new Dictionary<int, int>();      // kimning telefoni ketma-ket necha navbat jim turdi
+    bool raid;                          // guruh bo'lib raqiblarga qarshi jang
+    Action<bool, bool, DuelCore, int, HashSet<int>> raidEnd;    // (g'alaba, chiqib ketdi, holat, men, ishlatilgan qurollarim)
+    readonly HashSet<int> used = new HashSet<int>();
+    bool won, left;
+    RaidChat chat;
     readonly List<Canvas> hidden = new List<Canvas>();      // jang paytida yashirilgan oynalar
     readonly List<View> views = new List<View>();
     readonly List<GameObject> marks = new List<GameObject>();
@@ -57,7 +62,8 @@ public class DuelBattle : MonoBehaviour
     readonly List<Text> weaponAmmo = new List<Text>();
     readonly List<Image> weaponStrips = new List<Image>();
     GameObject root, ui;
-    Text timerText, msgText, turnText;
+    Text timerText, turnText;
+    GameObject clockGo;
     Button endBtn;
     Sprite square, circle;
     bool myTurn, busy, ended, acted, closing;
@@ -66,7 +72,7 @@ public class DuelBattle : MonoBehaviour
     List<DAct> acts = new List<DAct>();
     float deadline = -1f;
     float leaveAsk = -9f;
-    Text leaveText;
+    Image exitImg;
 
     Vector3 camPos;
     float camSize;
@@ -97,6 +103,43 @@ public class DuelBattle : MonoBehaviour
         inst.StartCoroutine(inst.Run());
     }
 
+    public static bool BeginRaid(DuelLink link, DuelCore core, int me, Action<bool, bool, DuelCore, int, HashSet<int>> end)
+    {
+        var g = FindFirstObjectByType<GridBattle>();
+        var t = FindFirstObjectByType<TravelController>();
+        if (inst != null || g == null || t == null) return false;
+        inst = new GameObject("DuelBattle").AddComponent<DuelBattle>();
+        inst.link = link;
+        inst.field = g;
+        inst.travel = t;
+        inst.me = me;
+        inst.raid = true;
+        inst.raidEnd = end;
+        inst.core = core;
+        t.locked = true;
+        ScreenBlink.Play(inst.Build);
+        inst.StartCoroutine(inst.Run());
+        return true;
+    }
+
+    int Silent(int who) { int n; return silent.TryGetValue(who, out n) ? n : 0; }
+    bool Gone(int i) { return link.Left(core.U[i].uid); }
+
+    // raqiblar navbatini kimning telefoni hisoblaydi: aloqasi bor birinchi o'yinchi
+    int Leader()
+    {
+        for (int i = 0; i < core.Players; i++) if (i == me || (!Gone(i) && Silent(i) < 2)) return i;
+        return me;
+    }
+
+    // birov javob bermasa, hamma birdaniga emas, navbat bilan o'rniga o'ynatadi
+    float Stagger(int who)
+    {
+        int n = 0;
+        for (int i = 0; i < me; i++) if (i != who && !Gone(i) && Silent(i) < 2) n++;
+        return raid ? n * 2.5f : 0f;
+    }
+
     void OnEnable() { SceneManager.sceneLoaded += OnScene; }
     void OnDisable() { SceneManager.sceneLoaded -= OnScene; }
     void OnScene(Scene s, LoadSceneMode m) { Destroy(gameObject); }     // sahna almashdi: hammasi u bilan ketdi
@@ -115,15 +158,17 @@ public class DuelBattle : MonoBehaviour
         while (root == null) yield return null;
         yield return new WaitForSeconds(1f);
         int n = 0;
+        int who = raid ? core.FirstTurn() : core.F.first;
         while (core.Winner(n) == -1)
         {
-            int who = (core.F.first + n) % core.U.Count;
-            var u = core.U[who];
+            var u = who >= 0 ? core.U[who] : null;          // -1: raqiblar navbati
             var before = core.Snap();
             acts = new List<DAct>();
             int shown = 0;
             DTurn theirs = null;
+            if (raid) ShowCard(who < 0 ? me : who);
             RefreshHud(who);
+            if (raid) turnText.text = who < 0 ? "Raqiblar\nnavbati" : who == me ? "Sizning\nnavbatingiz" : "";
 
             if (who == me)
             {
@@ -136,11 +181,20 @@ public class DuelBattle : MonoBehaviour
                     yield return Human();
                     shown = acts.Count;
                     bot = !ended && !acted;
-                    if (bot) { u.d.miss++; if (u.d.miss >= 2) u.d.auto = true; Say(u.d.auto ? "Endi jangni kompyuter olib boradi" : "Vaqt tugadi: bu navbatni kompyuter o'ynaydi"); }
+                    if (bot) { u.d.miss++; if (u.d.miss >= 2) u.d.auto = true; Warn(u.d.auto ? "Endi jangni kompyuter olib boradi" : "Vaqt tugadi: bu navbatni kompyuter o'ynaydi"); }
                     else u.d.miss = 0;
                 }
                 if (can && bot) { ShowBot(who); core.Bot(who, acts); }
                 yield return Send(Pack(n, who, bot), r => theirs = r);
+            }
+            else if (who < 0)
+            {
+                if (Leader() != me) yield return WaitTheirs(n, who, r => theirs = r);
+                if (theirs == null && !closing)
+                {
+                    core.Foes(acts);
+                    yield return Send(Pack(n, who, true), r => theirs = r);
+                }
             }
             else
             {
@@ -148,7 +202,7 @@ public class DuelBattle : MonoBehaviour
                 if (theirs == null && !closing)
                 {
                     // raqibdan javob yo'q: navbatini kompyuter o'ynaydi
-                    if (!u.d.auto) { u.d.miss++; if (u.d.miss >= 2 || link.OtherLeft) u.d.auto = true; }
+                    if (!u.d.auto) { u.d.miss++; if (u.d.miss >= 2 || Gone(who)) u.d.auto = true; }
                     if (core.Begin(who, acts)) { ShowBot(who); core.Bot(who, acts); }
                     yield return Send(Pack(n, who, true), r => theirs = r);
                 }
@@ -161,12 +215,15 @@ public class DuelBattle : MonoBehaviour
                 // yozuv boshqa telefondan keldi: hammasi navbat boshidagi holatdan qayta ko'rsatiladi
                 core.Restore(before);
                 Snap();
-                if (theirs.bot) ShowBot(who);
+                if (theirs.bot && who >= 0) ShowBot(who);
+                foreach (var a in theirs.a) if (a.k == "n") core.Apply(who, a);     // chaqirilgan yordamchilar
                 yield return ShowActs(who, theirs.a, 0);
                 core.Restore(theirs.s);
             }
             else yield return ShowActs(who, acts, shown);
             Snap();
+            if (who == me) foreach (var a in theirs != null ? theirs.a : acts) if (a.k == "a") used.Add(a.w);
+            who = raid ? core.Next(who) : 1 - who;
             n++;
             yield return new WaitForSeconds(0.25f);
         }
@@ -184,7 +241,6 @@ public class DuelBattle : MonoBehaviour
         ended = acted = false;
         myTurn = true;
         deadline = Now + TurnSeconds;
-        Say("Sizning navbatingiz. Yashil katakka bosib yuring, raqibga bosib hujum qiling");
         Refresh();
         while (!ended && (Now < deadline || busy) && !closing) yield return null;
         while (busy) yield return null;
@@ -194,21 +250,21 @@ public class DuelBattle : MonoBehaviour
 
     IEnumerator WaitTheirs(int n, int who, Action<DTurn> got)
     {
-        var u = core.U[who];
-        float start = Now, limit = silent >= 2 ? 2.5f : u.d.auto ? AutoWait : u.d.stun > 0 ? 10f : TurnSeconds + Grace, lastOk = Now;
-        deadline = u.d.auto ? -1f : Now + TurnSeconds;
-        Say(u.d.auto ? u.name + ": kompyuter o'ynayapti" : u.name + " navbati");
+        var u = who >= 0 ? core.U[who] : null;
+        int phone = who >= 0 ? who : Leader();              // kimning telefonidan kutyapmiz
+        float start = Now, limit = (Silent(phone) >= 2 ? 2.5f : u == null ? 12f : u.d.auto ? AutoWait : u.d.stun > 0 ? 10f : TurnSeconds + Grace) + Stagger(phone), lastOk = Now;
+        deadline = u == null || u.d.auto ? -1f : Now + TurnSeconds;
         while (!closing)
         {
             DTurn t = null;
             bool ok = false;
             yield return link.Fetch(n, (good, r) => { ok = good; t = r; });
             if (ok) lastOk = Now;
-            if (t != null && core.Valid(t, n, who)) { silent = 0; got(t); yield break; }
-            if (link.OtherLeft) limit = Mathf.Min(limit, 1f);
-            if (ok && Now - start > limit) { silent++; got(null); yield break; }
+            if (t != null && core.Valid(t, n, who)) { if (u == null || !t.bot) silent[phone] = 0; got(t); yield break; }
+            if (Gone(phone)) limit = Mathf.Min(limit, 1f + Stagger(phone));
+            if (ok && Now - start > limit) { silent[phone] = Silent(phone) + 1; got(null); yield break; }
             if (Now - lastOk > LostAfter) { Lost(); yield break; }
-            if (Now - lastOk > 5f) Say("Internet yo'q. Aloqa kutilmoqda...");
+            if (Now - lastOk > 5f) Warn("Internet yo'q. Aloqa kutilmoqda...");
             yield return new WaitForSecondsRealtime(link.Local ? 0.2f : PollEvery);
         }
     }
@@ -225,7 +281,7 @@ public class DuelBattle : MonoBehaviour
             if (res == 1) { got(null); yield break; }
             if (res == 2 && t != null && core.Valid(t, mine.n, mine.who)) { got(t); yield break; }
             if (Now - start > LostAfter) { Lost(); yield break; }
-            Say("Internet yo'q. Aloqa kutilmoqda...");
+            Warn("Internet yo'q. Aloqa kutilmoqda...");
             yield return new WaitForSecondsRealtime(2f);
         }
     }
@@ -238,16 +294,18 @@ public class DuelBattle : MonoBehaviour
         closing = true;
         myTurn = false;
         bool draw = team == -2, win = !draw && core.U[me].team == team;
-        ScreenBlink.Play(Close, draw ? "DURANG" : win ? "G'ALABA!" : "YUTQAZDINGIZ", 1.4f,
+        won = win;
+        ScreenBlink.Play(Close, draw ? "DURANG" : win ? "G'ALABA!" : raid ? "MAG'LUBIYAT" : "YUTQAZDINGIZ", 1.4f,
                          win ? new Color(1f, 0.82f, 0.25f) : draw ? Color.white : new Color(1f, 0.45f, 0.35f));
-        Toast.Show("Kuch sinashish tugadi. Hech narsa sarflanmadi", 4f);
+        if (!raid) Toast.Show("Kuch sinashish tugadi. Hech narsa sarflanmadi", 4f);
     }
 
     void Leave(bool tell)
     {
         if (closing) return;
         closing = true;
-        if (tell) link.Leave();
+        left = true;
+        if (tell || raid) link.Leave();
         ScreenBlink.Play(Close);
     }
 
@@ -263,6 +321,9 @@ public class DuelBattle : MonoBehaviour
         if (camCtrl != null) camCtrl.enabled = ctrlOn;
         foreach (var c in hidden) if (c != null) c.enabled = true;
         if (travel != null) travel.locked = false;
+        var end = raidEnd;
+        raidEnd = null;
+        if (end != null) end(won, left, core, me, used);
         Destroy(gameObject);
     }
 
@@ -277,7 +338,8 @@ public class DuelBattle : MonoBehaviour
         timerText.text = left >= 0f ? Mathf.CeilToInt(left).ToString() : "";
         timerText.color = left >= 0f && left < 8f ? new Color(1f, 0.4f, 0.3f) : Cream;
         endBtn.interactable = myTurn && !busy;
-        if (leaveText != null && Now - leaveAsk > 3f && leaveText.text != "Chiqish") leaveText.text = "Chiqish";
+        if (clockGo.activeSelf != left >= 0f) clockGo.SetActive(left >= 0f);
+        exitImg.color = Now - leaveAsk < 3f ? new Color(1f, 0.55f, 0.45f) : Color.white;
 
         if (Input.GetMouseButtonDown(0)) { downPos = Input.mousePosition; downAt = Now; }
         if (Input.GetMouseButtonUp(0) && myTurn && !busy && ((Vector2)Input.mousePosition - downPos).magnitude < 20f && Now - downAt < 0.5f &&
@@ -292,16 +354,17 @@ public class DuelBattle : MonoBehaviour
         if (!core.In(x, y)) return;
         int c = y * core.W + x, t = core.At(c);
         if (t == me) return;
+        if (t >= 0 && core.U[t].team == core.U[me].team) { Warn(core.U[t].name + " sizning sherigingiz"); return; }
         if (t >= 0)
         {
             string why = core.WhyNoHit(me, weapon, c);
-            if (why != null) { Say(why); return; }
+            if (why != null) { Warn(why); return; }
             StartCoroutine(Do(() => core.Attack(me, weapon, c)));
             return;
         }
-        if (core.blocked[c]) { Say("U yerda to'siq bor"); return; }
+        if (core.blocked[c]) { Warn("U yerda to'siq bor"); return; }
         string no = core.WhyNoMove(me, c, reach);
-        if (no != null) { Say(no); return; }
+        if (no != null) { Warn(no); return; }
         var path = DuelCore.Path(prev, core.Cell(core.U[me]), c);
         StartCoroutine(Do(() => core.Move(me, path)));
     }
@@ -330,7 +393,7 @@ public class DuelBattle : MonoBehaviour
         var u = core.U[me];
         if (u.d.ap >= core.MoveCost)
             for (int c = 0; c < reach.Length; c++)
-                if (reach[c] > 0 && reach[c] <= u.move) Mark(k++, c, core.FreeMove ? MoveColor : PaidColor);
+                if (reach[c] > 0 && reach[c] <= core.MoveOf(me)) Mark(k++, c, core.FreeMove ? MoveColor : PaidColor);
         for (int i = 0; i < core.U.Count; i++)
             if (core.U[i].team != u.team && core.U[i].d.hp > 0f && core.WhyNoHit(me, weapon, core.Cell(core.U[i])) == null) Mark(k++, core.Cell(core.U[i]), HitColor);
     }
@@ -353,8 +416,27 @@ public class DuelBattle : MonoBehaviour
 
     IEnumerator ShowAct(int who, DAct a)
     {
-        var v = views[who];
-        if (a.k == "m")
+        int by = a.u >= 0 ? a.u : who;
+        if (a.k == "n")
+        {
+            views.Add(new View());
+            MakeUnit(views.Count - 1);
+            FoeRow(views.Count - 1);
+            views[views.Count - 1].tr.position = Pos(a.c);
+            SetHp(views.Count - 1, core.U[views.Count - 1].max, core.U[views.Count - 1].shMax);
+            yield return new WaitForSeconds(0.25f);
+            yield break;
+        }
+        if (by < 0 || by >= views.Count) yield break;
+        var v = views[by];
+        if (a.k == "g" && a.p.Count > 0) yield return Glide(v.tr, v.tr.position, Pos(a.p[a.p.Count - 1]), field.stepTime);
+        else if (a.k == "x")
+        {
+            yield return new WaitForSeconds(0.3f);
+            v.tr.gameObject.SetActive(false);
+        }
+        else if (a.k == "a" && core.U[by].def != null) yield return FoeAttack(by, a);
+        else if (a.k == "m")
         {
             foreach (int c in a.p)
             {
@@ -365,11 +447,10 @@ public class DuelBattle : MonoBehaviour
             if (v.motion != null) v.motion.dir = 0;
             Faces();
         }
-        else if (a.k == "a" && a.w >= 0 && a.w < core.U[who].w.Count)
+        else if (a.k == "a" && a.w >= 0 && a.w < core.U[by].w.Count)
         {
-            var w = core.U[who].w[a.w];
+            var w = core.U[by].w[a.w];
             Vector3 from = v.tr.position, to = Pos(a.c);
-            Say(core.U[who].name + ": " + w.name);
             if (w.gren && !w.launch) yield return BattleFx.Throw(from, to, IconDatabase.Item(w.id));
             else if (w.rng > 1) yield return BattleFx.Shot(from, to, w.launch);
             else
@@ -389,19 +470,24 @@ public class DuelBattle : MonoBehaviour
             if (a.t == "stun") BattleFx.Float(v.tr, "Gangigan", BattleFx.StunColor);
             foreach (var h in a.h)
             {
-                BattleFx.Float(views[h.f].tr, "-" + Mathf.RoundToInt(h.dmg), a.t == "burn" ? BattleFx.BurnColor : BattleFx.BleedColor);
+                BattleFx.Float(views[h.f].tr, "-" + Mathf.RoundToInt(h.dmg), a.t == "burn" ? BattleFx.BurnColor : a.t == "poison" ? BattleFx.PoisonColor : BattleFx.BleedColor);
                 SetHp(h.f, h.hp, h.sh);
             }
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(raid ? 0.25f : 0.5f);
         }
     }
 
     void Hit(DHit h, Vector3 from)
     {
+        if (h.f >= views.Count) return;
         var v = views[h.f];
-        BattleFx.Impact(v.tr.position, from, h.sh > 0f ? BattleFx.HitKind.Spark : BattleFx.HitKind.Blood);
+        if (h.miss) { BattleFx.Float(v.tr, "Chap berdi", BattleFx.MissColor); return; }
+        if (core.U[h.f].def != null) BattleFx.Impact(v.tr.position, from, BattleFx.KindOf(core.U[h.f].def));
+        else BattleFx.Impact(v.tr.position, from, h.sh > 0f ? BattleFx.HitKind.Spark : BattleFx.HitKind.Blood);
         BattleFx.Float(v.tr, "-" + Mathf.RoundToInt(h.dmg), BattleFx.DmgColor);
         if (h.stun) BattleFx.Float(v.tr, "Gangidi", BattleFx.StunColor);
+        if (h.poison) BattleFx.Float(v.tr, "Zaharlandi", BattleFx.PoisonColor);
+        if (h.cripple) BattleFx.Float(v.tr, "Oyoq sindi", BattleFx.StunColor);
         SetHp(h.f, h.hp, h.sh);
     }
 
@@ -414,26 +500,45 @@ public class DuelBattle : MonoBehaviour
         float k = Mathf.Clamp01((hp + sh) / Mathf.Max(1f, u.max + u.shMax));
         v.hpFill.localScale = new Vector3(0.76f * Cell1 * k, 0.07f * Cell1, 1f);
         v.hpFill.localPosition = new Vector3(-0.38f * Cell1 * (1f - k), v.hpFill.localPosition.y, 0f);
-        v.hpText.text = Mathf.CeilToInt(hp).ToString();
-        v.shText.text = Mathf.CeilToInt(sh).ToString();
+        if (v.hpText != null) v.hpText.text = Mathf.CeilToInt(hp).ToString();
+        if (v.shText != null) v.shText.text = Mathf.CeilToInt(sh).ToString();
+        if (v.row != null && v.row.activeSelf != hp > 0f) v.row.SetActive(hp > 0f);
+        if (raid && i == cardFor && cardHp != null)
+        {
+            cardHp.text = Mathf.CeilToInt(hp).ToString();
+            cardSh.text = Mathf.CeilToInt(sh).ToString();
+        }
         if (hp <= 0f && v.tr.gameObject.activeSelf) v.tr.gameObject.SetActive(false);
         if (hp > 0f && !v.tr.gameObject.activeSelf) v.tr.gameObject.SetActive(true);
     }
 
     // shu navbatni kompyuter o'ynayapti: boshi o'rnida monitor
-    void ShowBot(int i) { views[i].bot.SetActive(true); views[i].cardBot.SetActive(true); }
+    void ShowBot(int i) { Bot(i, true); }
+
+    void Bot(int i, bool on)
+    {
+        if (views[i].bot != null) views[i].bot.SetActive(on);
+        if (views[i].cardBot != null) views[i].cardBot.SetActive(on);
+        if (raid && i == cardFor && cardBot != null) cardBot.SetActive(on);
+    }
 
     // ekranni qoidadagi holatga to'liq tenglashtirish
     void Snap()
     {
+        while (views.Count > core.U.Count)          // qaytarilgan navbatda chaqirilganlar
+        {
+            var last = views[views.Count - 1];
+            Destroy(last.tr.gameObject);
+            if (last.row != null) Destroy(last.row);
+            views.RemoveAt(views.Count - 1);
+        }
         for (int i = 0; i < core.U.Count; i++)
         {
             var d = core.U[i].d;
             views[i].tr.position = Pos(core.Cell(core.U[i]));
             SetHp(i, d.hp, d.sh);
-            views[i].bot.SetActive(d.auto);
-            views[i].cardBot.SetActive(d.auto);
-            BattleFx.Marks(views[i].tr, d.stun > 0 && d.hp > 0f, d.burn > 0 && d.hp > 0f, false);
+            Bot(i, d.auto);
+            BattleFx.Marks(views[i].tr, d.stun > 0 && d.hp > 0f, d.burn > 0 && d.hp > 0f, d.poison > 0 && d.hp > 0f);
             if (views[i].motion != null) views[i].motion.frozen = d.stun > 0;
         }
         Faces();
@@ -443,9 +548,18 @@ public class DuelBattle : MonoBehaviour
     void Faces()
     {
         if (views.Count < 2) return;
-        for (int i = 0; i < 2; i++)
+        for (int i = 0; i < views.Count; i++)
         {
-            float dx = views[1 - i].tr.position.x - views[i].tr.position.x;
+            int to = -1;
+            float bd = float.MaxValue;
+            for (int k = 0; k < views.Count; k++)           // eng yaqin raqibiga qaraydi
+            {
+                if (core.U[k].team == core.U[i].team || !views[k].tr.gameObject.activeSelf) continue;
+                float dd = (views[k].tr.position - views[i].tr.position).sqrMagnitude;
+                if (dd < bd) { bd = dd; to = k; }
+            }
+            if (to < 0) continue;
+            float dx = views[to].tr.position.x - views[i].tr.position.x;
             if (views[i].motion != null && Mathf.Abs(dx) > 0.01f) views[i].motion.Face(dx > 0f ? 1 : -1);
         }
     }
@@ -466,7 +580,7 @@ public class DuelBattle : MonoBehaviour
     }
 
     // ---------- maydon ----------
-    bool Flip { get { return me == 1; } }       // har kim o'zini pastda ko'radi
+    bool Flip { get { return !raid && me == 1; } }       // har kim o'zini pastda ko'radi
 
     Vector3 Pos(int c)
     {
@@ -552,6 +666,7 @@ public class DuelBattle : MonoBehaviour
     {
         var u = core.U[i];
         var v = views[i];
+        if (u.def != null) { MakeFoe(i); return; }
         var holder = new GameObject("Fighter" + i);
         holder.transform.SetParent(root.transform, false);
         holder.transform.position = Pos(core.Cell(u));
@@ -578,8 +693,80 @@ public class DuelBattle : MonoBehaviour
         Vector3 bar = v.tr.position + new Vector3(0f, 0.62f * Cell1, 0f);
         var back = Sprite1("hpBg", square, new Color(0f, 0f, 0f, 0.8f), bar, 1f, 27, v.tr);
         back.transform.localScale = new Vector3(0.8f * Cell1, 0.11f * Cell1, 1f);
-        var fill = Sprite1("hpFill", square, i == me ? new Color(0.35f, 0.8f, 0.35f) : new Color(0.9f, 0.2f, 0.2f), bar, 1f, 28, v.tr);
+        var fill = Sprite1("hpFill", square, i == me ? new Color(0.35f, 0.8f, 0.35f) : raid ? new Color(0.35f, 0.65f, 0.95f) : new Color(0.9f, 0.2f, 0.2f), bar, 1f, 28, v.tr);
         v.hpFill = fill.transform;
+    }
+
+    // raqib: rasmi va yurishi yakka jangdagidek
+    void MakeFoe(int i)
+    {
+        var u = core.U[i];
+        var v = views[i];
+        var holder = new GameObject(u.name);
+        holder.transform.SetParent(root.transform, false);
+        holder.transform.position = Pos(core.Cell(u));
+        v.tr = holder.transform;
+        var sp = FoePicture(u.def) ?? circle;
+        var kind = UnitMotion.KindOf(u.def);
+        if (kind == UnitMotion.Kind.Fly)
+        {
+            var sh = Sprite1("shadow", circle, new Color(0f, 0f, 0f, 0.28f), v.tr.position + new Vector3(0f, -0.44f * Cell1, 0f), 1f, 24, v.tr);
+            sh.transform.localScale = new Vector3(0.5f, 0.14f, 1f) * Cell1 / Mathf.Max(circle.bounds.size.x, 1e-4f);
+        }
+        var img = Sprite1("img", sp, Color.white, v.tr.position, 1f, 25, v.tr);
+        img.transform.localScale = Vector3.one * ((u.boss ? 1.45f : 1.15f) * Cell1 / Mathf.Max(sp.bounds.size.x, sp.bounds.size.y, 1e-4f));
+        v.img = img.GetComponent<SpriteRenderer>();
+        v.motion = UnitMotion.Add(v.img, kind, Cell1, UnitMotion.FacesLeft(u.def));
+        Vector3 bar = v.tr.position + new Vector3(0f, 0.46f * Cell1, 0f);
+        var back = Sprite1("hpBg", square, new Color(0f, 0f, 0f, 0.8f), bar, 1f, 27, v.tr);
+        back.transform.localScale = new Vector3(0.8f * Cell1, 0.11f * Cell1, 1f);
+        v.hpFill = Sprite1("hpFill", square, new Color(0.9f, 0.2f, 0.2f), bar, 1f, 28, v.tr).transform;
+    }
+
+    public static Sprite FoePicture(EnemyDef d) { return IconDatabase.Load("Icons/enemy_" + (string.IsNullOrEmpty(d.icon) ? d.id : d.icon)); }
+
+    IEnumerator FoeAttack(int by, DAct a)
+    {
+        var e = core.U[by].def;
+        var v = views[by];
+        Vector3 from = v.tr.position, to = Pos(a.c);
+        bool near = (to - from).magnitude < Cell1 * 1.6f;
+        if (e.explosive)
+        {
+            yield return BattleFx.Throw(from, to, IconDatabase.Item("grenade"));
+            BattleFx.Explode(to, Blast(a.c), false);
+        }
+        else if (e.range > 1 && !near && !e.tongue) yield return BattleFx.Shot(from, to, false);
+        else
+        {
+            Vector3 mid = Vector3.Lerp(from, to, near ? 0.35f : 0.8f);
+            if (v.motion != null) v.motion.strike = true;
+            yield return Glide(v.tr, from, mid, field.stepTime);
+            yield return Glide(v.tr, mid, from, field.stepTime);
+            if (v.motion != null) v.motion.strike = false;
+        }
+        foreach (var h in a.h) Hit(h, e.explosive ? to : from);
+        yield return new WaitForSeconds(0.3f);
+    }
+
+    // o'ng ustun: faqat raqiblar, yakka jangdagidek kartochkada (sog'lig'i, zirhi, zarari)
+    RectTransform rows;
+    BattleHud hud;
+
+    void FoeRow(int i)
+    {
+        var u = core.U[i];
+        if (rows == null || u.def == null) return;
+        var v = views[i];
+        v.row = hud.FoeCard(rows, u.def, u.boss, out v.hpText, out v.shText).gameObject;
+    }
+
+    void BuildRows(Transform right)
+    {
+        hud = FindFirstObjectByType<BattleHud>();
+        if (hud == null) return;
+        rows = hud.ScrollList(right, new Vector2(0.04f, 0.125f), new Vector2(0.96f, 0.895f), Vector2.zero, Vector2.zero);
+        for (int i = 0; i < core.U.Count; i++) FoeRow(i);
     }
 
     // monitor belgisi: Icons/ui/ui_icon_bot rasmi bo'lsa o'sha, bo'lmasa kod bilan chiziladi
@@ -639,8 +826,8 @@ public class DuelBattle : MonoBehaviour
 
         views.Clear();
         for (int i = 0; i < core.U.Count; i++) views.Add(new View());
-        FighterCard(left.transform, me);
-        FighterCard(right.transform, 1 - me);
+        FighterCard(left.transform, me, 0.975f);
+        if (raid) BuildRows(right.transform); else FighterCard(right.transform, 1 - me, 0.885f);
 
         // o'z qurollari
         var u = core.U[me];
@@ -651,35 +838,40 @@ public class DuelBattle : MonoBehaviour
         // navbat va soat
         turnText = Label(right.transform, "", 30, TextAnchor.MiddleCenter, new Color(0.22f, 0.16f, 0.10f));
         turnText.GetComponent<Shadow>().enabled = false;
-        Rel(turnText.rectTransform, 0.05f, 0.68f, 0.95f, 0.75f);
+        Rel(turnText.rectTransform, 0.24f, 0.9f, 0.78f, 0.99f);
         var clock = UiKit.NewImage("Clock", right.transform, new Color(0.12f, 0.1f, 0.07f, 0.92f), UiKit.Circle);
         clock.preserveAspect = true;
-        Rel(clock.rectTransform, 0.28f, 0.47f, 0.72f, 0.67f);
-        timerText = Label(clock.transform, "", 76, TextAnchor.MiddleCenter, Cream);
+        Rel(clock.rectTransform, 0.04f, 0.902f, 0.22f, 0.988f);      // chap yuqori burchak
+        clockGo = clock.gameObject;
+        timerText = Label(clock.transform, "", 44, TextAnchor.MiddleCenter, Cream);
         Rel(timerText.rectTransform, 0.1f, 0.1f, 0.9f, 0.9f);
 
         var green = IconDatabase.Load("Icons/ui_btn_green");
-        var light = IconDatabase.Load("Icons/ui_btn_light");
         Image eb, lb;
-        var et = UiKit.MakeButton(right.transform, "Navbatni tugatish", () => { if (myTurn && !busy) ended = true; }, 32, out eb);
+        var et = UiKit.MakeButton(right.transform, "Navbatni tugatish", () => { if (myTurn && !busy) ended = true; }, 28, out eb);
         Skin(eb, et, green);
-        Rel(eb.rectTransform, 0.06f, 0.13f, 0.94f, 0.24f);
+        Rel(eb.rectTransform, 0.16f, 0.028f, 0.84f, 0.112f);
         endBtn = eb.GetComponent<Button>();
-        leaveText = UiKit.MakeButton(right.transform, "Chiqish", () =>
+        // chiqish: o'ng yuqori burchakdagi ochiq eshik, ikki marta bosiladi
+        var door = IconDatabase.Load("Icons/ui_icon_exit");
+        lb = UiKit.NewImage("Exit", right.transform, Color.white, door);
+        lb.preserveAspect = true;
+        exitImg = lb;
+        var xb = lb.gameObject.AddComponent<Button>();
+        xb.targetGraphic = lb;
+        xb.onClick.AddListener(() =>
         {
             if (Now - leaveAsk < 3f) { Leave(true); return; }
             leaveAsk = Now;
-            leaveText.text = "Yana bosing";
-        }, 28, out lb);
-        Skin(lb, leaveText, light);
-        Rel(lb.rectTransform, 0.2f, 0.03f, 0.8f, 0.11f);
+            Toast.Show(raid ? "Chiqsangiz, o'ljadan ulush berilmaydi. Chiqish uchun yana bosing" : "Chiqish uchun yana bosing", 3f);
+        });
+        Rel(lb.rectTransform, 0.79f, 0.898f, 0.97f, 0.99f);
 
-        // xabar: maydon tepasida
-        var mb = UiKit.NewImage("Msg", ui.transform, new Color(0.08f, 0.06f, 0.04f, 0.7f), null);
-        mb.raycastTarget = false;
-        Rel(mb.rectTransform, side + 0.03f, 0.93f, 1f - side - 0.03f, 0.99f);
-        msgText = Label(mb.transform, "", 28, TextAnchor.MiddleCenter, Cream);
-        Rel(msgText.rectTransform, 0.02f, 0f, 0.98f, 1f);
+        if (raid)
+        {
+            chat = ui.AddComponent<RaidChat>();
+            chat.Build(link, core.U[me].uid, core.U[me].name, core.U);
+        }
     }
 
     public static void Skin(Image b, Text t, Sprite sp)
@@ -697,17 +889,56 @@ public class DuelBattle : MonoBehaviour
         b.GetComponent<Button>().colors = cb;
     }
 
-    void FighterCard(Transform parent, int i)
+    // chap yuqoridagi kartochka guruh jangida navbati kelgan o'yinchini ko'rsatadi
+    int cardFor = -1;
+    Text cardName, cardHp, cardSh;
+    Image cardPic;
+    GameObject cardBot;
+    Transform cardRt;
+
+    static Sprite Portrait(DFighter u)
+    {
+        return (u.suit.Length > 0 ? IconDatabase.Load("Icons/player_front_" + u.suit) ?? IconDatabase.Load("Icons/player_" + u.suit) : null)
+               ?? IconDatabase.Load("Icons/player_front_base") ?? IconDatabase.Load("Icons/player_base");
+    }
+
+    void ShowCard(int i)
+    {
+        if (cardName == null || i < 0 || i >= views.Count) return;
+        var u = core.U[i];
+        cardFor = i;
+        cardName.text = u.name + "  " + u.level;
+        cardPic.sprite = Portrait(u);
+        cardHp.text = Mathf.CeilToInt(u.d.hp).ToString();
+        cardSh.text = Mathf.CeilToInt(u.d.sh).ToString();
+        cardBot.SetActive(u.d.auto);
+        ApDots(u);
+    }
+
+    void ApDots(DFighter u)
+    {
+        if (apDots.Count == u.apMax) return;
+        foreach (var d in apDots) Destroy(d.gameObject);
+        apDots.Clear();
+        for (int k = 0; k < u.apMax; k++)
+        {
+            var dot = UiKit.NewImage("ap", cardRt, ApOff, UiKit.Circle);
+            dot.preserveAspect = true;
+            dot.raycastTarget = false;
+            Rel(dot.rectTransform, 0.38f + 0.58f * k / u.apMax, 0.04f, 0.38f + 0.58f * (k + 1) / u.apMax, 0.18f);
+            apDots.Add(dot);
+        }
+    }
+
+    void FighterCard(Transform parent, int i, float top)
     {
         var u = core.U[i];
         var v = views[i];
         var bg = UiKit.NewImage("Card", parent, new Color(0.13f, 0.11f, 0.08f, 0.93f), null);
-        Rel(bg.rectTransform, 0.05f, 0.78f, 0.95f, 0.975f);
+        Rel(bg.rectTransform, 0.05f, top - 0.195f, 0.95f, top);
         var nm = Label(bg.transform, u.name + "  " + u.level, 28, TextAnchor.MiddleLeft, Cream);
         Rel(nm.rectTransform, 0.05f, 0.72f, 0.95f, 0.98f);
-        var ps = (u.suit.Length > 0 ? IconDatabase.Load("Icons/player_front_" + u.suit) ?? IconDatabase.Load("Icons/player_" + u.suit) : null)
-                 ?? IconDatabase.Load("Icons/player_front_base") ?? IconDatabase.Load("Icons/player_base");
-        var pic = UiKit.NewImage("Pic", bg.transform, Color.white, ps);
+        var pic = UiKit.NewImage("Pic", bg.transform, Color.white, Portrait(u));
         pic.preserveAspect = true;
         pic.raycastTarget = false;
         Rel(pic.rectTransform, 0.03f, 0.04f, 0.35f, 0.72f);
@@ -719,14 +950,17 @@ public class DuelBattle : MonoBehaviour
         v.hpText = Stat(bg.transform, "ui_icon_health", HpColor, 0.45f);
         v.shText = Stat(bg.transform, "ui_icon_shield", DefColor, 0.2f);
         if (i != me) return;
-        for (int k = 0; k < u.apMax; k++)
-        {
-            var dot = UiKit.NewImage("ap", bg.transform, ApOff, UiKit.Circle);
-            dot.preserveAspect = true;
-            dot.raycastTarget = false;
-            Rel(dot.rectTransform, 0.38f + 0.58f * k / u.apMax, 0.04f, 0.38f + 0.58f * (k + 1) / u.apMax, 0.18f);
-            apDots.Add(dot);
-        }
+        cardRt = bg.transform;
+        ApDots(u);
+        if (!raid) return;
+        cardName = nm;
+        cardPic = pic;
+        cardBot = v.cardBot;
+        cardHp = v.hpText;
+        cardSh = v.shText;
+        v.hpText = v.shText = null;         // qiymatlarni navbatdagi o'yinchidan oladi
+        v.cardBot = null;
+        cardFor = me;
     }
 
     Text Stat(Transform parent, string icon, Color c, float y)
@@ -762,25 +996,31 @@ public class DuelBattle : MonoBehaviour
             Rel(ic.rectTransform, 0.05f, 0.1f, 0.34f, 0.9f);
         }
         Rel(Label(bg.transform, w.name, 24, TextAnchor.MiddleLeft, Cream).rectTransform, 0.38f, 0.66f, 0.97f, 0.97f);
-        Rel(Label(bg.transform, Mathf.RoundToInt(w.mn * DuelCore.DmgMul) + "-" + Mathf.RoundToInt(w.mx * DuelCore.DmgMul) + "   masofa " + w.rng, 22, TextAnchor.MiddleLeft, Cream).rectTransform, 0.38f, 0.36f, 0.97f, 0.64f);
+        Rel(Label(bg.transform, Mathf.RoundToInt(w.mn * Shown) + "-" + Mathf.RoundToInt(w.mx * Shown) + "   masofa " + w.rng, 22, TextAnchor.MiddleLeft, Cream).rectTransform, 0.38f, 0.36f, 0.97f, 0.64f);
         var am = Label(bg.transform, "", 22, TextAnchor.MiddleLeft, ApOn);
         Rel(am.rectTransform, 0.38f, 0.05f, 0.97f, 0.34f);
         weaponAmmo.Add(am);
     }
 
+    float Shown { get { return raid ? 1f : DuelCore.DmgMul; } }      // kuch sinashishda zarar kamaytirilgan
+
     void RefreshHud(int who)
     {
         if (ui == null) return;
         var u = core.U[me];
-        for (int i = 0; i < apDots.Count; i++) apDots[i].color = i < u.d.ap ? ApOn : ApOff;
+        var onCard = raid && cardFor >= 0 && cardFor < core.U.Count ? core.U[cardFor] : u;
+        // sherik navbati: boshida qancha ochkosi borligi
+        int ap = cardFor < 0 || cardFor == me || who != cardFor ? onCard.d.ap : Mathf.Min(onCard.apMax, onCard.d.began ? onCard.d.ap + onCard.apReg : onCard.apStart);
+        for (int i = 0; i < apDots.Count; i++) apDots[i].color = i < ap ? ApOn : ApOff;
         for (int i = 0; i < weaponBgs.Count; i++)
         {
             weaponStrips[i].enabled = i == weapon;
             weaponAmmo[i].text = u.w[i].cost + " ochko" + (u.w[i].useAmmo ? "   o'q: " + u.d.ammo[i] : "");
             weaponBgs[i].color = i == weapon ? new Color(0.24f, 0.2f, 0.13f, 0.96f) : new Color(0.13f, 0.11f, 0.08f, 0.93f);
         }
-        if (who >= 0) turnText.text = who == me ? "Sizning navbatingiz" : core.U[who].name + " navbati";
+        if (who >= 0 && !raid) turnText.text = who == me ? "Sizning navbatingiz" : core.U[who].name + " navbati";
     }
 
-    void Say(string s) { if (msgText != null) msgText.text = s; }
+    // faqat o'yinchiga kerakli ogohlantirish: ekran o'rtasida qisqa chiqadi
+    void Warn(string s) { Toast.Show(s, 1.8f); }
 }

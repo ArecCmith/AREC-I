@@ -11,7 +11,7 @@ using UnityEngine.UI;
 // Har navbat bir marta yoziladi va o'zgartirilmaydi, shuning uchun ikkala telefonda jang bir xil davom etadi.
 public class DuelLink
 {
-    readonly string id, uid, other;
+    readonly string root, uid, other;       // root: duels/{id} yoki raids/{id}
     readonly bool host;
     public readonly bool Local;             // sinov: internet yo'q, raqibni kompyuter o'ynaydi
     public bool OtherLeft { get; private set; }
@@ -20,7 +20,7 @@ public class DuelLink
 
     public DuelLink(string id, string uid, string other, bool host)
     {
-        this.id = id;
+        root = id == null ? null : id.IndexOf('/') < 0 ? "duels/" + id : id;
         this.uid = uid;
         this.other = other;
         this.host = host;
@@ -54,10 +54,16 @@ public class DuelLink
         if (Local) { got(true, null); yield break; }
         bool ok = false;
         string text = "";
-        yield return DuelInvites.Ask("GET", "duels/" + id + "/t/" + n, null, (o, s) => { ok = o; text = s; });
+        yield return DuelInvites.Ask("GET", root + "/t/" + n, null, (o, s) => { ok = o; text = s; });
         var t = ok ? Read<DTurn>(Unquote(text)) : null;
         if (ok && t == null && !OtherLeft && ++polls % 3 == 0)
-            yield return DuelInvites.Ask("GET", "duels/" + id + "/q/" + other, null, (o, s) => { if (o && s.Trim() == "true") OtherLeft = true; });
+        {
+            if (other.Length > 0) yield return DuelInvites.Ask("GET", root + "/q/" + other, null, (o, s) => { if (o && s.Trim() == "true") OtherLeft = true; });
+            else yield return DuelInvites.Ask("GET", root + "/q", null, (o, s) =>
+            {
+                if (o) foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(s, "\"([A-Za-z0-9_-]{6,64})\"\\s*:\\s*true")) gone.Add(m.Groups[1].Value);
+            });
+        }
         got(ok, t);
     }
 
@@ -66,7 +72,7 @@ public class DuelLink
     {
         if (Local) { got(1, null); yield break; }
         bool ok = false;
-        string path = "duels/" + id + "/t/" + mine.n;
+        string path = root + "/t/" + mine.n;
         yield return DuelInvites.Ask("PUT", path, Quote(JsonUtility.ToJson(mine)), (o, s) => ok = o);
         if (ok) { got(1, null); yield break; }
         DTurn t = null;
@@ -76,13 +82,16 @@ public class DuelLink
         else got(2, t);
     }
 
-    public void Leave() { if (!Local) DuelInvites.Later("PUT", "duels/" + id + "/q/" + uid, "true", 0f); }
+    readonly HashSet<string> gone = new HashSet<string>();
+    public bool Left(string who) { return Local || (other.Length > 0 ? OtherLeft : gone.Contains(who)); }
+    public string Root { get { return root; } }
+    public void Leave() { if (!Local) DuelInvites.Later("PUT", root + "/q/" + uid, "true", 0f); }
 
     public void Close()
     {
         if (closed) return;
         closed = true;
-        if (!Local && host) DuelInvites.Forget(id, 60f);        // ikkinchi telefon oxirgi navbatni o'qib olsin
+        if (!Local && host) DuelInvites.Forget(root, 60f);        // ikkinchi telefon oxirgi navbatni o'qib olsin
     }
 }
 
@@ -202,16 +211,17 @@ public class DuelInvites : MonoBehaviour
     }
 
     // jang yozuvi bazada qolib ketmasin (o'yin yopilsa, keyingi kirishda o'chiriladi)
-    public static void Forget(string id, float after)
+    public static void Forget(string path, float after)
     {
         if (Instance == null) return;
-        Instance.StartCoroutine(Instance.ForgetRun(id, after));
+        Instance.StartCoroutine(Instance.ForgetRun(path, after));
     }
 
-    IEnumerator ForgetRun(string id, float after)
+    IEnumerator ForgetRun(string path, float after)
     {
         if (after > 0f) yield return new WaitForSecondsRealtime(after);
-        yield return Ask("DELETE", "duels/" + id, null, (ok, s) => { if (ok && PlayerPrefs.GetString("duel_old", "") == id) PlayerPrefs.DeleteKey("duel_old"); });
+        if (path.IndexOf('/') < 0) path = "duels/" + path;
+        yield return Ask("DELETE", path, null, (ok, s) => { if (ok && PlayerPrefs.GetString("duel_old", "") == path) PlayerPrefs.DeleteKey("duel_old"); });
     }
 
     void CleanOld()
@@ -221,7 +231,7 @@ public class DuelInvites : MonoBehaviour
     }
 
     // ---------- jangchi va maydon ----------
-    DFighter Fighter(string uid)
+    public DFighter Fighter(string uid)
     {
         if (enc == null || enc.gridBattle == null) return null;
         var f = enc.gridBattle.MakeFighter(enc);
@@ -284,7 +294,7 @@ public class DuelInvites : MonoBehaviour
 
     static float Num(float v, float lo, float hi) { return float.IsNaN(v) ? lo : Mathf.Clamp(v, lo, hi); }
 
-    static bool Fix(DFighter f)
+    public static bool Fix(DFighter f)
     {
         if (f == null || f.w == null || f.w.Count == 0 || f.w.Count > 8 || f.d == null || f.d.ammo == null) return false;
         f.name = OnlinePlayers.Clean(f.name);
@@ -296,12 +306,19 @@ public class DuelInvites : MonoBehaviour
         f.move = Mathf.Clamp(f.move, 1, 8);
         f.max = Num(f.max, 1f, 5000f);
         f.shMax = Num(f.shMax, 0f, 20000f);
+        f.foe = "";
+        f.def = null;
+        f.team = 0;
+        f.start = Num(f.start, 0f, f.max);
+        f.dodge = Num(f.dodge, 0f, 90f);
+        f.acc = Num(f.acc, 0f, 100f);
         var ammo = new List<int>(f.d.ammo);
-        f.d = new DDyn { ammo = ammo };
+        f.d = new DDyn { ammo = ammo, dose = Mathf.Clamp(f.d.dose, 0, 999) };
         foreach (var w in f.w)
         {
             if (w == null) return false;
             w.id = w.id ?? "";
+            w.am = w.am ?? "";
             w.name = string.IsNullOrEmpty(w.name) ? "Musht" : w.name.Length > 40 ? w.name.Substring(0, 40) : w.name;
             w.mn = Num(w.mn, 0f, 20000f);
             w.mx = Num(w.mx, w.mn, 20000f);
@@ -326,7 +343,7 @@ public class DuelInvites : MonoBehaviour
     void Lock() { travel.locked = true; lockedByMe = true; }
 
     // yurib ketayotgan bo'lsa to'xtatadi
-    void Halt()
+    public void Halt()
     {
         if (!travel.IsMoving) return;
         Vector3 s = travel.mapQuad.lossyScale, p = travel.mapQuad.position, w = travel.MarkerPos;
@@ -348,7 +365,7 @@ public class DuelInvites : MonoBehaviour
         bool ok = false;
         if (a != null && me.Length > 0)
         {
-            PlayerPrefs.SetString("duel_old", id);
+            PlayerPrefs.SetString("duel_old", "duels/" + id);
             string body = "{" + J("a", me) + "," + J("g", o.uid) + ",\"s\":{\".sv\":\"timestamp\"}," + J("f", JsonUtility.ToJson(f)) + "," + J("pa", JsonUtility.ToJson(a)) + "}";
             yield return Ask("PUT", "duels/" + id, body, (k, s) => ok = k);
             if (ok)
@@ -391,12 +408,12 @@ public class DuelInvites : MonoBehaviour
             yield break;
         }
         travel.locked = false;
-        if (me.Length > 0) Forget(id, 0f);
+        if (me.Length > 0) Forget("duels/" + id, 0f);
         if (!cancel) Toast.Show(why, 3f);
     }
 
     // ---------- kelgan taklif ----------
-    [Serializable] class InvRaw { public string d = ""; public string n = ""; public int l = 1; public double t; }
+    [Serializable] public class InvRaw { public string d = ""; public string n = ""; public string k = ""; public int l = 1; public double t; }
     [Serializable] class DuelRaw { public string a = ""; public string g = ""; public string f = ""; public string pa = ""; }
 
     IEnumerator Poll()
@@ -418,7 +435,15 @@ public class DuelInvites : MonoBehaviour
             if (seen.Contains(r.d) || (refused.TryGetValue(uid, out till) && Time.realtimeSinceStartup < till)) continue;
             if (best == null || r.t > best.t) { best = r; from = uid; }
         }
-        if (best != null && Free && !working && win == null) yield return Popup(best, from);
+        if (best == null || !Free || working || win != null) yield break;
+        if (best.k == "r")          // guruh jangiga taklif
+        {
+            working = true;
+            seen.Add(best.d);
+            if (RaidSystem.Instance != null) yield return RaidSystem.Instance.Invited(best, from);
+            working = false;
+        }
+        else yield return Popup(best, from);
     }
 
     IEnumerator Popup(InvRaw r, string from)
