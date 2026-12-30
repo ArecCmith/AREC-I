@@ -432,14 +432,15 @@ public class DuelInvites : MonoBehaviour
             double age = OnlinePlayers.ServerNow - r.t;
             if (age > FreshMs) { if (seen.Add("x" + r.d)) Later("DELETE", "inv/" + me + "/" + uid, null, 0f); continue; }
             float till;
-            if (seen.Contains(r.d) || (refused.TryGetValue(uid, out till) && Time.realtimeSinceStartup < till)) continue;
+            // guruh jangiga chiqarib yuborilgan odamni qayta chaqirish mumkin: har taklif vaqti bilan farqlanadi
+            if (r.k == "r" ? seen.Contains(r.d + r.t) : seen.Contains(r.d) || (refused.TryGetValue(uid, out till) && Time.realtimeSinceStartup < till)) continue;
             if (best == null || r.t > best.t) { best = r; from = uid; }
         }
         if (best == null || !Free || working || win != null) yield break;
         if (best.k == "r")          // guruh jangiga taklif
         {
             working = true;
-            seen.Add(best.d);
+            seen.Add(best.d + best.t);
             if (RaidSystem.Instance != null) yield return RaidSystem.Instance.Invited(best, from);
             working = false;
         }

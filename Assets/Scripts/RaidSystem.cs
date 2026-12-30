@@ -139,30 +139,88 @@ public class RaidSystem : MonoBehaviour
     void Go()
     {
         if (launching || opening) return;
-        bool any = false;
-        foreach (var g in guests) if (g.state <= 2) any = true;
-        if (!any)
+        if (Party < 2) { Solo(); return; }
+        if (armed || loadout == null) { StartCoroutine(Launch()); return; }     // qurol tanlangan, lekin jang boshlanmay qolgan edi
+        root.SetActive(false);
+        loadout.Open(enc.name, () => { if (win != null) StartCoroutine(AfterLoadout()); });
+    }
+
+    void Solo()
+    {
+        CloseWindow();
+        DropRaid();
+        enc = null;
+        travel.locked = false;
+        encounters.skipLoadout = armed;         // qurol allaqachon tanlangan bo'lsa, qayta so'ralmaydi
+        var s = onSolo;
+        onSolo = null;
+        if (s != null) s();
+    }
+
+    string Pending()
+    {
+        var l = new List<string>();
+        foreach (var g in guests) if (g.state < 2) l.Add(g.name + ": " + StateText(g.state));
+        return string.Join("\n", l.ToArray());
+    }
+
+    // qurol tanlandi: raqiblar oynasiga qaytmasdan jangga kiriladi. Kimdir hali tayyor bo'lmasa, qisqa kutish oynasi chiqadi
+    IEnumerator AfterLoadout()
+    {
+        armed = true;
+        dirty = true;
+        bool skip = false;
+        float end = Now + InviteSeconds;
+        while (win != null && !skip && Now < end)
         {
-            CloseWindow();
-            DropRaid();
-            enc = null;
-            travel.locked = false;
-            encounters.skipLoadout = armed;         // qurol allaqachon tanlangan bo'lsa, qayta so'ralmaydi
-            var s = onSolo;
-            onSolo = null;
-            if (s != null) s();
-            return;
+            string who = Pending();
+            if (who.Length == 0) break;
+            if (box == null) ShowBox("Sheriklar kutilmoqda", "Kutmay boshlash", () => skip = true, "Chekinish", Cancel);
+            boxText.text = who + "\n\n" + Mathf.CeilToInt(end - Now);
+            yield return null;
         }
-        if (!armed)
-        {
-            armed = true;
-            root.SetActive(false);
-            if (loadout != null) loadout.Open(enc.name, () => { if (win != null) root.SetActive(true); dirty = true; });
-            else root.SetActive(true);
-            dirty = true;
-            return;
-        }
-        StartCoroutine(Launch());
+        CloseBox();
+        if (win == null) yield break;           // chekindi
+        bool ready = false;
+        foreach (var g in guests) if (g.state == 2) ready = true;
+        if (!ready) { Solo(); yield break; }
+        yield return Launch();
+        if (win != null) root.SetActive(true);  // jang boshlanmadi (internet): qayta urinish uchun
+    }
+
+    // ---------- kichik kutish oynasi ----------
+    GameObject box;
+    Text boxText;
+
+    void CloseBox()
+    {
+        if (box != null) Destroy(box);
+        box = null;
+    }
+
+    void ShowBox(string head, string b1, UnityEngine.Events.UnityAction a1, string b2, UnityEngine.Events.UnityAction a2)
+    {
+        CloseBox();
+        var art = WindowArt.Message;
+        box = UiKit.MakeCanvas("RaidWait", 31).gameObject;
+        var back = UiKit.NewImage("Back", box.transform, new Color(0f, 0f, 0f, 0.6f), null);
+        UiKit.Place(back.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        var p = art.Make(back.transform);
+        UiKit.PlaceFixed(p.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, art.Size(900f));
+        art.Put(Label(p.transform, head, 42, WindowArt.Ink).rectTransform, 80f, 66f, 948f, 142f);
+        boxText = Label(p.transform, "", 34, WindowArt.Ink);
+        art.Put(boxText.rectTransform, 90f, 240f, 1064f, 554f);
+        art.Button(p.transform, "", a2, 20, WindowArt.Ink, 1000f, 52f, 1106f, 154f, out Image xb);
+        if (b1 != null) BoxButton(p.transform, b1, a1, "Icons/ui_btn_green", 610f, 1010f);
+        BoxButton(p.transform, b2, a2, "Icons/ui_btn_light", b1 != null ? 146f : 398f, b1 != null ? 546f : 758f);
+    }
+
+    static void BoxButton(Transform p, string label, UnityEngine.Events.UnityAction act, string skin, float x0, float x1)
+    {
+        Image bg;
+        var t = UiKit.MakeButton(p, label, act, 34, out bg);
+        DuelBattle.Skin(bg, t, IconDatabase.Load(skin));
+        WindowArt.Message.Put(bg.rectTransform, x0, 632f, x1, 718f);
     }
 
     static string J(string key, string v) { return DuelLink.Quote(key) + ":" + DuelLink.Quote(v); }
@@ -179,6 +237,17 @@ public class RaidSystem : MonoBehaviour
         dirty = true;
         if (Preview) { StartCoroutine(FakeGuest(n)); return; }
         StartCoroutine(InviteRun(n));
+    }
+
+    // taklifni qaytarib olish yoki qabul qilgan odamni guruhdan chiqarish
+    void Remove(Guest g)
+    {
+        if (launching || !guests.Remove(g)) return;
+        dirty = true;
+        Toast.Show(g.name + " guruhdan chiqarildi", 2f);
+        if (Preview || raidId.Length == 0) return;
+        DuelInvites.Later("DELETE", "raids/" + raidId + "/p/" + g.uid, null, 0f);
+        DuelInvites.Later("DELETE", "inv/" + g.uid + "/" + MyId, null, 0f);
     }
 
     IEnumerator InviteRun(Guest g)
@@ -204,6 +273,15 @@ public class RaidSystem : MonoBehaviour
         }
         opening = false;
         if (win == null) yield break;
+        if (!guests.Contains(g))        // yuborilayotganda chiqarib yuborildi
+        {
+            if (ok && !guests.Exists(x => x.uid == g.uid))
+            {
+                DuelInvites.Later("DELETE", "raids/" + raidId + "/p/" + g.uid, null, 0f);
+                DuelInvites.Later("DELETE", "inv/" + g.uid + "/" + me, null, 0f);
+            }
+            yield break;
+        }
         if (!ok) { guests.Remove(g); Toast.Show("Taklif yuborilmadi. Internetni tekshiring"); }
         dirty = true;
         nextPoll = Now + 1.5f;
@@ -276,7 +354,7 @@ public class RaidSystem : MonoBehaviour
         var core = Setup(pack, true);
         bool ok = Preview;
         for (int i = 0; i < 3 && !ok; i++)
-            yield return DuelInvites.Ask("PUT", "raids/" + raidId + "/go", DuelLink.Quote(JsonUtility.ToJson(pack)), (o, s) => ok = o);
+            yield return DuelInvites.Ask("PUT", "raids/" + raidId + "/go", DuelLink.Quote(JsonUtility.ToJson(pack)), (o, s) => ok = o || (i > 0 && s.Contains("Permission denied")));     // javobi yo'qolgan birinchi urinish yozib bo'lgan
         launching = false;
         if (!ok) { Toast.Show("Jang boshlanmadi. Internetni tekshiring", 3f); dirty = true; yield break; }
         foreach (var g in guests) if (g.state <= 1) DuelInvites.Later("DELETE", "inv/" + g.uid + "/" + MyId, null, 0f);
@@ -403,8 +481,8 @@ public class RaidSystem : MonoBehaviour
         armed = true;
         answer = 0;
         guestEnd = Now + GuestWait;
-        root.SetActive(true);
-        dirty = true;
+        ShowBox("Siz tayyorsiz", null, null, "Chiqish", () => answer = 2);
+        boxText.text = hostName + " jangni boshlashini kuting";
 
         GoPack pack = null;
         int misses = 0;
@@ -419,7 +497,7 @@ public class RaidSystem : MonoBehaviour
             string text = null;
             bool denied = false;
             yield return DuelInvites.Ask("GET", path + "/go", null, (ok, s) => { if (ok) text = s; else denied = s.Contains("Permission denied"); });
-            if (denied && ++misses >= 2) { GuestOut("Boshliq jangni bekor qildi"); yield break; }
+            if (denied && ++misses >= 2) { GuestOut("Boshliq sizni guruhdan chiqardi yoki jangni bekor qildi"); yield break; }
             if (text != null) { misses = 0; string t = DuelLink.Unquote(text); if (t.Length > 0) { pack = DuelLink.Read<GoPack>(t); if (pack == null) { GuestOut("Jang ma'lumoti buzuq"); yield break; } } }
             if (pack == null) yield return new WaitForSecondsRealtime(1.5f);
         }
@@ -495,6 +573,7 @@ public class RaidSystem : MonoBehaviour
 
     void CloseWindow()
     {
+        CloseBox();
         if (win != null) Destroy(win);
         win = null;
     }
@@ -611,23 +690,23 @@ public class RaidSystem : MonoBehaviour
         for (int i = sideRt.childCount - 1; i >= 0; i--) { var g = sideRt.GetChild(i).gameObject; g.SetActive(false); Destroy(g); }
         noteText.text = "";
         int n = Party;
-        warnText.text = guestMode ? "O'lja jangdagi o'yinchilar soniga bo'linadi. Bo'linmay qolgani berilmaydi!"
-            : n > 1 ? "O'lja " + n + " kishiga bo'linadi. Bo'linmay qolgani berilmaydi!" : "Sherik chaqirsangiz, o'lja o'yinchilar soniga bo'linadi!";
+        warnText.text = guestMode ? "O'lja jangdagi o'yinchilar soniga bo'linadi!"
+            : n > 1 ? "O'lja " + n + " kishiga bo'linadi!" : "Sherik chaqirsangiz, o'lja o'yinchilar soniga bo'linadi!";
 
         if (picking)
         {
             rightText.text = "Kimni chaqirasiz?";
             closeText.text = "Orqaga";
-            okText.text = "";
-            okBtn.interactable = false;
+            okText.text = launching ? "Boshlanmoqda..." : !armed ? "Qurol tanlash" : "Jangni boshlash";
+            okBtn.interactable = !launching;
             var l = Candidates();
             foreach (var o in l)
             {
                 var who = o;
                 var g = guests.Find(x => x.uid == o.uid);
-                Row(o.name + "   " + o.level, Mate(o.uid), g != null ? StateText(g.state) : "bosing: taklif qilish", g == null ? 0 : g.state == 2 ? 2 : g.state <= 1 ? 1 : 3, () => Invite(who));
+                Row(o.name + "   " + o.level, Mate(o.uid), g != null ? StateText(g.state) : "bosing: taklif qilish", g == null ? 0 : g.state == 2 ? 2 : g.state <= 1 ? 1 : 3, () => Invite(who), g);
             }
-            foreach (var g in guests) if (!l.Exists(o => o.uid == g.uid)) Row(g.name + "   " + g.level, Mate(g.uid), StateText(g.state), g.state == 2 ? 2 : 1, null);
+            foreach (var g in guests) if (!l.Exists(o => o.uid == g.uid)) Row(g.name + "   " + g.level, Mate(g.uid), StateText(g.state), g.state == 2 ? 2 : 1, null, g);
             if (sideRt.childCount == 0 || l.Count == 0) noteText.text = "10 km ichida o'yinchi yoki o'yinda klandosh yo'q";
             return;
         }
@@ -644,16 +723,14 @@ public class RaidSystem : MonoBehaviour
         }
         rightText.text = "Guruh   " + n + "/" + MaxParty;
         Row(MyName + "   " + Level, false, armed ? "tayyor" : "siz", 2, null);
-        bool wait = false;
         foreach (var g in guests)
         {
             if (g.state > 2) continue;
-            if (g.state < 2) wait = true;
-            Row(g.name + "   " + g.level, Mate(g.uid), StateText(g.state), g.state == 2 ? 2 : 1, null);
+            Row(g.name + "   " + g.level, Mate(g.uid), StateText(g.state), g.state == 2 ? 2 : 1, null, g);
         }
         if (n < MaxParty) Plus(canInvite);
         closeText.text = "Chekinish";
-        okText.text = launching ? "Boshlanmoqda..." : !armed ? "Qurol tanlash" : wait ? "Kutmay boshlash" : "Jangni boshlash";
+        okText.text = launching ? "Boshlanmoqda..." : !armed ? "Qurol tanlash" : "Jangni boshlash";
         okBtn.interactable = !launching;
     }
 
@@ -671,7 +748,8 @@ public class RaidSystem : MonoBehaviour
     }
 
     // look: 0 oddiy, 1 kutilmoqda, 2 tayyor, 3 rad etgan
-    void Row(string name, bool mate, string state, int look, UnityEngine.Events.UnityAction act)
+    // g: chaqirilgan o'yinchi, katagining yuqori burchagida uni chiqarish uchun x turadi
+    void Row(string name, bool mate, string state, int look, UnityEngine.Events.UnityAction act, Guest g = null)
     {
         var col = look == 2 ? new Color(0.35f, 0.6f, 0.15f, 0.35f) : look == 1 ? new Color(0.9f, 0.6f, 0.1f, 0.25f) : look == 3 ? new Color(0.6f, 0.1f, 0.05f, 0.18f) : new Color(0f, 0f, 0f, 0.09f);
         var bg = UiKit.NewImage("Row", sideRt, col, null);
@@ -687,6 +765,18 @@ public class RaidSystem : MonoBehaviour
         var st = Label(bg.transform, state, 21, look == 2 ? new Color(0.12f, 0.35f, 0.05f) : WindowArt.Ink);
         st.alignment = TextAnchor.MiddleLeft;
         UiKit.Place(st.rectTransform, Vector2.zero, new Vector2(1f, 0.45f), new Vector2(14f, 4f), new Vector2(-8f, 0f));
+        if (g == null || g.state > 2) return;
+        // bosiladigan joyi belgidan kattaroq: barmoq bilan tegish oson
+        var hit = UiKit.NewImage("Remove", bg.transform, new Color(1f, 1f, 1f, 0f), null);
+        UiKit.PlaceFixed(hit.rectTransform, Vector2.one, new Vector2(-28f, -26f), new Vector2(56f, 52f));
+        var x = UiKit.NewImage("X", hit.transform, new Color(0.72f, 0.14f, 0.08f, 0.95f), UiKit.Circle);
+        x.raycastTarget = false;
+        UiKit.PlaceFixed(x.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(4f, 4f), new Vector2(34f, 34f));
+        var xt = Label(x.transform, "\u00d7", 32, Color.white);
+        UiKit.Place(xt.rectTransform, Vector2.zero, Vector2.one, new Vector2(0f, 2f), new Vector2(0f, 2f));
+        var rb = hit.gameObject.AddComponent<Button>();
+        rb.targetGraphic = x;
+        rb.onClick.AddListener(() => Remove(g));
     }
 
     static Text Label(Transform p, string s, int size, Color c)
@@ -743,9 +833,11 @@ public class RaidSystem : MonoBehaviour
     IEnumerator FakeGuest(Guest g)
     {
         yield return new WaitForSecondsRealtime(2f);
+        if (!guests.Contains(g)) yield break;
         g.state = 1;
         dirty = true;
         yield return new WaitForSecondsRealtime(2f);
+        if (!guests.Contains(g)) yield break;
         g.fighter = DuelInvites.Instance.Fighter(g.uid);
         g.fighter.name = g.name;
         g.fighter.level = g.level;
