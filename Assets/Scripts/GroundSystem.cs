@@ -1337,7 +1337,9 @@ public class GroundSystem : MonoBehaviour
                 return;
             }
             bool wasSearched = city.SpotSearched;
+            var shownHere = city.SpotLoot();
             note = city.SearchSpot(SearchDaysNow);
+            if (!wasSearched) TryRare(travel.PlayerCell, shownHere);
             if (night && !wasSearched)
             {
                 if (!ability)
@@ -1383,6 +1385,9 @@ public class GroundSystem : MonoBehaviour
             }
             note = found.Count > 0 ? "Topildi: " + string.Join(", ", found) : "Hech narsa topilmadi";
         }
+        var listed = new List<string>();
+        foreach (var kv in BiomeLoot.For(bid, road, radGround)) listed.Add(kv.Key);
+        TryRare(cell, listed);
         float spent = SearchDaysNow;
         travel.AddDays(spent);
         // uy dam olishda himoya qiladi, qidiruvda emas
@@ -1393,6 +1398,57 @@ public class GroundSystem : MonoBehaviour
             if (dose > 0f) note += "\nRadiatsiya +" + dose.ToString("0.#");
         }
         if (stats != null) stats.NotifySearched(biome);
+    }
+
+    // ---------- kutilmagan topilma: oynada rasmi yo'q narsa ----------
+    // Kuniga ko'pi bilan bitta. Qimmat narsa kamroq uchraydi (rare_finds.csv: value - narxi)
+    [Range(0f, 1f)] public float rareChance = 0.1f;
+    class Rare { public string id; public float weight; public int min, max; }
+    static List<Rare> rares;
+
+    static List<Rare> Rares()
+    {
+        if (rares != null) return rares;
+        rares = new List<Rare>();
+        var ta = Resources.Load<TextAsset>("Data/rare_finds");
+        if (ta == null) { Debug.LogWarning("rare_finds.csv topilmadi"); return rares; }
+        var lines = ta.text.Split('\n');
+        for (int i = 1; i < lines.Length; i++)
+        {
+            var c = lines[i].Trim().Split(',');
+            float v;
+            var r = new Rare();
+            if (c.Length < 4 || c[0].StartsWith("#") || ItemDatabase.Get(c[0].Trim()) == null ||
+                !float.TryParse(c[1], NumberStyles.Float, CultureInfo.InvariantCulture, out v) || !int.TryParse(c[2], out r.min) || !int.TryParse(c[3], out r.max)) continue;
+            r.id = c[0].Trim();
+            r.min = Mathf.Max(1, r.min);
+            r.max = Mathf.Max(r.min, r.max);
+            r.weight = Mathf.Pow(Mathf.Max(5f, v * (r.min + r.max) * 0.5f), -0.7f);
+            rares.Add(r);
+        }
+        return rares;
+    }
+
+    void TryRare(int cell, List<string> shown)
+    {
+        if (Wild.rareDay == Today || Random.value >= rareChance) return;
+        float sum = 0f;
+        foreach (var r in Rares()) if (shown == null || !shown.Contains(r.id)) sum += r.weight;
+        float x = Random.value * sum;
+        Rare got = null;
+        foreach (var r in Rares())
+        {
+            if (shown != null && shown.Contains(r.id)) continue;
+            got = r;
+            x -= r.weight;
+            if (x <= 0f) break;
+        }
+        if (got == null) return;
+        Wild.rareDay = Today;
+        int n = Random.Range(got.min, got.max + 1);
+        AddToGround(cell, got.id, n);
+        Toast.Show("Kutilmagan topilma: " + ItemDatabase.Get(got.id).name + (n > 1 ? " x" + n : ""), 3f);
+        lastSig = null;
     }
 
     void DoHunt()
