@@ -555,16 +555,18 @@ public class BattleFx : MonoBehaviour
     {
         shaking = true;
         var tr = cam.transform;
-        Vector3 basePos = tr.position;
+        Vector3 off = Vector3.zero;          // maydon surilayotgan bo'lsa ham xalaqit bermaydi
         float t = 0f;
         while (t < dur && tr != null)
         {
             t += Time.deltaTime;
             float a = amp * (1f - t / dur);
-            tr.position = basePos + (Vector3)(Random.insideUnitCircle * a);
+            Vector3 n = Random.insideUnitCircle * a;
+            tr.position += n - off;
+            off = n;
             yield return null;
         }
-        if (tr != null) tr.position = basePos;
+        if (tr != null) tr.position -= off;
         shaking = false;
     }
 

@@ -846,6 +846,7 @@ Icons/ui/ui_icon_shop
 Icons/ui/ui_icon_star
 Icons/ui/ui_icon_star_off
 Icons/ui/ui_icon_swords
+Icons/ui/ui_icon_tasks
 Icons/ui/ui_icon_water
 Icons/ui/ui_icon_waypoint
 Icons/ui/ui_icon_workshop
@@ -870,4 +871,6 @@ Icons/ui/ui_wood_window
 Icons/ui/ui_workshop_window
 Icons/xarita/death_bag
 Icons/xarita/death_token
+Icons/xarita/map_convoy_heavy
+Icons/xarita/map_convoy_light
 Icons/xarita/map_pile

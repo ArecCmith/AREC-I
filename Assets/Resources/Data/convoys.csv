@@ -1,0 +1,3 @@
+kind,encounters,loot,mul
+light,convoy_light_1|convoy_light_2|convoy_light_3,auto_ammo:40;rifle_ammo:20;canned_meat:8;water_bottle:8;bandage:6;medkit:1;gasoline:10;diesel:10;steel_ingot:4;electronics:2;weapon_parts:2;grenade:2;rocket:1;antirad:1;tire:1,1
+heavy,convoy_heavy_1|convoy_heavy_2|convoy_heavy_3,auto_ammo:40;rifle_ammo:20;canned_meat:8;water_bottle:8;bandage:6;medkit:1;gasoline:10;diesel:10;steel_ingot:4;electronics:2;weapon_parts:2;grenade:2;rocket:1;antirad:1;tire:1,75

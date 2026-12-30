@@ -122,7 +122,7 @@ public class WorldMapSystem : MonoBehaviour
 
     // ---------- belgi ----------
 
-    void SetWaypoint(float lat, float lon)
+    public void SetWaypoint(float lat, float lon)
     {
         hasWaypoint = true;
         wpLat = lat;
@@ -140,6 +140,12 @@ public class WorldMapSystem : MonoBehaviour
         }
         wpMarker.gameObject.SetActive(true);
         wpMarker.position = LatLonToWorld(lat, lon);
+    }
+
+    // belgi shu joyda bo'lsagina o'chiriladi (o'yinchi o'zi qo'ygani qoladi)
+    public void ClearWaypointAt(float lat, float lon)
+    {
+        if (hasWaypoint && Mathf.Abs(wpLat - lat) < 0.01f && Mathf.Abs(wpLon - lon) < 0.01f) ClearWaypoint();
     }
 
     public void ClearWaypoint()

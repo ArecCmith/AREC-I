@@ -37,10 +37,11 @@ public partial class DuelCore
     public void PlaceRaid()
     {
         int[] side = { 0, -1, 1, -2, 2 };
+        int gap = Gap(W);
         for (int i = 0; i < Players; i++)
         {
             var u = U[i];
-            u.d.x = Math.Max(0, Math.Min(W - 1, W / 2 + side[i % 5]));
+            u.d.x = Math.Max(0, Math.Min(W - 1, W / 2 + side[i % 5] * gap));
             u.d.y = 0;
             u.d.hp = u.start > 0f ? Math.Min(u.start, u.max) : u.max;
             u.d.sh = u.shMax;
@@ -51,12 +52,40 @@ public partial class DuelCore
         var free = new List<int>();
         for (int c = (H - Math.Max(2, H / 3)) * W; c < W * H; c++) if (!blocked[c] && dist[c] >= 0) free.Add(c);
         Shuffle(free);
+        Spread(free, U.Count - Players);
         for (int i = Players; i < U.Count; i++)
         {
             int c = free[(i - Players) % free.Count];
             U[i].d.x = c % W;
             U[i].d.y = c / W;
         }
+    }
+
+    // keng maydonda sheriklar orasida bir katakdan bo'sh joy qoladi
+    public static int Gap(int w) { return w >= 17 ? 2 : 1; }
+
+    // raqiblar yonma-yon tiqilib qolmasin: avval bir-biriga tegmaydigan kataklar olinadi
+    void Spread(List<int> free, int need)
+    {
+        var a = new List<int>();
+        var rest = new List<int>();
+        foreach (int c in free)
+        {
+            bool near = a.Count >= need;
+            for (int i = 0; i < a.Count && !near; i++) near = Math.Abs(a[i] % W - c % W) <= 1 && Math.Abs(a[i] / W - c / W) <= 1;
+            (near ? rest : a).Add(c);
+        }
+        free.Clear();
+        free.AddRange(a);
+        free.AddRange(rest);
+    }
+
+    // jangchilar soniga qarab maydon: 20 kishilik jangga 21x18
+    public static void SizeFor(int units, ref int w, ref int h)
+    {
+        int a = units >= 16 ? 21 : units >= 11 ? 19 : units >= 8 ? 17 : 0, b = units >= 16 ? 18 : units >= 11 ? 17 : units >= 8 ? 15 : 0;
+        w = Math.Max(w, a);
+        h = Math.Max(h, b);
     }
 
     // raqiblar uchun yetarli joy bormi va hamma bir-biriga yetib bora oladimi
@@ -66,7 +95,7 @@ public partial class DuelCore
         var dist = Free(() => Bfs(W / 2, out prev));
         int n = 0;
         for (int c = (H - Math.Max(2, H / 3)) * W; c < W * H; c++) if (!blocked[c] && dist[c] >= 0) n++;
-        for (int dx = -2; dx <= 2; dx++) { int x = W / 2 + dx; if (x >= 0 && x < W && dist[x] < 0) return false; }
+        for (int dx = -2; dx <= 2; dx++) { int x = W / 2 + dx * Gap(W); if (x >= 0 && x < W && dist[x] < 0) return false; }
         return n >= foes;
     }
 

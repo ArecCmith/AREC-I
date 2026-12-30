@@ -51,6 +51,7 @@ public class SaveData
     public string story = "";
     public string levelMedals = "";
     public string tasks = "";
+    public string convoy = "";
 }
 
 public class SaveSystem : MonoBehaviour
@@ -86,6 +87,7 @@ public class SaveSystem : MonoBehaviour
     void Awake()
     {
         if (GetComponent<TaskSystem>() == null) gameObject.AddComponent<TaskSystem>();
+        if (GetComponent<ConvoySystem>() == null) gameObject.AddComponent<ConvoySystem>();
     }
 
     IEnumerator Start()
@@ -169,6 +171,7 @@ public class SaveSystem : MonoBehaviour
         if (profile != null) d.trophies = profile.SaveString();
         if (LevelMedalSystem.Instance != null) d.levelMedals = LevelMedalSystem.Instance.SaveString();
         if (TaskSystem.Instance != null) d.tasks = TaskSystem.Instance.SaveString();
+        if (ConvoySystem.Instance != null) d.convoy = ConvoySystem.Instance.SaveString();
         d.savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
 
         try
@@ -256,6 +259,7 @@ public class SaveSystem : MonoBehaviour
         if (LevelMedalSystem.Instance != null) LevelMedalSystem.Instance.LoadSave(d.levelMedals);
         if (placeLayer != null) placeLayer.LoadFromSave(d.places);
         if (TaskSystem.Instance != null) TaskSystem.Instance.LoadSave(d.tasks);
+        if (ConvoySystem.Instance != null) ConvoySystem.Instance.LoadSave(d.convoy);
         Debug.Log("O'yin yuklandi (" + d.savedAt + ")");
     }
     // bulutdan yangi fayl yozildi: hozirgi o'yin uni bosib ketmasin, sahna qaytadan ochilsin

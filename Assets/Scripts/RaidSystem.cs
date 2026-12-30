@@ -385,7 +385,7 @@ public class RaidSystem : MonoBehaviour
             DuelCore c = null;
             for (int t = 0; t < 30; t++)
             {
-                p.f = Field(e, t < 28);
+                p.f = Field(e, t < 28, p.u.Count);
                 c = new DuelCore(p.f, p.u, Environment.TickCount);
                 if (c.RoomFor(foes)) break;
             }
@@ -402,18 +402,20 @@ public class RaidSystem : MonoBehaviour
         return new DuelCore(p.f, p.u, Environment.TickCount);
     }
 
-    DField Field(EncounterDef e, bool solid)
+    DField Field(EncounterDef e, bool solid, int units)
     {
         int b = Mathf.Clamp(travel.CurrentBiome, 0, 4);
         string region = travel.CurrentRegion != null ? travel.CurrentRegion.id : null;
         bool swamp = travel.CurrentBiomeId == 3 || (e.family != null && e.family.StartsWith("swamp_"));
-        var f = new DField { W = Mathf.Max(9, e.gridW), H = Mathf.Max(9, e.gridH), biome = b, field = !swamp ? 0 : travel.CurrentRad ? 2 : 1 };
+        int fw = Mathf.Max(9, e.gridW), fh = Mathf.Max(9, e.gridH);
+        DuelCore.SizeFor(units, ref fw, ref fh);
+        var f = new DField { W = fw, H = fh, biome = b, field = !swamp ? 0 : travel.CurrentRad ? 2 : 1 };
         var g = encounters.gridBattle;
         float dens = g.obstacleDensity.Length > 0 ? g.obstacleDensity[Mathf.Clamp(b, 0, g.obstacleDensity.Length - 1)] : 0.1f;
         for (int c = 0; c < f.W * f.H; c++)
         {
             int x = c % f.W, y = c / f.W;
-            if (y <= 1 && Mathf.Abs(x - f.W / 2) <= 3) continue;
+            if (y <= 1 && Mathf.Abs(x - f.W / 2) <= 2 * DuelCore.Gap(f.W) + 1) continue;
             float r = UnityEngine.Random.value;
             bool block = r < dens;
             if (block && !solid) continue;
@@ -547,7 +549,7 @@ public class RaidSystem : MonoBehaviour
             int seed = 17;
             foreach (var x in core.U) if (x.foe.Length == 0) foreach (char ch in x.uid) seed = unchecked(seed * 31 + ch);
             foreach (int c in core.F.oc) seed = unchecked(seed * 31 + c);
-            note = encounters.ShareLoot(dead, lair != null ? lair.loot : "", core.Players, seed, !alive) + (note.Length > 0 ? "\n" + note : "");
+            note = encounters.ShareLoot(dead, ConvoySystem.LootOf(endLair) ?? (lair != null ? lair.loot : ""), core.Players, seed, !alive) + (note.Length > 0 ? "\n" + note : "");
             Toast.Show(alive ? "G'alaba! O'ljadan ulushingiz Qidirish oynasida, yerda"
                              : "Jamoa g'alaba qildi! Siz yiqildingiz: ulushingizning 50% i shu joyda, yerda qoldi", 5f);
         }

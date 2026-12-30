@@ -341,9 +341,67 @@ public class DuelBattle : MonoBehaviour
         if (clockGo.activeSelf != left >= 0f) clockGo.SetActive(left >= 0f);
         exitImg.color = Now - leaveAsk < 3f ? new Color(1f, 0.55f, 0.45f) : Color.white;
 
-        if (Input.GetMouseButtonDown(0)) { downPos = Input.mousePosition; downAt = Now; }
-        if (Input.GetMouseButtonUp(0) && myTurn && !busy && ((Vector2)Input.mousePosition - downPos).magnitude < 20f && Now - downAt < 0.5f &&
+        MoveView();
+        if (Input.GetMouseButtonDown(0)) { multi = false; downPos = Input.mousePosition; downAt = Now; }
+        if (Input.GetMouseButtonUp(0) && !multi && myTurn && !busy && ((Vector2)Input.mousePosition - downPos).magnitude < 20f && Now - downAt < 0.5f &&
             !UiBlocker.IsOver(Input.mousePosition)) Tap(Input.mousePosition);
+    }
+
+    // ---------- maydonni yaqinlashtirish: ikki barmoq (kompyuterda g'ildirak), surish bir barmoq ----------
+    float fullSize, pinch;
+    bool multi, dragOk;
+    Vector3 dragAt;
+
+    void MoveView()
+    {
+        if (fullSize <= 0f || cam == null) return;
+        float size = cam.orthographicSize;
+        Vector2 at = Input.mousePosition;
+        if (Input.touchCount >= 2)
+        {
+            var a = Input.GetTouch(0);
+            var b = Input.GetTouch(1);
+            float d = (a.position - b.position).magnitude;
+            at = (a.position + b.position) * 0.5f;
+            if (pinch > 1f && d > 1f) size *= pinch / d;
+            pinch = d;
+            multi = true;
+            dragOk = false;
+        }
+        else
+        {
+            pinch = 0f;
+            float wheel = Input.mouseScrollDelta.y;
+            if (Mathf.Abs(wheel) > 0.01f && !UiBlocker.IsOver(at)) size *= Mathf.Pow(0.88f, wheel);
+        }
+        size = Mathf.Clamp(size, fullSize * 0.45f, fullSize);
+        if (!Mathf.Approximately(size, cam.orthographicSize))
+        {
+            Vector3 was = cam.ScreenToWorldPoint(at);
+            cam.orthographicSize = size;
+            Shift(was - cam.ScreenToWorldPoint(at));       // barmoqlar ostidagi joy qimirlamaydi
+        }
+        if (Input.touchCount >= 2) return;
+        if (Input.GetMouseButtonDown(0))
+        {
+            dragOk = !UiBlocker.IsOver(at) && size < fullSize * 0.999f;
+            if (dragOk) dragAt = cam.ScreenToWorldPoint(at);
+        }
+        else if (dragOk && Input.GetMouseButton(0))
+        {
+            if ((at - downPos).magnitude >= 20f) Shift(dragAt - cam.ScreenToWorldPoint(at));
+        }
+        else dragOk = false;
+    }
+
+    // kamera maydondan tashqariga chiqmaydi
+    void Shift(Vector3 by)
+    {
+        float s = fullSize - cam.orthographicSize;
+        var p = cam.transform.position + new Vector3(by.x, by.y, 0f);
+        p.x = Mathf.Clamp(p.x, field.origin.x - s * cam.aspect, field.origin.x + s * cam.aspect);
+        p.y = Mathf.Clamp(p.y, field.origin.y - s, field.origin.y + s);
+        cam.transform.position = p;
     }
 
     void Tap(Vector2 at)
@@ -631,6 +689,7 @@ public class DuelBattle : MonoBehaviour
         cam.backgroundColor = field.groundTint * 0.8f;
         float aspect = cam.pixelHeight > 0 ? (float)cam.pixelWidth / cam.pixelHeight : 1f;
         cam.orthographicSize = Mathf.Max(core.H * 0.52f, core.W * 0.52f / Mathf.Max(0.1f, aspect)) * Cell1;
+        fullSize = cam.orthographicSize;
         cam.transform.position = new Vector3(field.origin.x, field.origin.y, camPos.z);
 
         string[] keys = { "desert", "steppe", "forest", "tundra", "ice" };
